@@ -14227,7 +14227,9 @@ def admin_dashboard():
             +(x.summary?'<div style="color:rgba(242,231,210,.66);margin-top:4px;white-space:pre-wrap;">'+esc(x.summary)+'</div>':'')
             +'</div>';
         });
-        el.innerHTML = '<div style="font-size:12px;color:rgba(242,231,210,.55);margin-bottom:8px;">'
+        el.innerHTML = '<div style="font-size:13px;color:#f4c977;font-weight:700;margin-bottom:6px;">'
+          + 'Newest entry on record: ' + esc(items[0].when || 'no date recorded') + '</div>'
+          + '<div style="font-size:12px;color:rgba(242,231,210,.55);margin-bottom:8px;">'
           + 'Newest first. Every conversation that reached the point of wanting a human is logged as completed, with what was accomplished. '
           + 'A live handoff is the fullest step &mdash; not the only success.</div>'
           + rows.join('');
@@ -18353,8 +18355,12 @@ def admin_reaches():
         reaches = []
     cutoff = time.time() - 14 * 86400
     recent = [r for r in reaches if r.get("ts", 0) >= cutoff]
+    # Founder's standing requirement (fixed Dec 2026): the list must always show
+    # the newest requests. Reaches older than 14 days used to be hidden here,
+    # which left old completed requests sitting on top. Every stored reach is
+    # now returned, newest first; count_14d still counts only the last 14 days.
     return jsonify({"status": "ok", "count_14d": len(recent),
-                    "reaches": list(reversed(recent))[:60]})
+                    "reaches": list(reversed(reaches))})
 
 
 # ===========================================================================
