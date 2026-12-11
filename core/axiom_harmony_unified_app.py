@@ -100,12 +100,16 @@ KEEP_NOTHING = os.environ.get("AHP_KEEP_DATA", "0") != "1"
 # UNDER CONSTRUCTION switch (added December 11, 2026, at the founder's request)
 # While ON, every public page shows one calm "under construction" page that
 # keeps the 988 / 911 / Crisis Text Line help in plain view, so nobody who
-# comes here in distress meets a dead end. The founder's admin pages stay open. It is ON by default in this version, so
-# deploying this version puts the page up. To take the page down later, set
-# INNERLIGHT_MAINTENANCE=off in Render, or deploy a version with "off" below.
+# comes here in distress meets a dead end. The founder's admin pages stay open.
+# December 11, 2026 (later the same day): the founder asked to take the page
+# down and show the real site. It is now OFF by default, and the older
+# INNERLIGHT_MAINTENANCE setting is no longer read, so the real site shows
+# whatever that old setting says. To put the page back up later, add
+# INNERLIGHT_UNDER_CONSTRUCTION=on in Render (Environment), or deploy a
+# version with "on" below.
 # ---------------------------------------------------------------------------
-MAINTENANCE_ON = os.environ.get("INNERLIGHT_MAINTENANCE", "on").strip().lower() not in (
-    "0", "off", "false", "no")
+MAINTENANCE_ON = os.environ.get("INNERLIGHT_UNDER_CONSTRUCTION", "off").strip().lower() in (
+    "1", "on", "true", "yes")
 
 MAINTENANCE_PAGE = """<!doctype html>
 <html lang="en">
