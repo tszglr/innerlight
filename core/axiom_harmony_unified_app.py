@@ -95,6 +95,101 @@ app.secret_key = os.environ.get("AHP_UNIFIED_SECRET", os.urandom(32).hex())
 # encrypted storage design is in place.
 KEEP_NOTHING = os.environ.get("AHP_KEEP_DATA", "0") != "1"
 
+
+# ---------------------------------------------------------------------------
+# UNDER CONSTRUCTION switch (added December 11, 2026, at the founder's request)
+# While ON, every public page shows one calm "under construction" page that
+# keeps the 988 / 911 / Crisis Text Line help in plain view, so nobody who
+# comes here in distress meets a dead end. The founder's admin pages stay open. It is ON by default in this version, so
+# deploying this version puts the page up. To take the page down later, set
+# INNERLIGHT_MAINTENANCE=off in Render, or deploy a version with "off" below.
+# ---------------------------------------------------------------------------
+MAINTENANCE_ON = os.environ.get("INNERLIGHT_MAINTENANCE", "on").strip().lower() not in (
+    "0", "off", "false", "no")
+
+MAINTENANCE_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>InnerLight is under construction</title>
+  <style>
+    :root { --page:#faf5ec; --ink:#2a1e14; --muted:#74624d; --panel:#ffffff;
+            --line:#ece0d0; --accent:#b24a2a; --gold:#b7791f; --help:#e8534e; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+           padding:24px; background:var(--page); color:var(--ink);
+           font-family:Arial, sans-serif; line-height:1.55; }
+    main { max-width:560px; width:100%; background:var(--panel); border:1px solid var(--line);
+           border-radius:20px; padding:34px 28px; box-shadow:0 10px 30px rgba(42,30,20,0.08);
+           text-align:center; }
+    .brand { font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
+             font-size:40px; margin:0; letter-spacing:.01em; }
+    .glow { display:block; width:64px; height:64px; margin:0 auto 14px; border-radius:50%;
+            background:radial-gradient(circle, #ffe3a8 0%, #f2b860 45%, rgba(242,184,96,0) 72%); }
+    h2 { font-size:22px; font-weight:600; margin:18px 0 8px; }
+    p { margin:0 0 12px; color:var(--muted); font-size:17px; }
+    .help { margin-top:24px; border-radius:16px; background:#fff4f2; border:2px solid var(--help);
+            padding:18px 16px; text-align:left; }
+    .help h3 { margin:0 0 8px; font-size:18px; color:#9b2c27; }
+    .help p { color:var(--ink); font-size:16px; margin:0 0 8px; }
+    .help a { color:#9b2c27; font-weight:700; text-decoration:underline; }
+    .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn { flex:1 1 140px; display:block; text-align:center; padding:12px 10px; border-radius:12px;
+           background:var(--help); color:#fff !important; text-decoration:none !important;
+           font-weight:700; font-size:16px; }
+    .btn.alt { background:#ffffff; color:#9b2c27 !important; border:2px solid var(--help); }
+    footer { margin-top:22px; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="glow" aria-hidden="true"></span>
+    <h1 class="brand">InnerLight</h1>
+    <h2>We're under construction</h2>
+    <p>InnerLight is being rebuilt and improved. It will be back soon.</p>
+    <p>Thank you for your patience.</p>
+    <section class="help" aria-labelledby="help-title">
+      <h3 id="help-title">If you need help right now</h3>
+      <p>In the U.S., call or text <b>988</b>, the Suicide &amp; Crisis Lifeline. It is free and open 24 hours a day.</p>
+      <p>You can also text <b>HOME</b> to <b>741741</b> to reach the Crisis Text Line.</p>
+      <p>If you are in danger, call <b>911</b>.</p>
+      <div class="btns">
+        <a class="btn" href="tel:988">Call 988</a>
+        <a class="btn" href="sms:988">Text 988</a>
+        <a class="btn alt" href="tel:911">Call 911</a>
+      </div>
+    </section>
+    <footer>InnerLight by God's Love for Us LLC</footer>
+  </main>
+</body>
+</html>"""
+
+
+# Paths that stay open while the page is up, so the founder (and anyone he
+# has given admin or team access) can still sign in and use the admin pages.
+# Each of these pages still checks its own sign-in, exactly as before.
+_MAINTENANCE_OPEN_PATHS = ("/admin", "/admin/login", "/admin/logout")
+_MAINTENANCE_OPEN_PREFIXES = ("/admin/", "/api/admin/", "/team/", "/scenes/", "/vendor/")
+
+
+@app.before_request
+def _under_construction():
+    if not MAINTENANCE_ON:
+        return None
+    # The founder and his admin/team grants see the whole site as usual.
+    if session.get("founder_ok") or session.get("team_scope"):
+        return None
+    path = request.path
+    if path in _MAINTENANCE_OPEN_PATHS or path.startswith(_MAINTENANCE_OPEN_PREFIXES):
+        return None
+    from flask import Response
+    resp = Response(MAINTENANCE_PAGE, status=503, mimetype="text/html")
+    resp.headers["Retry-After"] = "86400"
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
 clarion = Clarion()
 crisis_core = CrisisResponseCore()
 cultural_detector = CulturalDetector()
