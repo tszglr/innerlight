@@ -1096,9 +1096,43 @@ PUBLIC_PAGE = """
       opacity:0; transition:opacity 1.2s ease; }
     .scene-living.on { opacity:1; }
     @media (prefers-reduced-motion: reduce) { .gate-living, .scene-living { display:none !important; } }
+    /* ============ NOTHING FLOATS OVER THE WORDS (Dec 11, 2026, founder's request) ============
+       The founder found the language button, the day/evening switch, the 988 button,
+       the camera picture and "Focus with me" sitting on top of the page and hiding
+       what was under them as he scrolled. Now:
+       - Story screen: a slim top strip holds language (left), the camera picture
+         (center) and the day/evening switch + 988 (right). The page's words start
+         below the strip and scroll under its edge, never under a button.
+         988 stays visible and one tap away at all times.
+       - "Focus with me" sits in the page itself, under the AI note, and scrolls
+         with the page.
+       - Welcome screen: the scrolling text starts below the 988 button's row, so
+         it never passes under the button; the photo still fills the whole screen. */
+    #il-topband { display:none; }
+    body.il-story #il-topband { display:block; position:fixed; left:0; right:0; top:0; z-index:8990;
+      height:calc(env(safe-area-inset-top, 0px) + 60px); pointer-events:none;
+      background:var(--il-page, #f7f3ec); border-bottom:1px solid var(--il-line, rgba(0,0,0,.08));
+      box-shadow:0 2px 10px rgba(0,0,0,.06); }
+    body.il-story .story-screen { padding-top:calc(env(safe-area-inset-top, 0px) + 74px) !important; }
+    html:has(body.il-story) { scroll-padding-top:calc(env(safe-area-inset-top, 0px) + 70px); }
+    body.il-story .story-video-bar.pinned, body.il-story .story-video-bar.floating {
+      position:fixed !important; top:calc(env(safe-area-inset-top, 0px) + 10px) !important;
+      left:50% !important; right:auto !important; transform:translateX(-50%) !important;
+      z-index:9002 !important; padding:0 !important; width:auto !important; }
+    body.il-story .story-video-bar.pinned .story-video, body.il-story .story-video-bar.floating .story-video {
+      width:40px !important; height:40px !important; border-width:2px !important; margin:0 !important;
+      box-shadow:0 2px 8px rgba(0,0,0,.18) !important; }
+    body.il-story .story-video-bar #preview-hide { width:20px !important; height:20px !important;
+      top:-5px !important; right:-8px !important; font-size:11px !important; }
+    #il-anchor-pill.il-inpage { position:static !important; display:inline-block; margin:2px auto 10px !important;
+      top:auto !important; left:auto !important; right:auto !important; bottom:auto !important; }
+    #readiness-bar { top:calc(env(safe-area-inset-top, 0px) + 60px) !important; z-index:8995 !important; }
+    #welcome-gate { top:calc(env(safe-area-inset-top, 0px) + 60px); }
+    #welcome-gate .gate-content { padding-top:8px !important; }
   </style>
 </head>
 <body>
+  <div id="il-topband" aria-hidden="true"></div>
   <div id="il-quick">
     <button type="button" id="il-look-btn" onclick="ilToggleLook()" aria-label="Switch look">&#9790;</button>
     <a id="il-988" href="tel:988" aria-label="Call 988, the Suicide and Crisis Lifeline">&#9742;&nbsp;988</a>
@@ -5716,7 +5750,10 @@ function ilAddAnchorPill(){ if(document.getElementById('il-anchor-pill')) return
     +'border:1px solid rgba(240,176,112,.3);color:#e8d8c4;border-radius:999px;padding:9px 14px;font-size:12.5px;'
     +'cursor:pointer;backdrop-filter:blur(6px);';
   b.addEventListener('click', function(){ showAnchor(); });
-  document.body.appendChild(b); }
+  // In the page under the AI note (scrolls with the page), never floating over words.
+  var _th=document.getElementById('conversation-thread');
+  if (_th && _th.parentNode) { b.classList.add('il-inpage'); _th.parentNode.insertBefore(b, _th); }
+  else document.body.appendChild(b); }
 function ilMaybeAnchor(){ try{
   var ss=document.getElementById('story-screen'); if(!ss || ss.style.display==='none') return;
   // Founder's law: the Focus anchor never activates on the activities page.
@@ -6591,6 +6628,7 @@ async function startExperience() {
     setTimeout(function(){ gate.style.display = 'none'; }, 1700);
   }
   const screen = $('story-screen'); if (screen) screen.style.display = 'flex';
+  try { document.body.classList.add('il-story'); } catch(e){}
   const msg = $('message'); if (msg) msg.focus({preventScroll:true});
   metric('session_start');
   // Begin the live-monitor heartbeat IMMEDIATELY, independent of the camera or
