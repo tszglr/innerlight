@@ -935,8 +935,152 @@ PUBLIC_PAGE = """
     footer { padding:28px 24px; border-top:1px solid var(--line); color:var(--muted); background:white; }
     @media (max-width: 860px) { .grid, .checkin { grid-template-columns:1fr; } .hero { min-height:520px; } header { align-items:flex-start; flex-direction:column; } }
   </style>
+  <!-- ===== DAY / EVENING LOOKS (Dec 2026) =====
+       Day look "Still Water" (sea-green and sand) from 5 AM to 5 PM; evening
+       look "Lantern at Night" (night-blue with an amber light) from 5 PM to 5 AM.
+       The clock picks the look on its own; the sun/moon button switches it for
+       this visit only, so the next visit follows the clock again.
+       Fonts are self-hosted from /scenes/fonts (SIL Open Font License). -->
+  <script>
+  (function(){
+    try {
+      var pick = null;
+      try { pick = sessionStorage.getItem('il_look'); } catch(e){}
+      if (pick !== 'day' && pick !== 'evening') {
+        var h = new Date().getHours();
+        pick = (h >= 5 && h < 17) ? 'day' : 'evening';
+      }
+      document.documentElement.setAttribute('data-il-theme', pick);
+    } catch(e) { document.documentElement.setAttribute('data-il-theme', 'day'); }
+  })();
+  function ilToggleLook(){
+    var cur = document.documentElement.getAttribute('data-il-theme') === 'evening' ? 'evening' : 'day';
+    var next = cur === 'day' ? 'evening' : 'day';
+    document.documentElement.setAttribute('data-il-theme', next);
+    try { sessionStorage.setItem('il_look', next); } catch(e){}
+    ilLookLabel();
+  }
+  function ilLookLabel(){
+    var b = document.getElementById('il-look-btn'); if (!b) return;
+    var ev = document.documentElement.getAttribute('data-il-theme') === 'evening';
+    b.innerHTML = ev ? '&#9728;' : '&#9790;';
+    b.setAttribute('aria-label', ev ? 'Switch to the day look' : 'Switch to the evening look');
+    b.setAttribute('title', ev ? 'Day look' : 'Evening look');
+  }
+  </script>
+  <style id="il-looks">
+    @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-weight:400; font-display:swap; }
+    @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible-bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
+    @font-face { font-family:"IL Serif"; src:url("/scenes/fonts/il-serif.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
+    @font-face { font-family:"IL Serif"; src:url("/scenes/fonts/il-serif-italic.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap; }
+    @font-face { font-family:"IL Fraunces"; src:url("/scenes/fonts/fraunces.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
+    @font-face { font-family:"IL Fraunces"; src:url("/scenes/fonts/fraunces-italic.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap; }
+    @font-face { font-family:"IL Nunito"; src:url("/scenes/fonts/nunito.woff2") format("woff2"); font-weight:200 1000; font-display:swap; }
+
+    /* ---- Day: Still Water ---- */
+    html[data-il-theme="day"] {
+      --il-page:#F3F6F2; --il-ink:#14231F; --il-muted:#435650; --il-panel:#FFFFFF; --il-line:#D3DED8;
+      --il-primary:#1F5F57; --il-on-primary:#FFFFFF; --il-accent:#7A4B21; --il-soft:#E4ECE7;
+      --il-cta:#E9DCC4; --il-on-cta:#14231F; --il-glass:rgba(14,34,30,.78); --il-glass-line:rgba(241,245,242,.22);
+      --il-glass-text:#F1F5F2; --il-glass-muted:#D2E0DA; --il-danger:#A3372F; --il-on-danger:#FFFFFF;
+      --il-veil:linear-gradient(180deg, rgba(243,246,242,.85) 0%, rgba(243,246,242,.85) 26%, rgba(243,246,242,.38) 46%, rgba(243,246,242,.38) 100%);
+      --il-halo:0 1px 2px rgba(255,255,255,.95), 0 2px 12px rgba(255,255,255,.7);
+      --il-serif:"IL Serif", Georgia, "Times New Roman", serif;
+      --il-sans:"IL Atkinson", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    /* ---- Evening: Lantern at Night ---- */
+    html[data-il-theme="evening"] {
+      --il-page:#0F1626; --il-ink:#F3EEE4; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
+      --il-primary:#F2B65A; --il-on-primary:#1A1405; --il-accent:#B9B4E8; --il-soft:#1E2944;
+      --il-cta:#F2B65A; --il-on-cta:#1A1405; --il-glass:rgba(12,18,34,.80); --il-glass-line:rgba(243,238,228,.20);
+      --il-glass-text:#F3EEE4; --il-glass-muted:#D2D4E4; --il-danger:#F09A8F; --il-on-danger:#1A0B08;
+      --il-veil:linear-gradient(180deg, rgba(15,22,38,.85) 0%, rgba(15,22,38,.85) 26%, rgba(15,22,38,.55) 46%, rgba(15,22,38,.55) 100%);
+      --il-halo:0 1px 2px rgba(8,12,24,.9), 0 2px 12px rgba(8,12,24,.7);
+      --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
+      --il-sans:"IL Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    html[data-il-theme] body { background:var(--il-page); color:var(--il-ink); font-family:var(--il-sans); }
+
+    /* ---- Always-visible corner: day/evening switch + 988 ---- */
+    #il-quick { position:fixed; top:calc(10px + env(safe-area-inset-top, 0px)); right:12px; z-index:9001;
+      display:flex; gap:8px; align-items:center; }
+    #il-quick a, #il-quick button { display:inline-block; vertical-align:middle; text-align:center; height:40px; line-height:40px; box-sizing:border-box;
+      border-radius:999px; font-family:var(--il-sans); font-weight:700; text-decoration:none; cursor:pointer; }
+    #il-look-btn { width:40px; padding:0; font-size:18px; line-height:1; background:var(--il-panel); color:var(--il-ink);
+      border:1px solid var(--il-line); }
+    #il-988 { padding:0 15px; font-size:16px; background:var(--il-danger); color:var(--il-on-danger) !important; border:0;
+      box-shadow:0 4px 14px rgba(0,0,0,.18); }
+
+    /* ---- Welcome screen ---- */
+    html[data-il-theme] #welcome-gate { --g-panel:var(--il-glass); --g-line:var(--il-glass-line);
+      --g-cream:var(--il-glass-text); --g-cream-soft:var(--il-glass-muted); }
+    /* The welcome screen's top row sits below the switch and 988 button. */
+    html[data-il-theme] .gate-content { padding-top:calc(env(safe-area-inset-top, 0px) + 60px); }
+    html[data-il-theme] .gate-brand, html[data-il-theme] .gate-line { font-family:var(--il-serif); }
+    html[data-il-theme] .gate-panel, html[data-il-theme] .gate-sub, html[data-il-theme] .gate-links,
+    html[data-il-theme] #lang-toggle { font-family:var(--il-sans); }
+    html[data-il-theme] .gate-tagline { font-family:var(--il-serif); font-style:normal; font-size:16.5px; color:var(--il-glass-text); }
+    html[data-il-theme] .gate-button, html[data-il-theme] #welcome-gate[data-time="night"] .gate-button {
+      display:block; width:100%; max-width:420px; margin:0 auto; min-height:58px; padding:14px 24px;
+      font-family:var(--il-sans); font-size:19px; font-weight:700; letter-spacing:.02em;
+      background:var(--il-cta); color:var(--il-on-cta); border:0; }
+    html[data-il-theme] .gate-sub { font-size:13.5px; line-height:1.5; color:var(--il-glass-muted); text-align:left; }
+    html[data-il-theme] .gate-sub span { color:var(--il-glass-muted) !important; display:block !important; margin:9px 0 0 !important; }
+    html[data-il-theme] .gate-sub b, html[data-il-theme] .gate-panel b { color:var(--il-glass-text) !important; }
+    html[data-il-theme] .gate-sub a, html[data-il-theme] .gate-panel a { color:var(--il-glass-text) !important; }
+    html[data-il-theme] .gate-links { font-size:13px; gap:4px 7px; }
+    html[data-il-theme] .gate-links a { color:var(--il-glass-text) !important; }
+    @media (max-width:480px) {
+      html[data-il-theme] .gate-sub { font-size:13.5px; }
+      html[data-il-theme] .gate-tagline { font-size:16px; }
+      html[data-il-theme] .gate-button { width:100%; font-size:19px; }
+      html[data-il-theme] .gate-links { font-size:13px; }
+    }
+
+    /* ---- Story screen ---- */
+    html[data-il-theme] #scene-veil { background:var(--il-veil); }
+    /* The story screen's top row (language, look switch, 988) never covers the title. */
+    html[data-il-theme] .story-screen { padding-top:calc(env(safe-area-inset-top, 0px) + 56px); }
+    /* Around the photo: page color instead of a pale gray band. */
+    html[data-il-theme] .scene-full { background:var(--il-page) !important; }
+    html[data-il-theme] .story-title { font-size:27px !important; line-height:1.2; font-family:var(--il-serif); font-weight:600; color:var(--il-ink); text-shadow:var(--il-halo); }
+    html[data-il-theme] .story-wrap > p { color:var(--il-ink) !important; text-shadow:var(--il-halo) !important; font-size:14px !important; }
+    html[data-il-theme] .story-wrap > p a { color:var(--il-accent) !important; text-decoration:underline; text-underline-offset:2px; }
+    /* Messages keep a light reading card in both looks, so every message
+       (including the help cards that carry their own colors) stays easy to read. */
+    html[data-il-theme] #conversation-thread:not(:empty) { background:rgba(255,255,255,.92); color:#14231F; }
+    html[data-il-theme="evening"] #conversation-thread:not(:empty) { background:#F7F3EC; }
+    html[data-il-theme] .il-composer { background:var(--il-panel); border-color:var(--il-line); }
+    html[data-il-theme] .il-input { color:var(--il-ink); font-family:var(--il-sans); }
+    html[data-il-theme] .il-input::placeholder { color:var(--il-muted); opacity:1; }
+    html[data-il-theme] .il-mic { background:var(--il-soft); color:var(--il-primary); width:46px; height:46px; }
+    html[data-il-theme] .il-arrow { background:var(--il-primary); color:var(--il-on-primary); width:46px; height:46px; }
+    /* Help buttons stay in view under the typing box, in two rows of three: no extra tap needed. */
+    html[data-il-theme] .il-more { display:none; }
+    html[data-il-theme] #more-menu { display:grid !important; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:8px; margin:10px 0 4px; }
+    html[data-il-theme] #more-menu .rail-988 { display:none; }
+    html[data-il-theme] #more-menu .rail-btn { min-height:46px; padding:6px 8px; border-radius:14px;
+      background:var(--il-panel); color:var(--il-ink); border:1px solid var(--il-line); font-family:var(--il-sans);
+      font-size:14px; font-weight:700; line-height:1.2; cursor:pointer; }
+    /* The top of the photo is softened so the title and AI note stay readable over any photo;
+       lower down, the music row and feedback link sit on their own surface. */
+    html[data-il-theme] .music-bar { color:var(--il-ink); background:var(--il-page); border:1px solid var(--il-line);
+      border-radius:16px; padding:8px 10px; justify-content:center; }
+    html[data-il-theme] .music-change, html[data-il-theme] #mute-btn { background:var(--il-panel) !important; color:var(--il-ink) !important;
+      border:1px solid var(--il-line) !important; }
+    html[data-il-theme] button[onclick="openFeedback()"] { color:var(--il-accent) !important; background:var(--il-page) !important;
+      border-radius:999px !important; padding:6px 14px !important; }
+    html[data-il-theme] .scene-picker { background:var(--il-panel); border:1px solid var(--il-line); }
+    html[data-il-theme] #lang-pill { font-family:var(--il-sans); }
+  </style>
 </head>
 <body>
+  <div id="il-quick">
+    <button type="button" id="il-look-btn" onclick="ilToggleLook()" aria-label="Switch look">&#9790;</button>
+    <a id="il-988" href="tel:988" aria-label="Call 988, the Suicide and Crisis Lifeline">&#9742;&nbsp;988</a>
+  </div>
+  <script>ilLookLabel();</script>
   <header>
     <div class="brand">InnerLight</div>
     <nav>
