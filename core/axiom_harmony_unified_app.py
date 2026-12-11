@@ -14202,6 +14202,38 @@ def _sim_metrics():
         }
     return m
 
+# ---- SITE UPDATE LOG: every change to the site and why, shown on the admin page ----
+# The list lives in core/update_log.json (oldest first). Add one entry with every update.
+def _update_log_html():
+    import html as _h
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "update_log.json"), encoding="utf-8") as fh:
+            items = json.load(fh).get("updates", [])
+    except Exception:
+        return '<i style="color:rgba(242,231,210,.5);">The update log could not be read.</i>', 0
+    out, month = [], None
+    for e in reversed(items):
+        try:
+            import datetime as _dtm
+            d = _dtm.date.fromisoformat(e.get("date", ""))
+            m, day = d.strftime("%B %Y"), d.strftime("%b ") + str(d.day)
+        except Exception:
+            m, day = "Undated", ""
+        if m != month:
+            month = m
+            out.append('<h3 style="color:#f4c977;margin:18px 0 6px;font-size:16px;">' + _h.escape(m) + '</h3>')
+        why = e.get("why") or ""
+        why_html = _h.escape(why) if why else '<i style="color:rgba(242,231,210,.45);">Reason not recorded.</i>'
+        out.append(
+            '<div style="border-left:3px solid rgba(232,163,76,.45);padding:6px 0 6px 12px;margin:8px 0;">'
+            '<div style="font-size:11.5px;color:rgba(242,231,210,.55);">' + _h.escape(day)
+            + ' &middot; ' + _h.escape(e.get("kind", "")) + '</div>'
+            '<div style="font-weight:700;color:#f2e7d2;margin:2px 0;">' + _h.escape(e.get("title", "")) + '</div>'
+            '<div style="font-size:13.5px;color:rgba(242,231,210,.82);"><b>What changed:</b> ' + _h.escape(e.get("what", "")) + '</div>'
+            '<div style="font-size:13.5px;color:rgba(242,231,210,.82);"><b>Why:</b> ' + why_html + '</div></div>')
+    return "".join(out), len(items)
+
+
 @app.route("/admin")
 def admin_dashboard():
     """Founder-only operations room. Open /admin?key=YOUR_ADMIN_KEY"""
@@ -14381,6 +14413,7 @@ def admin_dashboard():
         f'<span class="lane-count" id="room-mv-{i}">{v} {"time" if v == 1 else "times"} today</span></div>'
         f'<div class="band"><div class="band-fill" style="width:{(max(6, int(100 * v / _max_mv)) if v else 0)}%;animation-delay:-{i * 1.7}s"></div></div></div>'
         for i, (lbl, v) in enumerate(_today_moves))
+    update_log_html, update_log_count = _update_log_html()
     return _sim_banner + render_template_string("""
 <!doctype html><html lang="en"><head><title>The Watch — InnerLight</title>
 <meta charset="utf-8">
@@ -15152,6 +15185,12 @@ def admin_dashboard():
       })();
     </script>
 
+    <h2 class="ledger" id="updatelog" data-sec="sec-updates">Site update log &mdash; every change and why</h2>
+    <div class="card">
+      <p style="margin-top:0;font-size:13.5px;color:rgba(242,231,210,.72);">Every update made to the InnerLight site since June 29, 2026, newest first: what changed and why. {{ update_log_count }} updates so far.</p>
+      <div style="font-size:13.5px;">{{ update_log_html|safe }}</div>
+    </div>
+
     <h2 class="ledger" id="adminactivity" data-sec="sec-adminlog">Admin activity &amp; undo &mdash; your master key</h2>
     <div class="card" data-founder-only="1">
       <p style="margin-top:0;font-size:13.5px;color:rgba(242,231,210,.72);">Every change a temporary admin makes shows here. Settings changes &mdash; the on-call board, how people reach the pool, songs on/off &mdash; can be erased in one click. Other changes are listed so you can see them and reverse them in their own panel. Your own changes are never listed; the master key is above the log.</p>
@@ -15872,6 +15911,8 @@ def admin_dashboard():
     function row(a, b){ var g=document.createElement('div'); g.className='lgrid pair'; g.appendChild(a); g.appendChild(b); return g; }
     function single(node){ var g=document.createElement('div'); g.className='lgrid'; g.appendChild(node); return g; }
     var frag = document.createDocumentFragment();
+    // site update log — every change and why, folded (long list)
+    frag.appendChild(fold('Site update log — every change and why (click to open)', ['sec-updates']));
     // 2. Zenisys Lab | Light-this-dashboard(proving)  — side by side
     frag.appendChild(row(box(['sec-zenlab']), box(['sec-proving'])));
     // 3. live biometric monitor — own box (above people-who-asked)
@@ -16340,7 +16381,7 @@ def admin_dashboard():
   tickClock();
 })();
 </script>
-</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first)
+</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count)
 
 
 # ===========================================================================
