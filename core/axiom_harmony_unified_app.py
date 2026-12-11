@@ -3291,22 +3291,34 @@ PUBLIC_PAGE = """
       if (RM) return;
 
       // What moves in each photo (matched by file name, so the re-lit versions
-      // of a photo move the same way). Sizes are in screen points.
-      var PROFILES = [
-        ['9_wave',           { water: 1 }],
-        ['16_canopy',        { sway: [3.5, 1] }],
-        ['6_golden_horizon', { cloud: [0.20, 8], rays: [0.49, 0.38, 0.22] }],
-        ['13_pine_stars',    { stars: 1, sway: [2, 2] }],
-        ['7_moon_leaves',    { sway: [3.2, 3], glow: [0.49, 0.42, 35, 0.16] }],
-        ['2_sunset_trees',   { sway: [2.5, 4], cloud: [0.14, 7], rays: [-1.08, 0.30, 0.45] }],
-        ['moon',             { stars: 1, sway: [1, 0] }]
-      ];
+      // of a photo move the same way). The waves keep their water motion.
+      // Every other moving photo has a motion map made from that photo alone:
+      // only the items in it move (each petal, each peach, the outer leaves,
+      // the stars, the light rays) and everything else stays perfectly still.
+      // Each entry: [how far the items may move in photo pixels, seconds per
+      // sway, 1 if it also has a light map for sparkle or glow].
+      // Founder's request, Dec 11, 2026. Photos not listed simply stay still.
+      var MOTION = {
+        photo_5_sunflower: [16, 3.4, 0], photo_12_sunflowers: [15, 3.6, 0],
+        photo_21_peaches: [8, 4.2, 0], photo_22_chilis: [9, 3.8, 0],
+        photo_19_bougainvillea: [9, 4.0, 0], photo_1_rosemary: [8, 3.2, 0],
+        photo_24_lavender_drops: [7, 3.6, 1], photo_23_rosemary_mist: [5, 4.0, 1],
+        photo_16_canopy_sky: [4, 4.4, 0], photo_2_sunset_trees: [5, 4.6, 1],
+        photo_6_golden_horizon: [17, 6.0, 1], photo_13_pine_stars: [5, 5.0, 1],
+        photo_14_moon_haze: [1, 6.0, 1], photo_7_moon_leaves: [4, 6.0, 1]
+      };
       function profileFor(src) {
         src = String(src || '');
-        for (var i = 0; i < PROFILES.length; i++) {
-          if (src.indexOf(PROFILES[i][0]) >= 0) return PROFILES[i][1];
+        if (src.indexOf('9_wave') >= 0) return { water: 1 };
+        for (var k in MOTION) {
+          if (!MOTION.hasOwnProperty(k)) continue;
+          if (src.indexOf(k + '.') >= 0 || src.indexOf(k + '_') >= 0) {
+            var e = MOTION[k];
+            return { map: '/scenes/motion/' + k + '.png', light: e[2] ? '/scenes/motion/' + k + '_light.png' : '',
+                     maxpx: e[0], period: e[1] };
+          }
         }
-        return { sway: [1.8, 0] };   // plants and gardens: a light breeze
+        return null;
       }
 
       var VS = 'attribute vec2 aP; varying vec2 vUv; void main(){ vUv = vec2(aP.x*0.5+0.5, 0.5-aP.y*0.5); gl_Position = vec4(aP, 0.0, 1.0); }';
@@ -3316,18 +3328,11 @@ PUBLIC_PAGE = """
         'uniform sampler2D uTex;',
         'uniform vec2 uBox; uniform vec2 uOff; uniform vec2 uDisp;',
         'uniform float uT; uniform float uContain;',
-        'uniform float uWater; uniform vec2 uSway; uniform vec2 uCloud;',
-        'uniform vec3 uRays; uniform vec4 uGlow; uniform float uStars;',
+        'uniform float uWater; uniform sampler2D uMap; uniform sampler2D uLight;',
+        'uniform vec2 uMapScale; uniform float uPeriod; uniform float uHasMap; uniform float uHasLight;',
         'const float TAU = 6.2831853;',
         'float sat(float x){ return clamp(x, 0.0, 1.0); }',
         'float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }',
-        'float swayMask(float u, float v, float k){',
-        '  if (k < 0.5) return 1.0;',
-        '  if (k < 1.5) return pow(sat(1.15 - v), 1.3);',
-        '  if (k < 2.5) return smoothstep(0.55, 0.62, v) * (1.0 - smoothstep(0.92, 0.98, v));',
-        '  if (k < 3.5) return sat(1.0 - smoothstep(0.30, 0.40, v) + smoothstep(0.55, 0.70, v) * smoothstep(0.50, 0.70, u));',
-        '  return 1.0 - smoothstep(0.12, 0.24, abs(v - 0.35));',
-        '}',
         'void main(){',
         '  vec2 uv = (vUv * uBox - uOff) / uDisp;',
         '  if (uContain > 0.5 && (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0)) { gl_FragColor = vec4(0.0); return; }',
@@ -3338,40 +3343,21 @@ PUBLIC_PAGE = """
         '    d.y += A * (sin(V*34.0 - TAU*uT/2.2 + U*1.5)*0.65 + sin(V*61.0 - TAU*uT/1.4 - U*2.2)*0.35);',
         '    d.x += A * 0.45 * sin(U*7.0 + V*20.0 - TAU*uT/3.1);',
         '  }',
-        '  if (uSway.x > 0.0) {',
-        '    float ph = TAU * uT / 4.6;',
-        '    float m = swayMask(U, V, uSway.y);',
-        '    d.x += uSway.x * m * (sin(ph + U*2.6 + V*3.1) + 0.45*sin(2.3*ph + U*5.0 - V*4.0));',
-        '    d.y += uSway.x * 0.35 * m * sin(1.3*ph + U*3.0 + 1.0);',
+        '  vec2 dm = vec2(0.0);',
+        '  if (uHasMap > 0.5) {',
+        '    vec2 iu = clamp(uv, vec2(0.0), vec2(1.0));',
+        '    vec2 A2 = (texture2D(uMap, vec2(iu.x * 0.5, iu.y)).rg * 255.0 - 128.0) / 127.0;',
+        '    vec2 B2 = (texture2D(uMap, vec2(0.5 + iu.x * 0.5, iu.y)).rg * 255.0 - 128.0) / 127.0;',
+        '    float w1 = TAU * uT / uPeriod; float w2 = TAU * uT / (uPeriod * 0.61);',
+        '    dm = (A2 * sin(w1) + B2 * cos(w1) + 0.35 * (B2 * sin(w2) - A2 * cos(w2))) * uMapScale;',
         '  }',
-        '  if (uCloud.y > 0.0) {',
-        '    float cm = sat((uCloud.x - V) / 0.08);',
-        '    d.x += uCloud.y * cm * sin(TAU*uT/9.0 + V*6.0);',
-        '  }',
-        '  vec2 suv = clamp(uv + d / uDisp, vec2(0.0005), vec2(0.9995));',
+        '  vec2 suv = clamp(uv + d / uDisp - dm, vec2(0.0005), vec2(0.9995));',
         '  vec4 c = texture2D(uTex, suv);',
-        '  if (uRays.y > 0.0) {',
-        '    float L = lum(c.rgb);',
-        '    float warm = sat((c.r - c.b) * 2.2) * sat(L * 1.6);',
-        '    float dd = dot(uv * uDisp, vec2(cos(uRays.x), sin(uRays.x)));',
-        '    float band = 0.5 + 0.5 * sin(TAU * (dd/130.0 - uT/5.0));',
-        '    c.rgb *= 1.0 + uRays.y * (band - 0.35) * warm * smoothstep(uRays.z, uRays.z + 0.08, V);',
-        '  }',
-        '  if (uGlow.w > 0.0) {',
-        '    vec2 gp = (uv - uGlow.xy) * uDisp;',
-        '    float g = exp(-dot(gp, gp) / (uGlow.z * uGlow.z));',
-        '    c.rgb += vec3(1.0, 0.97, 0.9) * uGlow.w * (0.5 + 0.5*sin(TAU*uT/7.0)) * g;',
-        '  }',
-        '  if (uStars > 0.0) {',
-        '    vec2 o = 3.0 / uDisp;',
-        '    float L0 = lum(c.rgb);',
-        '    float nb = 0.25 * (lum(texture2D(uTex, suv + vec2(o.x, 0.0)).rgb) + lum(texture2D(uTex, suv - vec2(o.x, 0.0)).rgb)',
-        '                     + lum(texture2D(uTex, suv + vec2(0.0, o.y)).rgb) + lum(texture2D(uTex, suv - vec2(0.0, o.y)).rgb));',
-        '    float pk = sat((L0 - nb - 0.10) * 12.0) * step(0.22, L0) * (1.0 - smoothstep(0.50, 0.54, V));',
-        '    vec2 cell = floor(suv * uDisp / 4.0);',
-        '    float h = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);',
-        '    float tw = 0.5 + 0.5 * sin(TAU * (uT / (3.0 + 2.5*h) + h));',
-        '    c.rgb *= 1.0 + 0.55 * pk * (tw - 0.3);',
+        '  if (uHasLight > 0.5) {',
+        '    vec3 L3 = texture2D(uLight, clamp(uv, vec2(0.0), vec2(1.0))).rgb;',
+        '    float k = 0.5 + 0.5 * sin(TAU * uT / uPeriod * (L3.b * 255.0 / 127.5) * 2.0 + L3.g * TAU);',
+        '    k = k * k * L3.r;',
+        '    c.rgb = c.rgb * (1.0 + k) + k * 0.27;',
         '  }',
         '  gl_FragColor = vec4(clamp(c.rgb, 0.0, 1.0), 1.0);',
         '}'
@@ -3403,13 +3389,36 @@ PUBLIC_PAGE = """
         var aP = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(aP);
         gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
         var U = {};
-        ['uTex','uBox','uOff','uDisp','uT','uContain','uWater','uSway','uCloud','uRays','uGlow','uStars'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
-        var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.uniform1i(U.uTex, 0);
+        ['uTex','uBox','uOff','uDisp','uT','uContain','uWater','uMap','uLight','uMapScale','uPeriod','uHasMap','uHasLight'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+        function newTex(unit) {
+          var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
+          return t;
+        }
+        var mapTex = newTex(1), lightTex = newTex(2);
+        var tex = newTex(0);
+        gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uMap, 1); gl.uniform1i(U.uLight, 2);
+        // A motion or light map is data, not a picture: load it exactly as saved.
+        function loadMap(url, unit, t, done) {
+          var im = new Image();
+          im.onload = function(){
+            if (life.dead) return;
+            try {
+              gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+              gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+              try { gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); } catch(e){}
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+              gl.activeTexture(gl.TEXTURE0);
+              done(true);
+            } catch(e){ done(false); }
+          };
+          im.onerror = function(){ done(false); };
+          im.src = url;
+        }
         var maxTex = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048);
         var life = { cv: cv, gl: gl, U: U, img: img, host: host, contain: contain, active: isActive,
                      nw: 0, nh: 0, prof: null, pos: [0.5, 0.5], ready: false, dead: false, w: 0, h: 0 };
@@ -3426,13 +3435,21 @@ PUBLIC_PAGE = """
             c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height);
             srcEl = c2;
           }
+          var prof = profileFor(img.currentSrc || img.src);
+          life.ready = false;
+          if (!prof) { life.prof = null; return false; }   // this photo stays still
           try {
-            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
             gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            try { gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL); } catch(e){}
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcEl);
           } catch(e){ return false; }
           life.nw = nw; life.nh = nh;
-          life.prof = profileFor(img.currentSrc || img.src);
+          life.prof = prof;
+          var gen = (life.gen || 0) + 1; life.gen = gen;
+          life.mapOk = !prof.map; life.lightOk = !prof.light;
+          if (prof.map) loadMap(prof.map, 1, mapTex, function(ok){ if (life.gen === gen) { life.mapOk = ok ? 1 : -1; kick(); } });
+          if (prof.light) loadMap(prof.light, 2, lightTex, function(ok){ if (life.gen === gen) { life.lightOk = ok ? 1 : -1; kick(); } });
           var p = [0.5, 0.5];
           try {
             var parts = String(getComputedStyle(img).objectPosition || '').split(' ');
@@ -3447,6 +3464,9 @@ PUBLIC_PAGE = """
 
         life.draw = function(t){
           if (!life.ready || life.dead) return false;
+          // wait for the maps; if one cannot load, the still photo simply stays
+          if (life.mapOk === -1 || life.lightOk === -1) return false;
+          if (!life.mapOk || !life.lightOk) return false;
           var w = cv.clientWidth, h = cv.clientHeight;
           if (!w || !h) return false;
           var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -3462,11 +3482,10 @@ PUBLIC_PAGE = """
           gl.uniform1f(U.uT, t);
           gl.uniform1f(U.uContain, contain ? 1 : 0);
           gl.uniform1f(U.uWater, pf.water || 0);
-          gl.uniform2f(U.uSway, pf.sway ? pf.sway[0] : 0, pf.sway ? pf.sway[1] : 0);
-          gl.uniform2f(U.uCloud, pf.cloud ? pf.cloud[0] : 0, pf.cloud ? pf.cloud[1] : 0);
-          gl.uniform3f(U.uRays, pf.rays ? pf.rays[0] : 0, pf.rays ? pf.rays[1] : 0, pf.rays ? pf.rays[2] : 0);
-          gl.uniform4f(U.uGlow, pf.glow ? pf.glow[0] : 0, pf.glow ? pf.glow[1] : 0, pf.glow ? pf.glow[2] : 1, pf.glow ? pf.glow[3] : 0);
-          gl.uniform1f(U.uStars, pf.stars || 0);
+          gl.uniform1f(U.uHasMap, pf.map ? 1 : 0);
+          gl.uniform1f(U.uHasLight, pf.light ? 1 : 0);
+          gl.uniform1f(U.uPeriod, pf.period || 4);
+          gl.uniform2f(U.uMapScale, (pf.maxpx || 0) / life.nw, (pf.maxpx || 0) / life.nh);
           gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           return true;
@@ -3543,10 +3562,10 @@ PUBLIC_PAGE = """
             img.parentNode.insertBefore(life.cv, img.nextSibling);
             LIVES.push(life);
           }
+          life.shown = false; life.cv.classList.remove('on');
           if (life.load()) {
             var now = (window.performance && performance.now) ? performance.now() : Date.now();
-            life.draw((now - T0) / 1000);
-            if (!life.shown) { life.shown = true; life.cv.classList.add('on'); }
+            if (life.draw((now - T0) / 1000)) { life.shown = true; life.cv.classList.add('on'); }
             kick();
           }
         } catch(e){}
