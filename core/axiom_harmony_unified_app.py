@@ -1073,6 +1073,25 @@ PUBLIC_PAGE = """
       border-radius:999px !important; padding:6px 14px !important; }
     html[data-il-theme] .scene-picker { background:var(--il-panel); border:1px solid var(--il-line); }
     html[data-il-theme] #lang-pill { font-family:var(--il-sans); }
+    /* ============ PORTAL ARRIVAL + LIVING PHOTOS (Dec 11, 2026, founder approved) ============
+       The founder's own photo fills the screen and moves gently (drawn live from
+       the same photo). The greeting sits high and the "Tap to begin" panel sits
+       lower, so more of the moving photo shows; the camera details and the
+       "Please know" note are a short scroll below the button. The bottom shade
+       is lighter because the panel carries its own background. */
+    #welcome-gate .gate-greeting { margin:34px auto 0; }
+    #welcome-gate .gate-panel { margin-top:clamp(26px, calc(100vh - 594px), 320px); }
+    @supports (height:100svh) {
+      #welcome-gate .gate-panel { margin-top:clamp(26px, calc(100svh - 594px), 320px); }
+    }
+    #welcome-gate .gate-scrim-bottom {
+      background:linear-gradient(to top, rgba(var(--g-scrim),.55), rgba(var(--g-scrim),.18) 30%, transparent 45%); }
+    .gate-living { opacity:0; transition:opacity 1.4s ease; }
+    .gate-living.on { opacity:1; }
+    .scene-living { position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+      opacity:0; transition:opacity 1.2s ease; }
+    .scene-living.on { opacity:1; }
+    @media (prefers-reduced-motion: reduce) { .gate-living, .scene-living { display:none !important; } }
   </style>
 </head>
 <body>
@@ -3175,8 +3194,8 @@ PUBLIC_PAGE = """
         // photographs, shuffled each visit so the opening image changes — no
         // more the same photo every time.
         var INTRO_POOL = {
-          morning:   ['/scenes/photo_5_sunflower.jpg','/scenes/photo_6_golden_horizon.jpg','/scenes/photo_1_rosemary.jpg','/scenes/photo_21_peaches.jpg','/scenes/photo_12_sunflowers.jpg'],
-          afternoon: ['/scenes/photo_5_sunflower.jpg','/scenes/photo_19_bougainvillea.jpg','/scenes/photo_22_chilis.jpg','/scenes/photo_10_pepper.jpg','/scenes/photo_12_sunflowers.jpg','/scenes/photo_16_canopy_sky.jpg'],
+          morning:   ['/scenes/photo_5_sunflower.jpg','/scenes/photo_9_wave.jpg','/scenes/photo_6_golden_horizon.jpg','/scenes/photo_1_rosemary.jpg','/scenes/photo_21_peaches.jpg','/scenes/photo_12_sunflowers.jpg'],
+          afternoon: ['/scenes/photo_5_sunflower.jpg','/scenes/photo_9_wave.jpg','/scenes/photo_19_bougainvillea.jpg','/scenes/photo_22_chilis.jpg','/scenes/photo_10_pepper.jpg','/scenes/photo_12_sunflowers.jpg','/scenes/photo_16_canopy_sky.jpg'],
           evening:   ['/scenes/photo_2_sunset_trees.jpg','/scenes/photo_6_golden_horizon.jpg','/scenes/photo_24_lavender_drops.jpg','/scenes/photo_23_rosemary_mist.jpg'],
           night:     ['/scenes/photo_3_moon_night.jpg','/scenes/photo_13_pine_stars.jpg','/scenes/photo_14_moon_haze.jpg','/scenes/photo_7_moon_leaves.jpg']
         };
@@ -3213,6 +3232,289 @@ PUBLIC_PAGE = """
         }
         renderGateGreeting(true);
       } catch(e){}
+    })();
+    </script>
+    <script>
+    // ===================== LIVING PHOTOS (Portal style) =====================
+    // Added December 11, 2026, with the founder's approval. His own photographs
+    // are brought to life in place: water ripples, leaves and branches sway,
+    // clouds drift, light breathes, stars twinkle softly. Nothing is replaced,
+    // swapped or removed: the motion is drawn from the same photo, live, on the
+    // person's own device (no video download, so the page stays fast).
+    // Safety: never covers or delays 988 / live help (it sits under everything,
+    // with no taps), no flashing (every cycle is 1.4 seconds or slower), and
+    // Reduce Motion means the still photo only. If the device cannot draw it,
+    // the still photo simply stays.
+    (function(){
+      var RM = false;
+      try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+      var LIVES = [];
+      window.ILLiving = { story: function(){}, gate: function(){} };
+      if (RM) return;
+
+      // What moves in each photo (matched by file name, so the re-lit versions
+      // of a photo move the same way). Sizes are in screen points.
+      var PROFILES = [
+        ['9_wave',           { water: 1 }],
+        ['16_canopy',        { sway: [3.5, 1] }],
+        ['6_golden_horizon', { cloud: [0.20, 8], rays: [0.49, 0.38, 0.22] }],
+        ['13_pine_stars',    { stars: 1, sway: [2, 2] }],
+        ['7_moon_leaves',    { sway: [3.2, 3], glow: [0.49, 0.42, 35, 0.16] }],
+        ['2_sunset_trees',   { sway: [2.5, 4], cloud: [0.14, 7], rays: [-1.08, 0.30, 0.45] }],
+        ['moon',             { stars: 1, sway: [1, 0] }]
+      ];
+      function profileFor(src) {
+        src = String(src || '');
+        for (var i = 0; i < PROFILES.length; i++) {
+          if (src.indexOf(PROFILES[i][0]) >= 0) return PROFILES[i][1];
+        }
+        return { sway: [1.8, 0] };   // plants and gardens: a light breeze
+      }
+
+      var VS = 'attribute vec2 aP; varying vec2 vUv; void main(){ vUv = vec2(aP.x*0.5+0.5, 0.5-aP.y*0.5); gl_Position = vec4(aP, 0.0, 1.0); }';
+      var FS = [
+        'precision mediump float;',
+        'varying vec2 vUv;',
+        'uniform sampler2D uTex;',
+        'uniform vec2 uBox; uniform vec2 uOff; uniform vec2 uDisp;',
+        'uniform float uT; uniform float uContain;',
+        'uniform float uWater; uniform vec2 uSway; uniform vec2 uCloud;',
+        'uniform vec3 uRays; uniform vec4 uGlow; uniform float uStars;',
+        'const float TAU = 6.2831853;',
+        'float sat(float x){ return clamp(x, 0.0, 1.0); }',
+        'float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }',
+        'float swayMask(float u, float v, float k){',
+        '  if (k < 0.5) return 1.0;',
+        '  if (k < 1.5) return pow(sat(1.15 - v), 1.3);',
+        '  if (k < 2.5) return smoothstep(0.55, 0.62, v) * (1.0 - smoothstep(0.92, 0.98, v));',
+        '  if (k < 3.5) return sat(1.0 - smoothstep(0.30, 0.40, v) + smoothstep(0.55, 0.70, v) * smoothstep(0.50, 0.70, u));',
+        '  return 1.0 - smoothstep(0.12, 0.24, abs(v - 0.35));',
+        '}',
+        'void main(){',
+        '  vec2 uv = (vUv * uBox - uOff) / uDisp;',
+        '  if (uContain > 0.5 && (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0)) { gl_FragColor = vec4(0.0); return; }',
+        '  float U = uv.x; float V = uv.y;',
+        '  vec2 d = vec2(0.0);',
+        '  if (uWater > 0.0) {',
+        '    float A = uWater * (1.0 + 4.5 * V);',
+        '    d.y += A * (sin(V*34.0 - TAU*uT/2.2 + U*1.5)*0.65 + sin(V*61.0 - TAU*uT/1.4 - U*2.2)*0.35);',
+        '    d.x += A * 0.45 * sin(U*7.0 + V*20.0 - TAU*uT/3.1);',
+        '  }',
+        '  if (uSway.x > 0.0) {',
+        '    float ph = TAU * uT / 4.6;',
+        '    float m = swayMask(U, V, uSway.y);',
+        '    d.x += uSway.x * m * (sin(ph + U*2.6 + V*3.1) + 0.45*sin(2.3*ph + U*5.0 - V*4.0));',
+        '    d.y += uSway.x * 0.35 * m * sin(1.3*ph + U*3.0 + 1.0);',
+        '  }',
+        '  if (uCloud.y > 0.0) {',
+        '    float cm = sat((uCloud.x - V) / 0.08);',
+        '    d.x += uCloud.y * cm * sin(TAU*uT/9.0 + V*6.0);',
+        '  }',
+        '  vec2 suv = clamp(uv + d / uDisp, vec2(0.0005), vec2(0.9995));',
+        '  vec4 c = texture2D(uTex, suv);',
+        '  if (uRays.y > 0.0) {',
+        '    float L = lum(c.rgb);',
+        '    float warm = sat((c.r - c.b) * 2.2) * sat(L * 1.6);',
+        '    float dd = dot(uv * uDisp, vec2(cos(uRays.x), sin(uRays.x)));',
+        '    float band = 0.5 + 0.5 * sin(TAU * (dd/130.0 - uT/5.0));',
+        '    c.rgb *= 1.0 + uRays.y * (band - 0.35) * warm * smoothstep(uRays.z, uRays.z + 0.08, V);',
+        '  }',
+        '  if (uGlow.w > 0.0) {',
+        '    vec2 gp = (uv - uGlow.xy) * uDisp;',
+        '    float g = exp(-dot(gp, gp) / (uGlow.z * uGlow.z));',
+        '    c.rgb += vec3(1.0, 0.97, 0.9) * uGlow.w * (0.5 + 0.5*sin(TAU*uT/7.0)) * g;',
+        '  }',
+        '  if (uStars > 0.0) {',
+        '    vec2 o = 3.0 / uDisp;',
+        '    float L0 = lum(c.rgb);',
+        '    float nb = 0.25 * (lum(texture2D(uTex, suv + vec2(o.x, 0.0)).rgb) + lum(texture2D(uTex, suv - vec2(o.x, 0.0)).rgb)',
+        '                     + lum(texture2D(uTex, suv + vec2(0.0, o.y)).rgb) + lum(texture2D(uTex, suv - vec2(0.0, o.y)).rgb));',
+        '    float pk = sat((L0 - nb - 0.10) * 12.0) * step(0.22, L0) * (1.0 - smoothstep(0.50, 0.54, V));',
+        '    vec2 cell = floor(suv * uDisp / 4.0);',
+        '    float h = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);',
+        '    float tw = 0.5 + 0.5 * sin(TAU * (uT / (3.0 + 2.5*h) + h));',
+        '    c.rgb *= 1.0 + 0.55 * pk * (tw - 0.3);',
+        '  }',
+        '  gl_FragColor = vec4(clamp(c.rgb, 0.0, 1.0), 1.0);',
+        '}'
+      ].join(' ');
+
+      function shader(gl, type, src) {
+        var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+        return s;
+      }
+
+      function makeLife(host, img, contain, cls, isActive) {
+        var cv = document.createElement('canvas');
+        cv.className = cls;
+        cv.setAttribute('aria-hidden', 'true');
+        var gl = null;
+        try {
+          var opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false };
+          gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts);
+        } catch(e){ gl = null; }
+        if (!gl) return null;
+        var vs = shader(gl, gl.VERTEX_SHADER, VS), fs = shader(gl, gl.FRAGMENT_SHADER, FS);
+        if (!vs || !fs) return null;
+        var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+        gl.useProgram(pr);
+        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        var aP = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(aP);
+        gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+        var U = {};
+        ['uTex','uBox','uOff','uDisp','uT','uContain','uWater','uSway','uCloud','uRays','uGlow','uStars'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+        var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(U.uTex, 0);
+        var maxTex = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048);
+        var life = { cv: cv, gl: gl, U: U, img: img, host: host, contain: contain, active: isActive,
+                     nw: 0, nh: 0, prof: null, pos: [0.5, 0.5], ready: false, dead: false, w: 0, h: 0 };
+        cv.addEventListener('webglcontextlost', function(){ life.dead = true; try { cv.remove(); } catch(e){} }, false);
+
+        life.load = function(){
+          var nw = img.naturalWidth, nh = img.naturalHeight;
+          if (!nw || !nh) return false;
+          var srcEl = img;
+          if (nw > maxTex || nh > maxTex) {
+            var k = maxTex / Math.max(nw, nh);
+            var c2 = document.createElement('canvas');
+            c2.width = Math.round(nw * k); c2.height = Math.round(nh * k);
+            c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height);
+            srcEl = c2;
+          }
+          try {
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcEl);
+          } catch(e){ return false; }
+          life.nw = nw; life.nh = nh;
+          life.prof = profileFor(img.currentSrc || img.src);
+          var p = [0.5, 0.5];
+          try {
+            var parts = String(getComputedStyle(img).objectPosition || '').split(' ');
+            for (var i = 0; i < 2; i++) {
+              if (parts[i] && parts[i].indexOf('%') > 0) p[i] = parseFloat(parts[i]) / 100;
+            }
+          } catch(e){}
+          life.pos = p;
+          life.ready = true;
+          return true;
+        };
+
+        life.draw = function(t){
+          if (!life.ready || life.dead) return false;
+          var w = cv.clientWidth, h = cv.clientHeight;
+          if (!w || !h) return false;
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          var W = Math.round(w * dpr), H = Math.round(h * dpr);
+          if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+          gl.viewport(0, 0, W, H);
+          var s = contain ? Math.min(w / life.nw, h / life.nh) : Math.max(w / life.nw, h / life.nh);
+          var dw = life.nw * s, dh = life.nh * s;
+          var pf = life.prof || {};
+          gl.uniform2f(U.uBox, w, h);
+          gl.uniform2f(U.uOff, (w - dw) * life.pos[0], (h - dh) * life.pos[1]);
+          gl.uniform2f(U.uDisp, dw, dh);
+          gl.uniform1f(U.uT, t);
+          gl.uniform1f(U.uContain, contain ? 1 : 0);
+          gl.uniform1f(U.uWater, pf.water || 0);
+          gl.uniform2f(U.uSway, pf.sway ? pf.sway[0] : 0, pf.sway ? pf.sway[1] : 0);
+          gl.uniform2f(U.uCloud, pf.cloud ? pf.cloud[0] : 0, pf.cloud ? pf.cloud[1] : 0);
+          gl.uniform3f(U.uRays, pf.rays ? pf.rays[0] : 0, pf.rays ? pf.rays[1] : 0, pf.rays ? pf.rays[2] : 0);
+          gl.uniform4f(U.uGlow, pf.glow ? pf.glow[0] : 0, pf.glow ? pf.glow[1] : 0, pf.glow ? pf.glow[2] : 1, pf.glow ? pf.glow[3] : 0);
+          gl.uniform1f(U.uStars, pf.stars || 0);
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          return true;
+        };
+
+        life.dispose = function(){
+          life.dead = true;
+          try { var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); } catch(e){}
+          try { cv.remove(); } catch(e){}
+        };
+        return life;
+      }
+
+      // One gentle clock for every living photo, about 30 frames a second, and
+      // nothing at all while the page is in the background.
+      var T0 = (window.performance && performance.now) ? performance.now() : Date.now();
+      var last = 0, running = false;
+      function tick(now){
+        running = false;
+        if (!LIVES.length) return;
+        if (now - last >= 32) {
+          last = now;
+          var t = (now - T0) / 1000;
+          for (var i = LIVES.length - 1; i >= 0; i--) {
+            var L = LIVES[i];
+            if (L.dead) { LIVES.splice(i, 1); continue; }
+            var act = 'on';
+            try { act = L.active(); } catch(e){}
+            if (act === 'gone') { L.dispose(); LIVES.splice(i, 1); continue; }
+            if (act !== 'on') continue;
+            try { if (L.draw(t) && !L.shown) { L.shown = true; L.cv.classList.add('on'); } } catch(e){ L.dispose(); LIVES.splice(i, 1); }
+          }
+        }
+        if (LIVES.length && !document.hidden) { running = true; requestAnimationFrame(tick); }
+      }
+      function kick(){ if (!running && LIVES.length && !document.hidden) { running = true; requestAnimationFrame(tick); } }
+      document.addEventListener('visibilitychange', kick);
+
+      // The arrival screen: the living photo lies exactly over the still one,
+      // with the same slow camera glide, and fades in once it is ready.
+      window.ILLiving.gate = function(){
+        try {
+          var gate = document.getElementById('welcome-gate');
+          var img = document.getElementById('gate-photo');
+          if (!gate || !img) return;
+          var life = makeLife(gate, img, false, 'gate-photo gate-living', function(){
+            if (gate.style.display === 'none') return 'gone';
+            return 'on';
+          });
+          if (!life) return;
+          img.parentNode.insertBefore(life.cv, img.nextSibling);
+          // keep the two glides in step
+          try { var a1 = img.getAnimations(), a2 = life.cv.getAnimations();
+                if (a1.length && a2.length) a2[0].startTime = a1[0].startTime; } catch(e){}
+          var go = function(){ if (life.load()) { LIVES.push(life); kick(); } };
+          if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+        } catch(e){}
+      };
+
+      // The story screen: each of the two photo frames gets its own living
+      // photo, shown whole (never cropped), exactly as the still photo is.
+      window.ILLiving.story = function(frame, img){
+        try {
+          if (!frame || !img) return;
+          var life = frame._ilLife;
+          if (!life || life.dead) {
+            life = makeLife(frame, img, true, 'scene-living', function(){
+              var sc = document.getElementById('story-screen');
+              if (sc && sc.style.display === 'none') return 'off';
+              return frame.style.opacity === '0' ? 'off' : 'on';
+            });
+            if (!life) return;
+            frame._ilLife = life;
+            img.parentNode.insertBefore(life.cv, img.nextSibling);
+            LIVES.push(life);
+          }
+          if (life.load()) {
+            var now = (window.performance && performance.now) ? performance.now() : Date.now();
+            life.draw((now - T0) / 1000);
+            if (!life.shown) { life.shown = true; life.cv.classList.add('on'); }
+            kick();
+          }
+        } catch(e){}
+      };
+
+      window.ILLiving.gate();
     })();
     </script>
 
@@ -3494,7 +3796,11 @@ function setScene(scene, byUser=true) {
   const showing = frameA.style.opacity !== '0' ? frameA : frameB;
   const hidden  = showing === frameA ? frameB : frameA;
   const img = hidden.querySelector('.scene-full');
-  img.onload = () => { hidden.style.opacity = '1'; showing.style.opacity = '0'; };
+  img.onload = () => {
+    // bring the founder's photo to life in this frame (still photo if not possible)
+    try { if (window.ILLiving) window.ILLiving.story(hidden, img); } catch(e){}
+    hidden.style.opacity = '1'; showing.style.opacity = '0';
+  };
   img.src = src;
 }
 
