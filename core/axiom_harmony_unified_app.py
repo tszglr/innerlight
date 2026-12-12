@@ -10477,8 +10477,7 @@ def page_contact():
     <div class="soft">
       <p style="margin:0 0 6px;"><strong>God's Love For Us LLC</strong></p>
       <p style="margin:0 0 6px;">Founder: Toshay S. Zeigler</p>
-      <p style="margin:0;">Email: <a href="mailto:masterzeigler@gmail.com">masterzeigler@gmail.com</a><br>
-      Phone: <a href="tel:[number removed]">[number removed]</a></p>
+      <p style="margin:0;">Email: <a href="mailto:toshay@duck.com">toshay@duck.com</a></p>
     </div>
 
     <div class="soft">

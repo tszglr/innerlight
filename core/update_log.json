@@ -1995,6 +1995,20 @@
    "kind": "New",
    "what": "The admin page now has an update log that lists every change made to the site since June 29, 2026, newest first, with what changed and why.",
    "why": "So investors and anyone interested can see every update made to the site and why."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Only the real things in each photo move",
+   "kind": "Improved",
+   "what": "The photos now move piece by piece: each petal, each fruit, the outer leaves, the stars and the light, instead of the whole photo waving.",
+   "why": "So the photos look alive in a natural way."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Founder's phone number taken off the Contact page",
+   "kind": "Fixed",
+   "what": "The Contact page no longer shows a personal phone number, in every language. The contact email is now toshay@duck.com until a business phone is set up.",
+   "why": "The founder's personal number was public, and people were calling it."
   }
  ]
 }
