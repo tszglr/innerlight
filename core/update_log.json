@@ -2009,6 +2009,13 @@
    "kind": "Fixed",
    "what": "The Contact page no longer shows a personal phone number, in every language. The contact email is now toshay@duck.com until a business phone is set up.",
    "why": "The founder's personal number was public, and people were calling it."
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "Improved",
+   "title": "Every piece of every photo moves on its own, like real wind",
+   "what": "Every one of the 22 photos now moves piece by piece: each leaf, petal, seed, blade of grass, ripple and cloud has its own rhythm, set by its size, and gusts of wind sweep across each photo instead of hitting everything at once. Peppers, chilis and peaches never bend; each swings stiffly from its stem. Each cluster of bougainvillea flowers moves as one stiff piece, like real paper-thin flowers.",
+   "why": "The founder asked that every element of every photo move on its own, naturally, with nothing frozen and nothing moving in unison."
   }
  ]
 }
