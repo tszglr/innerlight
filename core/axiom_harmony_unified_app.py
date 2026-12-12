@@ -3325,7 +3325,7 @@ PUBLIC_PAGE = """
         photo_14_moon_haze: [1.32, 5.5, 3.08, 21.42, 12, 1],
         photo_16_canopy_sky: [2.52, 4.2, 6.79, 27.54, 11, 1],
         photo_17_pumpkin_garden: [2.69, 3.6, 8.38, 0.01, 8.0, 1],
-        photo_19_bougainvillea: [3.41, 3.8, 9.81, 0.01, 8.0, 1],
+        photo_19_bougainvillea: [1.68, 4.2, 6.08, 0.01, 8.0, 1],
         photo_20_trunks_fronds: [2.7, 4.0, 9.22, 21.18, 10, 1],
         photo_21_peaches: [2.52, 4.0, 9.78, 0.01, 8.0, 1],
         photo_22_chilis: [2.52, 3.7, 11.98, 0.01, 8.0, 1],
