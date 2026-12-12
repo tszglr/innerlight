@@ -9835,6 +9835,21 @@ def _info_page(title, inner, page_key=None):
   .wrap { max-width:760px; margin:0 auto; padding:52px 26px 80px; }
   .brand { text-align:center; font-family:Georgia,'Times New Roman',serif; font-size:14px; letter-spacing:.22em;
            text-transform:uppercase; color:var(--amber-d); margin-bottom:30px; }
+  details.il-fold { border:1px solid var(--line); border-radius:14px; margin:10px 0; background:#FBFCFB; }
+  details.il-fold > summary { cursor:pointer; padding:13px 16px; font-weight:700; color:var(--ink); list-style:none; }
+  details.il-fold > summary::-webkit-details-marker { display:none; }
+  details.il-fold > summary::after { content:"+"; float:right; color:var(--amber); font-size:20px; line-height:1; }
+  details.il-fold[open] > summary::after { content:"−"; }
+  details.il-fold > div { padding:0 16px 12px; }
+  .il-up { border-top:1px solid var(--line); padding:12px 2px 4px; }
+  .il-up:first-child { border-top:0; }
+  .il-up h3 { margin:4px 0 4px; font-size:16.5px; }
+  .il-up p { font-size:15.5px; margin-bottom:8px; }
+  .il-up-why { color:var(--muted) !important; font-size:14.5px !important; }
+  .il-up-meta { font-size:13px; color:var(--muted); }
+  .il-up-kind { display:inline-block; padding:1px 9px; border-radius:999px; font-weight:700; font-size:12px; margin-right:4px; background:#E8EEF0; color:#2E4540; }
+  .il-k-new { background:#DCEFE6; color:#1F5F57; } .il-k-fixed { background:#F6E4D2; color:#7A4B21; } .il-k-improved { background:#E3E6F4; color:#2B3A63; }
+  .il-up-count { font-size:15.5px; }
   h1 { font-family:Georgia,'Times New Roman',serif; font-size:32px; font-weight:700; color:var(--ink); margin-bottom:18px; line-height:1.25; }
   h2 { font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:700; color:var(--blue); margin:34px 0 10px;
        padding-left:13px; border-left:4px solid var(--amber); line-height:1.3; }
@@ -10756,6 +10771,54 @@ def page_stories():
     return _info_page("How a visit goes", inner, "stories")
 
 
+def _updates_public_html():
+    """Every update ever pushed to the site, newest first, grouped by month,
+    read from the same core/update_log.json the admin page uses, so each new
+    entry shows on the public Updates page too. The newest month is open; the
+    older months open on a tap."""
+    import html as _h
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "update_log.json"), encoding="utf-8") as fh:
+            ups = json.load(fh).get("updates", [])
+    except Exception:
+        ups = []
+    months = {}
+    order = []
+    for u in reversed(ups):
+        m = str(u.get("date", ""))[:7]
+        if m not in months:
+            months[m] = []
+            order.append(m)
+        months[m].append(u)
+    names = ["January", "February", "March", "April", "May", "June", "July", "August",
+             "September", "October", "November", "December"]
+    def month_name(m):
+        try:
+            y, mo = m.split("-")
+            return "%s %s" % (names[int(mo) - 1], y)
+        except Exception:
+            return m
+    def day_name(dte):
+        try:
+            y, mo, dd = dte.split("-")
+            return "%s %d, %s" % (names[int(mo) - 1], int(dd), y)
+        except Exception:
+            return dte
+    def entry(u):
+        kind = _h.escape(str(u.get("kind", "") or "Update"))
+        why = str(u.get("why", "") or "").strip()
+        return ('<div class="il-up"><div class="il-up-meta"><span class="il-up-kind il-k-%s">%s</span> %s</div>'
+                '<h3>%s</h3><p>%s</p>%s</div>') % (
+            kind.lower(), kind, _h.escape(day_name(str(u.get("date", "")))), _h.escape(str(u.get("title", ""))),
+            _h.escape(str(u.get("what", ""))), ('<p class="il-up-why"><b>Why:</b> %s</p>' % _h.escape(why)) if why else "")
+    blocks = []
+    for n, m in enumerate(order):
+        items = "".join(entry(u) for u in months[m])
+        label = "%s &middot; %d update%s" % (month_name(m), len(months[m]), "" if len(months[m]) == 1 else "s")
+        blocks.append('<details class="il-fold il-month"%s><summary>%s</summary><div>%s</div></details>' % (
+            " open" if n == 0 else "", label, items))
+    return len(ups), "".join(blocks)
+
 @app.route("/updates")
 def page_updates():
     """Building in the open — a plain-language changelog of real improvements.
@@ -10764,7 +10827,55 @@ def page_updates():
     <h1>Building in the open</h1>
     <p class="lead">We publish what we change, in plain language, because transparency is a founding value. Here is what has actually improved recently &mdash; and what we are working on next.</p>
 
-    <h2>August 2026</h2>
+    <h2>The most important updates</h2>
+    <h3 style="margin-top:6px;">December 2026</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">A new look for day and for evening</h3>
+      <p style="margin-bottom:0;">The public page now has a daytime look, Still Water, and an evening look, Lantern at Night. It changes with the time of day, and a sun and moon button lets you switch. The 988 button stays at the top, and help buttons are always shown.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">The founder&rsquo;s own photos come to life</h3>
+      <p style="margin-bottom:0;">When you arrive, the founder&rsquo;s own photographs now move the way the real things in them would: water ripples, leaves and petals stir, clouds drift, light passes and stars twinkle. No photo was removed or replaced, and more of each photo now shows.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Nothing covers the words</h3>
+      <p style="margin-bottom:0;">A slim strip at the top now holds the language, look and 988 buttons, so nothing floats over what you are reading while you scroll.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Contact by email</h3>
+      <p style="margin-bottom:0;">The Contact page now lists an email address, toshay@duck.com, so messages reach the founder in one place.</p>
+    </div>
+    <h3>November 2026</h3>
+    <p>No changes went live on the site in November.</p>
+    <h3>October 2026</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">988 the moment crisis words appear</h3>
+      <p style="margin-bottom:0;">When a person types words of crisis, 988 call and text options now appear in the conversation at once, before any reply, and a person in crisis is never moved out of the conversation. Any provider page opens in a separate tab.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Safer replies when the main service is down</h3>
+      <p style="margin-bottom:0;">The backup reply system was rewritten so it no longer mistakes everyday words for something they are not, no longer asks leading questions, and no longer repeats a person&rsquo;s words back to them.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">A way to share feedback, only when you choose</h3>
+      <p style="margin-bottom:0;">A &ldquo;Share feedback&rdquo; link now sits under the message box. It opens an anonymous form only when you tap it.</p>
+    </div>
+    <h3>September 2026</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">A chat that works like a modern chat app</h3>
+      <p style="margin-bottom:0;">The conversation now shows past messages at the top and one message box at the bottom for every turn, spoken words go straight into that box, and a &ldquo;Reflecting&rdquo; sign shows while a reply is being prepared.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Care providers can join</h3>
+      <p style="margin-bottom:0;">Providers, lawyers and legal aid offices can now apply on a public join page. Approved providers have their own page, and people can be connected to an available provider by fair random rotation or by choosing one who is online. The automatic way never matches a provider to what a person wrote, because that would be a clinical judgment.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Calm without popups</h3>
+      <p style="margin-bottom:0;">The feelings check-in popups were removed entirely. A soft, steady tone now plays at moments of calm, and when distress is present the conversation offers three calming tools, named only by what they do. The music also follows what you type, even with the camera off.</p>
+    </div>
+    <h2>Earlier highlights</h2>
+    <details class="il-fold"><summary>The bigger changes from July and August, told as stories</summary><div>
+    <h3 style="margin-top:6px;">August 2026</h3>
     <div class="card">
       <h3 style="margin-top:0;">The life under the symptom</h3>
       <p style="margin-bottom:0;">In calmer moments, InnerLight now looks gently upstream with you: at connection (loneliness is a vital sign &mdash; the research puts it in the mortality league of smoking), at home, work, and money &mdash; because the crisis often sits on one of those stones, and each one has a real door here. And once you&rsquo;ve been truly heard, it may invite you to write one line of your own prescription &mdash; the change your body is asking for &mdash; and help you take one real step toward it.</p>
@@ -10802,7 +10913,7 @@ def page_updates():
       <p style="margin-bottom:0;">Two engines now exist in the codebase but are switched off: an emergency-dispatch readiness engine (three tiers, consent-anchored, activated only when law or a crisis-system contract requires it and a real provider is connected) and the funding engine described in our principles. Neither can touch what a person in crisis experiences; that isolation is enforced by automated tests.</p>
     </div>
 
-    <h2>July 2026</h2>
+    <h3>July 2026</h3>
     <div class="card">
       <h3 style="margin-top:0;">Three languages, spoken and written</h3>
       <p style="margin-bottom:0;">The whole visitor experience &mdash; the pages, the conversation, and the spoken voice &mdash; now works in English, Spanish, and Chinese, with a language switcher and English as the always-safe fallback.</p>
@@ -10840,6 +10951,12 @@ def page_updates():
       <p style="margin-bottom:0;">A private founder&rsquo;s room that shows, in anonymous counts only &mdash; sessions held, music shifts, bridges to a human &mdash; that the program is doing its work. Never words, never identities, and it never scores anyone&rsquo;s distress. It only keeps company.</p>
     </div>
 
+    </div></details>
+
+    <h2>Every update, month by month</h2>
+    <p class="il-up-count">Every change pushed to the site since June 29, 2026, newest first &mdash; <b>@@UPCOUNT@@ updates</b>. Tap a month to open it.</p>
+    @@UPLIST@@
+
     <h2>What we are working on next</h2>
     <ul>
       <li><strong>Research page translations</strong> &mdash; the Research &amp; Methods page is the last one still English-only; Spanish and Chinese are coming.</li>
@@ -10851,7 +10968,9 @@ def page_updates():
       <p style="margin:0;">A note on honesty: these are improvements to how InnerLight works, not claims that it works. InnerLight is built on established principles and is itself untested; independent evaluation is what we are seeking, and we will publish the results either way.</p>
     </div>
     """
-    return _info_page("Building in the open", inner, "updates")
+    _n, _list = _updates_public_html()
+    inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
+    return _info_page("Building in the open", inner, "updates-v3")
 
 
 @app.route("/console")
