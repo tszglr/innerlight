@@ -9616,6 +9616,13 @@ def _load_page_i18n():
                 _PAGE_I18N[lg].update(_json.load(f))
         except Exception:
             pass
+        # The Contact page no longer lists a phone number (Dec 11, 2026). A saved
+        # translation made before that still has it, so drop it here: the
+        # server translates the new Contact page again at start-up.
+        _c = _PAGE_I18N[lg].get("contact", "")
+        if _c and ("tel:" in _c or "masterzeigler" in _c):
+            _PAGE_I18N[lg].pop("contact", None)
+            print("[InnerLight] page i18n %s: old contact translation dropped" % lg)
         if not _PAGE_I18N[lg]:
             print("[InnerLight] page i18n %s: none yet — will self-translate on first visit" % lg)
 _load_page_i18n()
