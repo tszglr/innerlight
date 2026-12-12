@@ -2016,6 +2016,13 @@
    "title": "Every piece of every photo moves on its own, like real wind",
    "what": "Every one of the 22 photos now moves piece by piece: each leaf, petal, seed, blade of grass, ripple and cloud has its own rhythm, set by its size, and gusts of wind sweep across each photo instead of hitting everything at once. Peppers, chilis and peaches never bend; each swings stiffly from its stem. Each cluster of bougainvillea flowers moves as one stiff piece, like real paper-thin flowers.",
    "why": "The founder asked that every element of every photo move on its own, naturally, with nothing frozen and nothing moving in unison."
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "Improved",
+   "title": "Updates page now shows the most important changes, month by month",
+   "what": "The public Updates page now opens with the most important updates for December, November, October and September, keeps the earlier July and August stories, and then lists every update ever made to the site, grouped by month, newest first.",
+   "why": "The founder asked that the Updates page show every month's most important changes, not stop at August."
   }
  ]
 }
