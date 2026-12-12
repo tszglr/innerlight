@@ -9992,7 +9992,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v3", "how-it-works-v3", "stories-v3", "resources-v3", "research-v2",
-               "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v3", "terms")
+               "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v3", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -10588,80 +10588,193 @@ def facilities_lookup():
 
 @app.route("/terms")
 def page_terms():
+    # Terms of Service, Version 2.0 (DRAFT). Written in a more formal legal
+    # style at the founder's request, to limit liability, with Section 230 of
+    # the Communications Decency Act as one protection among several. It is a
+    # draft for a licensed attorney to check and is NOT in effect: the banner
+    # at the top says so, and the effective date is not yet set. Each section
+    # keeps the Version 1.0 pattern: the legal text, then "In plain words".
+    # The page key is versioned ("terms-v2") so the cached translations of
+    # Version 1.0 are not shown in place of this text. Before this goes live,
+    # "terms-v2" also needs adding wherever "terms" is listed for translation
+    # (_WARM_PAGES, _WARM_PATHS, tools/check_lang_parity.py, tools/bake_page_i18n.py).
     inner = """
-    <p style="font-size:13px;color:#776;">Effective date: August 13, 2026 &middot; Version 1.0. Each section below states the full term, then <b>In plain words</b> &mdash; the same promise in everyday language. Both say the same thing; the plain words are there because honesty should be readable.</p>
+    <style>
+      .plain{background:#f4efe4;border-left:3px solid #b89a6a;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;margin:0 0 15px;}
+      .il-draft{background:#FFF4E5;border:2px solid #B8783A;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;}
+      .il-caps{font-weight:700;letter-spacing:.01em;}
+      .il-terms-meta{font-size:13px;color:#776;}
+    </style>
 
-    <h2>1. Who we are, and what you are agreeing to</h2>
-    <p>InnerLight is a service of <b>God&rsquo;s Love for Us LLC</b> (&ldquo;we,&rdquo; &ldquo;us&rdquo;). By using InnerLight you agree to these Terms of Service and to our <a href="/privacy">Privacy Promise</a>. If you do not agree, please do not use the service &mdash; though the crisis numbers on every page (988, 911) are yours regardless, always.</p>
-    <p class="plain"><b>In plain words:</b> InnerLight is run by God&rsquo;s Love for Us LLC. Using it means you accept this agreement. The emergency numbers belong to everyone, agreement or not.</p>
+    <div class="il-draft" role="note">
+      <p style="margin:0;"><b>Draft for review by a licensed attorney. Not yet in effect.</b></p>
+      <p style="margin:6px 0 0;">Until this version takes effect, the Terms of Service already published on this site (Version 1.0) continue to apply.</p>
+    </div>
 
-    <h2>2. What InnerLight is &mdash; and is not</h2>
-    <p>InnerLight is an AI companion for the wait between reaching out for help and human help arriving. It provides emotional support, general information, and warm hand-offs to human services. InnerLight is <b>not</b> a licensed therapist, physician, attorney, or emergency service. It does not diagnose, treat, or prescribe; it does not provide legal advice; it does not replace professional care of any kind, and it is designed to point you toward humans, not away from them. Information it provides &mdash; including legal information &mdash; is general education, not professional advice for your situation.</p>
-    <p class="plain"><b>In plain words:</b> InnerLight is real company and a bridge to real people. It is not a doctor, therapist, or lawyer, and it will never pretend to be.</p>
+    <h1>Terms of Service</h1>
+    <p class="il-terms-meta">Effective date: not yet set &middot; Version 2.0 (draft) &middot; Replaces Version 1.0 of August 13, 2026.</p>
+
+    <div class="soft il-urgent">
+      <p style="margin:0;"><strong>If you or someone else may be in danger right now,</strong> do not wait on any website.
+      Call <strong>911</strong>. For crisis support from trained people, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline), free, 24 hours a day.</p>
+      <p class="il-btns"><a class="il-btn il-btn-red" href="tel:988">Call 988</a><a class="il-btn" href="sms:988">Text 988</a><a class="il-btn" href="tel:911">Call 911</a></p>
+    </div>
+
+    <p class="il-caps">PLEASE READ THESE TERMS CAREFULLY. SECTIONS 15 THROUGH 18 DISCLAIM WARRANTIES AND LIMIT OUR LIABILITY AND YOUR REMEDIES.</p>
+    <p>Each section below states the full legal term first. A short summary called <b>In plain words</b> follows it, so that the meaning is easy to read. Section 23.9 explains how the two fit together.</p>
+
+    <h2>1. Who we are, and how you accept these Terms</h2>
+    <p>1.1 InnerLight is a service owned and operated by <b>God&rsquo;s Love For Us LLC</b>, a California limited liability company (&ldquo;God&rsquo;s Love For Us,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). &ldquo;InnerLight&rdquo; means the website, the artificial intelligence companion, and every related feature, page, and tool we provide.</p>
+    <p>1.2 These Terms of Service (the &ldquo;Terms&rdquo;) are a legal agreement between you and God&rsquo;s Love For Us. Our <a href="/privacy">Privacy Promise</a> is part of these Terms.</p>
+    <p>1.3 You accept these Terms when you tap a button or check a box on a screen that tells you that doing so means you agree to them, or when you otherwise use InnerLight after these Terms have been shown to you. If you do not agree, please do not use InnerLight. The crisis numbers shown on every page, 988 and 911, are available to everyone whether or not they agree.</p>
+    <p class="plain"><b>In plain words:</b> InnerLight is run by God&rsquo;s Love For Us LLC. Using it means you accept this agreement and the Privacy Promise. The emergency numbers belong to everyone, agreement or not.</p>
+
+    <h2>2. What InnerLight is, and what it is not</h2>
+    <p>2.1 InnerLight is an artificial intelligence companion for the wait between reaching out for help and human help arriving. It offers emotional support, general information, and warm connections to human services.</p>
+    <p>2.2 <b>InnerLight is a computer program, not a human being.</b> Its replies are generated by artificial intelligence. No licensed health care professional writes, reviews, or approves InnerLight&rsquo;s replies before you see them.</p>
+    <p>2.3 <b>InnerLight is not a licensed professional of any kind.</b> It is not a therapist, psychologist, psychiatrist, counselor, social worker, physician, nurse, or attorney. Nothing InnerLight says is therapy, counseling, treatment, diagnosis, a prescription, medical advice, or legal advice, and nothing on InnerLight is meant to suggest that its replies come from a licensed person. Information it gives, including information about the law, is general education and not advice for your particular situation. InnerLight does not replace professional care and is designed to point you toward people, not away from them.</p>
+    <p>2.4 InnerLight uses outside companies to run parts of the service, including the company that provides the artificial intelligence language model that helps write its replies and the company that hosts the website. They handle what you write only as needed to provide InnerLight, as our Privacy Promise describes.</p>
+    <p>2.5 When InnerLight connects you with a person or organization, such as a crisis line, a counselor, a health care provider, or a legal aid office, that person or organization is solely responsible for the help it provides.</p>
+    <p class="plain"><b>In plain words:</b> InnerLight is an AI. It is real company and a bridge to real people. It is not a doctor, therapist, counselor, or lawyer, no licensed person checks its replies, and it will never pretend otherwise.</p>
 
     <h2>3. Emergencies</h2>
-    <p>If you or someone else is in immediate danger, call <b>911</b>. For mental-health crisis support from trained human counselors, call or text <b>988</b>, or use 988 chat. InnerLight exists to help you reach those services and to stay with you on the way &mdash; it is not itself an emergency response service and cannot dispatch physical help.</p>
-    <p class="plain"><b>In plain words:</b> InnerLight walks with you toward help. It cannot drive the ambulance. In danger: 911. In crisis: 988.</p>
+    <p>3.1 If you or someone else is in immediate danger, call <b>911</b>. For mental health crisis support from trained people, call or text <b>988</b>, or use 988 chat.</p>
+    <p>3.2 <b>InnerLight is not an emergency service.</b> It does not monitor your safety, cannot send physical help to you, and may not recognize that you are in danger. It exists to help you reach emergency and crisis services and to stay with you on the way. Our published crisis protocol is on the <a href="/safety">Safety</a> page.</p>
+    <p class="plain"><b>In plain words:</b> InnerLight walks with you toward help. It cannot drive the ambulance. In danger, call 911. In crisis, call or text 988.</p>
 
     <h2>3a. Emergency dispatch readiness</h2>
-    <p>InnerLight includes a dormant capability to request emergency help to a person&rsquo;s location <em>at their explicit request and with their consent</em>. When and if it is activated (only where required by law or by a crisis-system contract, and only with a real responder integration in place), it operates in three tiers: you contacting services yourself (always available); you asking us to send help to your location and confirming that request; and, separately locked behind independent legal review, exigent circumstances involving imminent danger and incapacity. Location is requested only for a dispatch you asked for, used once, and never stored. Until activation, this capability is not offered to anyone.</p>
-    <p class="plain"><b>In plain words:</b> A &ldquo;send help to me&rdquo; button exists in the code, switched off. If it is ever switched on, it works only when you ask and confirm &mdash; and it never watches you.</p>
+    <p>3a.1 InnerLight&rsquo;s software includes a capability to request emergency help to a person&rsquo;s location, at that person&rsquo;s explicit request and with that person&rsquo;s consent. <b>This capability is switched off and is not offered to anyone.</b> Until it is switched on, InnerLight cannot send anyone to your location, and nothing in these Terms promises that it will.</p>
+    <p>3a.2 It would be switched on only where a law or a crisis system contract requires it, and only once a real emergency responder connection is in place. If it is switched on, it works in three tiers: (a) you contact emergency services yourself, which is always available; (b) you ask InnerLight to send help to your location and confirm that request; and (c) separately locked behind independent legal review, situations involving imminent danger where a person cannot call for help themselves. Location is requested only for a dispatch you asked for, used once for that purpose, and not stored. We will announce any change to this section on the <a href="/updates">Updates</a> page before it takes effect.</p>
+    <p class="plain"><b>In plain words:</b> A &ldquo;send help to me&rdquo; feature exists in the code, switched off. Today it does nothing. If it is ever switched on, it works only when you ask and confirm, and it never watches you.</p>
 
     <h2>4. It is free for you</h2>
-    <p>InnerLight never charges a person seeking help. There are no fees, no subscriptions, no advertisements, and your words are never sold &mdash; these are founding commitments, published in our <a href="/research">principles</a>.</p>
+    <p>4.1 InnerLight never charges a person seeking help. There are no fees, no subscriptions, and no advertisements, and what you write is never sold. These are founding commitments, published in our <a href="/research">principles</a>.</p>
     <p class="plain"><b>In plain words:</b> You will never pay, see ads, or be the product.</p>
 
     <h2>5. Your privacy and your saved conversations</h2>
-    <p>Our full <a href="/privacy">Privacy Promise</a> is part of these Terms. In summary: no accounts are required; microphone and camera are optional and processed on your device; conversation sharing with a counselor happens only with your explicit consent; and if you save your place, your conversation is encrypted under a code that only you hold. <b>If you lose your code, no one &mdash; including us &mdash; can recover that conversation.</b> That is a feature, engineered on purpose.</p>
-    <p class="plain"><b>In plain words:</b> What you say stays yours. Your save code is the only key that exists &mdash; guard it.</p>
+    <p>5.1 Our <a href="/privacy">Privacy Promise</a> explains what we collect and how we protect it. In summary: no account is required; the microphone and camera are optional and are processed on your device; your conversation is shared with a counselor only with your explicit consent; and if you save your place, your conversation is encrypted under a return code that only you hold.</p>
+    <p>5.2 <b>Your return code is the only key.</b> If you lose it, no one, including us, can recover that saved conversation. You are responsible for keeping your return code safe and private. That limit is designed on purpose, so that you, and not the operator, hold the key to your own story.</p>
+    <p class="plain"><b>In plain words:</b> What you say stays yours. Your save code is the only key that exists, so guard it. If it is lost, the saved conversation is gone for good.</p>
 
     <h2>6. Honesty about legal limits</h2>
-    <p>We do not silently report ordinary conversations to anyone. And there are limits we state plainly rather than hide: if you tell us you have harmed someone or intend serious harm to yourself or others, InnerLight will actively work to connect you with human help; licensed professionals you connect with carry their own legal duties (including duty-to-warn obligations that vary by state); federal law requires online services to report child sexual abuse material, without exception; and we comply with valid legal process, with our encryption designed so that what can ever be produced is as close to nothing as we can engineer. Being in crisis is not a crime and will never be treated like one here.</p>
-    <p class="plain"><b>In plain words:</b> No secret reporting. But we follow the law, we act on stated danger by connecting you to humans, and we will never treat your pain as a crime.</p>
+    <p>6.1 We do not silently report your ordinary conversations to anyone.</p>
+    <p>6.2 If you tell InnerLight that you have harmed someone, or that you intend serious harm to yourself or to others, InnerLight will actively work to connect you with human help.</p>
+    <p>6.3 Licensed professionals you choose to connect with carry their own legal duties. In many states these include a duty to act on a serious threat of violence against an identifiable person, often called a duty to warn, and the rules vary by state. Those duties belong to the professional.</p>
+    <p>6.4 Federal law requires online service providers to report apparent child sexual abuse material to the National Center for Missing &amp; Exploited Children (18 U.S.C. &sect; 2258A). We comply with that law without exception.</p>
+    <p>6.5 We comply with valid legal process, such as a court order. Our encryption is designed so that a saved conversation cannot be read without its return code, so that what could ever be produced is as close to nothing as we can engineer.</p>
+    <p>6.6 Being in crisis is not a crime and will never be treated as one here.</p>
+    <p class="plain"><b>In plain words:</b> No secret reporting. We follow the law, we respond to stated danger by connecting you with people, and we will never treat your pain as a crime.</p>
 
     <h2>7. Who may use InnerLight</h2>
-    <p>InnerLight is a general-audience service and requires no account or registration. It is not directed to children under 13, and by design it collects the minimum information possible from anyone. Young people are never turned away from crisis support; InnerLight applies additional protective behaviors for minors, including encouraging connection with trusted adults and youth-specific services.</p>
-    <p class="plain"><b>In plain words:</b> No sign-ups, minimal data from everyone, extra care for young people, and no one in crisis is ever turned away.</p>
+    <p>7.1 <b>InnerLight is for adults 18 years of age and older.</b> By accepting these Terms you confirm that you are at least 18 and able to enter into a binding agreement. These Terms are an agreement with adults only.</p>
+    <p>7.2 If InnerLight has reason to believe that a person is under 18, it pauses the conversation and shows help built for young people, such as a trusted adult, 988, Crisis Text Line, and Teen Line, and it does not connect minors to providers. A young person is never turned away from crisis help, and the crisis numbers on every page are for everyone.</p>
+    <p>7.3 InnerLight is not directed to children under 13 and is designed to collect as little information as possible from everyone.</p>
+    <p class="plain"><b>In plain words:</b> InnerLight is for adults. If a young person arrives, they are not turned away; they are shown real help made for their age.</p>
 
-    <h2>8. Acceptable use</h2>
-    <p>You agree not to use InnerLight to violate any law; to attempt to harm, probe, overload, or gain unauthorized access to the service or its data; to impersonate others; to harvest information about other people; or to interfere with another person&rsquo;s use of the service. We may limit or refuse service to protect people or the system, applying the least restriction that keeps everyone safe.</p>
-    <p class="plain"><b>In plain words:</b> Use it honestly. Don&rsquo;t attack it or use it against other people.</p>
+    <h2>8. Rules for using InnerLight</h2>
+    <p>8.1 You agree not to use InnerLight to: (a) break any law; (b) harm, threaten, harass, or exploit any person; (c) create, request, or share sexual content involving minors, or any content that exploits a child; (d) impersonate another person or misrepresent who you are to someone InnerLight connects you with; (e) collect information about other people; (f) attempt to access, probe, test, overload, or disrupt InnerLight, its systems, or its data without our written permission; (g) get around, disable, or interfere with InnerLight&rsquo;s safety features or crisis protocol; (h) use automated tools to scrape or copy InnerLight; or (i) interfere with another person&rsquo;s use of InnerLight.</p>
+    <p>8.2 We may limit, suspend, or refuse access to protect people or the system, using the least restriction that keeps everyone safe. We will never block the crisis numbers.</p>
+    <p class="plain"><b>In plain words:</b> Use it honestly. Do not attack it, do not try to switch off its safety features, and do not use it against other people.</p>
 
-    <h2>9. Third-party services</h2>
-    <p>InnerLight connects you outward &mdash; to 988, 911, 211, legal aid, treatment finders, and other services operated by others. We verify that these doors open before sending you through them, and we maintain fallback routes when they fail, but the services themselves are governed by their own terms and are not operated or controlled by us.</p>
-    <p class="plain"><b>In plain words:</b> We check that the doors we send you to actually open. What is behind each door is run by its own people.</p>
+    <h2>9. Outside services and information</h2>
+    <p>9.1 InnerLight connects you to services run by others, including 988, 911, 211, crisis text lines, legal aid, treatment finders, nearby facilities, and providers in our care network. We check that these connections work before sending you through them, and we keep backup routes when one fails.</p>
+    <p>9.2 We do not operate or control those services. They have their own terms and privacy practices, and they are responsible for the help they give. Listings, hours, addresses, and similar details come from those services, from providers, and from public directories; we cannot guarantee that they are complete or current. Please confirm details directly with the service.</p>
+    <p class="plain"><b>In plain words:</b> We check that the doors we send you to actually open. What is behind each door is run by its own people, and their details can change.</p>
 
     <h2>10. Research participation</h2>
-    <p>InnerLight may participate in academic research studies. Any use of InnerLight as part of a formal research study is governed by that study&rsquo;s separate, Institutional Review Board&ndash;approved informed-consent process &mdash; nothing in these Terms enrolls you in research, and research participation is always a separate, explicit choice.</p>
+    <p>10.1 InnerLight may take part in academic research. Any use of InnerLight as part of a formal research study is governed by that study&rsquo;s separate informed consent process approved by an Institutional Review Board. Nothing in these Terms enrolls you in research. Joining a study is always a separate, explicit choice.</p>
     <p class="plain"><b>In plain words:</b> If InnerLight is ever part of a university study, you would be asked separately, clearly, and by choice.</p>
 
-    <h2>11. Intellectual property</h2>
-    <p>InnerLight, the Axiom Harmony Protocol, VEIL, EDEN, and the Zenisys Sound System are works of God&rsquo;s Love for Us LLC, created by Toshay S. Zeigler. You may use the service for its intended purpose; you may not copy, resell, or misrepresent it as your own. What you write remains yours.</p>
-    <p class="plain"><b>In plain words:</b> The system is ours; your words are yours.</p>
+    <h2>11. Ownership, your words, and feedback</h2>
+    <p>11.1 InnerLight, the Axiom Harmony Protocol, VEIL, EDEN, the Zenisys Sound System, and the related software, designs, text, and marks are original works of God&rsquo;s Love For Us LLC, created by Toshay S. Zeigler, and are protected by law. You may use InnerLight for its intended personal purpose. You may not copy, sell, license, reverse engineer, or present any part of it as your own, except where the law allows.</p>
+    <p>11.2 What you write remains yours. You give us permission to process it only as needed to provide InnerLight to you, to keep InnerLight safe, and as our Privacy Promise describes.</p>
+    <p>11.3 If you send us ideas or suggestions, we may use them to improve InnerLight without owing you anything, and we will not use your name without your permission.</p>
+    <p class="plain"><b>In plain words:</b> The system is ours. Your words are yours. Ideas you send us help us improve it.</p>
 
-    <h2>12. Service provided &ldquo;as is&rdquo;</h2>
-    <p>We build carefully &mdash; every release passes a verification gate before it can reach you &mdash; and we still cannot promise perfection. InnerLight is provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo; without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, and uninterrupted or error-free operation. AI-generated responses can be imperfect; that is one reason InnerLight always keeps human doors in view.</p>
-    <p class="plain"><b>In plain words:</b> We test everything before it reaches you, and we still won&rsquo;t pretend to be flawless. That is exactly why the human help lines are always on screen.</p>
+    <h2>12. Section 230 and content that other people provide</h2>
+    <p>12.1 InnerLight is an interactive computer service as described in Section 230 of the Communications Decency Act, 47 U.S.C. &sect; 230. Under 47 U.S.C. &sect; 230(c)(1), we are not to be treated as the publisher or speaker of information provided by another information content provider. That includes, for example, what you or other people write, information that providers submit when they apply to join the care network, and listings and contact details from outside services and public directories that InnerLight shows or links to.</p>
+    <p>12.2 Under 47 U.S.C. &sect; 230(c)(2), we are not liable for any action taken voluntarily and in good faith to restrict access to or availability of material that we consider obscene, excessively violent, harassing, or otherwise objectionable. This includes InnerLight&rsquo;s safety boundaries, which decline to produce harmful content.</p>
+    <p>12.3 We claim these protections to the full extent the law provides, and we do not claim more. Section 230 does not apply to federal criminal law, intellectual property law, certain communications privacy laws, or certain sex trafficking claims (47 U.S.C. &sect; 230(e)). It does not excuse us from the promises we make in these Terms or in our Privacy Promise. Courts have not yet settled whether Section 230 applies to replies that an artificial intelligence system writes itself. In one case a federal court declined, at an early stage, to apply Section 230 where an AI tool was alleged to have generated the content (<i>Bouck v. Meta Platforms, Inc.</i>, N.D. Cal., March 24, 2026), and in another a federal court allowed claims about a companion chatbot&rsquo;s replies to proceed at an early stage (<i>Garcia v. Character Technologies, Inc.</i>, M.D. Fla., May 2025). For that reason, these Terms do not rely on Section 230 alone; Sections 2, 3, and 15 through 18 also apply.</p>
+    <p class="plain"><b>In plain words:</b> A federal law called Section 230 protects websites from being blamed for what other people write, and for good-faith choices to block harmful material. Whether it also covers words an AI writes is still an open question in the courts, so we do not lean on it alone.</p>
 
-    <h2>13. Limitation of liability</h2>
-    <p>To the fullest extent permitted by law, God&rsquo;s Love for Us LLC and its founder, employees, and partners are not liable for indirect, incidental, special, consequential, or punitive damages arising from use of InnerLight, and our total aggregate liability for any claim is limited to one hundred dollars (US $100) or the amount you paid us in the past twelve months, whichever is greater (and you pay us nothing). Some jurisdictions do not allow certain warranty disclaimers or liability limitations, so parts of Sections 12&ndash;13 may not apply to you; in those places, our liability is limited to the smallest extent the law allows. Nothing in these Terms limits liability that cannot lawfully be limited.</p>
-    <p class="plain"><b>In plain words:</b> The law lets services set liability limits, and ours are here in the open &mdash; adjusted automatically wherever your state says otherwise.</p>
+    <h2>13. Notice about parental controls</h2>
+    <p>13.1 As 47 U.S.C. &sect; 230(d) requires, we notify you that parental control protections, such as computer hardware, software, or filtering services, are commercially available and may help in limiting access to material that is harmful to minors. Your device maker, your internet or phone service provider, or a public library can help you find them. InnerLight itself is for adults 18 and older (Section 7).</p>
+    <p class="plain"><b>In plain words:</b> Federal law asks us to tell you that tools exist to help parents limit what children can reach online. Your phone or internet company can point you to them.</p>
 
-    <h2>14. Changes, and ending use</h2>
-    <p>You may stop using InnerLight at any time. We may update these Terms as the service grows; the effective date above always reflects the current version, material changes will be noted on the <a href="/updates">Updates page</a>, and continued use after a change means acceptance of the updated Terms.</p>
-    <p class="plain"><b>In plain words:</b> Leave whenever you want. When these Terms change, we say so out loud, dated.</p>
+    <h2>14. Copyright concerns</h2>
+    <p>14.1 We respect copyright. If you believe that material on InnerLight infringes your copyright, please send a written notice to our designated agent under the Digital Millennium Copyright Act, 17 U.S.C. &sect; 512(c).</p>
+    <details class="il-fold"><summary>What the copyright notice must include, and where to send it</summary><div>
+    <p>14.2 Your notice must include: (a) your physical or electronic signature; (b) identification of the copyrighted work you believe is infringed; (c) identification of the material you believe is infringing and enough information for us to locate it; (d) your name and contact information; (e) a statement that you have a good faith belief that the use is not authorized by the copyright owner, its agent, or the law; and (f) a statement that the information in your notice is accurate and, under penalty of perjury, that you are the copyright owner or authorized to act for the owner (17 U.S.C. &sect; 512(c)(3)).</p>
+    <p>14.3 Designated agent: God&rsquo;s Love For Us LLC, Attention: Copyright Agent, email toshay@duck.com.</p>
+    <p>14.4 If material you provided was removed and you believe that was a mistake, you may send a counter notice as described in 17 U.S.C. &sect; 512(g). In appropriate circumstances we will end access for people who repeatedly infringe. A person who knowingly misrepresents that material is infringing, or that it was removed by mistake, may be liable for damages (17 U.S.C. &sect; 512(f)).</p>
+    </div></details>
+    <p class="plain"><b>In plain words:</b> If you think something on InnerLight copies your work without permission, tell us in writing and we will look into it.</p>
 
-    <h2>15. Governing law and disputes</h2>
-    <p>These Terms are governed by the laws of the State of California, without regard to conflict-of-law rules, and disputes belong to the state or federal courts located in Santa Clara County, California &mdash; while your own state&rsquo;s consumer protections that cannot be waived remain fully yours. If any part of these Terms is found unenforceable, the rest stands. These Terms plus the Privacy Promise are the entire agreement between us about InnerLight.</p>
-    <p class="plain"><b>In plain words:</b> California law and Santa Clara County courts govern disagreements &mdash; and no term here takes away rights your own state guarantees you.</p>
+    <h2>15. Disclaimer of warranties</h2>
+    <p>15.1 We build carefully, and every release passes a verification check before it reaches you. We still cannot promise perfection.</p>
+    <p class="il-caps">15.2 TO THE FULLEST EXTENT PERMITTED BY LAW, INNERLIGHT IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE,&rdquo; WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY. GOD&rsquo;S LOVE FOR US LLC DISCLAIMS ALL IMPLIED WARRANTIES, INCLUDING ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT, AND ANY WARRANTIES ARISING FROM A COURSE OF DEALING OR USAGE OF TRADE.</p>
+    <p class="il-caps">15.3 WE DO NOT WARRANT THAT INNERLIGHT WILL BE AVAILABLE, UNINTERRUPTED, SECURE, OR FREE OF ERRORS; THAT ITS REPLIES WILL BE ACCURATE, COMPLETE, OR RIGHT FOR YOUR SITUATION; THAT IT WILL RECOGNIZE EVERY CRISIS OR EVERY SIGN OF DANGER; OR THAT ANY OUTSIDE SERVICE IT CONNECTS YOU TO WILL BE AVAILABLE OR HELPFUL.</p>
+    <p>15.4 This section does not take back the specific promises we make in these Terms and in our Privacy Promise, which we intend to keep. Some states do not allow certain warranties to be disclaimed; where that is the case, this section applies only as far as the law allows.</p>
+    <p class="plain"><b>In plain words:</b> We test everything before it reaches you, and we still will not pretend to be flawless. AI can be wrong. That is exactly why the human help lines are always on screen.</p>
 
-    <h2>16. Contact</h2>
-    <p>Questions about these Terms reach us through the <a href="/contact">Contact page</a>. Finding a problem &mdash; in the service or in this document &mdash; is a gift: our standing law is that what is found gets repaired, and the system around it gets improved.</p>
+    <h2>16. Your understanding of the risks</h2>
+    <p>16.1 You understand and agree that artificial intelligence can misunderstand you, can be wrong, can miss signs that you or someone else is in danger, and can say things that are unhelpful or upsetting. You choose to use InnerLight knowing this. You agree that for medical, mental health, legal, or safety decisions you will rely on qualified people, and that in an emergency you will contact 911 or 988 rather than wait on InnerLight.</p>
+    <p>16.2 This section does not release us from any responsibility that the law does not allow to be released (see Section 17.3).</p>
+    <p class="plain"><b>In plain words:</b> You know InnerLight is a computer and can make mistakes, and you will turn to real people for the big decisions and for emergencies.</p>
+
+    <h2>17. Limitation of liability</h2>
+    <p class="il-caps">17.1 TO THE FULLEST EXTENT PERMITTED BY LAW, NEITHER GOD&rsquo;S LOVE FOR US LLC NOR ITS MEMBERS, MANAGERS, EMPLOYEES, AGENTS, OR PARTNERS (TOGETHER, THE &ldquo;INNERLIGHT PARTIES&rdquo;) WILL BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, ARISING OUT OF OR RELATING TO THESE TERMS OR INNERLIGHT, WHETHER THE CLAIM IS BASED ON CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, OR ANY OTHER LEGAL THEORY, AND EVEN IF WE WERE TOLD SUCH DAMAGES WERE POSSIBLE.</p>
+    <p class="il-caps">17.2 TO THE FULLEST EXTENT PERMITTED BY LAW, THE TOTAL LIABILITY OF THE INNERLIGHT PARTIES FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THESE TERMS OR INNERLIGHT WILL NOT EXCEED THE GREATER OF (A) ONE HUNDRED U.S. DOLLARS (US $100), OR (B) THE TOTAL AMOUNT YOU PAID US FOR INNERLIGHT IN THE TWELVE MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM. BECAUSE INNERLIGHT IS FREE, THE AMOUNT IN (B) IS ZERO.</p>
+    <p>17.3 <b>What this section does not limit.</b> Nothing in these Terms excludes or limits liability for: (a) fraud; (b) willful injury to a person or to property; (c) violation of law, whether willful or negligent (California Civil Code &sect; 1668); (d) gross negligence; or (e) any other liability, or any right or remedy, that cannot be excluded, limited, or waived under applicable law, including rights under consumer protection and privacy statutes that cannot be waived by contract. Where applicable law does not allow a limitation in this section, the limitation applies only to the greatest extent that law allows.</p>
+    <p>17.4 These limits apply even if a remedy fails of its essential purpose. They are part of what allows us to offer InnerLight free of charge.</p>
+    <p class="plain"><b>In plain words:</b> Because InnerLight is free, our money liability is limited to $100. That limit does not cover fraud, harm done on purpose, breaking the law, gross negligence, or any right the law says cannot be signed away.</p>
+
+    <h2>18. Indemnity</h2>
+    <p>18.1 You agree to indemnify and hold harmless the InnerLight Parties from claims brought by third parties, and from the reasonable costs of those claims, including reasonable attorney&rsquo;s fees, to the extent the claims arise from: (a) your breach of Section 8; (b) your violation of any law; or (c) your violation of another person&rsquo;s rights.</p>
+    <p>18.2 This section does not apply to claims to the extent they arise from our own acts or omissions, and it never applies to your good faith use of InnerLight to seek help, including in a crisis. We will tell you promptly about any claim covered by this section, and we will not settle such a claim in a way that requires you to admit fault or pay money without your written consent.</p>
+    <p class="plain"><b>In plain words:</b> If you misuse InnerLight or break the law with it and someone sues us over that, you are responsible for that cost. Reaching out for help is never misuse.</p>
+
+    <h2>19. Your right to review and complain</h2>
+    <p>19.1 Nothing in these Terms limits your right to write or share an honest review, comment, or complaint about InnerLight anywhere, or to report a concern to any government agency, and we will never penalize you for doing so (15 U.S.C. &sect; 45b; California Civil Code &sect; 1670.8).</p>
+    <p class="plain"><b>In plain words:</b> You are always free to say what you think of InnerLight, publicly or to any agency.</p>
+
+    <h2>20. Changes, suspension, and ending use</h2>
+    <p>20.1 You may stop using InnerLight at any time.</p>
+    <p>20.2 We may change InnerLight, or pause or end any part of it, at any time. We may suspend access under Section 8.2.</p>
+    <p>20.3 We may update these Terms. When we do, we will post the new version on this page with a new effective date and version number and describe material changes on the <a href="/updates">Updates</a> page. Material changes take effect no sooner than 30 days after we post them, except changes required by law or needed to protect people&rsquo;s safety, which may take effect sooner. Continuing to use InnerLight after a change takes effect means you accept the updated Terms.</p>
+    <p>20.4 Sections 5.2, 6, 11, 12, and 14 through 23 continue to apply after you stop using InnerLight.</p>
+    <p class="plain"><b>In plain words:</b> Leave whenever you want. When these Terms change, we say so openly, with a date, and give notice before big changes start.</p>
+
+    <h2>21. Governing law and where cases are heard</h2>
+    <p>21.1 These Terms, and any dispute arising out of or relating to them or to InnerLight, are governed by the laws of the State of California, without regard to its conflict of law rules. Consumer protections that your own state&rsquo;s laws give you and that cannot be waived by contract remain yours.</p>
+    <p>21.2 Any dispute will be heard in the state or federal courts located in Santa Clara County, California, and you and we consent to the jurisdiction of those courts, except that you may bring an individual claim in a small claims court where you live.</p>
+    <p class="plain"><b>In plain words:</b> California law applies. Court cases are heard in Santa Clara County, and no term here takes away rights your own state guarantees you.</p>
+
+    <h2>22. Resolving disputes</h2>
+    <p>22.1 <b>Talk to us first.</b> Before starting a court case, the person with the concern agrees to send the other a written notice describing it and the relief requested. Notices to us go to toshay@duck.com or through our <a href="/contact">Contact</a> page. We will try in good faith to resolve the concern within 30 days after the notice is received. Any time limit for bringing the claim is paused during those 30 days.</p>
+    <p>22.2 <b>Courts.</b> If the concern is not resolved, either of us may bring it in the courts described in Section 21.2, including small claims court.</p>
+    <p class="plain"><b>In plain words:</b> If we ever disagree, we first try to work it out together. If that fails, the courts decide, and small claims court is always open to you.</p>
+
+    <h2>23. General terms</h2>
+    <details class="il-fold"><summary>Read the general terms (23.1 to 23.9)</summary><div>
+    <p>23.1 <b>Entire agreement.</b> These Terms, including the Privacy Promise, are the entire agreement between you and us about InnerLight and replace any earlier agreement about it. A separate informed consent form for a research study, if you sign one, governs that study.</p>
+    <p>23.2 <b>Severability.</b> If any part of these Terms is found unenforceable, that part will be enforced to the greatest extent the law allows, and the rest of these Terms will remain in effect.</p>
+    <p>23.3 <b>No waiver.</b> If we do not enforce a part of these Terms at some point, that does not mean we give up the right to enforce it later.</p>
+    <p>23.4 <b>Transfer.</b> You may not transfer your rights under these Terms to anyone else. We may transfer these Terms in connection with a merger, sale of assets, or reorganization, and the new owner will be bound by them, including the Privacy Promise.</p>
+    <p>23.5 <b>Events beyond our control.</b> We are not responsible for a delay or failure caused by events beyond our reasonable control, such as outages of outside services, natural disasters, or acts of government.</p>
+    <p>23.6 <b>Notices.</b> Legal notices to us go to God&rsquo;s Love For Us LLC by email at toshay@duck.com. Because InnerLight does not require an account, we will give notices to you by posting them on InnerLight or, if you have given us contact information, by using it.</p>
+    <p>23.7 <b>No third-party beneficiaries.</b> These Terms create rights only for you and for us, except that the InnerLight Parties may rely on Sections 15 through 18.</p>
+    <p>23.8 <b>Interpretation.</b> Section titles are for convenience only. The word &ldquo;including&rdquo; means &ldquo;including without limitation.&rdquo;</p>
+    <p>23.9 <b>Plain words summaries.</b> The &ldquo;In plain words&rdquo; summaries are meant to say the same thing as the full terms in everyday language. If a summary and a full term ever seem to differ, the full term controls, and any real doubt about its meaning is read in your favor.</p>
+    </div></details>
+    <p class="plain"><b>In plain words:</b> These are the standard rules that keep the rest of this agreement working, for example that if one part is struck down, the rest still stands.</p>
+
+    <h2>24. Contact</h2>
+    <p>24.1 Questions about these Terms can reach God&rsquo;s Love For Us LLC by email at toshay@duck.com, through our <a href="/contact">Contact</a> page.</p>
+    <p>24.2 If you find a problem, in the service or in this document, please tell us. Our standing practice is that what is found gets repaired, and the system around it gets improved.</p>
     <p class="plain"><b>In plain words:</b> Talk to us. Problems found are problems fixed.</p>
-
-    <style>.plain{background:#f4efe4;border-left:3px solid #b89a6a;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;}</style>
     """
-    return _info_page("Terms of Service", inner, page_key="terms")
+    return _info_page("Terms of Service", inner, "terms-v2")
 
 @app.route("/faq")
 def page_faq():
