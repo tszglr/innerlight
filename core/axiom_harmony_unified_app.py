@@ -1182,12 +1182,17 @@ PUBLIC_PAGE = """
             <a href="#" onclick="setLang('am');return false;" data-langbtn="am" style="text-decoration:none;">&#4768;&#4635;&#4653;&#4763;</a>
             <span>&middot;</span>
             <a href="#" onclick="setLang('ha');return false;" data-langbtn="ha" style="text-decoration:none;">Hausa</a>
+            <span>&middot;</span>
             <a href="#" onclick="setLang('ru');return false;" data-langbtn="ru" style="text-decoration:none;">Русский</a>
+            <span>&middot;</span>
+            <a href="#" onclick="setLang('uk');return false;" data-langbtn="uk" style="text-decoration:none;">Українська</a>
+            <span>&middot;</span>
+            <a href="#" onclick="setLang('bs');return false;" data-langbtn="bs" style="text-decoration:none;">Bosanski</a>
           </div>
         </div>
         <div class="gate-greeting" id="gate-greeting" aria-live="polite"></div>
         <div class="gate-panel">
-          <p class="gate-tagline" data-i18n="gate.tagline">A quiet, private place to tell your story.<br>Nothing you share is shown to anyone &mdash; it is encrypted.</p>
+          <p class="gate-tagline" data-i18n="gate.tagline">A quiet, private place to tell your story.<br>Nothing you share is shown to anyone without your permission &mdash; it is encrypted.</p>
           <button class="gate-button" onclick="startExperience()" data-i18n="gate.begin">Tap to begin</button>
           <p class="gate-sub"><span data-i18n="gate.startnote">Soft music and your camera begin gently when you tap.</span><br>
           <span data-i18n="gate.camera" style="display:inline-block;margin:7px auto 0;max-width:520px;line-height:1.6;">
@@ -1226,7 +1231,7 @@ PUBLIC_PAGE = """
     // I18N. Choice is remembered on the person's own device.
     var I18N = {
       es: {
-        "gate.tagline": "Un lugar tranquilo y privado para contar tu historia.<br>Nada de lo que compartas se muestra a nadie &mdash; est&aacute; cifrado.",
+        "gate.tagline": "Un lugar tranquilo y privado para contar tu historia.<br>Nada de lo que compartas se muestra a nadie sin tu permiso &mdash; est&aacute; cifrado.",
         "gate.begin": "Toca para comenzar",
         "gate.startnote": "La m&uacute;sica suave y tu c&aacute;mara comienzan con calma cuando tocas.",
         "gate.camera": "<b style='color:#99673e;'>Sobre tu c&aacute;mara:</b> tu video se analiza <b>en tu propio dispositivo</b> &mdash; solo para leer con suavidad tu expresi&oacute;n y tu ritmo card&iacute;aco. El video en s&iacute; <b>nunca se nos env&iacute;a ni se guarda en ning&uacute;n lugar</b>. Nada sale de tu dispositivo. Puedes rechazar la c&aacute;mara y usar todo lo dem&aacute;s.",
@@ -1263,7 +1268,7 @@ PUBLIC_PAGE = """
         "glink.terms": "Términos"
       },
       zh: {
-        "gate.tagline": "一个安静、私密的地方，倾诉你的心事。<br>你分享的一切都不会展示给任何人——它是加密的。",
+        "gate.tagline": "一个安静、私密的地方，倾诉你的心事。<br>未经你的允许，你分享的一切都不会展示给任何人——它是加密的。",
         "gate.begin": "轻触开始",
         "gate.startnote": "轻触后，柔和的音乐和你的摄像头会缓缓开启。",
         "gate.camera": "<b style='color:#99673e;'>关于你的摄像头：</b>你的视频只在<b>你自己的设备上</b>分析——只用来轻轻读取你的表情和心率。视频本身<b>绝不会发送给我们，也不会保存在任何地方</b>。没有任何内容离开你的设备。你可以拒绝使用摄像头，并继续使用其他所有功能。",
@@ -1300,7 +1305,7 @@ PUBLIC_PAGE = """
         "glink.terms": "条款"
       },
       hi: {
-        "gate.tagline": "अपनी बात कहने के लिए एक शांत, निजी जगह।<br>आप जो भी साझा करते हैं वह किसी को नहीं दिखाया जाता &mdash; वह एन्क्रिप्टेड (सुरक्षित रूप से कूटबद्ध) है।",
+        "gate.tagline": "अपनी बात कहने के लिए एक शांत, निजी जगह।<br>आपकी अनुमति के बिना, आप जो भी साझा करते हैं वह किसी को नहीं दिखाया जाता &mdash; वह एन्क्रिप्टेड (सुरक्षित रूप से कूटबद्ध) है।",
         "gate.begin": "शुरू करने के लिए टैप करें",
         "gate.startnote": "टैप करते ही हल्का संगीत और आपका कैमरा धीरे-धीरे शुरू होते हैं।",
         "gate.camera": "<b style='color:#99673e;'>आपके कैमरे के बारे में:</b> आपका वीडियो <b>आपके अपने डिवाइस पर ही</b> विश्लेषित होता है &mdash; केवल आपके हाव-भाव और हृदय-गति के संकेत धीरे से पढ़ने के लिए। वीडियो स्वयं <b>कभी हमें नहीं भेजा जाता और कहीं भी सहेजा नहीं जाता</b>। कुछ भी आपके डिवाइस से बाहर नहीं जाता। आप कैमरा मना कर सकते हैं और बाकी सब कुछ फिर भी इस्तेमाल कर सकते हैं।",
@@ -1337,7 +1342,7 @@ PUBLIC_PAGE = """
         "glink.terms": "शर्तें"
       },
       pa: {
-        "gate.tagline": "ਆਪਣੀ ਗੱਲ ਕਹਿਣ ਲਈ ਇੱਕ ਸ਼ਾਂਤ, ਨਿੱਜੀ ਥਾਂ।<br>ਜੋ ਵੀ ਤੁਸੀਂ ਸਾਂਝਾ ਕਰਦੇ ਹੋ ਉਹ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ &mdash; ਉਹ ਐਨਕ੍ਰਿਪਟਡ (ਸੁਰੱਖਿਅਤ ਕੋਡ ਵਿੱਚ) ਹੈ।",
+        "gate.tagline": "ਆਪਣੀ ਗੱਲ ਕਹਿਣ ਲਈ ਇੱਕ ਸ਼ਾਂਤ, ਨਿੱਜੀ ਥਾਂ।<br>ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ, ਜੋ ਵੀ ਤੁਸੀਂ ਸਾਂਝਾ ਕਰਦੇ ਹੋ ਉਹ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ &mdash; ਉਹ ਐਨਕ੍ਰਿਪਟਡ (ਸੁਰੱਖਿਅਤ ਕੋਡ ਵਿੱਚ) ਹੈ।",
         "gate.begin": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ",
         "gate.startnote": "ਟੈਪ ਕਰਦਿਆਂ ਹੀ ਹੌਲੀ ਸੰਗੀਤ ਅਤੇ ਤੁਹਾਡਾ ਕੈਮਰਾ ਹੌਲੀ-ਹੌਲੀ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।",
         "gate.camera": "<b style='color:#99673e;'>ਤੁਹਾਡੇ ਕੈਮਰੇ ਬਾਰੇ:</b> ਤੁਹਾਡੀ ਵੀਡੀਓ <b>ਤੁਹਾਡੀ ਆਪਣੀ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ</b> ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ &mdash; ਸਿਰਫ਼ ਤੁਹਾਡੇ ਹਾਵ-ਭਾਵ ਅਤੇ ਦਿਲ ਦੀ ਧੜਕਣ ਦੇ ਸੰਕੇਤ ਹੌਲੀ ਜਿਹੇ ਪੜ੍ਹਨ ਲਈ। ਵੀਡੀਓ ਆਪ <b>ਕਦੇ ਵੀ ਸਾਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ ਅਤੇ ਕਿਤੇ ਵੀ ਸਾਂਭੀ ਨਹੀਂ ਜਾਂਦੀ</b>। ਕੁਝ ਵੀ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ। ਤੁਸੀਂ ਕੈਮਰੇ ਤੋਂ ਇਨਕਾਰ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਬਾਕੀ ਸਭ ਕੁਝ ਫਿਰ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ।",
@@ -1374,7 +1379,7 @@ PUBLIC_PAGE = """
         "glink.terms": "ਸ਼ਰਤਾਂ"
       },
       bn: {
-        "gate.tagline": "নিজের কথা বলার জন্য একটি শান্ত, ব্যক্তিগত জায়গা।<br>আপনি যা ভাগ করেন তা কাউকে দেখানো হয় না &mdash; তা এনক্রিপ্ট করা (সুরক্ষিতভাবে কোডবদ্ধ)।",
+        "gate.tagline": "নিজের কথা বলার জন্য একটি শান্ত, ব্যক্তিগত জায়গা।<br>আপনার অনুমতি ছাড়া, আপনি যা ভাগ করেন তা কাউকে দেখানো হয় না &mdash; তা এনক্রিপ্ট করা (সুরক্ষিতভাবে কোডবদ্ধ)।",
         "gate.begin": "শুরু করতে ট্যাপ করুন",
         "gate.startnote": "ট্যাপ করলেই মৃদু সংগীত আর আপনার ক্যামেরা ধীরে ধীরে চালু হয়।",
         "gate.camera": "<b style='color:#99673e;'>আপনার ক্যামেরা সম্পর্কে:</b> আপনার ভিডিও <b>আপনার নিজের ডিভাইসেই</b> বিশ্লেষণ করা হয় &mdash; শুধু আপনার মুখের ভাব ও হৃদস্পন্দনের সংকেত আলতোভাবে পড়ার জন্য। ভিডিওটি নিজে <b>কখনো আমাদের কাছে পাঠানো হয় না, কোথাও সংরক্ষণও করা হয় না</b>। কিছুই আপনার ডিভাইসের বাইরে যায় না। আপনি ক্যামেরা প্রত্যাখ্যান করেও বাকি সবকিছু ব্যবহার করতে পারেন।",
@@ -1411,7 +1416,7 @@ PUBLIC_PAGE = """
         "glink.terms": "শর্তাবলী"
       },
       tl: {
-        "gate.tagline": "Isang tahimik at pribadong lugar para ikuwento ang iyong kalagayan.<br>Walang ipinapakita kaninuman ang anumang ibinahagi mo &mdash; naka-encrypt ito.",
+        "gate.tagline": "Isang tahimik at pribadong lugar para ikuwento ang iyong kalagayan.<br>Walang ipinapakita kaninuman ang anumang ibinahagi mo nang wala ang iyong pahintulot &mdash; naka-encrypt ito.",
         "gate.begin": "I-tap para magsimula",
         "gate.startnote": "Marahang magsisimula ang mahinang musika at ang iyong camera kapag nag-tap ka.",
         "gate.camera": "<b style='color:#99673e;'>Tungkol sa iyong camera:</b> sinusuri ang iyong video <b>sa sarili mong device</b> &mdash; para lamang mahinahong mabasa ang iyong ekspresyon at senyales ng tibok ng puso. Ang video mismo ay <b>hindi kailanman ipinapadala sa amin o iniimbak saanman</b>. Walang umaalis sa iyong device. Maaari mong tanggihan ang camera at magagamit mo pa rin ang lahat ng iba pa.",
@@ -1448,7 +1453,7 @@ PUBLIC_PAGE = """
         "glink.terms": "Mga Tuntunin"
       },
       to: {
-        "gate.tagline": "Ko ha feituʻu nonga mo fakapulipuli ke fai ai hoʻo talanoa.<br>ʻOku ʻikai fakahā ki ha taha ha meʻa ʻokú ke vahevahe &mdash; ʻoku maluʻi fakakomipiuta (encrypted).",
+        "gate.tagline": "Ko ha feituʻu nonga mo fakapulipuli ke fai ai hoʻo talanoa.<br>ʻOku ʻikai fakahā ki ha taha ha meʻa ʻokú ke vahevahe ʻo taʻe ha ngofua meiate koe &mdash; ʻoku maluʻi fakakomipiuta (encrypted).",
         "gate.begin": "Lomiʻi ke kamata",
         "gate.startnote": "ʻE kamata māmālie ʻa e hiva vaivai mo hoʻo mea faitā (camera) ʻi hoʻo lomiʻi.",
         "gate.camera": "<b style='color:#99673e;'>Fekauʻaki mo hoʻo mea faitā:</b> ʻoku sivisiviʻi hoʻo vitiō <b>ʻi hoʻo meʻangāue pē ʻaʻau</b> &mdash; ke lau māmālie pē ʻa e ngaahi fakaʻilonga ʻo ho fofonga mo e tā ʻo ho mafu. Ko e vitiō tonu <b>ʻoku ʻikai ʻaupito ʻoatu kiate kimautolu pe tauhi ʻi ha feituʻu</b>. ʻOku ʻikai mavahe ha meʻa mei hoʻo meʻangāue. ʻE lava ke ke fakafisi ʻa e mea faitā kae kei ngāueʻaki ʻa e meʻa kotoa pē.",
@@ -1485,7 +1490,7 @@ PUBLIC_PAGE = """
         "glink.terms": "Ngaahi Tuʻutuʻuni"
       },
       sw: {
-        "gate.tagline": "Mahali pa utulivu na faragha pa kusimulia hadithi yako.<br>Hakuna unachoshiriki kinachoonyeshwa kwa yeyote &mdash; kimefichwa kwa usimbaji.",
+        "gate.tagline": "Mahali pa utulivu na faragha pa kusimulia hadithi yako.<br>Hakuna unachoshiriki kinachoonyeshwa kwa yeyote bila ruhusa yako &mdash; kimefichwa kwa usimbaji.",
         "gate.begin": "Gusa kuanza",
         "gate.startnote": "Muziki mpole na kamera yako huanza taratibu unapogusa.",
         "gate.camera": "<b>Kuhusu kamera yako:</b> video yako inachambuliwa <b>kwenye kifaa chako mwenyewe</b> &mdash; kwa ishara za sura na moyo pekee. Video yenyewe <b>haitumwi kwetu wala kuhifadhiwa popote</b>. Hakuna kinachoondoka kwenye kifaa chako. Unaweza kukataa kamera na bado utumie kila kitu kingine.",
@@ -1522,7 +1527,7 @@ PUBLIC_PAGE = """
         "glink.terms": "Masharti"
       },
       am: {
-        "gate.tagline": "ታሪክዎን የሚነግሩበት ጸጥ ያለ የግል ቦታ።<br>የሚያካፍሉት ምንም ነገር ለማንም አይታይም &mdash; በምስጠራ የተጠበቀ ነው።",
+        "gate.tagline": "ታሪክዎን የሚነግሩበት ጸጥ ያለ የግል ቦታ።<br>ያለእርስዎ ፈቃድ የሚያካፍሉት ምንም ነገር ለማንም አይታይም &mdash; በምስጠራ የተጠበቀ ነው።",
         "gate.begin": "ለመጀመር ይንኩ",
         "gate.startnote": "ሲነኩ ለስላሳ ሙዚቃና ካሜራዎ ቀስ ብለው ይጀምራሉ።",
         "gate.camera": "<b>ስለ ካሜራዎ:</b> ቪዲዮዎ <b>በራስዎ መሣሪያ ላይ</b> ብቻ ይተነተናል &mdash; ለስሜት መግለጫና የልብ ምልክቶች ብቻ። ቪዲዮው ራሱ <b>ወደ እኛ አይላክም፣ የትም አይቀመጥም</b>። ከመሣሪያዎ ምንም አይወጣም። ካሜራውን አልቀበልም ማለት ይችላሉ፤ ሌላውን ሁሉ አሁንም መጠቀም ይችላሉ።",
@@ -1559,7 +1564,7 @@ PUBLIC_PAGE = """
         "glink.terms": "ውሎች"
       },
       ha: {
-        "gate.tagline": "Wuri mai natsuwa da sirri don ba da labarinka.<br>Babu abin da ka raba da za a nuna wa kowa &mdash; an ɓoye shi da rufa-rufa.",
+        "gate.tagline": "Wuri mai natsuwa da sirri don ba da labarinka.<br>Babu abin da ka raba da za a nuna wa kowa ba tare da izininka ba &mdash; an ɓoye shi da rufa-rufa.",
         "gate.begin": "Taɓa don farawa",
         "gate.startnote": "Kiɗa mai laushi da kyamararka za su fara a hankali idan ka taɓa.",
         "gate.camera": "<b>Game da kyamararka:</b> ana nazarin bidiyonka <b>a kan na&#39;urarka kaɗai</b> &mdash; don alamun fuska da na zuciya kawai. Bidiyon kansa <b>ba a aiko mana ba, ba a adana shi ko'ina ba</b>. Babu abin da ke barin na&#39;urarka. Kana iya ƙin kyamarar kuma har yanzu ka yi amfani da sauran komai.",
@@ -1596,7 +1601,7 @@ PUBLIC_PAGE = """
         "glink.terms": "Sharuɗɗa"
       },
       ru: {
-        "gate.tagline": "Тихое, приватное место, где можно рассказать свою историю.<br>Ничто из того, чем вы делитесь, никому не показывается — всё зашифровано.",
+        "gate.tagline": "Тихое, приватное место, где можно рассказать свою историю.<br>Ничто из того, чем вы делитесь, никому не показывается без вашего разрешения — всё зашифровано.",
         "gate.begin": "Коснитесь, чтобы начать",
         "gate.startnote": "Мягкая музыка и ваша камера спокойно включатся после касания.",
         "gate.camera": "<b style='color:#99673e;'>О вашей камере:</b> видео анализируется <b>на вашем собственном устройстве</b> — только чтобы мягко читать выражение лица и сердечный ритм. Само видео <b>никогда не отправляется нам и нигде не сохраняется</b>. Ничто не покидает ваше устройство. Вы можете отказаться от камеры и пользоваться всем остальным.",
@@ -1631,7 +1636,81 @@ PUBLIC_PAGE = """
         "glink.contact": "Контакты",
         "glink.faq": "Вопросы и ответы",
         "glink.terms": "Условия"
-}
+      },
+      uk: {
+        "gate.tagline": "Тихе, приватне місце, щоб розповісти свою історію.<br>Ніщо з того, чим ви ділитеся, нікому не показується без вашого дозволу — усе зашифровано.",
+        "gate.begin": "Торкніться, щоб почати",
+        "gate.startnote": "Ніжна музика і ваша камера спокійно ввімкнуться після дотику.",
+        "gate.camera": "<b style='color:#99673e;'>Про вашу камеру:</b> відео аналізується <b>на вашому власному пристрої</b> — лише щоб лагідно читати вираз обличчя і серцевий ритм. Саме відео <b>ніколи не надсилається нам і ніде не зберігається</b>. Ніщо не залишає ваш пристрій. Ви можете відмовитися від камери й користуватися всім іншим.",
+        "gate.ainotice": "<b style='color:#99673e;'>Зверніть увагу:</b> InnerLight — це <b>програма штучного інтелекту</b>, комп'ютер, а не людина. Це не психотерапевт, не лікар і не юрист, і програма може не підходити деяким неповнолітнім. У надзвичайній ситуації зателефонуйте або напишіть на <b>988</b> чи зателефонуйте <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Як ми діємо під час кризи</a>",
+        "gate.adult": "Продовжуючи, ви підтверджуєте, що вам 18 років або більше. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Вам менше 18? Для вас теж є справжня допомога.</a>",
+        "story.title": "Розкажіть мені свою історію.",
+        "story.sub": "Не поспішайте. Говоріть те, що відчуваєте. Я слухаю.",
+        "story.resume": "Уже були тут? Продовжити свою історію",
+        "story.ainote": "InnerLight — це програма штучного інтелекту, не людина, і не психотерапевт, лікар чи юрист.",
+        "story.safetylink": "Безпека і кризовий протокол",
+        "story.placeholder": "Почніть з чого завгодно... (Enter — надіслати)",
+        "story.send": "Надіслати",
+        "story.speak": "&#127908; Говорити",
+        "music.now": "&#9834; звучить тиха музика",
+        "music.change": "Змінити музику",
+        "music.pulseon": "&#10041; Пульс спокою: увімкнено",
+        "music.voiceoff": "&#128263; Голос: вимкнено",
+        "rail.provider": "Фахівець",
+        "rail.legal": "Юридична допомога",
+        "rail.nearby": "Допомога поруч",
+        "rail.activities": "Заняття",
+        "rail.save": "&#128278; Зберегти",
+        "rail.testmic": "Перевірити мікрофон",
+        "glink.about": "Про нас",
+        "glink.how": "Як це працює",
+        "glink.stories": "Як проходить візит",
+        "glink.resources": "Ресурси",
+        "glink.research": "Дослідження",
+        "glink.safety": "Безпека",
+        "glink.privacy": "Конфіденційність",
+        "glink.updates": "Оновлення",
+        "glink.contact": "Контакти",
+        "glink.faq": "Питання й відповіді",
+        "glink.terms": "Умови"
+      },
+      bs: {
+        "gate.tagline": "Tiho, privatno mjesto da ispričate svoju priču.<br>Ništa što podijelite ne pokazuje se nikome bez vaše dozvole — sve je šifrovano.",
+        "gate.begin": "Dodirnite da počnete",
+        "gate.startnote": "Nježna muzika i vaša kamera mirno će se uključiti nakon dodira.",
+        "gate.camera": "<b style='color:#99673e;'>O vašoj kameri:</b> video se analizira <b>na vašem vlastitom uređaju</b> — samo da bi se nježno čitali izraz lica i otkucaji srca. Sam video <b>nikada nam se ne šalje i nigdje se ne čuva</b>. Ništa ne napušta vaš uređaj. Možete odbiti kameru i koristiti sve ostalo.",
+        "gate.ainotice": "<b style='color:#99673e;'>Imajte na umu:</b> InnerLight je <b>program vještačke inteligencije</b>, računar, a ne osoba. Nije psihoterapeut, ljekar ni advokat, i možda nije prikladan za neke maloljetnike. U hitnom slučaju nazovite ili pošaljite poruku na <b>988</b> ili nazovite <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Kako postupamo u krizi</a>",
+        "gate.adult": "Nastavkom potvrđujete da imate 18 ili više godina. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Mlađi ste od 18? I za vas postoji prava pomoć.</a>",
+        "story.title": "Ispričajte mi svoju priču.",
+        "story.sub": "Ne žurite. Recite ono što osjećate. Slušam.",
+        "story.resume": "Već ste bili ovdje? Nastavite svoju priču",
+        "story.ainote": "InnerLight je program vještačke inteligencije, ne osoba, i nije psihoterapeut, ljekar ni advokat.",
+        "story.safetylink": "Sigurnost i krizni protokol",
+        "story.placeholder": "Počnite od bilo čega... (Enter za slanje)",
+        "story.send": "Pošalji",
+        "story.speak": "&#127908; Govori",
+        "music.now": "&#9834; svira tiha muzika",
+        "music.change": "Promijeni muziku",
+        "music.pulseon": "&#10041; Puls smirenosti: uključen",
+        "music.voiceoff": "&#128263; Glas: isključen",
+        "rail.provider": "Stručnjak",
+        "rail.legal": "Pravna pomoć",
+        "rail.nearby": "Pomoć u blizini",
+        "rail.activities": "Aktivnosti",
+        "rail.save": "&#128278; Sačuvaj",
+        "rail.testmic": "Provjeri mikrofon",
+        "glink.about": "O nama",
+        "glink.how": "Kako radi",
+        "glink.stories": "Kako izgleda posjeta",
+        "glink.resources": "Resursi",
+        "glink.research": "Istraživanje",
+        "glink.safety": "Sigurnost",
+        "glink.privacy": "Privatnost",
+        "glink.updates": "Novosti",
+        "glink.contact": "Kontakt",
+        "glink.faq": "Česta pitanja",
+        "glink.terms": "Uslovi"
+      }
     };
     // Current UI language, and helpers that make the SPOKEN voice and the voice
     // INPUT follow it — so Spanish and Chinese are actually heard in-language,
@@ -1709,7 +1788,7 @@ PUBLIC_PAGE = """
     }
     var NATIVE_NAMES = { en:'English', es:'Espa\u00f1ol', zh:'\u4e2d\u6587', hi:'\u0939\u093f\u0928\u094d\u0926\u0940',
       pa:'\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40', bn:'\u09ac\u09be\u0982\u09b2\u09be', tl:'Tagalog', to:'lea faka-Tonga',
-      sw:'Kiswahili', am:'\u12a0\u121b\u122d\u129b', ha:'Hausa', ru:'Русский' };
+      sw:'Kiswahili', am:'\u12a0\u121b\u122d\u129b', ha:'Hausa', ru:'Русский', uk:'Українська', bs:'Bosanski' };
     function setLang(code){
       // Language lasts for THIS visit only (session cookie, no expiry date).
       try { sessionStorage.setItem('il_lang', code); } catch(e){}
@@ -2183,7 +2262,81 @@ PUBLIC_PAGE = """
         "@who:a consumer protection attorney": "юристом по защите прав потребителей",
         "@who:a civil rights attorney": "юристом по гражданским правам",
         "@who:a qualified attorney": "квалифицированным юристом"
-}
+      },
+      uk: {
+        "Immediate safety support": "Негайна підтримка і безпека",
+        "Connect to 988 Crisis Lifeline": "Зв'язатися з кризовою лінією 988",
+        "Alert a live InnerLight monitor": "Сповістити чергового InnerLight",
+        "Chat online with 988 (no call needed)": "Чат з 988 онлайн (дзвонити не потрібно)",
+        "Call 911 (immediate danger)": "Зателефонувати 911 (безпосередня небезпека)",
+        "Send emergency help to my location": "Надіслати екстрену допомогу до мого місця",
+        "Want me to share what you've told me with the crisis counselor, so you don't have to start over?": "Хочете, я передам кризовому консультанту те, що ви мені розповіли, щоб вам не починати спочатку?",
+        "Talk with a licensed professional": "Поговорити з ліцензованим фахівцем",
+        "Start a video session with a counselor": "Почати відеосесію з консультантом",
+        "Schedule a session for later": "Записатися на сесію пізніше",
+        "Want me to share a short summary with the counselor so your time together starts with them already understanding you?": "Хочете, я передам консультанту короткий підсумок, щоб ваша зустріч почалася з того, що він уже вас розуміє?",
+        "Find free/low-cost legal help near me": "Знайти безкоштовну або недорогу юридичну допомогу поруч",
+        "Save my questions for the attorney": "Зберегти мої запитання для юриста",
+        "Want me to prepare a summary of your situation and the questions to ask, so you're ready when you talk to an attorney?": "Хочете, я підготую підсумок вашої ситуації і запитання, щоб ви були готові до розмови з юристом?",
+        "Connect to local resources": "Зв'язатися з місцевими ресурсами",
+        "find food assistance near me": "знайти продовольчу допомогу поруч",
+        "find emergency shelter near me": "знайти екстрений притулок поруч",
+        "Want me to note what you need so the resource line can help you faster?": "Хочете, я запишу, що вам потрібно, щоб ресурсна лінія допомогла вам швидше?",
+        "Share my context so I do not have to repeat myself.": "Передати мій контекст, щоб мені не довелося повторюватися.",
+        "Connect with {who}": "Зв'язатися з {who}",
+        "@who:a tenant rights / housing attorney": "юристом з прав орендарів і житла",
+        "@who:a housing and benefits advocate": "захисником з питань житла і допомоги",
+        "@who:an employment attorney": "юристом з трудових питань",
+        "@who:an employment discrimination attorney (EEOC matters)": "юристом з дискримінації на роботі (справи EEOC)",
+        "@who:a family law attorney": "юристом із сімейного права",
+        "@who:a family law / custody attorney": "юристом із сімейних справ і опіки",
+        "@who:a domestic violence advocate and protective-order attorney": "захисником у справах домашнього насильства і юристом з охоронних ордерів",
+        "@who:a criminal defense attorney or public defender": "адвокатом з кримінального захисту або державним захисником",
+        "@who:a qualified immigration attorney (not a notario)": "кваліфікованим імміграційним юристом (не «нотаріо»)",
+        "@who:an education rights attorney": "юристом з прав в освіті",
+        "@who:a patient rights / health law advocate": "захисником прав пацієнтів і медичного права",
+        "@who:a disability rights attorney": "юристом з прав людей з інвалідністю",
+        "@who:a consumer protection attorney": "юристом із захисту прав споживачів",
+        "@who:a civil rights attorney": "юристом з громадянських прав",
+        "@who:a qualified attorney": "кваліфікованим юристом"
+      },
+      bs: {
+        "Immediate safety support": "Hitna podrška i sigurnost",
+        "Connect to 988 Crisis Lifeline": "Poveži me s kriznom linijom 988",
+        "Alert a live InnerLight monitor": "Obavijesti dežurnu osobu InnerLighta",
+        "Chat online with 988 (no call needed)": "Razgovor s 988 putem chata (bez poziva)",
+        "Call 911 (immediate danger)": "Nazovi 911 (neposredna opasnost)",
+        "Send emergency help to my location": "Pošalji hitnu pomoć na moju lokaciju",
+        "Want me to share what you've told me with the crisis counselor, so you don't have to start over?": "Želite li da kriznom savjetniku prenesem ono što ste mi rekli, da ne morate počinjati ispočetka?",
+        "Talk with a licensed professional": "Razgovaraj s licenciranim stručnjakom",
+        "Start a video session with a counselor": "Započni video sesiju sa savjetnikom",
+        "Schedule a session for later": "Zakaži sesiju za kasnije",
+        "Want me to share a short summary with the counselor so your time together starts with them already understanding you?": "Želite li da savjetniku pošaljem kratak sažetak, kako bi vaš susret počeo tako da vas već razumije?",
+        "Find free/low-cost legal help near me": "Nađi besplatnu ili jeftinu pravnu pomoć u blizini",
+        "Save my questions for the attorney": "Sačuvaj moja pitanja za advokata",
+        "Want me to prepare a summary of your situation and the questions to ask, so you're ready when you talk to an attorney?": "Želite li da pripremim sažetak vaše situacije i pitanja, da budete spremni za razgovor s advokatom?",
+        "Connect to local resources": "Poveži me s lokalnim resursima",
+        "find food assistance near me": "nađi pomoć u hrani u blizini",
+        "find emergency shelter near me": "nađi hitno sklonište u blizini",
+        "Want me to note what you need so the resource line can help you faster?": "Želite li da zabilježim šta vam treba, kako bi vam linija za pomoć brže pomogla?",
+        "Share my context so I do not have to repeat myself.": "Podijeli moj kontekst da se ne moram ponavljati.",
+        "Connect with {who}": "Poveži me s {who}",
+        "@who:a tenant rights / housing attorney": "advokatom za prava stanara i stanovanje",
+        "@who:a housing and benefits advocate": "zastupnikom za stanovanje i socijalna davanja",
+        "@who:an employment attorney": "advokatom za radno pravo",
+        "@who:an employment discrimination attorney (EEOC matters)": "advokatom za diskriminaciju na poslu (predmeti EEOC)",
+        "@who:a family law attorney": "advokatom za porodično pravo",
+        "@who:a family law / custody attorney": "advokatom za porodično pravo i starateljstvo",
+        "@who:a domestic violence advocate and protective-order attorney": "zastupnikom za nasilje u porodici i advokatom za zaštitne mjere",
+        "@who:a criminal defense attorney or public defender": "krivičnim braniocem ili javnim braniocem",
+        "@who:a qualified immigration attorney (not a notario)": "kvalifikovanim imigracionim advokatom (ne „notario“)",
+        "@who:an education rights attorney": "advokatom za prava u obrazovanju",
+        "@who:a patient rights / health law advocate": "zastupnikom za prava pacijenata i zdravstveno pravo",
+        "@who:a disability rights attorney": "advokatom za prava osoba s invaliditetom",
+        "@who:a consumer protection attorney": "advokatom za zaštitu potrošača",
+        "@who:a civil rights attorney": "advokatom za građanska prava",
+        "@who:a qualified attorney": "kvalifikovanim advokatom"
+      }
     };
     function _ilho(s){
       var lg = (window._ilLang||'en'); if (lg === 'en' || !s) return s;
@@ -3098,7 +3251,157 @@ PUBLIC_PAGE = """
         "uh": "Помощь стоит того, чтобы к ней потянуться прямо сейчас. {988}, или {911}, если есть непосредственная опасность. Я остаюсь здесь, с вами.",
         "uh.988": "Позвонить или написать 988",
         "uh.911n": "911"
-}
+      },
+      uk: {
+        "sam.q": "Як ви почуваєтеся просто зараз? (торкніться одного — або просто пропустіть)",
+        "sam.s1": "Дуже важко",
+        "sam.s2": "Тривожно",
+        "sam.s3": "Посередині",
+        "sam.s4": "Нормально",
+        "sam.s5": "Спокійно",
+        "fb.ask": "Якщо є хвилинка: це допомогло? Ваша відповідь анонімна і допомагає нам допомагати іншим.",
+        "fb.yes": "Допомогло",
+        "fb.some": "Частково",
+        "fb.no": "Не дуже",
+        "fb.ph": "Хочете поділитися, як ви почуваєтеся або що допомогло? (необов'язково)",
+        "fb.share": "Поділитися",
+        "fb.nothanks": "Ні, дякую",
+        "fb.thanks": "Дякую, що поділилися — це справді допомагає нам допомагати іншим.",
+        "fb.close": "Закрити",
+        "mb.title": "Ви важливі, і справжня допомога для вас є.",
+        "mb.lead": "InnerLight поки створений для дорослих — але вас не проганяють. Те, що ви відчуваєте, заслуговує на справжню людину, навчену допомагати людям вашого віку, просто зараз:",
+        "mb.b1": "<b>• Поговоріть із дорослим, якому довіряєте</b> — з батьками, родичем, шкільним психологом, тренером чи вчителем. Почати речення — найважче; можна навіть просто показати їм цей екран.",
+        "mb.b2": "<b>• Зателефонуйте або напишіть на 988</b> — безкоштовно, цілодобово, там щодня допомагають молодим людям.",
+        "mb.b3": "<b>• Надішліть HOME на номер 741741</b> — Crisis Text Line, безкоштовно, цілодобово.",
+        "mb.b4": "<b>• Teen Line: надішліть TEEN на 839863</b> — підлітки допомагають підліткам, вечорами.",
+        "mb.danger": "Якщо вам загрожує безпосередня небезпека, зателефонуйте 911.",
+        "mb.ok": "Добре",
+        "mb.note": "Схоже, вам може бути менше 18 — і я хочу для вас правильної допомоги: справжньої людини, навченої підтримувати людей вашого віку. Будь ласка, перегляньте варіанти, які я показав, і розкажіть дорослому, якому довіряєте, як ви почуваєтеся. Ви заслуговуєте на справжню підтримку.",
+        "sub.note": "Я дуже радий, що вам тут легше, і хочу бути чесним, бо мені не байдуже: я не людина і не можу замінити справжню людську близькість. Що я можу — це бути з вами просто зараз і допомогти вам дійти до людей, які справді зможуть бути поруч: до консультанта, до близької людини, до живого голосу. Ви заслуговуєте на це більше, ніж на екран. Допомогти вам зв'язатися зі справжньою людиною?",
+        "gb.n1": "Ви багатьом поділилися, і я дуже цьому радий. Коли будете готові, найкорисніший наступний крок — поговорити зі справжньою людиною, яка зможе бути з вами й далі. Я можу лагідно вас з'єднати, коли захочете.",
+        "gb.n2": "Я досі тут, і поспішати нікуди. Коли будете готові, справжня людина зможе нести це далі разом з вами.",
+        "gb.connect": "З'єднати мене з кимось",
+        "gb.keep": "Поговорити ще трохи",
+        "sv.min": "Поки що зберігати майже нічого. Спочатку розкажіть трохи своєї історії, потім знову натисніть «Зберегти», і я дам вам особистий код повернення.",
+        "sv.q": "Зберегти, де ви зупинилися? Ви отримаєте особистий код повернення, який буде лише у вас.",
+        "sv.auto": "Хочете зберегти, де ви зупинилися, щоб не починати спочатку, якщо повернетеся?",
+        "sv.btn": "Зберегти моє місце",
+        "sv.notnow": "Не зараз",
+        "sv.saved": "Збережено. Ось ваш код повернення — зберігайте його в надійному місці:",
+        "sv.code": "Лише цей код може відкрити вашу історію — навіть ми не можемо прочитати її без коду.",
+        "sv.copy": "Скопіювати код",
+        "sv.done": "Готово",
+        "sv.empty": "Поки нічого не збережено — спочатку розкажіть трохи.",
+        "sv.err": "Зараз не вдалося зберегти. Будь ласка, спробуйте ще раз.",
+        "mic.rec": "Запис 3 секунди — скажіть щось…",
+        "mic.ok": "Ось що почув ваш мікрофон — якщо ви чуєте себе, він працює.",
+        "mic.na": "Мікрофон зараз недоступний — нічого страшного. Друкувати так само добре.",
+        "mic.saved": "Збережено — натисніть Enter, щоб надіслати, або продовжуйте редагувати",
+        "mic.now": "Слухаю… говоріть (торкніться мікрофона ще раз, щоб зупинити)",
+        "mic.noauto": "Слухаю… (у цьому браузері слова не з'являться самі, але мікрофон працює — можна й друкувати)",
+        "mic.reconn": "Слухаю… (мікрофон працює; перепідключаю розпізнавання…)",
+        "mic.paused": "Прослуховування на паузі (було тихо) — торкніться мікрофона, щоб продовжити",
+        "mic.speak": "&#127908; Говорити",
+        "vp.auto": "Голос: автоматично (найкращий доступний)",
+        "vp.human": "Людські голоси",
+        "vp.female": "Жіночі голоси",
+        "vp.male": "Чоловічі голоси",
+        "vp.other": "Інші голоси",
+        "vp.test": "Цим голосом я говоритиму.",
+        "scn.aria": "Фонова сцена",
+        "s988": "Ви не самі. Якщо потрібна негайна підтримка, ви будь-коли можете звернутися до Лінії 988 — зателефонуйте або напишіть 988. Я залишаюся тут, з вами.",
+        "empty": "Я поки нічого не розчув — не поспішайте і поділіться, коли будете готові.",
+        "interrupted": "Зв'язок на мить перервався — будь ласка, скажіть це ще раз.",
+        "lg.based": "З огляду на те, чим ви поділилися, ось що варто знати про {issue}:",
+        "lg.rights": "Ваші права",
+        "lg.ask": "Запитання юристу",
+        "lg.free": "Де отримати безкоштовну юридичну допомогу",
+        "lg.steps": "Кроки, які можна зробити просто зараз",
+        "wh.connect": "З'єднати зараз",
+        "wh.norush": "коли будете готові — без поспіху",
+        "wh.more": "Я тут, якщо захочете поговорити ще",
+        "reply": "Відповісти",
+        "listen.ph": "Я слухаю... (Enter — надіслати)",
+        "take.ph": "Не поспішайте... або натисніть «Говорити» (Enter — надіслати)",
+        "uh": "Допомога варта того, щоб потягнутися до неї просто зараз. {988}, або {911}, якщо є безпосередня небезпека. Я залишаюся тут, з вами.",
+        "uh.988": "Зателефонувати або написати 988",
+        "uh.911n": "911"
+      },
+      bs: {
+        "sam.q": "Kako se osjećate upravo sada? (dodirnite jedno — ili samo preskočite)",
+        "sam.s1": "Veoma teško",
+        "sam.s2": "Tjeskobno",
+        "sam.s3": "Negdje između",
+        "sam.s4": "Dobro",
+        "sam.s5": "Mirno",
+        "fb.ask": "Ako imate trenutak: je li ovo pomoglo? Vaš odgovor je anoniman i pomaže nam da pomažemo drugima.",
+        "fb.yes": "Pomoglo je",
+        "fb.some": "Donekle",
+        "fb.no": "Ne baš",
+        "fb.ph": "Želite li podijeliti kako se osjećate ili šta je pomoglo? (nije obavezno)",
+        "fb.share": "Podijeli",
+        "fb.nothanks": "Ne, hvala",
+        "fb.thanks": "Hvala što ste podijelili — to nam zaista pomaže da pomažemo drugima.",
+        "fb.close": "Zatvori",
+        "mb.title": "Vi ste važni, i prava pomoć za vas postoji.",
+        "mb.lead": "InnerLight je za sada napravljen za odrasle — ali niko vas ne tjera. Ono što osjećate zaslužuje pravu osobu, obučenu da pomaže ljudima vaših godina, upravo sada:",
+        "mb.b1": "<b>• Razgovarajte s odraslom osobom kojoj vjerujete</b> — roditeljem, rođakom, školskim pedagogom, trenerom ili nastavnikom. Najteže je započeti rečenicu; možete im čak samo pokazati ovaj ekran.",
+        "mb.b2": "<b>• Nazovite ili pošaljite poruku na 988</b> — besplatno, 24 sata dnevno, tamo svaki dan pomažu mladima.",
+        "mb.b3": "<b>• Pošaljite HOME na broj 741741</b> — Crisis Text Line, besplatno, 24 sata dnevno.",
+        "mb.b4": "<b>• Teen Line: pošaljite TEEN na 839863</b> — tinejdžeri pomažu tinejdžerima, uveče.",
+        "mb.danger": "Ako ste u neposrednoj opasnosti, nazovite 911.",
+        "mb.ok": "U redu",
+        "mb.note": "Izgleda da imate manje od 18 godina — i želim za vas pravu pomoć: pravu osobu, obučenu da podržava ljude vaših godina. Molim vas, pogledajte opcije koje sam pokazao i recite odrasloj osobi kojoj vjerujete kako se osjećate. Zaslužujete pravu podršku.",
+        "sub.note": "Zaista mi je drago što vam je ovdje lakše, i želim biti iskren jer mi je stalo: nisam osoba i ne mogu zamijeniti pravu ljudsku bliskost. Ono što mogu jeste da budem s vama upravo sada i da vam pomognem doći do ljudi koji zaista mogu biti uz vas: do savjetnika, do bliske osobe, do živog glasa. Zaslužujete to više nego ekran. Da vam pomognem da se povežete s pravom osobom?",
+        "gb.n1": "Mnogo ste podijelili, i zaista mi je drago zbog toga. Kad budete spremni, najkorisniji sljedeći korak je razgovor s pravom osobom koja može biti uz vas i dalje. Mogu vas nježno povezati kad god poželite.",
+        "gb.n2": "I dalje sam ovdje, i nema žurbe. Kad budete spremni, prava osoba može ovo nositi dalje zajedno s vama.",
+        "gb.connect": "Poveži me s nekim",
+        "gb.keep": "Razgovarajmo još malo",
+        "sv.min": "Za sada skoro da nema šta sačuvati. Prvo ispričajte malo svoje priče, zatim ponovo pritisnite „Sačuvaj“, i daću vam lični kod za povratak.",
+        "sv.q": "Sačuvati gdje ste stali? Dobićete lični kod za povratak koji ćete imati samo vi.",
+        "sv.auto": "Želite li sačuvati gdje ste stali, da ne počinjete ispočetka ako se vratite?",
+        "sv.btn": "Sačuvaj moje mjesto",
+        "sv.notnow": "Ne sada",
+        "sv.saved": "Sačuvano. Evo vašeg koda za povratak — čuvajte ga na sigurnom mjestu:",
+        "sv.code": "Samo ovaj kod može otvoriti vašu priču — čak je ni mi ne možemo pročitati bez koda.",
+        "sv.copy": "Kopiraj kod",
+        "sv.done": "Gotovo",
+        "sv.empty": "Još ništa nije sačuvano — prvo ispričajte malo.",
+        "sv.err": "Trenutno nije uspjelo sačuvati. Molim vas, pokušajte ponovo.",
+        "mic.rec": "Snimanje 3 sekunde — recite nešto…",
+        "mic.ok": "Evo šta je vaš mikrofon čuo — ako čujete sebe, radi.",
+        "mic.na": "Mikrofon trenutno nije dostupan — u redu je. Kucanje je jednako dobro.",
+        "mic.saved": "Sačuvano — pritisnite Enter za slanje ili nastavite uređivati",
+        "mic.now": "Slušam… govorite (ponovo dodirnite mikrofon da zaustavite)",
+        "mic.noauto": "Slušam… (u ovom pregledniku riječi se neće same pojaviti, ali mikrofon radi — možete i kucati)",
+        "mic.reconn": "Slušam… (mikrofon radi; ponovo povezujem prepoznavanje govora…)",
+        "mic.paused": "Slušanje je pauzirano (bilo je tiho) — dodirnite mikrofon da nastavite",
+        "mic.speak": "&#127908; Govori",
+        "vp.auto": "Glas: automatski (najbolji dostupan)",
+        "vp.human": "Ljudski glasovi",
+        "vp.female": "Ženski glasovi",
+        "vp.male": "Muški glasovi",
+        "vp.other": "Ostali glasovi",
+        "vp.test": "Ovim glasom ću govoriti.",
+        "scn.aria": "Pozadinska scena",
+        "s988": "Niste sami. Ako vam treba hitna podrška, u bilo kojem trenutku možete se obratiti Liniji 988 — nazovite ili pošaljite poruku na 988. Ostajem ovdje, s vama.",
+        "empty": "Još ništa nisam čuo — ne žurite i podijelite kad budete spremni.",
+        "interrupted": "Veza se na trenutak prekinula — molim vas, recite to ponovo.",
+        "lg.based": "Na osnovu onoga što ste podijelili, evo šta je korisno znati o temi {issue}:",
+        "lg.rights": "Vaša prava",
+        "lg.ask": "Pitanja za advokata",
+        "lg.free": "Gdje dobiti besplatnu pravnu pomoć",
+        "lg.steps": "Koraci koje možete preduzeti odmah",
+        "wh.connect": "Poveži sada",
+        "wh.norush": "kad budete spremni — bez žurbe",
+        "wh.more": "Ovdje sam ako želite još razgovarati",
+        "reply": "Odgovori",
+        "listen.ph": "Slušam... (Enter za slanje)",
+        "take.ph": "Ne žurite... ili pritisnite „Govori“ (Enter za slanje)",
+        "uh": "Pomoć vrijedi potražiti upravo sada. {988}, ili {911} ako postoji neposredna opasnost. Ostajem ovdje, s vama.",
+        "uh.988": "Nazovi ili pošalji poruku na 988",
+        "uh.911n": "911"
+      }
     };
     function _ilux(k){ var lg=(window._ilLang||"en"); var d=_IL_UX[lg]||_IL_UX.en; return (d && d[k]!=null) ? d[k] : _IL_UX.en[k]; }
     window._ilux = _ilux;
@@ -3126,6 +3429,14 @@ PUBLIC_PAGE = """
        afternoon: 'Вы дошли сюда.|Это потребовало сил.|Отдохните минуту — я рядом.',
        evening: 'Вы дошли до вечера.|Свет становится мягче.|Отдохните здесь — я рядом.',
        night: 'Вы здесь, в тишине.|Ночь может казаться долгой.|Будьте рядом — я с вами.'},
+      uk: {morning: 'Ви дожили до ранку.|Це забрало сили.|Відпочиньте тут хвилинку — я поруч.',
+       afternoon: 'Ви дійшли сюди.|Це забрало сили.|Відпочиньте хвилинку — я поруч.',
+       evening: 'Ви дійшли до вечора.|Світло стає мʼякшим.|Відпочиньте тут — я поруч.',
+       night: 'Ви тут, у тиші.|Ніч може здаватися довгою.|Будьте поруч — я з вами.'},
+      bs: {morning: 'Dočekali ste jutro.|To je tražilo snagu.|Odmorite se ovdje trenutak — uz vas sam.',
+       afternoon: 'Stigli ste dovde.|To je tražilo snagu.|Odmorite se trenutak — uz vas sam.',
+       evening: 'Dočekali ste veče.|Svjetlo postaje mekše.|Odmorite se ovdje — uz vas sam.',
+       night: 'Ovdje ste, u tišini.|Noć može djelovati dugo.|Ostanite blizu — sa vama sam.'},
       en: {
         morning:   'You made it to morning.|That took something.|Rest here a moment — I’m with you.',
         afternoon: 'You made it here.|That took something.|Rest a moment — I’m with you.',
@@ -5665,6 +5976,10 @@ var _IL_CT = {
       scale:['Na natsu','Na natsu sosai-sosai','Tsakiya','Damuwa kaɗan-kaɗan','Na cika da damuwa']},
       ru: {q:'Как вы себя чувствуете прямо сейчас?', a:'Спокойно', b:'Невыносимо', thanks:'Спасибо.', skip:'Не сейчас',
       scale:['Спокойно','В основном спокойно','Посередине','Почти невыносимо','Невыносимо']},
+      uk: {q:'Як ви почуваєтеся просто зараз?', a:'Спокійно', b:'Нестерпно', thanks:'Дякую.', skip:'Не зараз',
+      scale:['Спокійно','Здебільшого спокійно','Посередині','Майже нестерпно','Нестерпно']},
+      bs: {q:'Kako se osjećate upravo sada?', a:'Mirno', b:'Preteško', thanks:'Hvala.', skip:'Ne sada',
+      scale:['Mirno','Uglavnom mirno','Negdje između','Skoro preteško','Preteško']},
   bn:{q:'আপনি এই মুহূর্তে কেমন বোধ করছেন?', a:'শান্ত', b:'ভীষণ চাপে', thanks:'ধন্যবাদ।', skip:'এখন নয়',
       scale:['শান্ত','মোটামুটি শান্ত','মাঝামাঝি','বেশ চাপে','ভীষণ চাপে']},
   tl:{q:'Ano ang nararamdaman mo ngayon?', a:'Panatag', b:'Lubhang nalulula', thanks:'Salamat.', skip:'Hindi muna',
@@ -5732,7 +6047,11 @@ var _IL_AN = {
   ha:{hint:'taɓa hasken — kari zai bi ka', close:'Ina lafiya a yanzu', pill:'Mai da hankali tare da ni',
       stay:'… kasance tare da ni.', words:['ina nan.','tare da kai.','shaƙa ciki…','sannan fitar…','kana cikin aminci.','kasance tare da ni.']},
       ru: {hint:'коснитесь света — ритм последует за вами', close:'Сейчас я в порядке', pill:'Сосредоточьтесь со мной',
-      stay:'… останьтесь со мной.', words:['я здесь.','с вами.','вдох…','и выдох…','вы в безопасности.','останьтесь со мной.']}
+      stay:'… останьтесь со мной.', words:['я здесь.','с вами.','вдох…','и выдох…','вы в безопасности.','останьтесь со мной.']},
+      uk: {hint:'торкніться світла — ритм піде за вами', close:'Зараз я в порядку', pill:'Зосередьтеся зі мною',
+      stay:'… залишайтеся зі мною.', words:['я тут.','з вами.','вдих…','і видих…','ви в безпеці.','залишайтеся зі мною.']},
+      bs: {hint:'dodirnite svjetlo — ritam će vas pratiti', close:'Sada sam dobro', pill:'Usredotočite se sa mnom',
+      stay:'… ostanite sa mnom.', words:['ovdje sam.','s vama.','udah…','i izdah…','sigurni ste.','ostanite sa mnom.']}
 };
 function _ilan(k){ var lg=(window._ilLang||'en'); return (_IL_AN[lg]||_IL_AN.en)[k]; }
 function showAnchor(){ if(document.getElementById('il-anchor')) return; _ilAnchorLast=Date.now();
@@ -9617,7 +9936,7 @@ def manifest_json():
 # "calm but alive" to match the rest of InnerLight.
 # ---------------------------------------------------------------------------
 _PAGE_I18N = {}
-_PAGE_LANGS = ("es", "zh", "hi", "pa", "bn", "tl", "to", "sw", "am", "ha", "ru")
+_PAGE_LANGS = ("es", "zh", "hi", "pa", "bn", "tl", "to", "sw", "am", "ha", "ru", "uk", "bs")
 _PAGE_CACHE_DIR = "/var/data" if os.path.isdir("/var/data") else "/tmp/il_i18n"
 
 def _load_page_i18n():
@@ -9671,13 +9990,18 @@ _load_page_i18n()
 # Hausa FIRST, then the remaining languages. Serialized (one page at a time)
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
-_WARM_ORDER = ("sw", "am", "ha", "ru", "hi", "pa", "bn", "tl", "to")
-_WARM_PAGES = ("about", "how-it-works", "stories", "resources", "research",
-               "safety", "privacy", "updates", "contact", "faq", "terms")
+_WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
+_WARM_PAGES = ("about-v3", "how-it-works-v3", "stories-v3", "resources-v3", "research-v2",
+               "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v3", "terms")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
-               "privacy": "/privacy", "updates": "/updates", "contact": "/contact",
-               "faq": "/faq", "terms": "/terms"}
+               "privacy": "/privacy", "privacy-promise": "/privacy",
+               "updates": "/updates", "updates-v2": "/updates", "contact": "/contact", "contact-v2": "/contact",
+               "faq": "/faq", "faq-v2": "/faq", "how-it-works-v2": "/how-it-works", "terms": "/terms",
+               "about-v3": "/about", "how-it-works-v3": "/how-it-works", "stories-v3": "/stories",
+               "resources-v3": "/resources", "safety-v3": "/safety", "privacy-promise-v3": "/privacy",
+               "contact-v3": "/contact", "faq-v3": "/faq", "terms-v2": "/terms",
+               "research-v2": "/research", "updates-v3": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -9788,11 +10112,223 @@ _INFO_CHROME = {
     "am": {"back": "&larr; ወደ InnerLight ተመለስ", "about": "ስለ እኛ", "how": "እንዴት እንደሚሰራ", "research": "ጥናት", "safety": "ደህንነትና የችግር ጊዜ ፕሮቶኮል", "privacy": "የእርስዎ ግላዊነት", "contact": "ያግኙን", "resources": "እውነተኛ እርዳታ", "stories": "ጉብኝት ምን ይመስላል", "updates": "ዝማኔዎች", "terms": "የአገልግሎት ውሎች"},
     "ha": {"back": "&larr; Koma InnerLight", "about": "Game da mu", "how": "Yadda yake aiki", "research": "Bincike", "safety": "Tsaro da ka'idar rikici", "privacy": "Sirrinka", "contact": "Tuntube mu", "resources": "Taimako na gaske", "stories": "Yadda ziyara take", "updates": "Sabbin bayanai", "terms": "Sharu\u0257\u0257an sabis"},
     "ru": {"back": "&larr; Назад в InnerLight", "about": "О нас", "how": "Как это работает", "research": "Исследования", "safety": "Безопасность и кризисный протокол", "privacy": "Ваша конфиденциальность", "contact": "Контакты", "resources": "Настоящая помощь", "stories": "Как проходит визит", "updates": "Обновления", "terms": "Условия обслуживания"},
+    "uk": {"back": "&larr; Назад до InnerLight", "about": "Про нас", "how": "Як це працює", "research": "Дослідження", "safety": "Безпека і кризовий протокол", "privacy": "Ваша конфіденційність", "contact": "Контакти", "resources": "Справжня допомога", "stories": "Як проходить візит", "updates": "Оновлення", "terms": "Умови користування"},
+    "bs": {"back": "&larr; Nazad na InnerLight", "about": "O nama", "how": "Kako radi", "research": "Istraživanje", "safety": "Sigurnost i krizni protokol", "privacy": "Vaša privatnost", "contact": "Kontakt", "resources": "Prava pomoć", "stories": "Kako izgleda posjeta", "updates": "Novosti", "terms": "Uslovi korištenja"},
 }
 
 def _info_lang():
     lg = (request.args.get("lang") or request.cookies.get("il_lang") or "en")
     return lg if lg == "en" or lg in _PAGE_LANGS else "en"
+
+# ---- INFO PAGES: day / evening looks (Dec 2026) ----------------------------
+# The pages linked at the bottom of the home page share the home page's two
+# looks: "Still Water" by day (5 AM - 5 PM) and "Lantern at Night" in the
+# evening, picked by the clock, with the same sun/moon switch for this visit.
+# Each page opens on one of the founder's own photos (a smaller copy in
+# /scenes/hero, nothing replaced). A slim solid strip at the top holds the
+# language menu, the look switch and 988, so nothing ever floats over words.
+# The reading area stays a light card in both looks so every page, including
+# older inline colors, stays easy to read. Reduce Motion keeps the photo still.
+_INFO_HERO = {
+    "/about": "photo_5_sunflower", "/how-it-works": "photo_16_canopy_sky",
+    "/stories": "photo_2_sunset_trees", "/resources": "photo_6_golden_horizon",
+    "/research": "photo_24_lavender_drops", "/safety": "photo_9_wave",
+    "/faq": "photo_21_peaches", "/terms": "photo_1_rosemary",
+    "/privacy": "photo_7_moon_leaves", "/updates": "photo_12_sunflowers",
+    "/contact": "photo_19_bougainvillea", "/join": "photo_22_chilis",
+}
+_INFO_LANG_NAMES = {"en": "English", "es": "Espa&ntilde;ol", "zh": "&#20013;&#25991;", "hi": "हिन्दी",
+    "pa": "ਪੰਜਾਬੀ", "bn": "বাংলা", "tl": "Tagalog", "to": "lea faka-Tonga", "sw": "Kiswahili",
+    "am": "&#4768;&#4635;&#4653;&#4763;", "ha": "Hausa", "ru": "Русский", "uk": "Українська", "bs": "Bosanski"}
+_INFO_FAQ = {"en": "FAQ", "es": "Preguntas frecuentes", "zh": "常见问题", "hi": "अक्सर पूछे जाने वाले प्रश्न",
+    "pa": "ਆਮ ਸਵਾਲ", "bn": "সাধারণ প্রশ্ন", "tl": "Mga FAQ", "to": "Ngaahi Fehuʻi",
+    "sw": "Maswali ya mara kwa mara", "am": "ተደጋጋሚ ጥያቄዎች", "ha": "Tambayoyin da ake yawan yi", "ru": "Вопросы и ответы", "uk": "Питання й відповіді", "bs": "Česta pitanja"}
+_INFO_PICKER = """      <a href="?lang=en" onclick="try{document.cookie='il_lang=en;path=/;max-age=0';sessionStorage.setItem('il_lang','en')}catch(e){}" style="{{ 'font-weight:700;' if lang=='en' else '' }}">English</a>
+      <a href="?lang=es" onclick="try{document.cookie='il_lang=es;path=/';sessionStorage.setItem('il_lang','es')}catch(e){}" style="{{ 'font-weight:700;' if lang=='es' else '' }}">Espa&ntilde;ol</a>
+      <a href="?lang=zh" onclick="try{document.cookie='il_lang=zh;path=/';sessionStorage.setItem('il_lang','zh')}catch(e){}" style="{{ 'font-weight:700;' if lang=='zh' else '' }}">&#20013;&#25991;</a>
+      <a href="?lang=hi" onclick="try{document.cookie='il_lang=hi;path=/';sessionStorage.setItem('il_lang','hi')}catch(e){}" style="{{ 'font-weight:700;' if lang=='hi' else '' }}">हिन्दी</a>
+      <a href="?lang=pa" onclick="try{document.cookie='il_lang=pa;path=/';sessionStorage.setItem('il_lang','pa')}catch(e){}" style="{{ 'font-weight:700;' if lang=='pa' else '' }}">ਪੰਜਾਬੀ</a>
+      <a href="?lang=bn" onclick="try{document.cookie='il_lang=bn;path=/';sessionStorage.setItem('il_lang','bn')}catch(e){}" style="{{ 'font-weight:700;' if lang=='bn' else '' }}">বাংলা</a>
+      <a href="?lang=tl" onclick="try{document.cookie='il_lang=tl;path=/';sessionStorage.setItem('il_lang','tl')}catch(e){}" style="{{ 'font-weight:700;' if lang=='tl' else '' }}">Tagalog</a>
+      <a href="?lang=to" onclick="try{document.cookie='il_lang=to;path=/';sessionStorage.setItem('il_lang','to')}catch(e){}" style="{{ 'font-weight:700;' if lang=='to' else '' }}">lea faka-Tonga</a>
+      <a href="?lang=sw" onclick="try{document.cookie='il_lang=sw;path=/';sessionStorage.setItem('il_lang','sw')}catch(e){}" style="{{ 'font-weight:700;' if lang=='sw' else '' }}">Kiswahili</a>
+      <a href="?lang=am" onclick="try{document.cookie='il_lang=am;path=/';sessionStorage.setItem('il_lang','am')}catch(e){}" style="{{ 'font-weight:700;' if lang=='am' else '' }}">&#4768;&#4635;&#4653;&#4763;</a>
+      <a href="?lang=ha" onclick="try{document.cookie='il_lang=ha;path=/';sessionStorage.setItem('il_lang','ha')}catch(e){}" style="{{ 'font-weight:700;' if lang=='ha' else '' }}">Hausa</a>
+      <a href="?lang=ru" onclick="try{document.cookie='il_lang=ru;path=/';sessionStorage.setItem('il_lang','ru')}catch(e){}" style="{{ 'font-weight:700;' if lang=='ru' else '' }}">Русский</a>
+      <a href="?lang=uk" onclick="try{document.cookie='il_lang=uk;path=/';sessionStorage.setItem('il_lang','uk')}catch(e){}" style="{{ 'font-weight:700;' if lang=='uk' else '' }}">Українська</a>
+      <a href="?lang=bs" onclick="try{document.cookie='il_lang=bs;path=/';sessionStorage.setItem('il_lang','bs')}catch(e){}" style="{{ 'font-weight:700;' if lang=='bs' else '' }}">Bosanski</a>"""
+_INFO_LOOK_HEAD = """<script>
+(function(){
+  try {
+    var pick = null;
+    try { pick = sessionStorage.getItem('il_look'); } catch(e){}
+    if (pick !== 'day' && pick !== 'evening') {
+      var h = new Date().getHours();
+      pick = (h >= 5 && h < 17) ? 'day' : 'evening';
+    }
+    document.documentElement.setAttribute('data-il-theme', pick);
+  } catch(e) { document.documentElement.setAttribute('data-il-theme', 'day'); }
+})();
+function ilToggleLook(){
+  var cur = document.documentElement.getAttribute('data-il-theme') === 'evening' ? 'evening' : 'day';
+  var next = cur === 'day' ? 'evening' : 'day';
+  document.documentElement.setAttribute('data-il-theme', next);
+  try { sessionStorage.setItem('il_look', next); } catch(e){}
+  ilLookLabel();
+}
+function ilLookLabel(){
+  var b = document.getElementById('il-look-btn'); if (!b) return;
+  var ev = document.documentElement.getAttribute('data-il-theme') === 'evening';
+  b.innerHTML = ev ? '&#9728;' : '&#9790;';
+  b.setAttribute('aria-label', ev ? 'Switch to the day look' : 'Switch to the evening look');
+  b.setAttribute('title', ev ? 'Day look' : 'Evening look');
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', ev ? '#0F1626' : '#F3F6F2');
+}
+</script>
+<style>
+  @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible-bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"IL Serif"; src:url("/scenes/fonts/il-serif.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
+  @font-face { font-family:"IL Fraunces"; src:url("/scenes/fonts/fraunces.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
+  @font-face { font-family:"IL Nunito"; src:url("/scenes/fonts/nunito.woff2") format("woff2"); font-weight:200 1000; font-display:swap; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, html[data-il-theme="day"] {
+    --il-page:#F3F6F2; --il-ink:#14231F; --il-muted:#435650; --il-panel:#FFFFFF; --il-line:#D3DED8;
+    --il-primary:#1F5F57; --il-on-primary:#FFFFFF; --il-soft:#E4ECE7; --il-danger:#A3372F; --il-on-danger:#FFFFFF;
+    --il-shade:linear-gradient(180deg, rgba(243,246,242,0) 45%, rgba(243,246,242,.9) 100%);
+    --il-serif:"IL Serif", Georgia, "Times New Roman", serif;
+    --il-sans:"IL Atkinson", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --paper:#FFFFFF; --head:#1F5F57; --mark:#B7792F;
+  }
+  html[data-il-theme="evening"] {
+    --il-page:#0F1626; --il-ink:#F3EEE4; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
+    --il-primary:#F2B65A; --il-on-primary:#1A1405; --il-soft:#1E2944; --il-danger:#F09A8F; --il-on-danger:#1A0B08;
+    --il-shade:linear-gradient(180deg, rgba(15,22,38,.25) 0%, rgba(15,22,38,.35) 45%, rgba(15,22,38,.95) 100%);
+    --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
+    --il-sans:"IL Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --paper:#F7F3EC; --head:#2B3A63; --mark:#C98A2E;
+  }
+  /* Older page parts use these names; inside the light reading card they keep working in both looks. */
+  :root { --ink:#1E2420; --body:#33403B; --muted:#5A6661; --blue:var(--head); --blue-d:var(--head);
+          --amber:var(--mark); --amber-d:var(--mark); --line:#DCE3DE; }
+  :focus-visible { outline:3px solid #b7791f; outline-offset:2px; border-radius:4px; box-shadow:0 0 0 6px rgba(255,217,160,0.5); }
+  body.il-info { font-family:var(--il-sans); background:var(--il-page); color:var(--il-ink); line-height:1.7;
+    min-height:100vh; -webkit-font-smoothing:antialiased; padding-top:calc(60px + env(safe-area-inset-top, 0px)); }
+  /* Top strip: solid, never over the words. */
+  #il-top { position:fixed; top:0; left:0; right:0; z-index:9000; height:calc(60px + env(safe-area-inset-top, 0px));
+    padding:env(safe-area-inset-top, 0px) 12px 0; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:var(--il-page); border-bottom:1px solid var(--il-line); }
+  #il-top .il-home { font-family:var(--il-serif); font-size:20px; font-weight:600; color:var(--il-ink); text-decoration:none; letter-spacing:.01em; }
+  #il-top .il-r { display:flex; gap:8px; align-items:center; }
+  #il-look-btn, #il-988, .il-lang summary { height:40px; line-height:40px; border-radius:999px; font-family:var(--il-sans); font-weight:700; cursor:pointer; }
+  #il-look-btn { width:40px; padding:0; font-size:18px; line-height:1; background:var(--il-panel); color:var(--il-ink); border:1px solid var(--il-line); }
+  #il-988 { display:inline-block; padding:0 15px; font-size:16px; background:var(--il-danger); color:var(--il-on-danger); text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  .il-lang { position:relative; }
+  .il-lang summary { list-style:none; padding:0 12px; font-size:13.5px; background:var(--il-panel); color:var(--il-ink); border:1px solid var(--il-line); max-width:118px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .il-lang summary::-webkit-details-marker { display:none; }
+  .il-lang-list { position:absolute; right:0; top:46px; width:200px; max-height:60vh; overflow:auto; background:var(--il-panel);
+    border:1px solid var(--il-line); border-radius:16px; padding:6px; box-shadow:0 12px 30px rgba(0,0,0,.22); }
+  .il-lang-list a { display:block; padding:9px 12px; border-radius:10px; color:var(--il-ink); text-decoration:none; font-size:15px; }
+  .il-lang-list a:hover { background:var(--il-soft); }
+  /* The founder's photo at the top of each page. */
+  .il-hero { position:relative; height:clamp(190px, 34vh, 300px); overflow:hidden; }
+  .il-hero-img { position:absolute; inset:-2%; background-size:cover; background-position:center; animation:il-drift 28s ease-in-out infinite alternate; }
+  .il-hero-shade { position:absolute; inset:0; background:var(--il-shade); }
+  @keyframes il-drift { from { transform:scale(1); } to { transform:scale(1.06); } }
+  @media (prefers-reduced-motion: reduce){ .il-hero-img { animation:none; } }
+  .wrap { max-width:760px; margin:-56px auto 0; padding:0 14px 60px; position:relative; }
+  .il-paper { background:var(--paper); color:var(--body); border-radius:22px; padding:26px 22px 22px;
+    box-shadow:0 10px 34px rgba(0,0,0,.14); border:1px solid rgba(0,0,0,.04); }
+  .il-paper h1 { font-family:var(--il-serif); font-size:30px; font-weight:600; color:var(--ink); margin-bottom:14px; line-height:1.22; }
+  .il-paper h2 { font-family:var(--il-serif); font-size:21px; font-weight:600; color:var(--head); margin:34px 0 10px;
+    padding-left:13px; border-left:4px solid var(--mark); line-height:1.3; scroll-margin-top:76px; }
+  .il-paper h3 { font-size:16.5px; font-weight:700; color:var(--ink); margin:20px 0 6px; }
+  .il-paper p { font-size:16.5px; color:var(--body); margin-bottom:15px; }
+  .il-paper .lead { font-size:19px; color:var(--ink); margin-bottom:20px; line-height:1.55; }
+  .il-paper ul, .il-paper ol { margin:0 0 15px 22px; } .il-paper li { font-size:16px; color:var(--body); margin-bottom:8px; }
+  .il-paper a { color:var(--head); text-underline-offset:2px; }
+  .cite { font-size:12.5px; color:#4a6472; margin:2px 0 10px; padding-left:12px; border-left:2px solid var(--line); }
+  .soft { background:#F4F1EA; border:1px solid var(--line); border-left:4px solid var(--mark); border-radius:0 14px 14px 0; padding:16px 18px; margin:22px 0; }
+  .soft p { margin:0; }
+  .card { background:#F7F9F7; border:1px solid var(--line); border-radius:16px; padding:18px 18px; margin:16px 0; }
+  .tech { background:#EEF3F1; border:1px solid #D5E2DC; border-radius:12px; padding:14px 16px; margin:14px 0; font-size:14.5px; color:#2E4540; line-height:1.65; }
+  .tech b { color:var(--head); }
+  .plain { background:#F4EFE4; border-left:3px solid #B89A6A; border-radius:0 10px 10px 0; padding:10px 14px; font-size:14.5px; margin:0 0 15px; }
+  details.il-fold { border:1px solid var(--line); border-radius:14px; margin:10px 0; background:#FBFCFB; }
+  details.il-fold > summary { cursor:pointer; padding:13px 16px; font-weight:700; color:var(--ink); list-style:none; }
+  details.il-fold > summary::-webkit-details-marker { display:none; }
+  details.il-fold > summary::after { content:"+"; float:right; color:var(--mark); font-size:20px; line-height:1; }
+  details.il-fold[open] > summary::after { content:"−"; }
+  details.il-fold > div { padding:0 16px 12px; }
+  /* "On this page" chips, built from the page's own headings. */
+  .il-jump { display:flex; gap:8px; overflow-x:auto; padding:2px 0 12px; margin:0 -4px 6px; scrollbar-width:none; }
+  .il-jump::-webkit-scrollbar { display:none; }
+  .il-jump a { flex:0 0 auto; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    padding:8px 13px; border-radius:999px; background:#EEF3F1; border:1px solid var(--line); color:var(--head);
+    font-size:14px; font-weight:700; text-decoration:none; }
+  .il-jump-label { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:4px 0 8px; }
+  .back { display:inline-block; margin:22px 4px 6px; color:var(--il-ink); text-decoration:none; font-size:15.5px; font-weight:700; }
+  .il-foot { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .il-foot a { display:block; padding:13px 14px; border-radius:14px; background:var(--il-panel); border:1px solid var(--il-line);
+    color:var(--il-ink); text-decoration:none; font-size:15px; font-weight:700; line-height:1.3; }
+  .il-foot a[aria-current="page"] { border-color:var(--il-primary); box-shadow:inset 0 0 0 1px var(--il-primary); }
+  .il-foot a.il-join { grid-column:1 / -1; background:var(--il-primary); color:var(--il-on-primary); border-color:var(--il-primary); text-align:center; }
+  .il-up { border-top:1px solid var(--line); padding:12px 2px 4px; }
+  .il-up:first-child { border-top:0; }
+  .il-up h3 { margin:4px 0 4px; font-size:16.5px; }
+  .il-up p { font-size:15.5px; margin-bottom:8px; }
+  .il-up-why { color:var(--muted) !important; font-size:14.5px !important; }
+  .il-up-meta { font-size:13px; color:var(--muted); }
+  .il-up-kind { display:inline-block; padding:1px 9px; border-radius:999px; font-weight:700; font-size:12px; margin-right:4px; background:#E8EEF0; color:#2E4540; }
+  .il-k-new { background:#DCEFE6; color:#1F5F57; } .il-k-fixed { background:#F6E4D2; color:#7A4B21; } .il-k-improved { background:#E3E6F4; color:#2B3A63; }
+  .il-up-count { font-size:15.5px; }
+  .il-month > summary { font-family:var(--il-serif); font-size:17px; }
+  .il-btns { margin-top:12px !important; display:flex; flex-wrap:wrap; gap:8px; }
+  .il-btn { display:inline-block; padding:11px 16px; border-radius:999px; background:var(--paper); border:1px solid var(--line);
+    color:var(--head) !important; font-weight:700; text-decoration:none; font-size:15.5px; }
+  .il-btn-red { background:#A3372F; border-color:#A3372F; color:#FFFFFF !important; }
+  .il-contact { background:#F7F9F7; border:1px solid var(--line); border-radius:18px; padding:16px; margin:18px 0; }
+  .il-contact-org { margin-bottom:12px !important; }
+  .il-btn-main { display:block; text-align:center; margin-top:8px; background:var(--head); border-color:var(--head); color:#FFFFFF !important; overflow-wrap:anywhere; }
+  .il-copy { margin-top:20px; font-size:13px; color:var(--il-muted); text-align:center; }
+  @media (min-width:700px) { .il-foot { grid-template-columns:repeat(3, 1fr); } .il-paper { padding:34px 38px 28px; } }
+</style>"""
+_INFO_TOP = """<header id="il-top">
+  <a class="il-home" href="/">InnerLight</a>
+  <div class="il-r">
+    <details class="il-lang"><summary aria-label="Language">&#127760; @@LANGNAME@@</summary><div class="il-lang-list">@@PICKER@@</div></details>
+    <button id="il-look-btn" type="button" onclick="ilToggleLook()" aria-label="Switch look">&#9790;</button>
+    <a id="il-988" href="tel:988" aria-label="Call 988, the Suicide and Crisis Lifeline">988</a>
+  </div>
+</header>"""
+_INFO_JUMP_JS = """<script>
+(function(){
+  try { ilLookLabel(); } catch(e){}
+  try {
+    var main = document.getElementById('il-main'); if (!main) return;
+    var hs = main.querySelectorAll('h2'); if (hs.length < 3) return;
+    var nav = document.createElement('nav'); nav.className = 'il-jump'; nav.setAttribute('aria-label', 'On this page');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i]; if (!h.id) h.id = 'part-' + (i + 1);
+      var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent.trim(); nav.appendChild(a);
+    }
+    var after = main.querySelector('.lead') || main.querySelector('h1');
+    if (after && after.parentNode === main) { main.insertBefore(nav, after.nextSibling); } else { main.insertBefore(nav, main.firstChild); }
+  } catch(e){}
+})();
+</script>"""
+
+def _fold_sections(inner):
+    """Turns each <h2> question and the text under it into a section that opens
+    on a tap (used by the FAQ, so a phone shows one question at a time)."""
+    parts = re.split(r'(<h2>.*?</h2>)', inner, flags=re.S)
+    out = [parts[0]]
+    for i in range(1, len(parts), 2):
+        q = re.sub(r'^<h2>|</h2>$', '', parts[i].strip())
+        body = parts[i + 1] if i + 1 < len(parts) else ''
+        out.append('<details class="il-fold"><summary>%s</summary><div>%s</div></details>\n' % (q, body))
+    return ''.join(out)
+
 
 def _info_page(title, inner, page_key=None):
     lang = _info_lang()
@@ -9804,177 +10340,117 @@ def _info_page(title, inner, page_key=None):
             _page_i18n_kick(lang, page_key, inner)
     _ch = _INFO_CHROME.get(lang, _INFO_CHROME["en"])
     _q = ("?lang=" + lang) if lang != "en" else ""
+    _path = request.path.rstrip("/") or "/"
+    _hero = _INFO_HERO.get(_path, "photo_5_sunflower")
     return render_template_string("""<!DOCTYPE html>
 <html lang="{{ lang }}"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf5ec">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6F2">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="/scenes/app_icon_192.png">
 <link rel="apple-touch-icon" href="/scenes/app_icon_192.png">
-<title>{{ title }} &mdash; InnerLight</title>
-<meta name="description" content="{{ title }} — InnerLight, a free, private, calming companion for the gap between reaching out and real human help arriving. Not therapy — a bridge. Adults 18+.">
-<meta property="og:title" content="{{ title }} — InnerLight">
+<link rel="preload" as="image" href="/scenes/hero/{{ hero }}.jpg">
+<title>{{ title|safe }} &mdash; InnerLight</title>
+<meta name="description" content="{{ title|safe }} &mdash; InnerLight, a free, private, calming companion for the gap between reaching out and real human help arriving. Not therapy &mdash; a bridge. Adults 18+.">
+<meta property="og:title" content="{{ title|safe }} &mdash; InnerLight">
 <meta property="og:description" content="InnerLight: a free, private, calming companion for the gap between reaching out and real human help arriving.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://getinnerlight.com/scenes/photo_5_sunflower.jpg">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  :root{ --ink:#2b2620; --body:#4a4235; --muted:#6b5f4e; --blue:#33567c; --blue-d:#25405e;
-         --amber:#c56a2c; --amber-d:#a9531f; --line:#e7dccc; }
-  :focus-visible { outline:3px solid #b7791f; outline-offset:2px; border-radius:4px;
-                   box-shadow:0 0 0 6px rgba(255,217,160,0.5); }
-  @media (prefers-reduced-motion: reduce){ .breathe { animation:none; } }
-  body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--body);
-         background:linear-gradient(168deg,#eef2f6 0%,#f3ece0 55%,#f7efe4 100%);
-         line-height:1.75; min-height:100vh; -webkit-font-smoothing:antialiased; }
-  .orb { width:60px; height:60px; border-radius:50%; margin:0 auto 8px;
-         background:radial-gradient(circle at 38% 34%, #ffffff 0%, #a9c6e2 34%, #5f8bb6 70%, #33567c 100%);
-         box-shadow:0 8px 24px rgba(51,86,124,0.28); }
-  .breathe { animation:breathe 10s ease-in-out infinite; }
-  @keyframes breathe { 0%{transform:scale(.82);} 40%{transform:scale(1);} 50%{transform:scale(1);} 100%{transform:scale(.82);} }
-  .wrap { max-width:760px; margin:0 auto; padding:52px 26px 80px; }
-  .brand { text-align:center; font-family:Georgia,'Times New Roman',serif; font-size:14px; letter-spacing:.22em;
-           text-transform:uppercase; color:var(--amber-d); margin-bottom:30px; }
-  details.il-fold { border:1px solid var(--line); border-radius:14px; margin:10px 0; background:#FBFCFB; }
-  details.il-fold > summary { cursor:pointer; padding:13px 16px; font-weight:700; color:var(--ink); list-style:none; }
-  details.il-fold > summary::-webkit-details-marker { display:none; }
-  details.il-fold > summary::after { content:"+"; float:right; color:var(--amber); font-size:20px; line-height:1; }
-  details.il-fold[open] > summary::after { content:"−"; }
-  details.il-fold > div { padding:0 16px 12px; }
-  .il-up { border-top:1px solid var(--line); padding:12px 2px 4px; }
-  .il-up:first-child { border-top:0; }
-  .il-up h3 { margin:4px 0 4px; font-size:16.5px; }
-  .il-up p { font-size:15.5px; margin-bottom:8px; }
-  .il-up-why { color:var(--muted) !important; font-size:14.5px !important; }
-  .il-up-meta { font-size:13px; color:var(--muted); }
-  .il-up-kind { display:inline-block; padding:1px 9px; border-radius:999px; font-weight:700; font-size:12px; margin-right:4px; background:#E8EEF0; color:#2E4540; }
-  .il-k-new { background:#DCEFE6; color:#1F5F57; } .il-k-fixed { background:#F6E4D2; color:#7A4B21; } .il-k-improved { background:#E3E6F4; color:#2B3A63; }
-  .il-up-count { font-size:15.5px; }
-  h1 { font-family:Georgia,'Times New Roman',serif; font-size:32px; font-weight:700; color:var(--ink); margin-bottom:18px; line-height:1.25; }
-  h2 { font-family:Georgia,'Times New Roman',serif; font-size:20px; font-weight:700; color:var(--blue); margin:34px 0 10px;
-       padding-left:13px; border-left:4px solid var(--amber); line-height:1.3; }
-  h3 { font-size:16.5px; font-weight:700; color:var(--ink); margin:22px 0 6px; }
-  p { font-size:16.5px; color:var(--body); margin-bottom:15px; }
-  .lead { font-size:19px; color:#3a3428; margin-bottom:22px; line-height:1.6; }
-  ul { margin:0 0 15px 22px; } li { font-size:16px; color:var(--body); margin-bottom:8px; }
-  .cite { font-size:12.5px; color:#4a6472; margin:2px 0 10px; padding-left:12px; border-left:2px solid var(--line); }
-  .soft { background:rgba(255,255,255,.62); border:1px solid var(--line); border-left:4px solid var(--amber);
-          border-radius:0 14px 14px 0; padding:18px 22px; margin:22px 0; }
-  .soft p { margin:0; }
-  .card { background:rgba(255,255,255,.62); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:18px 0; }
-  .tech { background:#f1f5f9; border:1px solid #d8e5f0; border-radius:12px; padding:14px 16px; margin:14px 0; font-size:14.5px; color:#33455c; line-height:1.65; }
-  .tech b { color:var(--blue-d); }
-  a { color:var(--blue); }
-  .back { display:inline-block; margin-top:38px; color:var(--muted); text-decoration:none; font-size:15px;
-          border-bottom:1px solid transparent; }
-  .back:hover { border-bottom-color:var(--amber); }
-  .footer { margin-top:46px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:#746753; text-align:center; }
-  .footer a { color:var(--blue); text-decoration:none; margin:0 7px; }
-</style></head><body>
+{{ look_head|safe }}
+</head><body class="il-info">
+  {{ top_strip|safe }}
+  <div class="il-hero" aria-hidden="true"><div class="il-hero-img" style="background-image:url('/scenes/hero/{{ hero }}.jpg');"></div><div class="il-hero-shade"></div></div>
   <div class="wrap">
-    <div style="text-align:right;font-size:12.5px;margin-bottom:2px;">
-      <a href="?lang=en" onclick="try{document.cookie='il_lang=en;path=/;max-age=0';sessionStorage.setItem('il_lang','en')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='en' else '' }}">English</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=es" onclick="try{document.cookie='il_lang=es;path=/';sessionStorage.setItem('il_lang','es')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='es' else '' }}">Espa&ntilde;ol</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=zh" onclick="try{document.cookie='il_lang=zh;path=/';sessionStorage.setItem('il_lang','zh')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='zh' else '' }}">&#20013;&#25991;</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=hi" onclick="try{document.cookie='il_lang=hi;path=/';sessionStorage.setItem('il_lang','hi')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='hi' else '' }}">हिन्दी</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=pa" onclick="try{document.cookie='il_lang=pa;path=/';sessionStorage.setItem('il_lang','pa')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='pa' else '' }}">ਪੰਜਾਬੀ</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=bn" onclick="try{document.cookie='il_lang=bn;path=/';sessionStorage.setItem('il_lang','bn')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='bn' else '' }}">বাংলা</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=tl" onclick="try{document.cookie='il_lang=tl;path=/';sessionStorage.setItem('il_lang','tl')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='tl' else '' }}">Tagalog</a>
-      <span style="color:#ddd1c8;">&middot;</span>
-      <a href="?lang=to" onclick="try{document.cookie='il_lang=to;path=/';sessionStorage.setItem('il_lang','to')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='to' else '' }}">lea faka-Tonga</a>
-      <a href="?lang=sw" onclick="try{document.cookie='il_lang=sw;path=/';sessionStorage.setItem('il_lang','sw')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='sw' else '' }}">Kiswahili</a>
-      <a href="?lang=am" onclick="try{document.cookie='il_lang=am;path=/';sessionStorage.setItem('il_lang','am')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='am' else '' }}">&#4768;&#4635;&#4653;&#4763;</a>
-      <a href="?lang=ha" onclick="try{document.cookie='il_lang=ha;path=/';sessionStorage.setItem('il_lang','ha')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='ha' else '' }}">Hausa</a>
-      <a href="?lang=ru" onclick="try{document.cookie='il_lang=ru;path=/';sessionStorage.setItem('il_lang','ru')}catch(e){}" style="color:#33567c;text-decoration:none;{{ 'font-weight:700;' if lang=='ru' else '' }}">Русский</a>
-    </div>
-    <div class="orb breathe" aria-hidden="true"></div>
-    <div class="brand">InnerLight</div>
-    <main>
+    <main class="il-paper" id="il-main">
     {{ inner|safe }}
     </main>
-    <a class="back" href="/">{{ back|safe }}</a>
-    <div class="footer">
-      <a href="/about{{ q }}">{{ c_about|safe }}</a>&middot;
-      <a href="/how-it-works{{ q }}">{{ c_how|safe }}</a>&middot;
-      <a href="/stories{{ q }}">{{ c_stories|safe }}</a>&middot;
-      <a href="/resources{{ q }}">{{ c_resources|safe }}</a>&middot;
-      <a href="/research{{ q }}">{{ c_research|safe }}</a>&middot;
-      <a href="/safety{{ q }}">{{ c_safety|safe }}</a>&middot;
-      <a href="/privacy{{ q }}">{{ c_privacy|safe }}</a>&middot;
-      <a href="/updates{{ q }}">{{ c_updates|safe }}</a>&middot;
-      <a href="/contact{{ q }}">{{ c_contact|safe }}</a>&middot;
-      <a href="/terms{{ q }}">{{ c_terms|safe }}</a>
-      <div style="margin-top:10px;">&copy; 2026 God's Love For Us LLC &middot; Created by Toshay S. Zeigler</div>
-    </div>
+    <a class="back" href="/{{ q }}">{{ back|safe }}</a>
+    <nav class="il-foot" aria-label="InnerLight pages">
+      {% for href, label in foot %}<a href="{{ href }}{{ q }}"{% if href == path %} aria-current="page"{% endif %}{% if href == '/join' %} class="il-join"{% endif %}>{{ label|safe }}</a>{% endfor %}
+    </nav>
+    <div class="il-copy">&copy; 2026 God's Love For Us LLC &middot; Created by Toshay S. Zeigler</div>
   </div>
-</body></html>""", title=title, inner=inner, lang=lang, q=_q, back=_ch["back"],
-    c_about=_ch["about"], c_how=_ch["how"], c_research=_ch["research"], c_safety=_ch["safety"],
-    c_privacy=_ch["privacy"], c_contact=_ch["contact"], c_resources=_ch["resources"],
-    c_stories=_ch["stories"], c_updates=_ch["updates"], c_terms=_ch.get("terms", "Terms of Service"))
+  {{ jump_js|safe }}
+</body></html>""", title=title, inner=inner, lang=lang, q=_q, back=_ch["back"], hero=_hero, path=_path,
+    look_head=_INFO_LOOK_HEAD, jump_js=_INFO_JUMP_JS,
+    top_strip=_INFO_TOP.replace("@@PICKER@@", render_template_string(_INFO_PICKER, lang=lang)).replace("@@LANGNAME@@", _INFO_LANG_NAMES.get(lang, "English")),
+    foot=[("/about", _ch["about"]), ("/how-it-works", _ch["how"]), ("/stories", _ch["stories"]),
+          ("/resources", _ch["resources"]), ("/research", _ch["research"]), ("/safety", _ch["safety"]),
+          ("/faq", _INFO_FAQ.get(lang, "FAQ")), ("/terms", _ch.get("terms", "Terms of Service")),
+          ("/privacy", _ch["privacy"]), ("/updates", _ch["updates"]), ("/contact", _ch["contact"]),
+          ("/join", "For providers &rarr; Join")])
 
 
 @app.route("/about")
 def page_about():
     inner = """
     <h1>Why InnerLight exists</h1>
-    <p class="lead">InnerLight holds the hardest space in the mental-health system: the gap between the moment a person reaches out and the moment real human help actually arrives.</p>
+    <p class="lead">InnerLight keeps you company in one of the hardest places in the mental-health system: the stretch of time after you reach out for help and before a real person is there with you.</p>
 
-    <p style="font-family:Georgia,serif;font-style:italic;">And beneath everything, one founding belief about every person who enters &mdash; regardless of their pain, their loss, or their trouble: <strong>you are the best there is, the best there was, and the best there ever could be.</strong></p>
+    <p style="font-family:Georgia,serif;font-style:italic;">And beneath everything is one founding belief about every person who comes here, whatever their pain, their loss, or their trouble: <strong>you are the best there is, the best there was, and the best there ever could be.</strong></p>
 
-    <p style="font-size:14px;color:#74624d;">Credit where credit is due: those words began as the mantra of professional wrestler Bret &ldquo;The Hitman&rdquo; Hart &mdash; <em>the best there is, the best there was, the best there ever will be</em>. In our founder&rsquo;s family they became a call-and-response, and the ending changed from &ldquo;will be&rdquo; to &ldquo;could be&rdquo; &mdash; from a champion&rsquo;s declaration to a door held open. We honor the man who said it first.</p>
+    <p style="font-size:14px;color:#74624d;">Credit where credit is due: those words began as the mantra of professional wrestler Bret &ldquo;The Hitman&rdquo; Hart, <em>the best there is, the best there was, the best there ever will be</em>. In our founder&rsquo;s family they became a call-and-response, and the ending changed from &ldquo;will be&rdquo; to &ldquo;could be&rdquo;: from a champion&rsquo;s declaration to a door held open. We honor the man who said it first.</p>
 
-    <p>Across the country, that gap is measured in waitlists, transfers, and hold music. When someone is in crisis, help usually does exist &mdash; a clinician, a counselor, a legal-aid office, a crisis line &mdash; but reaching it means navigating hospitals, insurance, county agencies, schools, and courts, often during the hardest hours of a person&rsquo;s life. In the space between &ldquo;I need help&rdquo; and &ldquo;help has arrived,&rdquo; people wait, and too often they wait alone. National crisis systems themselves report answer and dispatch times measured in many minutes to hours; mobile crisis and appointment waits are far longer. InnerLight was built to hold that specific interval &mdash; to keep a person company and steady while a bridge to the right human help is built.</p>
+    <p>Across the country, that stretch of time is measured in waitlists, transfers, and hold music. When someone is in crisis, help usually does exist: a clinician, a counselor, a legal-aid office, a crisis line. But reaching it means finding your way through hospitals, insurance, county agencies, schools, and courts, often during the hardest hours of a person&rsquo;s life. Between &ldquo;I need help&rdquo; and &ldquo;help has arrived,&rdquo; people wait, and too often they wait alone. National crisis systems themselves report answer and dispatch times measured in many minutes to hours, and mobile crisis and appointment waits run far longer. InnerLight was built for exactly that interval: to keep you company and steady while a bridge to the right human help is built.</p>
 
     <h2>The gap we target, precisely</h2>
-    <p>We are deliberately narrow. InnerLight is not therapy, not a diagnosis, and not a replacement for a clinician, a lawyer, or a crisis counselor. It is a <strong>survive-the-wait companion</strong> for the acute interval &mdash; the minutes to hours when a person has decided to seek help but has not yet reached a human. Its two jobs are to <strong>help the person settle</strong> and to <strong>shorten the distance to the right human help</strong>, with the person&rsquo;s consent at every step. Success, for us, is measured by connection to a human &mdash; not by time spent in the app.</p>
+    <p>We are deliberately focused. InnerLight is not therapy, not a diagnosis, and not a replacement for a clinician, a lawyer, or a crisis counselor. It is a <strong>survive-the-wait companion</strong> for the acute interval, the minutes to hours when a person has decided to seek help but has not yet reached a human. It has two jobs: to <strong>help you settle</strong>, and to <strong>shorten the distance to the right human help</strong>, with your consent at every step. We measure success by your connection to a human, not by time spent in the app.</p>
 
     <h2>How it actually works</h2>
-    <p>InnerLight combines four evidence-informed elements, each explained in plain and technical detail on the <a href="/how-it-works">How it works</a> page:</p>
+    <p>InnerLight brings together four evidence-informed elements, each explained in plain and technical detail on the <a href="/how-it-works">How it works</a> page:</p>
     <ul>
-      <li><strong>Adaptive calming sound</strong> built on the music-therapy <em>Iso-Principle</em> &mdash; meet a person&rsquo;s current state, then gently guide the music toward calm.</li>
-      <li><strong>A contactless heart-rate reading</strong> from an ordinary webcam (remote photoplethysmography), running entirely on the person&rsquo;s own device, so the sound and support can respond to how the body is actually doing.</li>
-      <li><strong>A warm, plain-language conversation</strong> that listens for what a person means, reflects it back, and asks one gentle question at a time &mdash; never a wall of forms.</li>
-      <li><strong>A consented bridge to human help</strong> &mdash; crisis lines, mobile crisis teams, telehealth, legal aid, and, in emergencies, 988/911 &mdash; with any shared summary reviewed and controlled by the person first.</li>
+      <li><strong>Adaptive calming sound</strong> built on the music-therapy <em>Iso-Principle</em>: meet a person&rsquo;s current state, then gently guide the music toward calm.</li>
+      <li><strong>A contactless heart-rate reading</strong> from an ordinary webcam (remote photoplethysmography, which reads the pulse from tiny color changes in the skin). It is worked out entirely on the person&rsquo;s own device, so the sound and support can respond to how the body is actually doing.</li>
+      <li><strong>A warm, plain-language conversation</strong> that listens for what a person means, reflects it back, and asks one gentle question at a time, never a wall of forms. Every reply is checked on its way out, and one that names a condition or gives medical or legal instructions is rewritten or replaced.</li>
+      <li><strong>A consented bridge to human help</strong>: crisis lines, mobile crisis teams, telehealth, legal aid, and, in emergencies, 988/911. Any shared summary is reviewed and controlled by the person first, and nothing you share is shown to a provider without your permission.</li>
     </ul>
+    <details class="tech"><summary><b>A little more technical detail</b></summary>
+    <ul>
+      <li><strong>No account.</strong> You never have to sign up or give a name or email to use InnerLight.</li>
+      <li><strong>Safety first, in your browser.</strong> Words like &ldquo;want to die&rdquo; bring up Call 988 and Text 988 buttons on your own screen before your message even reaches our server.</li>
+      <li><strong>Saved stories are locked</strong> with our Axiom Harmony Protocol: AES-256-GCM encryption, with a key built by scrypt, a memory-hard key stretch, from your return code and a server secret.</li>
+      <li><strong>Checked translations.</strong> Pages are translated by AI, and a second, independent AI check must score each translation at least 0.8 out of 1 before it is shown; until then, the page shows in English.</li>
+    </ul>
+    </details>
 
     <h2>The founder</h2>
-    <p>InnerLight is founded by <strong>Toshay S. Zeigler</strong>, founder of <strong>God&rsquo;s Love For Us LLC</strong>. A dedicated adult learner, he earned two associate degrees and a university-transfer certificate while working, and is continuing his studies in political science with the goal of law school &mdash; driven by a determination to understand and improve the systems that shape people&rsquo;s lives. His professional background spans logistics, operations, transportation, and in-home care: work grounded in getting people and things where they need to be, reliably and under pressure.</p>
-    <p>The calming core of InnerLight began with a practical observation. Across years of driving and thousands of trips, he noticed that when calm instrumental music was already playing, agitated people settled &mdash; reliably, and often without a word. That simple, repeatable effect &mdash; the right sound, at the right level, at the right moment &mdash; became the seed of InnerLight&rsquo;s approach.</p>
+    <div style="margin:6px 0 14px;font-size:0;">
+      <figure style="display:inline-block;vertical-align:top;width:48.5%;margin:0;font-size:16px;"><img src="/scenes/founder/toshay_portrait.jpg" alt="Toshay S. Zeigler, smiling" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;"><figcaption style="font-size:12.5px;color:#74624d;margin-top:5px;">Toshay S. Zeigler, founder</figcaption></figure>
+      <figure style="display:inline-block;vertical-align:top;width:48.5%;margin:0 0 0 3%;font-size:16px;"><img src="/scenes/founder/toshay_diplomas.jpg" alt="Toshay with his two Mission College associate degrees on the wall behind him" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;"><figcaption style="font-size:12.5px;color:#74624d;margin-top:5px;">His two associate degrees from Mission College, both earned magna cum laude</figcaption></figure>
+    </div>
+    <p>InnerLight is founded by <strong>Toshay S. Zeigler</strong>, founder of <strong>God&rsquo;s Love For Us LLC</strong>. A dedicated adult learner, he earned two associate degrees and a university-transfer certificate while working, and is continuing his studies in Justice Studies, with a minor in Legal Studies, with the goal of law school, driven by a determination to understand and improve the systems that shape people&rsquo;s lives. His professional background spans logistics, operations, transportation, and in-home care: work grounded in getting people and things where they need to be, reliably and under pressure.</p>
+    <p>The calming core of InnerLight began with a practical observation. Across years of driving and thousands of trips, he noticed that when calm instrumental music was already playing, agitated people settled, reliably and often without a word. That repeatable effect, the right sound at the right level at the right moment, became the seed of InnerLight&rsquo;s approach.</p>
 
     <h2>Built by a person, with the help of AI</h2>
-    <p>InnerLight is built by Toshay directly, working alongside artificial intelligence as a tool and collaborator. The vision, the direction, and every decision about what InnerLight should be are his. AI helps build it &mdash; the idea, and the responsibility, are human.</p>
+    <p>InnerLight began as Toshay&rsquo;s idea, and its first code passed through his own hands. When an AI assistant (ChatGPT, at the time) produced the opening lines, he read them closely, did not like the direction they were taking, and rewrote most of them himself. He kept reading and rewriting until the program matched what he saw for it.</p>
+    <p>As the work grew, he came to trust AI as a capable collaborator and handed it more of the building. What he never handed over is the direction. Every decision about what InnerLight is, what it promises, and how it treats the people who come to it is his, and he reviews and approves each change before it goes live.</p>
+    <p>We say this plainly because honesty about how a tool is made is part of trusting it. InnerLight is human in its purpose and its responsibility, and modern in how it is built.</p>
 
     <h2>Our standards and ethics</h2>
-    <p>We hold ourselves to explicit, published rules: technology should <strong>strengthen</strong> human decision-making, not replace it; a mental-health tool should <strong>complement</strong> human care, never pretend to be it; privacy is the foundation, not a feature to trade away; and no one reaching out for help should have their first response be a waitlist. InnerLight never diagnoses, never names a clinical condition, never practices medicine or law, and uses <strong>no engagement tricks</strong> &mdash; no streaks, no badges, no pressure to stay. We operate strictly within the law, and we will report results honestly, including negative ones.</p>
+    <p>We hold ourselves to explicit, published rules. Technology should <strong>strengthen</strong> human decision-making, not replace it. A mental-health tool should <strong>complement</strong> human care, never pretend to be it. Privacy is the foundation, not a feature to trade away. And no one reaching out for help should have a waitlist as their first response. InnerLight never diagnoses, never names a clinical condition, never practices medicine or law, and uses <strong>no engagement tricks</strong>: no streaks, no badges, no pressure to stay. We operate strictly within the law, and we will report results honestly, including negative ones.</p>
 
     <h2 id="partners">For clinicians, researchers, and crisis organizations</h2>
-    <p>We are actively looking for people who can help us sharpen and validate this work &mdash; clinicians, crisis-service providers, researchers, and technologists. We do not claim InnerLight is proven; it is built on established principles and is itself untested, and independent evaluation is exactly what we want. To be concrete about it:</p>
+    <p>We would be grateful to work with people who can help us sharpen and test this work: clinicians, crisis-service providers, researchers, and technologists. We do not claim InnerLight is proven. It is built on established principles and is itself untested, and independent evaluation is exactly what we want. To be concrete:</p>
     <h3>What we are looking for</h3>
     <ul>
-      <li><strong>Pilot partners</strong> &mdash; clinics, crisis services, legal-aid offices, and community organizations willing to try InnerLight with the adults they serve, on their terms, and tell us plainly what works and what does not.</li>
-      <li><strong>Independent evaluation</strong> &mdash; researchers willing to design and run a real study of whether this tool helps, with full access to our methods and the standing commitment that we publish the results either way, including negative ones.</li>
-      <li><strong>Challenge and criticism</strong> &mdash; if you believe part of this design is wrong, unsafe, or overstated, we want that conversation most of all. A hard question now is worth far more to us than a compliment later.</li>
+      <li><strong>Pilot partners</strong>: clinics, crisis services, legal-aid offices, and community organizations willing to try InnerLight with the adults they serve, on their terms, and tell us plainly what works and what does not.</li>
+      <li><strong>Independent evaluation</strong>: researchers willing to design and run a real study of whether this tool helps, with full access to our methods and our standing commitment to publish the results either way, including negative ones.</li>
+      <li><strong>Challenge and criticism</strong>: if you believe part of this design is wrong, unsafe, or overstated, we want that conversation most of all. A hard question now is worth far more to us than a compliment later.</li>
     </ul>
     <h3>What we offer in return</h3>
     <ul>
-      <li><strong>Full methods transparency</strong> &mdash; every technique, algorithm, and honest limitation is documented on the <a href="/research">Research &amp; Methods</a> page, with citations, and we will answer any question about how the system works.</li>
-      <li><strong>A published safety protocol</strong> &mdash; exactly what InnerLight does when someone may be in danger is written out, step by step, on the <a href="/safety">Safety &amp; crisis protocol</a> page.</li>
-      <li><strong>Data-handling documentation</strong> &mdash; what is stored, what is never stored, and how encryption works is on the <a href="/privacy">Your privacy</a> and <a href="/research">Research</a> pages, in both plain and technical language.</li>
+      <li><strong>Full methods transparency</strong>: every technique, algorithm, and honest limitation is documented on the <a href="/research">Research &amp; Methods</a> page, with citations, and we will answer any question about how the system works.</li>
+      <li><strong>A published safety protocol</strong>: exactly what InnerLight does when someone may be in danger is written out, step by step, on the <a href="/safety">Safety &amp; crisis protocol</a> page.</li>
+      <li><strong>Data-handling documentation</strong>: what is stored, what is not stored, and how encryption works is on the <a href="/privacy">Your privacy</a> and <a href="/research">Research</a> pages, in both plain and technical language.</li>
     </ul>
     <h3>How to reach us</h3>
-    <p>Write to us through the <a href="/contact">contact page</a> &mdash; it reaches the founder directly, and a message that challenges us is as welcome as one that offers help.</p>
+    <p>Write to us through the <a href="/contact">contact page</a>. It reaches the founder directly, and a message that challenges us is as welcome as one that offers help.</p>
 
     <div class="soft">
-      <p style="margin:0;">InnerLight does not diagnose, prescribe, or practice medicine or law. It is a place to be heard and steadied, and a bridge to the right human help &mdash; never a replacement for it. If you are in immediate danger, call or text 988, or call 911.</p>
+      <p style="margin:0;">InnerLight does not diagnose, prescribe, or practice medicine or law. It is a place to be heard and steadied, and a bridge to the right human help, never a replacement for it. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("About", inner, "about")
+    return _info_page("About", inner, "about-v3")
 
 
 
@@ -10190,49 +10666,60 @@ def page_terms():
 @app.route("/faq")
 def page_faq():
     inner = """
+    <h1>Frequently asked questions</h1>
+
     <h2>What is InnerLight?</h2>
-    <p>InnerLight is a companion for the hardest wait there is &mdash; the time between reaching out for help and human help actually arriving. It talks with you, steadies you, and walks you to the right human: a crisis counselor, a professional, legal aid, or the people who love you. It was built by a founder who spent years watching that gap swallow people, and it exists to close it.</p>
+    <p>InnerLight is a companion for the hardest wait there is: the time between reaching out for help and human help actually arriving. It talks with you, helps you steady yourself, and walks you to the right human: a crisis counselor, a professional, legal aid, or the people who love you. It was built by a founder who spent years watching that gap swallow people, and it exists to close it.</p>
 
     <h2>Is InnerLight a therapist, doctor, or lawyer?</h2>
-    <p>No &mdash; and it will never pretend to be. InnerLight never diagnoses, never prescribes, and never gives legal advice. It gives you honest information, real company through the wait, and a direct path to licensed humans. That line is written into its founding principles and enforced in its code.</p>
+    <p>No, and it will never pretend to be. InnerLight never diagnoses, never prescribes, and never gives legal advice. It gives you honest information, real company through the wait, and a direct path to licensed humans. That line is written into its founding principles and enforced in its code: every reply is checked before you see it, and one that names a condition or gives a medical or legal instruction is rewritten or replaced.</p>
 
     <h2>Does it cost me anything?</h2>
-    <p>No. A person reaching for help never pays &mdash; not now, not ever. That is a founding law of this project, not a promotion.</p>
+    <p>No. A person reaching for help never pays, not now and not ever. That is a founding law of this project, not a promotion.</p>
 
     <h2>What happens to what I say?</h2>
-    <p>Your words stay between you and InnerLight unless YOU choose otherwise. Conversations are protected with our own layered encryption; nothing is sold, shared, or used for advertising &mdash; ever. If you choose to save your place, it is encrypted under a code only you hold. If you choose to share a summary with a counselor so you don&rsquo;t have to start over, that happens only when you check the consent box yourself.</p>
+    <p>Nothing you share is shown to a counselor, a provider, or anyone outside InnerLight without your permission. Nothing is sold, shared, or used for advertising, ever. If you choose to save your place, your conversation is locked with our own encryption, the Axiom Harmony Protocol, under a code only you are given. If you choose to share a summary with a counselor so you don&rsquo;t have to start over, that happens only when you tick the consent box yourself.</p>
+    <details class="tech"><summary><b>The technical detail</b></summary>
+    <p>Your message goes to InnerLight&rsquo;s server, and a language model (Claude, by Anthropic) helps write the reply. To keep improving its care, InnerLight keeps a short working copy of recent turns, readable only from its signed-in admin room. Before it is written, email addresses, phone numbers, @handles, and any number three digits or longer are replaced with placeholders. Names and places are not removed automatically. Crisis activations are kept only as a count per month, never with words.</p>
+    </details>
 
     <h2>Will InnerLight call the police or 911 on me?</h2>
-    <p>Here is the honest, complete answer. InnerLight does not silently report ordinary conversations to anyone, and sharing a summary with a counselor happens only with your consent. AND &mdash; because honesty matters more than comfort &mdash; there are real limits, and we will not pretend otherwise:</p>
-    <p><b>If you tell us you have harmed someone, or that you intend to harm yourself or someone else, we will not act as if we didn&rsquo;t hear it.</b> InnerLight will immediately and actively work to connect you with human help (988, 911, chat, a live monitor), and we follow the law. Licensed professionals you are connected to &mdash; counselors, clinicians, our human monitors where they are licensed &mdash; carry their own legal duties in most states to act on credible threats of serious harm to an identifiable person (the duty-to-warn laws that bind clinicians nationwide, varying by state). Federal law separately requires any online service to report child sexual abuse material &mdash; that duty is absolute and we honor it completely. And like every company, we comply with valid court orders; our encryption design means a saved conversation without your code cannot be read by anyone, including us, so what can ever be produced is as close to nothing as we can engineer.</p>
+    <p>Here is the honest, complete answer. InnerLight does not silently report ordinary conversations to anyone, and sharing a summary with a counselor happens only with your consent. And because honesty matters more than comfort, there are real limits, and we will not pretend otherwise:</p>
+    <p><b>If you tell us you have harmed someone, or that you intend to harm yourself or someone else, we will not act as if we didn&rsquo;t hear it.</b> InnerLight will immediately and actively work to connect you with human help (988, 911, chat, a live monitor), and we follow the law. Licensed professionals you are connected to (counselors, clinicians, and our human monitors where they are licensed) carry their own legal duties in most states to act on credible threats of serious harm to an identifiable person; these are the duty-to-warn laws that bind clinicians nationwide, varying by state. Federal law separately requires any online service to report child sexual abuse material. That duty is absolute, and we honor it completely. And like every company, we comply with valid court orders. Saved conversations are stored only in locked form, InnerLight has no tool for opening them, and we work to keep what could ever be produced to a minimum.</p>
     <p>What we will never do: sell your words, report you for being in pain, or punish you for asking for help. Being in crisis is not a crime, and coming here will never be treated like one. The full step-by-step protocol is public on the <a href="/safety">Safety page</a>.</p>
 
     <h2>Do I have to use my camera or microphone?</h2>
-    <p>No. Everything works by typing alone. If you allow the microphone or camera, InnerLight uses them only in the moment, on your device, to listen better and steady the experience &mdash; audio and video are never stored and never leave your browser as recordings.</p>
+    <p>No. Everything works by typing alone, and InnerLight does not save audio or video. If you allow the camera, your heartbeat reading and facial signals are worked out on your own device; while it is on, one small still picture travels with each message you send, and our server does not save it. If you speak, your voice goes straight from your browser to a transcription service (Deepgram, or your browser&rsquo;s own recognizer when Deepgram is unavailable) to become words. InnerLight&rsquo;s server never receives the sound itself.</p>
 
     <h2>What languages does InnerLight speak?</h2>
-    <p>English, Spanish, Chinese, Hindi, Punjabi, Bengali, Tagalog, Tongan, Swahili, Amharic, and Hausa &mdash; and in a crisis, every safety surface holds your language. If your device has no speaking voice for your language, InnerLight stays respectfully silent rather than speak the wrong one; the words remain on screen.</p>
+    <p>English, Spanish, Chinese, Hindi, Punjabi, Bengali, Tagalog, Tongan, Swahili, Amharic, Hausa, Russian, Ukrainian (Українська), and Bosnian (Bosanski). In a crisis, every safety surface holds your language. If your device has no speaking voice for your language, InnerLight stays respectfully silent rather than speak the wrong one; the words remain on screen.</p>
+    <details class="tech"><summary><b>How translations work</b></summary>
+    <p>Pages are translated by AI, then a second, independent AI check scores each translation for meaning and naturalness. Anything scoring below 0.8 out of 1 is not shown, and the page stays in English until a translation passes. The translator is told to keep 988, 911, and 211 exactly as they are.</p>
+    </details>
 
     <h2>I&rsquo;m under 18. Can I use this?</h2>
     <p>InnerLight will always talk with you and always show you the fastest doors to help. It also takes extra care with young people: it gently encourages connecting with a trusted adult and with youth-specific lines, and it holds firmer boundaries by design. You are never turned away.</p>
 
     <h2>Is talking to an AI a replacement for real help?</h2>
-    <p>No, and InnerLight is built to make sure it never becomes one. Its whole purpose points OUTWARD &mdash; toward humans. If it notices someone treating it as a substitute for human connection, it gently and honestly redirects. It would rather lose your attention than replace your people.</p>
+    <p>No, and InnerLight is built to make sure it never becomes one. Its whole purpose points outward, toward humans. If it notices someone treating it as a substitute for human connection, it gently and honestly redirects. It would rather lose your attention than replace your people.</p>
 
     <h2>What if a service it sends me to is down?</h2>
-    <p>Every critical handoff has a chain of ways in. Before you are sent anywhere, the system checks that the door actually opens right now; if a website is having an outage, the next verified door takes over automatically. You will never be handed a dead link on purpose &mdash; and if you ever find one, it gets repaired and the chain gets deeper.</p>
+    <p>Every critical handoff has a chain of ways in. Before you are sent anywhere, the system checks that the door actually opens right now; a telehealth card, for example, appears only when a provider is on call at that moment. If a website is having an outage, the next verified door takes over automatically. You will never be handed a dead link on purpose, and if you ever find one, it gets repaired and the chain gets deeper.</p>
 
     <h2>What if the provider I&rsquo;m connected to can&rsquo;t see me for weeks?</h2>
-    <p>Then the wait has not ended &mdash; it has just moved, and InnerLight does not consider that a resolution. Every provider in the network declares an honest access tier (within 24 hours, within 72 hours, within a week, or longer), the fastest real door is shown first, and 72 hours is the standard we hold the network to. If your next human appointment is more than 72 hours away, InnerLight stays your companion for the interim &mdash; check-ins, holding, activities, and every crisis door &mdash; until the human is actually in the room, and it will offer to help you find a faster door in the meantime while you keep the appointment you have. Research is clear that long waits deepen symptoms and cause people to fall through; we refuse to let a date on a calendar be your only support.</p>
+    <p>Then the wait has not ended; it has just moved, and InnerLight does not consider that a resolution. Every provider in the network declares an honest access tier (within 24 hours, within 72 hours, within a week, or longer), the fastest real door is shown first, and 72 hours is the standard we hold the network to. If your next human appointment is more than 72 hours away, InnerLight stays your companion in the meantime, with check-ins, holding, activities, and every crisis door, until the human is actually in the room. It will also offer to help you find a faster door while you keep the appointment you have. Research is clear that long waits deepen symptoms and cause people to fall through; we refuse to let a date on a calendar be your only support.</p>
 
     <h2>How does &ldquo;Nearby help&rdquo; work?</h2>
-    <p>Type a city or ZIP and InnerLight lists licensed mental-health facilities near you from the federal FindTreatment.gov directory. Tap any facility to call it in one touch, open its own website, get directions from its exact location, and see what it offers &mdash; including whether it accepts Medicaid or a sliding scale, which languages it serves, and whether it has emergency mental-health services. Hours are not in the federal record, so we always suggest confirming by phone; providers who see themselves listed are welcome to send us their hours and details.</p>
+    <p>Type a city or ZIP and InnerLight lists licensed mental-health facilities near you from the federal FindTreatment.gov directory. Tap any facility to call it in one touch, open its own website, get directions to its exact location, and see what it offers, including whether it accepts Medicaid or a sliding scale, which languages it serves, and whether it has emergency mental-health services. Hours are not in the federal record, so we always suggest confirming by phone; providers who see themselves listed are welcome to send us their hours and details.</p>
 
     <h2>Do I need to install an app?</h2>
-    <p>Never. InnerLight runs in the browser you already have, and it will never require you to install or choose an app to reach help &mdash; 211 opens as a website, 988 can be reached by chat as well as by phone, and every door works from a plain tap.</p>
+    <p>Never, and there is no account to create either. InnerLight runs in the browser you already have, and it will never require you to install or choose an app to reach help: 211 opens as a website, 988 can be reached by chat as well as by phone, and every door works from a plain tap.</p>
 
     <h2>Can I save my conversation and come back?</h2>
-    <p>Yes. Ask to save your place and you receive a short code &mdash; your conversation is encrypted under it, and no code means no access, not even for us. When you return and enter the code, the conversation rebuilds exactly as it was and continues with memory, so you never have to tell your story twice.</p>
+    <p>Yes. Ask to save your place and you receive a short code, like CALM-4821-MOON. Your conversation is locked under it, and without the code there is no way to find it again. When you return and enter the code, the conversation rebuilds exactly as it was and continues with memory, so you never have to tell your story twice.</p>
+    <details class="tech"><summary><b>How the lock works</b></summary>
+    <p>Your code and a secret held only on our server become a 256-bit key through scrypt, a memory-hard method costing about 32&nbsp;MiB per guess, and the conversation is locked with AES-256-GCM. A stolen copy of the stored file cannot be read without the server&rsquo;s secret, and code guessing is limited to 10 tries an hour per connection. In full honesty, the server holds its part of the key, so this is strong protection against theft rather than a lock InnerLight could never open. More is on the <a href="/how-it-works">How it works</a> page.</p>
+    </details>
 
     <h2>Why do some connections say &ldquo;sample&rdquo;?</h2>
     <p>Honesty rule: InnerLight never shows you a button unless a real person or service is behind it. Provider video connections appear only as real providers enroll; until then, demonstrations are clearly labeled as samples. What is live is live everywhere: the companion, the crisis doors, legal information, and the full experience.</p>
@@ -10241,9 +10728,9 @@ def page_faq():
     <p>InnerLight is built by God&rsquo;s Love for Us LLC, founded on years of direct field observation of what actually calms people in distress and firsthand experience navigating healthcare, disability, and public systems. The mission, the evidence, and every method are public on the <a href="/research">Research &amp; Methods</a> page.</p>
 
     <h2>Something is broken or wrong. What do I do?</h2>
-    <p>Tell us &mdash; it gets fixed. This project runs on a standing law: when a problem is found, it is repaired and the surrounding system is improved, immediately. Every page footer has the contact path, and every report makes InnerLight safer for the next person.</p>
+    <p>Please tell us, and it gets fixed. This project runs on a standing law: when a problem is found, it is repaired and the surrounding system is improved, right away. Every page footer has the contact path, and every report makes InnerLight safer for the next person.</p>
     """
-    return _info_page("Frequently Asked Questions", inner, page_key="faq")
+    return _info_page("Frequently Asked Questions", _fold_sections(inner), page_key="faq-v3")
 
 @app.route("/research")
 def page_research():
@@ -10284,45 +10771,51 @@ def page_research():
     <p>Privacy is foundational, not an afterthought. Specifically:</p>
     <ul>
       <li><strong>Session content is not stored in raw form.</strong> Only a summary a person chooses to save is retained, and identifying details (emails, phone numbers, handles, long digit strings) are automatically removed before any research record is stored.</li>
-      <li><strong>Returning-user memory is encrypted with a key derived from the person&rsquo;s own return code.</strong> Their saved story cannot be read without that code &mdash; not by us, not by anyone with server access. If the code is lost, the data is unrecoverable by design. This uses the Axiom Harmony Protocol, our applied encryption layer, so that the person &mdash; not the operator &mdash; holds the key to their own story.</li>
+      <li><strong>Saved stories are encrypted with AHP InnerLight.</strong> When a person chooses to save, their story is locked with a key built from their own return code together with a secret held only on our server. A copy of the stored file taken without that server secret cannot be read. In full honesty, because the server holds its part of the key, this is strong protection against theft rather than a lock InnerLight itself could never open. If the code is lost, the person cannot find their story again. Section 7b explains how it works.</li>
       <li><strong>The live biometric monitor is anonymous and ephemeral.</strong> It shows heart rate and calm-state under anonymous labels (Person 1, Person 2), holds no words, and expires shortly after a session ends.</li>
       <li><strong>Facial analysis runs on-device.</strong> The person&rsquo;s video is analyzed in their own browser for heart and expression signals; the raw video is not transmitted for that analysis.</li>
     </ul>
 
-    <h2>7b. The Axiom Harmony Protocol (AHP) &mdash; what it is, and how it protects you</h2>
-    <p>The <strong>Axiom Harmony Protocol (AHP)</strong> is InnerLight&rsquo;s encryption layer &mdash; the system that turns anything a person chooses to save into scrambled, unreadable data that <em>only they</em> can unlock. It is not a marketing name over weak protection; it is built on the same class of encryption used to protect banking and government data. Here is exactly how it works, first in plain terms and then in technical terms.</p>
+    <h2>7b. The Axiom Harmony Protocol (AHP) &mdash; AHP InnerLight and AHP Omega</h2>
+    <p>The <strong>Axiom Harmony Protocol (AHP)</strong> is the encryption design Toshay S. Zeigler created. It now has two programs, each with its own job: <strong>AHP InnerLight</strong>, which locks saved stories on this website, and <strong>AHP Omega</strong>, which locks the records of E.D.E.N., his separate program. Each one has its own keys, and neither one opens the other&rsquo;s records. Here is how each works, first in plain terms and then in technical terms.</p>
 
-    <p><strong>In plain terms:</strong> when you save your story, InnerLight takes your private return code and, through a deliberately slow mathematical process, turns it into a unique digital key. It then locks your words with that key so thoroughly that the stored result looks like random noise. Your code is the only thing that can produce that key again. We never keep your code, so we can never unlock your story &mdash; and neither can anyone who breaks into the server. If you lose the code, the data is gone for good. That is the trade-off of true privacy: the lock is real, and you hold the only key.</p>
+    <h3>AHP InnerLight &mdash; on this website</h3>
+    <p><strong>In plain terms:</strong> if you choose to save your story, InnerLight gives you a short return code. Your code, joined with a secret that lives only on our server, becomes a digital key through a deliberately slow, memory-heavy process, and your words are locked so thoroughly that the stored result looks like random noise. When you return and enter your code, your story opens again. Please keep the code safe: there is no other way to find your story.</p>
 
     <div style="background:#f9f7f5;border:1px solid #e8dfd8;border-radius:14px;padding:18px 16px;margin:18px 0;overflow-x:auto;">
-    <svg viewBox="0 0 720 150" width="100%" style="min-width:640px;max-width:720px;display:block;margin:0 auto;font-family:Arial,sans-serif;" role="img" aria-label="How AHP encrypts your saved story: your return code becomes a key through 390,000 rounds of key-stretching, which locks your words with AES-256-GCM into unreadable stored data.">
-      <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#714c2e"/></marker></defs>
-      <rect x="8" y="45" width="140" height="60" rx="10" fill="#fff" stroke="#c59771" stroke-width="1.5"/>
-      <text x="78" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#453127">Your return code</text>
-      <text x="78" y="90" text-anchor="middle" font-size="11" fill="#4a6472">(only you have it)</text>
-      <line x1="150" y1="75" x2="212" y2="75" stroke="#714c2e" stroke-width="2" marker-end="url(#ah)"/>
-      <text x="181" y="40" text-anchor="middle" font-size="10.5" fill="#C56A2C" font-weight="700">390,000 rounds</text>
-      <text x="181" y="66" text-anchor="middle" font-size="9.5" fill="#8a929a">PBKDF2</text>
-      <rect x="214" y="45" width="140" height="60" rx="10" fill="#fff" stroke="#c59771" stroke-width="1.5"/>
-      <text x="284" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#453127">256-bit key</text>
+    <svg viewBox="0 0 720 150" width="100%" style="min-width:640px;max-width:720px;display:block;margin:0 auto;font-family:Arial,sans-serif;" role="img" aria-label="How the Axiom Harmony Protocol locks your saved story: your return code and a server secret become a key through scrypt, a memory-hard key stretch, and the key locks your words with AES-256-GCM into unreadable stored data.">
+      <defs><marker id="ah7" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#33567c"/></marker></defs>
+      <rect x="8" y="45" width="140" height="60" rx="12" fill="#fff" stroke="#6f97c0" stroke-width="1.5"/>
+      <text x="78" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2620">Your return code</text>
+      <text x="78" y="90" text-anchor="middle" font-size="11" fill="#4a6472">+ a server secret</text>
+      <line x1="150" y1="75" x2="212" y2="75" stroke="#33567c" stroke-width="2" marker-end="url(#ah7)"/>
+      <text x="181" y="40" text-anchor="middle" font-size="10.5" fill="#a9531f" font-weight="700">scrypt</text>
+      <text x="181" y="66" text-anchor="middle" font-size="9.5" fill="#8a929a">32 MiB per try</text>
+      <rect x="214" y="45" width="140" height="60" rx="12" fill="#fff" stroke="#6f97c0" stroke-width="1.5"/>
+      <text x="284" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2620">256-bit key</text>
       <text x="284" y="90" text-anchor="middle" font-size="11" fill="#4a6472">never stored</text>
-      <line x1="356" y1="75" x2="418" y2="75" stroke="#714c2e" stroke-width="2" marker-end="url(#ah)"/>
-      <text x="387" y="40" text-anchor="middle" font-size="10.5" fill="#C56A2C" font-weight="700">AES-256-GCM</text>
+      <line x1="356" y1="75" x2="418" y2="75" stroke="#33567c" stroke-width="2" marker-end="url(#ah7)"/>
+      <text x="387" y="40" text-anchor="middle" font-size="10.5" fill="#a9531f" font-weight="700">AES-256-GCM</text>
       <text x="387" y="66" text-anchor="middle" font-size="9.5" fill="#8a929a">+ random nonce</text>
-      <rect x="420" y="45" width="150" height="60" rx="10" fill="#fff" stroke="#c59771" stroke-width="1.5"/>
-      <text x="495" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#453127">Your words, locked</text>
+      <rect x="420" y="45" width="150" height="60" rx="12" fill="#fff" stroke="#6f97c0" stroke-width="1.5"/>
+      <text x="495" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2620">Your words, locked</text>
       <text x="495" y="90" text-anchor="middle" font-size="11" fill="#4a6472">reads as noise</text>
-      <line x1="572" y1="75" x2="628" y2="75" stroke="#714c2e" stroke-width="2" marker-end="url(#ah)"/>
-      <rect x="630" y="45" width="82" height="60" rx="10" fill="#453127"/>
+      <line x1="572" y1="75" x2="628" y2="75" stroke="#33567c" stroke-width="2" marker-end="url(#ah7)"/>
+      <rect x="630" y="45" width="82" height="60" rx="12" fill="#2b2620"/>
       <text x="671" y="72" text-anchor="middle" font-size="20">&#128274;</text>
       <text x="671" y="94" text-anchor="middle" font-size="10" fill="#e0d7cf">stored</text>
-      <text x="360" y="132" text-anchor="middle" font-size="11" fill="#4a6472">Without your code, the key cannot be rebuilt &mdash; so no one, not even InnerLight, can reverse this.</text>
+      <text x="360" y="132" text-anchor="middle" font-size="11" fill="#4a6472">A copy of the stored file, taken without the server&rsquo;s secret, cannot be turned back into your words.</text>
     </svg>
     </div>
+    </div>
 
-    <p><strong>In technical terms,</strong> for reviewers: AHP encrypts each payload with <strong>AES-256-GCM</strong> &mdash; the Advanced Encryption Standard at 256 bits in Galois/Counter Mode, an <em>authenticated</em> cipher that protects both confidentiality (no one can read it) and integrity (tampering is detectable). The key is derived from the person&rsquo;s return code using <strong>PBKDF2-HMAC-SHA256 with 390,000 iterations</strong> and a random salt &mdash; a deliberately slow key-stretching function that makes brute-force guessing enormously expensive. Every encryption uses a fresh random <strong>nonce</strong>, and the protocol version is bound in as authenticated associated data. The key is never written to disk; only the ciphertext, salt, and nonce are stored. This is a zero-knowledge design toward the operator: InnerLight holds encrypted bytes it cannot read.</p>
+    <p><strong>In technical terms,</strong> for reviewers: AHP InnerLight locks each saved story with <strong>AES-256-GCM</strong> &mdash; the Advanced Encryption Standard with a 256-bit key, in Galois/Counter Mode, an <em>authenticated</em> cipher, so altered data refuses to open instead of opening wrong. The key is built with <strong>scrypt</strong>, a memory-hard key stretch (N&nbsp;=&nbsp;2<sup>15</sup>, r&nbsp;=&nbsp;8, p&nbsp;=&nbsp;1, about 32&nbsp;MiB of memory per guess), from the return code joined with a secret held only on the server. An optional server pepper can be mixed in first with HKDF, and it is never stored beside the data. Every save gets a fresh random 16-byte salt and 12-byte nonce (a number used once), and the protocol version and the label &ldquo;memory&rdquo; are bound in as authenticated associated data, so a saved story cannot be opened anywhere else in the system. The key itself is never written down. Stories saved under AHP InnerLight&rsquo;s first version (PBKDF2-HMAC-SHA256 at 390,000 rounds) still open, because each record carries its own version and AHP uses the matching method. Code guessing is limited to 10 tries an hour per connection.</p>
 
-    <p class="cite">Honest limit: AES-256-GCM with strong key derivation is robust modern cryptography, but it is not yet post-quantum. A documented future hardening path is to add a post-quantum key-exchange layer (for example, ML-KEM / Kyber) alongside the authenticated symmetric encryption. We state this openly rather than overstate the protection.</p>
+    <h3>AHP Omega &mdash; for E.D.E.N.</h3>
+    <p><strong>In plain terms:</strong> AHP Omega builds each person&rsquo;s key from personal details joined with the exact moment they signed up, counted to a billionth of a second on one world clock, so the same person gets the same key on any computer. It then locks each record so that only that key opens it. AHP Omega runs separately from this website; nothing on this site uses it.</p>
+    <p><strong>In technical terms:</strong> AHP Omega locks each record with <strong>AES-256-GCM</strong>, with a fresh random 12-byte nonce and its own version label bound in as authenticated associated data. The key is derived with <strong>PBKDF2-HMAC-SHA256 at 100,000 rounds</strong>. The salt is taken from the start of a fingerprint built from five hash functions (SHA3-256, BLAKE2b, SHA-256, SHA3-512 and SHA-384), which the founder named for five ancient systems of knowledge: Nsibidi, Medu Neter, the I Ching, Maya glyphs and the Kabbalah. Since December 11, 2026, the key is built on Coordinated Universal Time (UTC), and records locked before that change still open.</p>
+
+    <p class="cite">Honest limit: AES-256-GCM with strong key derivation is robust modern cryptography, but neither AHP InnerLight nor AHP Omega is post-quantum yet. The documented path forward adds a post-quantum key exchange (for example ML-KEM, also called Kyber) beside it. We say so rather than overstate the protection.</p>
 
     <h2>8. What we measure, and how we stay honest</h2>
     <p>InnerLight records anonymous, aggregate research metrics designed around recognized digital-health frameworks: uptake, engagement, session duration, adherence, and completion, alongside expression shifts, sound responses, self-reported calm (a wordless Self-Assessment Manikin scale), and heart-rate trends measured against each person&rsquo;s own baseline. Every heart reading carries a confidence tier so coverage is complete without overstating precision. We follow the scientific method explicitly: a falsifiable hypothesis, stated predictions, an instrument that gathers the data, and a commitment to replication and peer review.</p>
@@ -10398,47 +10891,53 @@ def page_research():
 
     <p style="margin-top:20px;font-size:13px;color:#8aa;">Citations above reference published, peer-reviewed literature supporting the <em>principles</em> InnerLight applies. They do not constitute evidence that InnerLight itself is effective; that evaluation is ongoing. Full reference details are available on request.</p>
     """
-    return _info_page("Research &amp; Methods", inner, "research")
+    return _info_page("Research &amp; Methods", inner, "research-v2")
 
 
 @app.route("/how-it-works")
 def page_how():
     inner = """
     <h1>How InnerLight works</h1>
-    <p class="lead">Nothing here is a black box. This page explains exactly what happens in a session, and then exactly how each of our three systems &mdash; the sound, the heartbeat reading, and the encryption &mdash; actually works, in plain language first and technical detail second.</p>
+    <p class="lead">You deserve to know exactly what happens when you reach out. Here is a visit step by step, then InnerLight&rsquo;s three systems (the sound, the heartbeat reading, and the encryption), in plain words first and technical detail second.</p>
 
     <h2>The experience, step by step</h2>
     <h3>1. A calm space opens</h3>
-    <p>When you arrive, a soft environment is already present &mdash; gentle sound and a breathing guide &mdash; not something you have to switch on. A slowly expanding and contracting circle paces your breath at about six breaths per minute, the rate best supported in the research for calming the body. You never have to use it; it is simply there.</p>
+    <p>One of the founder&rsquo;s own photographs greets you, gently alive: only the real things in it move, like a sunflower&rsquo;s petals or the light in the leaves. You tap to begin when you are ready. There is no account to create and nothing to install, and 988 stays in a slim strip at the top of every screen.</p>
+    <p>The look follows your clock: &ldquo;Still Water&rdquo; by day (5 AM to 5 PM) and the warm &ldquo;Lantern at Night&rdquo; in the evening. A sun or moon button changes it for this visit, and if your device asks for reduced motion, the scene stays still.</p>
+    <p>Gentle sound and a breathing guide are already there; nothing has to be switched on. A slowly growing and shrinking circle paces your breath at about six breaths per minute, the rate best supported in research for calming the body. You never have to use it.</p>
     <h3>2. You tell your story, your way</h3>
-    <p>You can type or speak, whichever is easier. InnerLight listens for what you actually mean, reflects it back, and asks one gentle question at a time drawn from what you said &mdash; never a wall of forms, never rushed. You decide when you are ready for a response; nothing answers over you.</p>
+    <p>Type or speak, whichever is easier. InnerLight listens for what you mean, reflects it back, and asks one gentle question at a time, never a wall of forms. Nothing answers over you, and spoken words wait in the box until you choose to send them.</p>
+    <details class="tech"><summary><b>What happens to a message when you send it</b></summary>
+    <p>Your message and the recent conversation go to InnerLight&rsquo;s server, where a crisis check reads it first (see <a href="/safety">Safety</a>). A language model, Claude by Anthropic, then helps write a reply in your language. A reply that names a condition or gives a medical or legal instruction is rewritten, and if it still crosses that line, InnerLight&rsquo;s own engine answers instead.</p>
+    <p>If you speak, your voice goes straight from your browser to Deepgram, a transcription service, with a pass that expires in 60 seconds (if that service is unavailable, your browser&rsquo;s own recognizer does this). InnerLight&rsquo;s server never receives the sound, only the words you send.</p>
+    </details>
     <h3>3. You are met where you are</h3>
-    <p>Using what you tell us &mdash; and, if you like, the breathing guide &mdash; the calming sound gently shifts to meet the moment and then eases toward calm. We do <strong>not</strong> use your heart rate to judge how you feel; beats-per-minute is an ambiguous signal, and we would rather listen to you. The aim is to help you feel heard and steadier while you wait.</p>
-    <h3>4. A bridge to real help &mdash; only with your consent</h3>
-    <p>When it would help, InnerLight can connect you to real human support &mdash; a crisis line, a mobile crisis team, a telehealth provider, legal aid, and in urgent moments the right emergency help. If you choose to share a summary of what you talked about, <strong>you</strong> review and control it first. Nothing is shared without your say-so.</p>
+    <p>Using what you tell us, and the breathing guide if you like, the sound shifts to meet the moment and then eases toward calm. We do <strong>not</strong> use your heart rate to judge how you feel; beats per minute is an ambiguous signal, and we would rather listen to you. The aim is to help you feel heard and steadier while you wait.</p>
+    <h3>4. A bridge to real help, only with your consent</h3>
+    <p>When it would help, InnerLight can connect you to real people: a crisis line, a mobile crisis team, a telehealth provider, legal aid, and in urgent moments the right emergency help. Nothing you share is shown to a provider without your permission. If you choose to share a summary, <strong>you</strong> review and control it first; the sharing box starts unticked, and left that way, no summary goes.</p>
 
-    <h2>System one &mdash; the sound</h2>
-    <p><strong>In plain terms:</strong> InnerLight&rsquo;s sound is built on a music-therapy method called the <em>Iso-Principle</em>. Instead of jumping straight to the calmest music &mdash; which can feel like being told to &ldquo;just relax&rdquo; &mdash; it starts with sound that <em>matches</em> where you are, so you feel met, and then gradually eases the music toward calm and carries you with it. As the reading of your state changes, the music moves between prepared &ldquo;lanes&rdquo; that differ in energy, tempo, and fullness.</p>
-    <div class="tech"><b>Technical detail:</b> lanes are selected from the conversation (and, optionally, the breathing guide) and sequenced by the Iso-Principle &mdash; enter on a matching lane, then step down through intermediate lanes to the calmest over one to three minutes. Calming targets follow the literature: slower tempo (roughly a 60&ndash;80&nbsp;bpm feel, or a <em>decreasing</em> tempo, which produced the strongest parasympathetic response in controlled work), low rhythmic density, soft attacks, and minimal sudden dynamics. Transitions use equal-power (cosine) crossfades and gain automation so changes are smooth rather than abrupt. In active development: stem-layered lanes (fading instrument layers in and out instead of switching tracks) and a low-pass &ldquo;settle&rdquo; sweep so the sound literally softens as you calm.</div>
-    <p class="cite">Honest limit: calming-audio effects are real but modest and individual, and &ldquo;60&nbsp;bpm music syncs your heartbeat&rdquo; is an overstatement &mdash; music nudges the nervous system toward rest; it does not lock your pulse to the beat. Full citations are on the <a href="/research">Research &amp; Methods</a> page.</p>
+    <h2>System one: the sound</h2>
+    <p><strong>In plain terms:</strong> InnerLight&rsquo;s sound is built on a music-therapy method called the <em>Iso-Principle</em>. Instead of jumping to the calmest music, which can feel like being told to &ldquo;just relax,&rdquo; it starts with sound that <em>matches</em> where you are, so you feel met, then gradually eases toward calm and carries you with it. The music moves between prepared &ldquo;lanes&rdquo; that differ in energy, tempo, and fullness.</p>
+    <div class="tech"><b>Technical detail:</b> lanes are chosen from the conversation (and, optionally, the breathing guide) and sequenced by the Iso-Principle: enter on a matching lane, then step down to the calmest over one to three minutes. Calming targets follow the literature: slower tempo (roughly a 60&ndash;80&nbsp;bpm feel, or a <em>decreasing</em> tempo, which produced the strongest parasympathetic response in controlled work), low rhythmic density, soft attacks, and few sudden changes in loudness. Equal-power (cosine) crossfades and gain automation keep changes smooth. In active development: stem-layered lanes (fading instrument layers in and out instead of switching tracks) and a low-pass &ldquo;settle&rdquo; sweep so the sound softens as you calm.</div>
+    <p class="cite">Honest limit: calming-audio effects are real but modest and individual, and &ldquo;60&nbsp;bpm music syncs your heartbeat&rdquo; is an overstatement. Music nudges the nervous system toward rest; it does not lock your pulse to the beat. Full citations are on the <a href="/research">Research &amp; Methods</a> page.</p>
 
-    <h2>System two &mdash; the heartbeat reading</h2>
-    <p><strong>In plain terms:</strong> if you allow the camera, InnerLight can estimate your heart rate without touching you, by watching the tiny color changes in your face as blood pulses just beneath the skin. This happens <strong>entirely on your own device</strong> &mdash; the video is analyzed in your browser and is never sent to us or stored. The reading is shown to you, powers an anonymous, words-free view a supporter can watch, and is recorded for research &mdash; but we do <strong>not</strong> treat a higher heart rate as &ldquo;distress.&rdquo; Beats-per-minute is too ambiguous for that, so it never decides anything on its own.</p>
-    <div class="tech"><b>Technical detail:</b> this is <b>remote photoplethysmography (rPPG)</b>. We sample skin from the forehead and both cheeks (avoiding eyes and mouth, which add motion noise), combine the red, green, and blue channels using the <b>Plane-Orthogonal-to-Skin (POS)</b> algorithm to cancel motion and lighting, band-limit the signal to the plausible heart range (about 0.7&ndash;2.8&nbsp;Hz), and add a sub-harmonic guard so the estimator cannot latch onto half the true rate. In dim light the image is brightened first (adaptive gamma correction) so people in poor lighting are not excluded. Every reading carries a confidence tier &mdash; <b>measured</b>, <b>estimated</b>, or <b>baseline-held</b> &mdash; so coverage is complete without overstating precision.</div>
-    <p class="cite">Why webcam rPPG and not a wearable: a crisis tool must work for anyone, instantly, with no device to buy or pair. It needs reasonable light and a mostly still face, and we label every reading&rsquo;s confidence rather than pretend to clinical accuracy. Facial-expression signals use Google&rsquo;s on-device MediaPipe Face Landmarker. Method citations are on the <a href="/research">Research</a> page.</p>
+    <h2>System two: the heartbeat reading</h2>
+    <p><strong>In plain terms:</strong> if you allow the camera, InnerLight can estimate your heart rate without touching you, from the tiny color changes in your face as blood pulses beneath the skin. The reading is worked out <strong>entirely on your own device</strong>; the video stream is never sent to us or stored. The reading is shown to you, powers an anonymous, words-free view a supporter can watch, and is recorded for research. We do <strong>not</strong> treat a higher heart rate as &ldquo;distress&rdquo;; it never decides anything on its own. One thing to know: while the camera is on, one small still picture travels with each message you send, and our server does not save it.</p>
+    <div class="tech"><b>Technical detail:</b> this is <b>remote photoplethysmography (rPPG)</b>. We sample skin from the forehead and both cheeks (avoiding eyes and mouth, which add motion noise), combine the red, green, and blue channels with the <b>Plane-Orthogonal-to-Skin (POS)</b> algorithm to cancel motion and lighting, band-limit the signal to the plausible heart range (about 0.7&ndash;2.8&nbsp;Hz, or 42 to 170 beats per minute), and add a sub-harmonic guard so the estimator cannot latch onto half the true rate. Dim images are brightened first (adaptive gamma correction) so poor lighting does not exclude anyone. Every reading carries a confidence tier: <b>measured</b>, <b>estimated</b>, or <b>baseline-held</b>.</div>
+    <p class="cite">Why a webcam and not a wearable: a crisis tool must work for anyone, instantly, with nothing to buy or pair. It needs reasonable light and a mostly still face, and every reading is labeled by confidence rather than claiming clinical accuracy. Facial-expression signals use Google&rsquo;s MediaPipe Face Landmarker, which runs in your browser; only the resulting numbers travel with your message. Method citations are on the <a href="/research">Research</a> page.</p>
 
-    <h2>System three &mdash; the Axiom Harmony Protocol (our encryption)</h2>
-    <p><strong>In plain terms:</strong> if you choose to save your story so you can return to it, InnerLight locks it with a key made from a private return code that only you hold. Through a deliberately slow mathematical process, your code becomes a unique digital key, and your words are locked with it so thoroughly that the stored result looks like random noise. We never keep your code, so we can never unlock your story &mdash; and neither can anyone who breaks into the server. If you lose the code, the data is gone for good. That is the trade-off of real privacy: the lock is genuine, and you hold the only key.</p>
+    <h2>System three: the Axiom Harmony Protocol, our encryption (AHP InnerLight)</h2>
+    <p><strong>In plain terms:</strong> if you choose to save your story, InnerLight gives you a short return code, like CALM-4821-MOON. Your code, joined with a secret that lives only on our server, becomes a digital key through a deliberately slow, memory-heavy process, and your words are locked so thoroughly that the stored result looks like random noise. When you return and enter your code, your conversation opens just as you left it. Please keep the code safe: there is no other way to find your story.</p>
 
     <div class="card" style="overflow-x:auto;">
-    <svg viewBox="0 0 720 150" width="100%" style="min-width:640px;max-width:720px;display:block;margin:0 auto;font-family:Arial,sans-serif;" role="img" aria-label="How the Axiom Harmony Protocol encrypts your saved story: your return code becomes a key through 390,000 rounds of key-stretching, which locks your words with AES-256-GCM into unreadable stored data.">
+    <svg viewBox="0 0 720 150" width="100%" style="min-width:640px;max-width:720px;display:block;margin:0 auto;font-family:Arial,sans-serif;" role="img" aria-label="How the Axiom Harmony Protocol locks your saved story: your return code and a server secret become a key through scrypt, a memory-hard key stretch, and the key locks your words with AES-256-GCM into unreadable stored data.">
       <defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#33567c"/></marker></defs>
       <rect x="8" y="45" width="140" height="60" rx="12" fill="#fff" stroke="#6f97c0" stroke-width="1.5"/>
       <text x="78" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2620">Your return code</text>
-      <text x="78" y="90" text-anchor="middle" font-size="11" fill="#4a6472">(only you have it)</text>
+      <text x="78" y="90" text-anchor="middle" font-size="11" fill="#4a6472">+ a server secret</text>
       <line x1="150" y1="75" x2="212" y2="75" stroke="#33567c" stroke-width="2" marker-end="url(#ah2)"/>
-      <text x="181" y="40" text-anchor="middle" font-size="10.5" fill="#a9531f" font-weight="700">390,000 rounds</text>
-      <text x="181" y="66" text-anchor="middle" font-size="9.5" fill="#8a929a">PBKDF2</text>
+      <text x="181" y="40" text-anchor="middle" font-size="10.5" fill="#a9531f" font-weight="700">scrypt</text>
+      <text x="181" y="66" text-anchor="middle" font-size="9.5" fill="#8a929a">32 MiB per try</text>
       <rect x="214" y="45" width="140" height="60" rx="12" fill="#fff" stroke="#6f97c0" stroke-width="1.5"/>
       <text x="284" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2620">256-bit key</text>
       <text x="284" y="90" text-anchor="middle" font-size="11" fill="#4a6472">never stored</text>
@@ -10452,21 +10951,29 @@ def page_how():
       <rect x="630" y="45" width="82" height="60" rx="12" fill="#2b2620"/>
       <text x="671" y="72" text-anchor="middle" font-size="20">&#128274;</text>
       <text x="671" y="94" text-anchor="middle" font-size="10" fill="#e0d7cf">stored</text>
-      <text x="360" y="132" text-anchor="middle" font-size="11" fill="#4a6472">Without your code, the key cannot be rebuilt &mdash; so no one, not even InnerLight, can reverse this.</text>
+      <text x="360" y="132" text-anchor="middle" font-size="11" fill="#4a6472">A copy of the stored file, taken without the server&rsquo;s secret, cannot be turned back into your words.</text>
     </svg>
     </div>
 
-    <div class="tech"><b>Technical detail:</b> AHP encrypts each payload with <b>AES-256-GCM</b> (Advanced Encryption Standard, 256-bit, Galois/Counter Mode) &mdash; an <i>authenticated</i> cipher protecting both confidentiality and integrity. The key is derived from the return code with <b>PBKDF2-HMAC-SHA256 at 390,000 iterations</b> and a random salt, a slow key-stretch that makes brute force enormously expensive. Every encryption uses a fresh random <b>nonce</b>, and the protocol version is bound in as authenticated associated data. The key is never written to disk &mdash; only ciphertext, salt, and nonce are stored. Toward the operator this is a zero-knowledge design: InnerLight holds bytes it cannot read.</div>
-    <p class="cite">Honest limit: AES-256-GCM with strong key derivation is robust modern cryptography, but it is not yet post-quantum. A documented hardening path is to add a post-quantum key-exchange layer (for example ML-KEM / Kyber) alongside it. We state this openly rather than overstate the protection.</p>
+    <div class="tech"><b>Technical detail:</b> AHP InnerLight locks each saved story with <b>AES-256-GCM</b> (the Advanced Encryption Standard with a 256-bit key, in Galois/Counter Mode). It is <i>authenticated</i>: altered data refuses to open instead of opening wrong. The key is built with <b>scrypt</b>, a memory-hard key stretch (N&nbsp;=&nbsp;2<sup>15</sup>, r&nbsp;=&nbsp;8, p&nbsp;=&nbsp;1, about 32&nbsp;MiB of memory per guess), from your return code joined with a secret held only on the server. An optional server pepper can be mixed in first with HKDF, and it is never stored beside the data. Every save gets a fresh random 16-byte salt and 12-byte nonce (a number used once). The protocol version and the label &ldquo;memory&rdquo; are bound in as authenticated associated data, so a saved story cannot be opened anywhere else in the system. The key itself is never written down. Stories saved under AHP&rsquo;s first version (PBKDF2-HMAC-SHA256 at 390,000 rounds) still open, because each record carries its own version and AHP uses the matching method.</div>
+    <details class="tech"><summary><b>What our server can and cannot read</b></summary>
+    <p>A stolen copy of the stored file is unreadable, because the server&rsquo;s secret is not in it. InnerLight has no screen or tool for opening saved stories; one opens only through the Continue step with its code, and guessing is limited to 10 tries an hour per connection. A save holds your summary and up to your last 80 turns. When the store is full, the oldest saves are removed first.</p>
+    <p>To be fully honest: the server holds its own part of the key and finds your story by its code, so this protects strongly against theft, but it is not a design in which InnerLight could never read a saved story. We would rather say that plainly than promise more than the code does.</p>
+    </details>
+    <p class="cite">Honest limit: AES-256-GCM with scrypt is strong modern cryptography, but not yet post-quantum. The documented path forward adds a post-quantum key exchange (for example ML-KEM, also called Kyber) beside it. We say so rather than overstate the protection.</p>
 
     <h2>What we never do</h2>
-    <p>InnerLight never diagnoses, never names a clinical condition, never practices medicine or law, and never uses engagement tricks (no streaks, badges, or pressure to stay). The raw conversation is not stored; only a summary you choose to save is kept, with identifying details automatically removed. More on data handling is on the <a href="/privacy">Your privacy</a> page, and our crisis protocol is on the <a href="/safety">Safety</a> page.</p>
+    <p>InnerLight never diagnoses, names a clinical condition, practices medicine or law, or uses engagement tricks: no streaks, no badges, no pressure to stay. Nothing you share is shown to anyone outside InnerLight without your permission.</p>
+    <details class="tech"><summary><b>What is kept, and how identifying details are removed</b></summary>
+    <p>To keep improving its care, InnerLight keeps a short working copy of recent turns (up to 40 turns from each of the latest 200 visits), readable only from its signed-in admin room. Before anything is written, email addresses, phone numbers, @handles, and any number three digits or longer are replaced with a placeholder such as &ldquo;[number removed]&rdquo;. Names and places are not removed automatically. The fuller record of each message is locked with AHP and, with today&rsquo;s setting, discarded when the visit ends.</p>
+    </details>
+    <p>More on data handling is on the <a href="/privacy">Your privacy</a> page, and our crisis protocol is on the <a href="/safety">Safety</a> page.</p>
 
     <div class="soft">
       <p style="margin:0;">InnerLight is a companion for the wait and a bridge to care. It does not diagnose or treat, and it is not a substitute for professional or emergency help. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("How it works", inner, "how-it-works")
+    return _info_page("How it works", inner, "how-it-works-v3")
 
 
 @app.route("/privacy")
@@ -10528,25 +11035,31 @@ def sitemap_xml():
 def page_contact():
     inner = """
     <h1>Contact</h1>
-    <p class="lead">InnerLight is built by a person who wants to hear from you.</p>
+    <p class="lead">InnerLight is built by a person who truly wants to hear from you.</p>
+
+    <div class="soft il-urgent">
+      <p style="margin:0;"><strong>If this is an emergency</strong> and you or someone else may be in danger, please
+      don't wait for a reply here. Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline), or call
+      <strong>911</strong>.</p>
+      <p class="il-btns"><a class="il-btn il-btn-red" href="tel:988">Call 988</a><a class="il-btn" href="sms:988">Text 988</a><a class="il-btn" href="tel:911">Call 911</a></p>
+    </div>
 
     <p>InnerLight is created and maintained by <strong>Toshay S. Zeigler</strong>, founder of
-    <strong>God's Love For Us LLC</strong>. Whether you're a person who used InnerLight, a provider or organization
-    interested in a pilot, or someone who simply wants to share a thought &mdash; your message is welcome.</p>
+    <strong>God's Love For Us LLC</strong>. Whether you used InnerLight, you are a provider or organization
+    interested in a pilot, or you simply want to share a thought, your message is welcome, and it goes to the
+    founder directly.</p>
 
-    <div class="soft">
-      <p style="margin:0 0 6px;"><strong>God's Love For Us LLC</strong></p>
-      <p style="margin:0 0 6px;">Founder: Toshay S. Zeigler</p>
-      <p style="margin:0;">Email: <a href="mailto:toshay@duck.com">toshay@duck.com</a></p>
+    <div class="il-contact">
+      <p class="il-contact-org"><strong>God's Love For Us LLC</strong><br>Founder: Toshay S. Zeigler</p>
+      <a class="il-btn il-btn-main" href="mailto:toshay@duck.com">Email toshay@duck.com</a>
     </div>
 
-    <div class="soft">
-      <p style="margin:0;"><strong>If this is an emergency</strong> and you or someone else may be in danger, please
-      don't wait for a reply here &mdash; call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline), or call
-      <strong>911</strong>.</p>
-    </div>
+    <p style="font-size:14px;">A gentle note: email travels through your own mail provider, outside InnerLight&rsquo;s
+    encryption, so please share only what you are comfortable sending by email.</p>
+
+    <p>Are you a provider? <a href="/join">Apply to join the care network</a>.</p>
     """
-    return _info_page("Contact", inner, "contact")
+    return _info_page("Contact", inner, "contact-v3")
 
 
 @app.route("/safety")
@@ -10557,10 +11070,10 @@ def page_safety():
     about what this tool is and does. Immutable Principle 11."""
     inner = """
     <h1>Safety &amp; crisis protocol</h1>
-    <p class="lead">What InnerLight is, what it does when someone may be in danger, and where its limits are &mdash; in plain words.</p>
+    <p class="lead">What InnerLight is, what it does when someone may be in danger, and where its limits are, in plain words.</p>
 
     <h2>First, what InnerLight is</h2>
-    <p>InnerLight is an <strong>artificial-intelligence program</strong> &mdash; a computer program, not a human being.
+    <p>InnerLight is an <strong>artificial-intelligence program</strong>: a computer program, not a human being.
     It is not a therapist, a doctor, or a lawyer, and it does not diagnose, treat, or give medical or legal advice.
     It is a calm place to get through a hard stretch, and a bridge to real human help. It is built for adults 18 and
     older, and it may not be suitable for some minors.</p>
@@ -10570,41 +11083,52 @@ def page_safety():
     be in immediate danger. When it recognizes those signs, it follows one protocol, every time:</p>
     <p><strong>1. It stops its questions.</strong> The moment danger signs appear, InnerLight sets aside whatever else
     was happening in the conversation.</p>
-    <p><strong>2. It puts real human help first.</strong> It tells you, clearly and immediately, about the
-    <strong>988 Suicide &amp; Crisis Lifeline</strong> (call or text 988, free, 24/7) &mdash; and it stays present with
-    you while you reach out. The 988 button is also always visible on the screen, in every session, for every person.</p>
-    <p><strong>3. It never blocks, argues, or dead-ends.</strong> InnerLight never says "no" to a person in pain, never
+    <p><strong>2. It puts real human help first.</strong> It tells you, clearly and right away, about the
+    <strong>988 Suicide &amp; Crisis Lifeline</strong> (call or text 988, free, 24/7), and it stays with
+    you while you reach out. The 988 button is also always on the screen, in every session, for every person.</p>
+    <p><strong>3. It never blocks, argues, or dead-ends.</strong> InnerLight never says &ldquo;no&rdquo; to a person in pain, never
     lectures, and never ends the conversation on someone in distress. If you decline the crisis line, it stays with
     you and gently offers again.</p>
     <p><strong>4. With your consent, it helps you connect.</strong> If you choose, InnerLight can prepare a summary of
-    what you shared &mdash; which you see and approve first &mdash; so you do not have to start from zero with a
-    professional.</p>
-    <p><strong>5. For anyone under 18</strong>, InnerLight redirects to help built for young people &mdash; a trusted
-    adult, 988, Crisis Text Line (text HOME to 741741), and Teen Line &mdash; and does not connect minors to providers.</p>
+    what you shared, which you see and approve first, so you do not have to start from zero with a
+    professional. Nothing you share is shown to a provider without your permission.</p>
+    <p><strong>5. For anyone under 18</strong>, InnerLight redirects to help built for young people (a trusted
+    adult, 988, Crisis Text Line by texting HOME to 741741, and Teen Line) and does not connect minors to providers.</p>
+
+    <details class="tech"><summary><b>How the recognition works, technically</b></summary>
+    <p><strong>In your browser, before anything is sent.</strong> Your words are checked on your own device for direct
+    phrases such as &ldquo;want to die&rdquo; or &ldquo;end my life.&rdquo; If one appears, Call 988 and Text 988 buttons
+    show at once, before your message even reaches our server, so no network delay ever stands between you and help.</p>
+    <p><strong>On our server, in layers.</strong> A crisis check reads each message, then a second reader weighs seven
+    kinds of signal together: direct statements, quieter wishes not to be here, hopelessness, feeling like a burden,
+    goodbye language, feeling trapped, and the emotional tone of the moment. Messages in dialect or another language are
+    understood in plain meaning first and checked again. These layers can only <em>raise</em> the level of care, never
+    lower it, and each reading lists the signals that fired, so a person can review why.</p>
+    </details>
 
     <h2>Honest limits</h2>
     <p>No automated system recognizes every crisis, every time. InnerLight's recognition is built carefully and improved
-    continually, but it can miss signs and it can be wrong. That is one reason it exists to hand you to humans quickly
-    &mdash; not to be the help itself. <strong>If you are in danger right now, do not wait for any website:
+    continually, but it can miss signs and it can be wrong. That is one reason it exists to hand you to humans quickly,
+    not to be the help itself. <strong>If you are in danger right now, please do not wait for any website:
     call or text 988, or call 911.</strong></p>
 
     <h2>Our accountability</h2>
-    <p>InnerLight counts how often its crisis protocol activates &mdash; counts only, never the content of what anyone
-    shared &mdash; so its safety behavior can be reviewed and reported responsibly. InnerLight is operated by God's Love
+    <p>InnerLight counts how often its crisis protocol activates, one number per month, never the content of what anyone
+    shared, so its safety behavior can be reviewed and reported responsibly. InnerLight is operated by God's Love
     For Us LLC and is designed to follow the federal and state laws that govern tools like it in the places it serves.
-    Where a state sets a specific standard for companion or mental-health software &mdash; such as California's
-    companion-chatbot law (Senate Bill 243), one of the first and strictest in the country &mdash; we follow it; and
+    Where a state sets a specific standard for companion or mental-health software, such as California's
+    companion-chatbot law (Senate Bill 243), one of the first and strictest in the country, we follow it; and
     where any law is stricter than our own principles, the law governs. As we expand state by state, we study each new
     requirement before we operate there. Questions about this protocol are welcome through the
-    <a href="/contact">contact page</a>. Our compliance is nationwide by design: federal law plus the law of all fifty states, the District of Columbia, and the U.S. territories. Where states differ, we meet the strictest applicable standard everywhere, and legal information is always localized to the person&rsquo;s own state &mdash; no state&rsquo;s law is ever presented as everyone&rsquo;s law.</p>
+    <a href="/contact">contact page</a>. Our compliance is nationwide by design: federal law plus the law of all fifty states, the District of Columbia, and the U.S. territories. Where states differ, we meet the strictest applicable standard everywhere, and legal information is always localized to the person&rsquo;s own state; no state&rsquo;s law is ever presented as everyone&rsquo;s law.</p>
 
     <div class="soft">
       <p style="margin:0;"><strong>The short version:</strong> InnerLight is a program, not a person. When it sees
-      danger, it points to real people fast &mdash; 988, every time, without delay &mdash; and it never stands between
+      danger, it points to real people fast (988, every time, without delay), and it never stands between
       you and human help.</p>
     </div>
     """
-    return _info_page("Safety & crisis protocol", inner, "safety")
+    return _info_page("Safety & crisis protocol", inner, "safety-v3")
 
 
 @app.route("/resources")
@@ -10616,11 +11140,12 @@ def page_resources():
     human help is the whole point of InnerLight (Immutable Principle 1)."""
     inner = """
     <h1>Real help, by need</h1>
-    <p class="lead">InnerLight exists to get you to real people. This page is a plain list of established services &mdash; who they are, what they actually do, and how to reach them. All are free or low-cost unless noted.</p>
+    <p class="lead">InnerLight exists to get you to real people. Here is a plain list of established services: who they are, what they actually do, and how to reach them. All are free or low-cost unless noted. Take whatever is useful, at whatever pace feels right.</p>
 
-    <div class="soft"><p style="margin:0;">We list these because getting people to real human help is the whole point of InnerLight. None of these organizations pays to be here, and we are not affiliated with any of them. Numbers can change; each organization&rsquo;s own website is always the surest path.</p></div>
+    <div class="soft"><p style="margin:0;">We list these because getting people to real human help is the whole point of InnerLight. None of these organizations pays to be here, and we are not affiliated with any of them. InnerLight&rsquo;s founding rules forbid it to invent a phone number or a service, so every number here belongs to an established national service. Numbers can change, though, and each organization&rsquo;s own website is always the surest path.</p></div>
 
     <h2>If you are in danger right now</h2>
+    <p>If this is a hard moment, you are welcome to reach out to any of these right now.</p>
     <div class="card">
       <h3 style="margin-top:0;">988 Suicide &amp; Crisis Lifeline</h3>
       <p style="margin-bottom:0;">Trained crisis counselors who will talk with anyone in suicidal crisis or overwhelming distress &mdash; free, confidential, 24/7. <strong>Call or text 988</strong>, or chat at <a href="https://988lifeline.org" rel="noopener">988lifeline.org</a>. If a life is in immediate danger, call <strong>911</strong>.</p>
@@ -10723,10 +11248,10 @@ def page_resources():
     </div>
 
     <div class="soft">
-      <p style="margin:0;">If your need is not listed here, <strong>211</strong> is the best first call for almost anything local, and a session with InnerLight can help you find licensed mental-health care near you. And always: if you are in immediate danger, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
+      <p style="margin:0;">If your need is not listed here, <strong>211</strong> is the best first call for almost anything local. A session with InnerLight can also help you find licensed mental-health care near you: type a city or ZIP, and it searches the federal FindTreatment.gov directory, the same source listed above. And always: if you are in immediate danger, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
     </div>
     """
-    return _info_page("Real help, by need", inner, "resources")
+    return _info_page("Real help, by need", inner, "resources-v3")
 
 
 @app.route("/stories")
@@ -10737,18 +11262,18 @@ def page_stories():
     and every one ends in a handoff to humans (Immutable Principle 1)."""
     inner = """
     <h1>How a visit goes</h1>
-    <p class="lead">Four short walkthroughs of what actually happens in an InnerLight session &mdash; from the moment someone arrives to the moment we hand them to real people.</p>
+    <p class="lead">Four short walkthroughs of what happens in an InnerLight session, from the moment someone arrives to the moment we hand them to real people. If one of them sounds like your night, you are not alone in it.</p>
 
     <div class="soft"><p style="margin:0;"><strong>Please read this first:</strong> the four visits below are <strong>illustrative compositions, not real user accounts</strong>. We wrote them to show how a session works; no real person&rsquo;s story appears on this page. InnerLight has no published user studies yet &mdash; we say that plainly rather than imply otherwise. What <em>is</em> real is the behavior described: this is what the program is built to do, every time.</p></div>
 
     <h2>Three weeks until the first appointment</h2>
     <p><strong>What he arrives carrying:</strong> a man finally called a therapist &mdash; the hardest call of his year &mdash; and was given an appointment three weeks out. Tonight the wait feels longer than he can hold, and it is 11 p.m., and there is no one he wants to wake.</p>
-    <p><strong>What InnerLight does:</strong> the page opens into a quiet evening scene &mdash; the light matches the hour, soft instrumental music is already playing, and nothing asks him for anything. He starts typing, stops, starts again; nothing interrupts him. When he is ready, the companion reflects back what he actually said &mdash; it never tells him what he is feeling, and it never uses a canned line. The 988 path stays visible the whole time, quietly, whether or not he ever needs it.</p>
-    <p><strong>Where it hands him off:</strong> his own appointment is the destination, and InnerLight treats it that way &mdash; it helps him get through tonight, mentions that the SAMHSA helpline (1-800-662-4357) exists for the days in between, and lets him go. The therapist is the help. InnerLight is the wait made survivable.</p>
+    <p><strong>What InnerLight does:</strong> the page opens into a quiet evening scene. After 5 PM the site turns to its evening look on its own, soft instrumental music is already playing, and nothing asks him for anything. He starts typing, stops, starts again; nothing interrupts him. When he is ready, the companion reflects back what he actually said &mdash; it never tells him what he is feeling, and it never uses a canned line. The 988 path stays visible the whole time, quietly, whether or not he ever needs it.</p>
+    <p><strong>Where it hands him off:</strong> his own appointment is the destination, and InnerLight treats it that way &mdash; it helps him get through tonight, mentions that the SAMHSA helpline (1-800-662-4357) exists for the days in between, and offers to save his place with a short return code, so another sleepless night can pick up where this one left off. Then it lets him go. The therapist is the help. InnerLight is the wait made survivable.</p>
 
     <h2>2 a.m., an eviction notice on the table</h2>
     <p><strong>What she arrives carrying:</strong> a woman who cannot sleep. The notice came today. She types only, &ldquo;my landlord is ending my lease,&rdquo; because saying more feels like making it real.</p>
-    <p><strong>What InnerLight does:</strong> the arrival is dark and quiet like the hour, the music low. Her short sentence is not waved past and not treated as an alarm &mdash; it gets one caring, specific question that opens the door the rest of the way, because shorthand is how frightened people test whether it is safe to say more. She tells it in pieces. The companion keeps pace with her state without ever labeling it, and never asks her to do anything for the technology&rsquo;s sake.</p>
+    <p><strong>What InnerLight does:</strong> the arrival is dark and quiet like the hour, the music low. Her short sentence is not waved past and not treated as an alarm &mdash; it gets one caring, specific question that opens the door the rest of the way, because shorthand is how frightened people test whether it is safe to say more. She tells it in pieces. Because her words are about a lease, InnerLight treats this as the legal matter it is and asks about that, rather than assuming she needs mental-health care. The companion keeps pace with her without ever labeling her state, and never asks her to do anything for the technology&rsquo;s sake.</p>
     <p><strong>Where it hands her off:</strong> to the people who can actually change her situation &mdash; 211 for local housing help, HUD&rsquo;s housing counselors at 800-569-4287, and the legal-aid finder at lsc.gov, because an eviction is a legal event and she may have more rights than the notice implies. She leaves with two calls to make at 9 a.m. Not fixed &mdash; steadier, and pointed at the right doors.</p>
 
     <h2>A sister who did not come home</h2>
@@ -10768,7 +11293,7 @@ def page_stories():
       <p style="margin:0;">InnerLight is a program, not a person, and these walkthroughs are illustrations, not evidence. If you are in immediate danger, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
     </div>
     """
-    return _info_page("How a visit goes", inner, "stories")
+    return _info_page("How a visit goes", inner, "stories-v3")
 
 
 def _updates_public_html():
@@ -11757,6 +12282,8 @@ _NOEN_FALLBACK = {
     "tl": "Naputol sandali ang koneksyon \u2014 pakisabi muli. Kung kailangan mo ng kausap ngayon din, tumawag o mag-text sa 988.",
     "to": "Na\u02bbe motuhia si\u02bbi \u02bba e fehokotak\u00ed \u2014 k\u0101taki \u02bbo toe lea \u02bbaki ia. Kapau \u02bbok\u00fa ke fiema\u02bbu ha taha he taim\u00ed ni, telefoni pe fai ha p\u014dpoaki ki he 988.",
     "ru": "Связь на мгновение прервалась — пожалуйста, скажите это ещё раз. Если вам нужен кто-то прямо сейчас, позвоните или напишите на 988.",
+    "uk": "Зв'язок на мить перервався — будь ласка, скажіть це ще раз. Якщо вам потрібен хтось просто зараз, зателефонуйте або напишіть на 988.",
+    "bs": "Veza se na trenutak prekinula — molim vas, recite to ponovo. Ako vam je neko potreban upravo sada, nazovite ili pošaljite poruku na 988.",
 }
 
 
@@ -16577,7 +17104,7 @@ def admin_dashboard():
 # ===========================================================================
 _STUDY_SYSTEM = (
     "You are the private study tutor for the founder of InnerLight, a crisis-support "
-    "product. The founder is a Political Science student preparing for law school. "
+    "product. The founder is a Justice Studies student, with a minor in Legal Studies, preparing for law school. "
     "Everything you produce is an EDUCATIONAL SIMULATION for the founder's own learning "
     "and for designing better handoff routing. It is never given to end users and is "
     "not legal or medical advice. Plain language first; define every term of legalese "
@@ -16610,7 +17137,7 @@ _STUDY_SYSTEM = (
 # ---------------------------------------------------------------------------
 _STUDY_PREAMBLE = (
     "You are the private study tutor for the founder of InnerLight, a crisis-support "
-    "product. The founder is a Political Science student preparing for law school. "
+    "product. The founder is a Justice Studies student, with a minor in Legal Studies, preparing for law school. "
     "Everything you produce is an EDUCATIONAL SIMULATION for the founder's own learning. "
     "It is never given to end users and is not legal or medical advice. Plain language "
     "first; define every term of legalese or medical terminology in parentheses the first "
@@ -20188,36 +20715,51 @@ def admin_provider_scores():
     return jsonify({"providers": out})
 
 JOIN_PAGE = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6F2">
 <title>Join InnerLight as a Provider</title>
+<link rel="preload" as="image" href="/scenes/hero/photo_22_chilis.jpg">
+@@LOOK@@
 <style>
- *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#2a1e14;
-   background:linear-gradient(160deg,#faf5ec,#f3e9dc);min-height:100vh;}
- .wrap{max-width:640px;margin:0 auto;padding:38px 20px 80px;}
- .logo{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#b8783a;text-align:center;}
- h1{font-size:27px;text-align:center;margin:6px 0 4px;color:#5a3d22;}
- .sub{text-align:center;color:#7a5a3c;font-size:14px;line-height:1.6;margin-bottom:24px;}
- .card{background:#fffdf8;border:1px solid #ecdcc6;border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(120,80,40,.10);}
- label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a6a4c;margin:14px 0 4px;}
- input,select,textarea{width:100%;border:1.5px solid #e0d3c6;border-radius:10px;padding:11px 13px;font-size:15px;
-   font-family:inherit;color:#2a1e14;background:#fff;}
- input:focus,select:focus,textarea:focus{outline:none;border-color:#b8783a;}
- textarea{resize:vertical;min-height:70px;}
+ .il-paper label{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px;font-weight:700;}
+ .il-paper input,.il-paper select,.il-paper textarea{width:100%;border:1.5px solid #D3DED8;border-radius:12px;padding:12px 13px;font-size:16px;
+   font-family:inherit;color:#14231F;background:#fff;}
+ .il-paper input:focus,.il-paper select:focus,.il-paper textarea:focus{outline:none;border-color:var(--head);}
+ .il-paper textarea{resize:vertical;min-height:70px;}
  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
  @media(max-width:520px){.row{grid-template-columns:1fr;}}
- .req{color:#b8783a;}
- button{margin-top:22px;width:100%;background:linear-gradient(90deg,#b8783a,#9e6a40);color:#fff;border:0;
-   border-radius:999px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;}
- button:hover{background:#9e6a40;}
- .note{font-size:12px;color:#8a6a4c;line-height:1.6;margin-top:14px;}
+ .req{color:var(--mark);}
+ #submit-btn{margin-top:22px;width:100%;background:var(--head);color:#fff;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;}
+ .note{font-size:13px !important;color:var(--muted) !important;line-height:1.6;margin-top:14px;}
  .ok{display:none;text-align:center;padding:30px 10px;}
- .ok h2{color:#1d7a47;} .backlink{text-align:center;margin-top:18px;} .backlink a{color:#b8783a;font-size:13px;}
-</style></head><body>
+ .ok h2{color:#1d7a47;border:0;padding:0;}
+ .il-steps{list-style:none;margin:6px 0 18px !important;counter-reset:st;}
+ .il-steps li{counter-increment:st;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);margin:0 !important;}
+ .il-steps li:first-child{border-top:0;}
+ .il-steps li::before{content:counter(st);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;text-align:center;line-height:30px;font-size:15px;}
+ .il-who{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px;}
+ .il-who span{padding:6px 11px;border-radius:999px;background:#EEF3F1;border:1px solid var(--line);color:var(--head);font-size:14px;font-weight:700;}
+ .il-formcard{background:#F7F9F7;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:10px;}
+</style></head><body class="il-info">
+@@TOP@@
+<div class="il-hero" aria-hidden="true"><div class="il-hero-img" style="background-image:url('/scenes/hero/photo_22_chilis.jpg');"></div><div class="il-hero-shade"></div></div>
 <div class="wrap">
-  <div class="logo">InnerLight</div>
+ <main class="il-paper" id="il-main">
   <h1>Join our care network</h1>
-  <p class="sub">InnerLight holds people in crisis until a real human can reach them &mdash; and you can be that human. Tell us about yourself below. Every provider is reviewed and credential-checked before anyone is ever connected to you. Nothing here is shared publicly.</p>
-  <div class="card" id="form-card">
+  <p class="lead">InnerLight holds people in crisis until a real human can reach them &mdash; and you can be that human.</p>
+  <h2>How joining works</h2>
+  <ol class="il-steps">
+    <li>Tell us about yourself below.</li>
+    <li>Every provider is reviewed and credential-checked before anyone is ever connected to you. Nothing here is shared publicly.</li>
+    <li>We'll reach out at the contact you gave once the review is complete.</li>
+  </ol>
+  <h2>Who can join</h2>
+  <p style="margin-bottom:4px;"><b>Care</b></p>
+  <div class="il-who"><span>Crisis-trained counselors</span><span>Therapists and licensed counselors</span><span>Psychiatrists</span><span>Nurse practitioners</span></div>
+  <p style="margin-bottom:4px;"><b>Legal</b></p>
+  <div class="il-who"><span>Housing and tenant attorneys</span><span>Family law attorneys</span><span>Criminal defense attorneys</span><span>Consumer and civil attorneys</span><span>Legal aid offices</span></div>
+  <h2>Apply</h2>
+  <div class="il-formcard" id="form-card">
     <label>I am a <span class="req">*</span></label>
     <select id="role">
       <optgroup label="Care">
@@ -20253,12 +20795,16 @@ JOIN_PAGE = r"""<!doctype html>
     <button id="submit-btn" onclick="submitJoin()">Submit for review</button>
     <p class="note">By submitting, you confirm the credentials above are accurate and current. InnerLight verifies every provider before any person is connected to you. We never share this with anyone outside our review team.</p>
   </div>
-  <div class="ok card" id="ok-card">
+  <div class="ok il-formcard" id="ok-card">
     <h2>Thank you &mdash; we've got it.</h2>
     <p>Your information is in our review queue. Our team verifies every provider before anyone is connected. We'll reach out at the contact you gave once the review is complete.</p>
   </div>
-  <div class="backlink"><a href="/">&larr; Back to InnerLight</a></div>
+  </main>
+  <a class="back" href="/">&larr; Back to InnerLight</a>
+  <nav class="il-foot" aria-label="InnerLight pages"><a href="/about">About</a><a href="/how-it-works">How it works</a><a href="/stories">How a visit goes</a><a href="/resources">Real help</a><a href="/research">Research</a><a href="/safety">Safety &amp; crisis protocol</a><a href="/faq">FAQ</a><a href="/terms">Terms of Service</a><a href="/privacy">Your privacy</a><a href="/updates">Updates</a><a href="/contact">Contact</a><a href="/join" class="il-join" aria-current="page">For providers &rarr; Join</a></nav>
+  <div class="il-copy">&copy; 2026 God's Love For Us LLC &middot; Created by Toshay S. Zeigler</div>
 </div>
+@@JUMP@@
 <script>
 function submitJoin(){
   var role=document.getElementById('role').value;
@@ -20280,6 +20826,10 @@ function submitJoin(){
   }).catch(function(){ alert('Could not connect. Please try again.'); btn.textContent='Submit for review'; btn.disabled=false; });
 }
 </script></body></html>"""
+# The join page wears the same day / evening looks as the other pages (no language menu: the form is English).
+JOIN_PAGE = (JOIN_PAGE.replace("@@LOOK@@", _INFO_LOOK_HEAD)
+             .replace("@@TOP@@", _INFO_TOP.replace('<details class="il-lang"><summary aria-label="Language">&#127760; @@LANGNAME@@</summary><div class="il-lang-list">@@PICKER@@</div></details>', ''))
+             .replace("@@JUMP@@", _INFO_JUMP_JS))
 
 @app.route("/join")
 def public_join_page():

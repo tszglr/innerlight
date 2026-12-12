@@ -2023,6 +2023,13 @@
    "title": "Updates page now shows the most important changes, month by month",
    "what": "The public Updates page now opens with the most important updates for December, November, October and September, keeps the earlier July and August stories, and then lists every update ever made to the site, grouped by month, newest first.",
    "why": "The founder asked that the Updates page show every month's most important changes, not stop at August."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Bottom-of-page pages rebuilt, plus Ukrainian and Bosnian",
+   "kind": "Improved",
+   "what": "About, How it works, How a visit goes, Real help, Safety, FAQ, Contact, Research and Join now share the day and evening looks with the founder's own photos at the top. About tells how the founder wrote the earliest code and directed every decision, shows his photos, and says he studies Justice Studies with a minor in Legal Studies. The Research page now names the two parts of the Axiom Harmony Protocol, AHP InnerLight on this website and AHP Omega for E.D.E.N., and describes how each one locks records. Ukrainian and Bosnian were added, and the welcome line now says nothing you share is shown to anyone without your permission.",
+   "why": "The founder asked for warmer, clearer pages with technical detail, every word available in more languages, and the Research page brought up to date with AHP InnerLight and AHP Omega."
   }
  ]
 }

@@ -117,8 +117,8 @@ def info_surfaces():
 
 def page_coverage():
     import os
-    pages = ("about", "how-it-works", "stories", "resources", "research",
-             "safety", "privacy", "updates", "contact", "faq", "terms")
+    pages = ("about-v3", "how-it-works-v3", "stories-v3", "resources-v3", "research-v2",
+             "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v3", "terms")
     baked_dir = os.path.join(os.path.dirname(SRC), "i18n_pages")
     strict = os.path.exists(os.path.join(baked_dir, "COMPLETE"))
     missing = []
