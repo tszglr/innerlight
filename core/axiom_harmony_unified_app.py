@@ -15426,58 +15426,65 @@ def admin_dashboard():
    .log-line{gap:16px;}
  }
 
- /* ===== FOUNDER HOME (Dec 2026): boxes that open to boxes, one screen at a time ===== */
- .lh{margin-top:6px;}
- .lh-need{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer;border-radius:18px;padding:14px 16px;
-   color:#fff;font-family:var(--sans);font-size:15.5px;font-weight:800;box-shadow:0 12px 28px -16px rgba(224,51,143,.8);
-   background:linear-gradient(120deg,#e0338f,#ff4d6d);}
- .lh-need.calm{background:linear-gradient(120deg,#2f6bff,#6a3df0);box-shadow:0 12px 28px -16px rgba(47,107,255,.8);}
- .lh-need .n{min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.24);display:flex;align-items:center;
-   justify-content:center;font-size:21px;font-weight:800;}
- .lh-need small{display:block;font-weight:500;font-size:12.5px;opacity:.95;margin-top:2px;}
- .lh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
- .lh-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:12px 14px;border-radius:18px;
-   text-decoration:none;color:#fff;font-family:var(--sans);background:linear-gradient(135deg,var(--fc),var(--fc2,var(--fc)));
-   box-shadow:0 10px 24px -16px var(--fc);}
- .lh-tile b{font-size:15.5px;line-height:1.2;}
- .lh-tile span{font-size:12px;opacity:.92;margin-top:4px;line-height:1.3;}
+ /* ===== FOUNDER HOME (Dec 2026, round 3): open and airy, one screen at a time ===== */
+ .lh{margin-top:4px;}
+ .lh-hello{font-family:var(--sans);font-size:27px;font-weight:800;color:#1b2559;margin:14px 2px 18px;letter-spacing:-.01em;}
+ .lh-need{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer;border-radius:22px;padding:16px 18px;
+   background:#fff;color:#1b2559;font-family:var(--sans);font-size:17px;font-weight:800;box-shadow:0 6px 18px -12px rgba(27,37,89,.35);}
+ .lh-need .n{min-width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e0338f,#ff4d6d);color:#fff;display:flex;
+   align-items:center;justify-content:center;font-size:19px;font-weight:800;}
+ .lh-need.calm .n{background:linear-gradient(135deg,#2f6bff,#6a3df0);}
+ .lh-need small{display:block;font-weight:600;font-size:13px;color:#6a7299;margin-top:2px;}
+ .lh-need .go{margin-left:auto;font-size:24px;color:#b4bbd8;font-weight:400;}
+ .lh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+ .lh-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:128px;padding:16px 18px;border-radius:26px;
+   text-decoration:none;color:#fff;font-family:var(--sans);background:linear-gradient(140deg,var(--fc),var(--fc2,var(--fc)));
+   box-shadow:0 8px 20px -14px var(--fc);}
+ .lh-tile::before{content:"";position:absolute;right:-26px;top:-26px;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.18);}
+ .lh-tile b{position:relative;font-size:19px;line-height:1.15;}
+ .lh-tile .badge{top:12px;right:12px;background:#fff;color:#e0338f;border:0;}
+ .lh-morebtn{display:flex;align-items:center;margin-top:14px;padding:18px 20px;border-radius:22px;background:#fff;text-decoration:none;
+   font-family:var(--sans);color:#1b2559;font-size:17px;font-weight:800;box-shadow:0 6px 18px -12px rgba(27,37,89,.35);}
+ .lh-morebtn small{display:block;font-size:13px;font-weight:600;color:#6a7299;margin-top:2px;}
+ .lh-morebtn .go{margin-left:auto;font-size:24px;color:#b4bbd8;font-weight:400;}
  .lh-fview,.lh-panel{display:none;}
  .lh-fview.open,.lh-panel.open{display:block;}
- .lh-vtitle{font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--fc,#2f6bff);margin:2px 2px 10px;}
- .lh-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
- .lh-card{position:relative;display:block;text-decoration:none;cursor:pointer;background:#fff;border-radius:16px;
-   padding:12px 12px 12px 14px;border-top:5px solid var(--fc,#2f6bff);box-shadow:0 8px 22px -16px rgba(27,37,89,.45);
-   font-family:var(--sans);color:#1b2559;min-height:84px;}
- .lh-card b{display:block;font-size:14px;line-height:1.25;}
- .lh-card span{display:block;font-size:11.5px;color:#5a6488;margin-top:4px;line-height:1.35;}
- .badge{position:absolute;top:-8px;right:-6px;background:#ff4d6d;color:#fff;border-radius:999px;font-size:12px;font-style:normal;
-   font-weight:800;padding:3px 9px;border:2px solid #fff;}
- .lh-kpis{grid-template-columns:1fr 1fr !important;gap:10px !important;margin-top:0 !important;}
- .lh-kpis .kpi{background:#fff;border:0;border-top:4px solid #2f6bff;box-shadow:0 8px 22px -16px rgba(47,107,255,.6);}
+ .lh-head{padding:16px 2px 14px;}
+ .lh-back{display:inline-block;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--fc,#2f6bff);text-decoration:none;padding:6px 0;}
+ .lh-vtitle{font-family:var(--sans);font-size:27px;font-weight:800;color:#1b2559;margin:6px 0 0;line-height:1.15;}
+ .lh-vtitle::after{content:"";display:block;width:44px;height:5px;border-radius:5px;margin-top:10px;background:var(--fc,#2f6bff);}
+ .lh-rows{display:flex;flex-direction:column;gap:10px;}
+ .lh-row{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer;background:#fff;border-radius:18px;
+   padding:17px 18px;font-family:var(--sans);font-size:16.5px;font-weight:700;color:#1b2559;box-shadow:0 4px 14px -11px rgba(27,37,89,.4);}
+ .lh-row .dot{width:12px;height:12px;border-radius:50%;background:var(--fc,#2f6bff);flex:none;}
+ .lh-row .go{margin-left:auto;font-size:22px;color:#b4bbd8;font-weight:400;}
+ .lh-row .badge{position:static;margin-left:auto;border:0;}
+ .lh-row .badge + .go{margin-left:8px;}
+ .badge{position:absolute;top:-8px;right:-6px;background:#ff4d6d;color:#fff;border-radius:999px;font-size:13px;font-style:normal;
+   font-weight:800;padding:3px 10px;border:2px solid #fff;}
+ .lh-kpis{grid-template-columns:1fr 1fr !important;gap:14px !important;margin-top:0 !important;}
+ .lh-kpis .kpi{background:#fff;border:0;border-radius:20px;border-top:5px solid #2f6bff;box-shadow:0 4px 14px -11px rgba(27,37,89,.4);}
  .lh-kpis .kpi:nth-child(6n+2){border-top-color:#e0338f;} .lh-kpis .kpi:nth-child(6n+3){border-top-color:#00a99d;}
  .lh-kpis .kpi:nth-child(6n+4){border-top-color:#6a3df0;} .lh-kpis .kpi:nth-child(6n+5){border-top-color:#ff4d6d;}
  .lh-kpis .kpi:nth-child(6n+6){border-top-color:#12b76a;}
- .lh-back{position:sticky;top:0;z-index:40;display:flex;align-items:center;padding:10px 12px;margin:0 -6px 12px;
-   background:linear-gradient(90deg,var(--fc,#2f6bff),#6a3df0);border-radius:0 0 16px 16px;box-shadow:0 10px 24px -14px rgba(47,107,255,.9);}
- .lh-back a{background:#fff;color:var(--fc,#2f6bff);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;}
- details.lh-about{margin:0 0 10px;}
- details.lh-about>summary{cursor:pointer;font-size:13px;font-weight:700;color:#6a3df0;padding:6px 0;}
- details.lh-add{margin:6px 0 16px;background:#f5f8ff;border-radius:14px;padding:4px 14px;}
- details.lh-add>summary{cursor:pointer;font-weight:800;color:#2f6bff;padding:12px 0;font-size:14px;}
+ details.lh-about{margin:4px 0 12px;}
+ details.lh-about>summary{cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--fc,#6a3df0);padding:8px 0;}
+ details.lh-add{margin:10px 0 16px;background:#f5f8ff;border-radius:16px;padding:4px 16px;}
+ details.lh-add>summary{cursor:pointer;font-weight:800;color:#2f6bff;padding:14px 0;font-size:15px;}
  details.lh-add[open]{padding-bottom:12px;}
- .lh-panel .lh-body{background:#fff;border-radius:18px;padding:4px 16px 18px;box-shadow:0 10px 30px -22px rgba(27,37,89,.5);}
- .lh-panel .lh-body h2.ledger{margin-top:16px;}
+ .lh-panel .lh-body{padding:0 2px 20px;}
+ .lh-panel .lh-body h2.ledger{margin-top:14px;font-size:21px;line-height:1.25;}
  body.lh-on .quiet-nav, body.lh-on .moments, body.lh-on .ledgers-title, body.lh-on .ledgers-sub,
  body.lh-on .ledgers>.rule, body.lh-on .page>.rule, body.lh-on .lh-hide{display:none !important;}
- body.lh-on .ledgers{margin-top:8px;}
- body.lh-on header{display:flex !important;align-items:center;justify-content:space-between;padding:16px 4px 6px !important;text-align:left !important;}
- body.lh-on .wordmark{font-size:21px;}
+ body.lh-on .ledgers{margin-top:4px;}
+ body.lh-on header{display:flex !important;align-items:center;justify-content:space-between;padding:16px 4px 0 !important;text-align:left !important;}
+ body.lh-on .wordmark{font-size:19px;}
  body.lh-on .header-right{margin-top:0 !important;text-align:right !important;}
  body.lh-on .clock{font-size:15px;}
- body.lh-on .status{font-size:9.5px;letter-spacing:.16em;margin-top:3px;}
+ body.lh-on .status{font-size:9.5px;letter-spacing:.14em;margin-top:3px;}
  body.lh-viewing .lh, body.lh-viewing .vow, body.lh-viewing header{display:none !important;}
- body.lh-on:not(.lh-viewing) .vow{padding-top:22px;font-size:12px;}
- @media (max-width:700px){ body.lh-on .page{padding:0 16px 30px;} .lh-panel .lh-body{padding:2px 12px 14px;} }
+ body.lh-on:not(.lh-viewing) .vow{padding-top:28px;font-size:12px;opacity:.75;}
+ @media (max-width:700px){ body.lh-on .page{padding:0 18px 34px;} }
 </style></head><body>
 <div class="page">
 
@@ -16797,72 +16804,67 @@ def admin_dashboard():
     topSec('section.room', 'sec-room', 'What the room is doing now');
     topSec('section.log', 'sec-nightlog', 'The night log');
 
-    // my short descriptions, in plain words, under each section title
-    var DESC = {
-      'sec-vetting':'Sign-ups from the Join page wait here for your look',
-      'sec-humanreq':'People who asked to talk with a person',
-      'sec-oncall':'Who is ready to answer right now',
-      'sec-partners':'Providers and attorneys who receive people',
-      'sec-pvoices':'Suggestions sent in by partners',
-      'sec-field':'Each light is one person, held anonymously',
-      'sec-live':'Real-time heart-rate monitor for open sessions',
-      'sec-room':'Music lanes ready to play, and today so far',
-      'sec-nightlog':'Recent moments, told without names',
-      'sec-personby':'Today, one anonymous row per session',
-      'sec-exigent':'Emergency dispatch readiness and the free doors',
-      'sec-referrals':'Crisis referral count for the state report',
-      'sec-security':'The watch on the walls',
-      'sec-ledger':'The last fourteen days, day by day',
-      'sec-sessperday':'Sessions per day',
-      'sec-trackreact':'How people responded to each track',
-      'sec-heart':'Heart-signal coverage',
-      'sec-subzones':'The frontier sub-zone map',
-      'sec-scimethod':'Where the study stands',
-      'sec-research-basis':'The research behind every number',
-      'sec-said':'Voices from real sessions',
-      'sec-zenlab':'Your sound studio',
-      'sec-music':'Listen to any track, switch any off',
-      'sec-playlog':'Every track, every timestamp',
-      'sec-dispatch':'Dispatch, the money engine',
-      'sec-updates':'Every change to the site, and why',
-      'sec-adminlog':'Your master key: activity and undo',
-      'sec-team':'Add people to the Watch and the Study',
-      'sec-demo':'Share a simulated view safely',
-      'sec-proving':'Simulation Mode and the research console'
+    // short names for the boxes (the full title still shows inside each one)
+    var SHORT = {
+      'sec-humanreq':'Asked for a person',
+      'sec-field':'Lights in the room',
+      'sec-room':'The room now',
+      'sec-nightlog':'Night log',
+      'sec-live':'Live sessions',
+      'sec-personby':'Today, person by person',
+      'sec-subzones':'Biometric sub-zones',
+      'sec-research-basis':'Research basis',
+      'sec-scimethod':'Scientific method',
+      'sec-ledger':'Daily ledger',
+      'sec-updates':'Site update log',
+      'sec-adminlog':'Admin activity & undo',
+      'sec-proving':'Proving Ground',
+      'sec-demo':'Demonstration mode'
     };
     var FOLDERS = [
-      {name:'People & sign-ups', color:'#e0338f', ids:['sec-vetting','sec-humanreq','sec-oncall','sec-partners','sec-pvoices']},
-      {name:'Live now', color:'#2f6bff', ids:['sec-field','sec-live','sec-room','sec-nightlog','sec-personby']},
-      {name:'Safety & crisis', color:'#ff4d6d', ids:['sec-exigent','sec-referrals','sec-security']},
-      {name:'Research', color:'#6a3df0', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
-      {name:'Sound', color:'#00a99d', ids:['sec-zenlab','sec-music','sec-playlog']},
-      {name:'Money', color:'#12b76a', ids:['sec-dispatch']},
-      {name:'Site & team', color:'#00b8d9', ids:['sec-updates','sec-adminlog','sec-team','sec-demo','sec-proving']}
+      {name:'People', color:'#e0338f', c2:'#ff4d6d', ids:['sec-vetting','sec-humanreq','sec-oncall','sec-partners','sec-pvoices']},
+      {name:'Live', color:'#2f6bff', c2:'#6a3df0', ids:['numbers','sec-field','sec-live','sec-room','sec-nightlog','sec-personby']},
+      {name:'Safety', color:'#ff4d6d', c2:'#ff8a3d', ids:['sec-exigent','sec-referrals','sec-security']},
+      {name:'Research', color:'#6a3df0', c2:'#b04dff', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
+      {name:'Sound', color:'#00a99d', c2:'#12b76a', more:1, ids:['sec-zenlab','sec-music','sec-playlog']},
+      {name:'Money', color:'#12b76a', c2:'#00a99d', more:1, ids:['sec-dispatch']},
+      {name:'Site & team', color:'#00b8d9', c2:'#2f6bff', more:1, ids:['sec-updates','sec-adminlog','sec-team','sec-demo','sec-proving']}
     ];
-    // anything with an id that no folder lists still gets a home
     var listed = {}; FOLDERS.forEach(function(f){ f.ids.forEach(function(i){ listed[i]=1; }); });
     var extra = Object.keys(groups).filter(function(i){ return !listed[i]; });
-    if(extra.length) FOLDERS.push({name:'More', color:'#2f6bff', ids:extra});
-
-    var KEYS = ['people','live','safety','research','sound','money','site','more'];
+    if(extra.length) FOLDERS.push({name:'Other', color:'#2f6bff', c2:'#6a3df0', more:1, ids:extra});
+    var KEYS = ['people','live','safety','research','sound','money','site','other'];
     FOLDERS.forEach(function(f, i){ f.key = KEYS[i] || ('f' + i); });
 
-    function backBar(label, target){
-      var bar = document.createElement('div'); bar.className = 'lh-back';
-      var bk = document.createElement('a'); bk.href = '#' + target; bk.setAttribute('data-back', target);
-      bk.innerHTML = '&larr; ' + label;
-      bar.appendChild(bk); return bar;
+    function head(v, label, target, title){
+      var h = document.createElement('div'); h.className = 'lh-head';
+      var bk = document.createElement('a'); bk.className = 'lh-back'; bk.href = '#' + target; bk.setAttribute('data-back', target);
+      bk.textContent = '‹ ' + label; h.appendChild(bk);
+      if(title){ var t = document.createElement('div'); t.className = 'lh-vtitle'; t.textContent = title; h.appendChild(t); }
+      v.appendChild(h);
     }
     function view(id, cls, color){
       var v = document.createElement('div'); v.className = cls; v.id = id;
       if(color) v.style.setProperty('--fc', color); return v;
     }
+    function row(href, attr, val, label, color){
+      var r = document.createElement('a'); r.href = href; r.className = 'lh-row'; r.setAttribute(attr, val);
+      if(color) r.style.setProperty('--fc', color);
+      var d = document.createElement('span'); d.className = 'dot'; r.appendChild(d);
+      var b = document.createElement('span'); b.textContent = label; r.appendChild(b);
+      var g = document.createElement('span'); g.className = 'go'; g.textContent = '›'; r.appendChild(g);
+      return r;
+    }
 
-    // HOME: one screen. Sign-ups first, then one tile per folder.
+    // HOME: a hello, the sign-ups, four big boxes, and one More box.
     var home = document.createElement('div'); home.className = 'lh'; home.id = 'lh-home';
+    var hello = document.createElement('div'); hello.className = 'lh-hello';
+    var hr = new Date().getHours();
+    hello.textContent = (hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening')) + ', Toshay';
+    home.appendChild(hello);
     var need = document.createElement('a'); need.href = '#open=sec-vetting'; need.className = 'lh-need calm';
     need.id = 'lh-need-signups'; need.setAttribute('data-open', 'sec-vetting');
-    need.innerHTML = '<span class="n" id="lh-signups-n">&hellip;</span><span>New sign-ups<small>Checking the Join page list&hellip;</small></span>';
+    need.innerHTML = '<span class="n" id="lh-signups-n">&hellip;</span><span>New sign-ups<small>Checking&hellip;</small></span><span class="go">›</span>';
     home.appendChild(need);
     var tiles = document.createElement('div'); tiles.className = 'lh-tiles';
     home.appendChild(tiles);
@@ -16870,55 +16872,62 @@ def admin_dashboard():
     var views = document.createElement('div'); views.id = 'lh-views';
     var cardById = {}, tileByKey = {}, folderOf = {};
 
-    // the six key numbers get a tile of their own instead of sitting on top
+    // the six key numbers get their own screen, inside Live
     var kpis = root.querySelector(':scope > .hero');
     if(kpis){
       kpis.classList.add('lh-kpis');
       var kv = view('lh-f-numbers', 'lh-fview', '#2f6bff');
-      kv.appendChild(backBar('Home', ''));
-      var kt = document.createElement('div'); kt.className = 'lh-vtitle'; kt.textContent = 'Key numbers'; kv.appendChild(kt);
+      head(kv, 'Live', 'f=live', 'Key numbers');
       kv.appendChild(kpis); views.appendChild(kv);
-      var t0 = document.createElement('a'); t0.href = '#f=numbers'; t0.className = 'lh-tile'; t0.setAttribute('data-go', 'f=numbers');
-      t0.style.setProperty('--fc', '#2f6bff'); t0.style.setProperty('--fc2', '#00b8d9');
-      t0.innerHTML = '<b>Key numbers</b><span>Live, sessions, messages and more</span>';
-      tiles.appendChild(t0);
     }
 
-    var SECOND = {people:'#ff4d6d', live:'#6a3df0', safety:'#e0338f', research:'#2f6bff', sound:'#12b76a', money:'#00a99d', site:'#2f6bff', more:'#6a3df0'};
+    var moreV = view('lh-f-more', 'lh-fview', '#6a3df0');
+    head(moreV, 'Home', '', 'More');
+    var moreRows = document.createElement('div'); moreRows.className = 'lh-rows'; moreV.appendChild(moreRows);
+    var moreNames = [];
+
     FOLDERS.forEach(function(f){
-      var ids = f.ids.filter(function(i){ return groups[i]; });
+      var ids = f.ids.filter(function(i){ return i === 'numbers' ? !!kpis : groups[i]; });
       if(!ids.length) return;
-      // folder tile on home
-      var t = document.createElement('a'); t.href = '#f=' + f.key; t.className = 'lh-tile'; t.setAttribute('data-go', 'f=' + f.key);
-      t.style.setProperty('--fc', f.color); t.style.setProperty('--fc2', SECOND[f.key] || f.color);
-      var tb = document.createElement('b'); tb.textContent = f.name; t.appendChild(tb);
-      var ts = document.createElement('span'); ts.textContent = ids.length === 1 ? '1 section' : ids.length + ' sections'; t.appendChild(ts);
-      tiles.appendChild(t); tileByKey[f.key] = t;
-      // folder screen: its boxes, two across
+      if(f.more){
+        moreRows.appendChild(row('#f=' + f.key, 'data-go', 'f=' + f.key, f.name, f.color));
+        moreNames.push(f.name);
+      } else {
+        var t = document.createElement('a'); t.href = '#f=' + f.key; t.className = 'lh-tile'; t.setAttribute('data-go', 'f=' + f.key);
+        t.style.setProperty('--fc', f.color); t.style.setProperty('--fc2', f.c2 || f.color);
+        var tb = document.createElement('b'); tb.textContent = f.name; t.appendChild(tb);
+        tiles.appendChild(t); tileByKey[f.key] = t;
+      }
       var fv = view('lh-f-' + f.key, 'lh-fview', f.color);
-      fv.appendChild(backBar('Home', ''));
-      var vt = document.createElement('div'); vt.className = 'lh-vtitle'; vt.textContent = f.name; fv.appendChild(vt);
-      var grid = document.createElement('div'); grid.className = 'lh-mini';
+      head(fv, f.more ? 'More' : 'Home', f.more ? 'f=more' : '', f.name);
+      var list = document.createElement('div'); list.className = 'lh-rows';
       ids.forEach(function(id){
+        if(id === 'numbers'){ list.appendChild(row('#f=numbers', 'data-go', 'f=numbers', 'Key numbers')); return; }
         folderOf[id] = f;
-        var c = document.createElement('a'); c.href = '#open=' + id; c.className = 'lh-card'; c.setAttribute('data-open', id);
-        var b = document.createElement('b'); b.textContent = (titles[id]||id).replace(/ +[—–-] +.*$/, '');
-        c.appendChild(b);
-        if(DESC[id]){ var sp = document.createElement('span'); sp.textContent = DESC[id]; c.appendChild(sp); }
-        grid.appendChild(c); cardById[id] = c;
-        // the section itself, one level further in
+        var label = SHORT[id] || (titles[id]||id).replace(/ +[—–-] +.*$/, '');
+        var c = row('#open=' + id, 'data-open', id, label);
+        list.appendChild(c); cardById[id] = c;
         var pn = view('lh-p-' + id, 'lh-panel', f.color);
-        pn.appendChild(backBar(f.name, 'f=' + f.key));
+        head(pn, f.name, 'f=' + f.key, '');
         var body = document.createElement('div'); body.className = 'lh-body';
         groups[id].forEach(function(nd){ body.appendChild(nd); });
         pn.appendChild(body); views.appendChild(pn);
       });
-      fv.appendChild(grid); views.appendChild(fv);
+      fv.appendChild(list); views.appendChild(fv);
     });
+    if(moreNames.length){
+      var mb = document.createElement('a'); mb.href = '#f=more'; mb.className = 'lh-morebtn'; mb.setAttribute('data-go', 'f=more');
+      var mt = document.createElement('span'); mt.textContent = 'More';
+      var ms = document.createElement('small'); ms.textContent = moreNames.join(' · '); mt.appendChild(ms);
+      mb.appendChild(mt);
+      var mg = document.createElement('span'); mg.className = 'go'; mg.textContent = '›'; mb.appendChild(mg);
+      home.appendChild(mb);
+      views.appendChild(moreV);
+    }
     root.appendChild(home); root.appendChild(views);
     // long explanations fold under one line, so the working part of each section shows first
     Array.prototype.forEach.call(views.querySelectorAll('.lh-body .hint'), function(h){
-      if((h.textContent||'').trim().length < 160) return;
+      if((h.textContent||'').trim().length < 40) return;
       var det = document.createElement('details'); det.className = 'lh-about';
       var sm = document.createElement('summary'); sm.textContent = 'About this section'; det.appendChild(sm);
       h.parentNode.insertBefore(det, h); det.appendChild(h);
@@ -16992,11 +17001,11 @@ def admin_dashboard():
         if(btn){
           btn.classList.toggle('calm', n === 0);
           var sm = btn.querySelector('small');
-          if(sm) sm.textContent = n ? (n === 1 ? '1 is waiting for your look' : n + ' are waiting for your look') : 'None waiting right now';
+          if(sm) sm.textContent = n ? (n === 1 ? '1 waiting for you' : n + ' waiting for you') : 'None waiting';
         }
         [cardById['sec-vetting'], tileByKey['people']].forEach(function(c){
           if(!c) return; var old = c.querySelector('.badge'); if(old) old.remove();
-          if(n){ var bg = document.createElement('em'); bg.className = 'badge'; bg.textContent = n; c.appendChild(bg); } });
+          if(n){ var bg = document.createElement('em'); bg.className = 'badge'; bg.textContent = n; var gg = c.querySelector('.go'); if(gg) c.insertBefore(bg, gg); else c.appendChild(bg); } });
       }).catch(function(){
         var nEl = document.getElementById('lh-signups-n'); if(nEl) nEl.textContent = '?';
       });

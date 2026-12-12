@@ -2054,10 +2054,10 @@
   },
   {
    "date": "2026-12-12",
-   "title": "Founder page redone: boxed sections, sign-ups first, bright colors",
+   "title": "Founder page redone: open, bright boxes that open to lists, no brown",
    "kind": "Improved",
-   "what": "The Watch now opens on one screen: a New sign-ups box and 8 colored boxes (Key numbers and 7 folders). A folder opens to its sections as small boxes; a section opens on its own, and Back steps up one level. Long explanations fold under 'About this section'. Inside Vetting the sign-up list comes first. Every brown and dark shade on the Founder page and its sign-in screen is replaced with bright colors, and repeated parts were taken out.",
-   "why": "Toshay asked for the Founder page to be boxed into folders that open, with boxes that open to other boxes and no scrolling where possible, so sign-ups are quick to find, and said no version of brown is to be used: brighter, more vibrant, more engaging colors."
+   "what": "The founder page now opens to a short home screen: a hello, the count of new sign-ups, four big boxes (People, Live, Safety, Research), and a More box for Sound, Money, and Site & team. Each box opens to a simple list, and each item opens one section on its own screen with a Back link. Explanations fold under About this section. All brown colors were replaced with bright blues, violets, pinks, teal and green.",
+   "why": "Toshay asked for the founder page to be boxed and sectioned instead of one long scroll, with no brown of any kind: \"It must be brighter colors more engaging, more popping more vibrant.\" After the second preview he said \"still tooo much scrolling\" and then \"the entire founders page still seems to stuffy\", so it was opened up with fewer things on each screen."
   }
  ]
 }
