@@ -15922,6 +15922,29 @@ def admin_dashboard():
         if (sample) s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(224,51,143,.28);color:#6a3df0;border:1px solid rgba(106,61,240,.6);margin-right:6px;">Sample</span>' + s;
         return s;
       }
+      // the full step-by-step application from the Join page, folded under one line
+      function appHtml(a){
+        if(!a) return '';
+        function L(arr){ return (arr && arr.length) ? arr.map(esc).join(', ') : '<i>none given</i>'; }
+        function row(t, v){ return '<div style="margin:8px 0 0;"><b style="color:#6a3df0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">' + t + '</b><div style="font-size:13.5px;line-height:1.55;color:#1b2559;">' + v + '</div></div>'; }
+        var lic = a.no_license ? ('No license. ' + esc(a.no_license_why)) : (a.licenses || []).map(function(l){
+          return esc(l.type) + ' #' + esc(l.number) + ' (' + esc(l.state) + (l.expires ? ', expires ' + esc(l.expires) : '') + ')'; }).join('<br>');
+        var certs = (a.certifications || []).map(function(c){ return c.name + (c.by ? ' (' + c.by + (c.year ? ', ' + c.year : '') + ')' : ''); });
+        var flag = a.discipline === 'yes' ? '<span style="background:#ff4d6d;color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800;margin-left:6px;">license record: yes</span>' : '';
+        return '<details style="margin-top:8px;background:#f5f8ff;border-radius:12px;padding:4px 12px;">'
+          + '<summary style="cursor:pointer;font-weight:800;color:#2f6bff;padding:8px 0;font-size:13.5px;">Read their application' + flag + '</summary>'
+          + row('How to reach them', esc(a.reach)) + row('States and languages', esc(a.states) + (a.languages ? ' &middot; ' + esc(a.languages) : ''))
+          + row('Licenses', lic + (a.npi ? '<br>NPI ' + esc(a.npi) : ''))
+          + row('Training and certifications', L((a.trainings || []).concat(certs)))
+          + row('Experience', esc(a.years) + ' years in the field, ' + esc(a.years_crisis) + ' with people in crisis' + (a.current ? '<br>' + esc(a.current) : '')
+              + '<br>Places: ' + L(a.settings) + '<br>People: ' + L(a.populations) + (a.specialty ? '<br>Focus: ' + esc(a.specialty) : ''))
+          + row('What brought them to this work', esc(a.story_why)) + row('A time they helped someone', esc(a.story_time))
+          + row('What they would bring', esc(a.story_bring)) + (a.story_care ? row('How they care for themselves', esc(a.story_care)) : '')
+          + row('Availability', esc(a.hours) + ' hours a week &middot; ' + L(a.when) + '<br>Low or no cost: ' + L(a.low_cost))
+          + row('License record question', a.discipline === 'yes' ? ('Yes. ' + esc(a.discipline_why)) : 'No')
+          + (a.notes ? row('Anything else', esc(a.notes)) : '')
+          + '<div style="height:8px;"></div></details>';
+      }
       async function loadVetting(){
         try{
           var r = await fetch('/api/admin/vetting/list'); if(!r.ok) return;
@@ -15954,7 +15977,7 @@ def admin_dashboard():
               + (cat ? '<div style="font-size:12px;color:rgba(106,61,240,.65);margin-top:2px;">' + esc(cat) + '</div>' : '')
               + '<div style="font-size:11px;color:rgba(27,37,89,.4);margin-top:2px;">' + disc + '</div></div>'
               + '<div style="text-align:right;">' + statusPill(p.status, p.is_sample) + '<div style="margin-top:8px;">' + actions + '</div></div>'
-              + '</div></div>';
+              + '</div>' + appHtml(p.application) + '</div>';
           }).join('');
         }catch(e){}
       }
@@ -20726,6 +20749,12 @@ def _vetting_db() -> sqlite3.Connection:
         "discipline_notes TEXT, status TEXT NOT NULL DEFAULT 'pending', "
         "is_sample INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, "
         "decided_at TEXT)")
+    # The full application from the /join steps (licenses, training, story),
+    # kept as JSON beside the summary columns. Added Dec 2026.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(vetted_providers)").fetchall()}
+    if "application" not in cols:
+        conn.execute("ALTER TABLE vetted_providers ADD COLUMN application TEXT")
+        conn.commit()
     # Seed the SAMPLE rows exactly once (only if none are present yet).
     have = conn.execute(
         "SELECT COUNT(*) c FROM vetted_providers WHERE is_sample=1").fetchone()
@@ -20760,6 +20789,18 @@ def _vetting_sample_roles():
             out[r["side"]].append(r["role"])
     return out
 
+def _vetting_app(row):
+    try:
+        raw = row["application"]
+    except (IndexError, KeyError):
+        return None
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return None
+
 @app.route("/api/admin/vetting/list")
 def admin_vetting_list():
     if not _has_admin_access():
@@ -20787,7 +20828,8 @@ def admin_vetting_list():
             "discipline_notes": p["discipline_notes"] or "",
             "status": p["status"], "is_sample": bool(p["is_sample"]),
             "created_at": (p["created_at"] or "")[:10],
-            "decided_at": (p["decided_at"] or "")[:10]})
+            "decided_at": (p["decided_at"] or "")[:10],
+            "application": _vetting_app(p)})
     return jsonify({"status": "ok", "providers": out,
                     "roles": [{"side": s, "role": r, "label": lb}
                               for s, r, lb in _PROVIDER_ROLES]})
@@ -21094,6 +21136,48 @@ JOIN_PAGE = r"""<!doctype html>
  .il-who{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px;}
  .il-who span{padding:6px 11px;border-radius:999px;background:#EEF3F1;border:1px solid var(--line);color:var(--head);font-size:14px;font-weight:700;}
  .il-formcard{background:#F7F9F7;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:10px;}
+ /* ---- step-by-step application (Dec 2026): bright, boxed, one topic per step ---- */
+ .jf{--jb:#2f6bff;--jv:#6a3df0;--jm:#e0338f;--jn:#1b2559;background:#fff;border-radius:20px;padding:16px 16px 18px;margin-top:10px;
+   box-shadow:0 14px 34px -22px rgba(47,107,255,.55);border-top:6px solid transparent;
+   border-image:linear-gradient(90deg,#2f6bff,#6a3df0,#e0338f) 1;border-image-slice:1;}
+ .jf h3{font-size:20px;color:var(--jn);margin:6px 0 4px;}
+ .jf-ready{background:linear-gradient(120deg,#eef4ff,#fdf0f8);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--jn);}
+ .jf-ready b{display:block;color:var(--jv);margin-bottom:2px;}
+ .jf-prog{height:8px;border-radius:99px;background:#e8eeff;margin:14px 0 8px;overflow:hidden;}
+ .jf-prog i{display:block;height:100%;width:14%;border-radius:99px;background:linear-gradient(90deg,#2f6bff,#6a3df0,#e0338f);transition:width .3s;}
+ .jf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+ .jf-chips span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:#f1f4ff;color:#5a6488;}
+ .jf-chips span.on{background:linear-gradient(90deg,#2f6bff,#6a3df0);color:#fff;}
+ .jf-chips span.done{background:#e6f8ef;color:#12805a;}
+ .jf-step{display:none;} .jf-step.on{display:block;}
+ .jf-help{font-size:14.5px;color:#4a5578;line-height:1.55;margin:4px 0 6px;}
+ .jf label{color:#4a5578;}
+ .jf input,.jf select,.jf textarea{border-color:#d6defa !important;}
+ .jf input:focus,.jf select:focus,.jf textarea:focus{border-color:#6a3df0 !important;box-shadow:0 0 0 3px rgba(106,61,240,.15);}
+ .jf-item,.jf-rbox{background:#f6f8ff;border-left:5px solid var(--jb);border-radius:14px;padding:10px 12px 12px;margin:12px 0;}
+ .jf-rbox:nth-child(3n+2){border-left-color:var(--jv);} .jf-rbox:nth-child(3n+3){border-left-color:var(--jm);}
+ .jf-item-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--jn);font-size:14.5px;}
+ .jf-x{background:#fff;border:1.5px solid #d6defa;color:var(--jv);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+ .jf-rtext{font-size:14px;line-height:1.55;color:#33406e;margin-top:6px;word-wrap:break-word;}
+ .jf-add{background:#fff;border:2px dashed #b9c8ff;color:var(--jb);border-radius:14px;padding:11px;width:100%;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;}
+ .jf-pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;}
+ .jf-pill{margin:0 !important;text-transform:none !important;letter-spacing:0 !important;}
+ .jf-pill input{position:absolute;opacity:0;width:1px;height:1px;}
+ .jf-pill span{display:inline-block;padding:8px 13px;border-radius:99px;border:1.5px solid #d6defa;background:#fff;color:var(--jn);font-size:14px;font-weight:600;cursor:pointer;}
+ .jf-pill input:checked+span{background:linear-gradient(90deg,#2f6bff,#6a3df0);border-color:transparent;color:#fff;}
+ .jf-pill input:focus-visible+span{outline:3px solid #ffd60a;}
+ .jf-check{display:flex !important;gap:10px;align-items:flex-start;text-transform:none !important;letter-spacing:0 !important;font-size:14.5px !important;color:var(--jn) !important;font-weight:600 !important;margin:16px 0 4px !important;line-height:1.45;}
+ .jf-check input{width:22px !important;height:22px;flex:0 0 22px;margin-top:1px;accent-color:#6a3df0;}
+ .jf-yn{display:flex;gap:10px;} .jf-yn label{display:flex !important;gap:8px;align-items:center;text-transform:none !important;letter-spacing:0 !important;font-size:15px !important;color:var(--jn) !important;background:#f6f8ff;border-radius:12px;padding:10px 16px;margin:4px 0 !important;}
+ .jf-yn input{width:20px !important;accent-color:#6a3df0;}
+ .jf-hide{display:none;}
+ .jf-count{font-size:12.5px;color:#e0338f;min-height:16px;margin-top:3px;font-weight:700;} .jf-count.good{color:#12805a;}
+ .jf-err{color:#d6204e;font-weight:700;font-size:14.5px;min-height:4px;margin-top:12px;}
+ .jf-nav{display:flex;gap:10px;margin-top:16px;}
+ .jf-nav button{flex:1;border:0;border-radius:99px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit;color:#fff;
+   background:linear-gradient(90deg,#2f6bff,#6a3df0 60%,#e0338f);box-shadow:0 10px 22px -12px rgba(106,61,240,.8);}
+ .jf-nav .jf-ghost{flex:0 0 32%;background:#fff;color:var(--jv);border:2px solid #d6defa;box-shadow:none;}
+ .jf .note{margin-top:12px;}
 </style></head><body class="il-info">
 @@TOP@@
 <div class="il-hero" aria-hidden="true"><div class="il-hero-img" style="background-image:url('/scenes/hero/photo_22_chilis.jpg');"></div><div class="il-hero-shade"></div></div>
@@ -21103,7 +21187,7 @@ JOIN_PAGE = r"""<!doctype html>
   <p class="lead">InnerLight holds people in crisis until a real human can reach them &mdash; and you can be that human.</p>
   <h2>How joining works</h2>
   <ol class="il-steps">
-    <li>Tell us about yourself below.</li>
+    <li>Answer the questions below, one short step at a time.</li>
     <li>Every provider is reviewed and credential-checked before anyone is ever connected to you. Nothing here is shared publicly.</li>
     <li>We'll reach out at the contact you gave once the review is complete.</li>
   </ol>
@@ -21113,45 +21197,126 @@ JOIN_PAGE = r"""<!doctype html>
   <p style="margin-bottom:4px;"><b>Legal</b></p>
   <div class="il-who"><span>Housing and tenant attorneys</span><span>Family law attorneys</span><span>Criminal defense attorneys</span><span>Consumer and civil attorneys</span><span>Legal aid offices</span></div>
   <h2>Apply</h2>
-  <div class="il-formcard" id="form-card">
-    <label>I am a <span class="req">*</span></label>
-    <select id="role">
-      <optgroup label="Care">
-        <option value="crisis_counselor">Crisis-trained counselor</option>
-        <option value="therapist">Therapist / licensed counselor</option>
-        <option value="psychiatrist">Psychiatrist</option>
-        <option value="nurse_practitioner">Nurse practitioner</option>
-      </optgroup>
-      <optgroup label="Legal">
-        <option value="housing_attorney">Housing / tenant attorney</option>
-        <option value="family_attorney">Family law attorney</option>
-        <option value="criminal_attorney">Criminal defense attorney</option>
-        <option value="civil_attorney">Consumer / civil attorney</option>
-        <option value="legal_aid">Legal aid office</option>
-      </optgroup>
-    </select>
-    <label>Organization / practice name <span class="req">*</span></label>
-    <input id="org" placeholder="e.g. Harbor Family Law, or your practice name">
-    <label>Your name</label>
-    <input id="contact" placeholder="optional">
-    <div class="row">
-      <div><label>License / NPI / Bar #</label><input id="credential_id" placeholder="your credential number"></div>
-      <div><label>State</label><input id="credential_state" placeholder="e.g. CA"></div>
-    </div>
-    <div class="row">
-      <div><label>Credential type</label><input id="credential_type" placeholder="e.g. LMFT, MD, Bar #"></div>
-      <div><label>Contact email or phone <span class="req">*</span></label><input id="reach" placeholder="how we reach you"></div>
-    </div>
-    <label>Specialty / focus (optional)</label>
-    <input id="specialty" placeholder="e.g. trauma, eviction defense, adolescents">
-    <label>Anything else we should know</label>
-    <textarea id="notes" placeholder="Availability, populations you serve, languages, etc."></textarea>
-    <button id="submit-btn" onclick="submitJoin()">Submit for review</button>
-    <p class="note">By submitting, you confirm the credentials above are accurate and current. InnerLight verifies every provider before any person is connected to you. We never share this with anyone outside our review team.</p>
+  <div class="jf" id="form-card">
+    <div class="jf-ready"><b>Before you start</b>
+      <span>It takes about 10 to 15 minutes. Have your license or bar number and state, any certificates, and a few thoughts about why you do this work. Your answers stay on this device until you press Send, so you can go back and change anything.</span></div>
+    <div class="jf-prog" aria-hidden="true"><i id="jf-bar"></i></div>
+    <div class="jf-chips" id="jf-chips"></div>
+
+    <!-- STEP 1 -->
+    <section class="jf-step" data-step="1" data-name="About you">
+      <h3>About you</h3>
+      <label for="role">I am a <span class="req">*</span></label>
+      <select id="role">
+        <optgroup label="Care">
+          <option value="crisis_counselor">Crisis-trained counselor</option>
+          <option value="therapist">Therapist / licensed counselor</option>
+          <option value="psychiatrist">Psychiatrist</option>
+          <option value="nurse_practitioner">Nurse practitioner</option>
+        </optgroup>
+        <optgroup label="Legal">
+          <option value="housing_attorney">Housing / tenant attorney</option>
+          <option value="family_attorney">Family law attorney</option>
+          <option value="criminal_attorney">Criminal defense attorney</option>
+          <option value="civil_attorney">Consumer / civil attorney</option>
+          <option value="legal_aid">Legal aid office</option>
+        </optgroup>
+      </select>
+      <label for="contact">Your full name <span class="req">*</span></label>
+      <input id="contact" autocomplete="name" placeholder="First and last name">
+      <label for="org">Practice or organization <span class="req">*</span></label>
+      <input id="org" autocomplete="organization" placeholder="e.g. Harbor Family Law, or your own practice name">
+      <label for="reach">Best email or phone <span class="req">*</span></label>
+      <input id="reach" autocomplete="email" placeholder="How our review team can reach you">
+      <div class="row">
+        <div><label for="states">State(s) where you can practice <span class="req">*</span></label><input id="states" placeholder="e.g. CA, NV"></div>
+        <div><label for="languages">Languages you work in</label><input id="languages" placeholder="e.g. English, Spanish"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="jf-step" data-step="2" data-name="Licenses">
+      <h3>Your licenses</h3>
+      <p class="jf-help">Put each license or bar admission in its own box. We check every one with the state board or bar before anyone is connected to you.</p>
+      <div id="lic-list"></div>
+      <button type="button" class="jf-add" id="lic-add">+ Add another license</button>
+      <div id="npi-wrap"><label for="npi">NPI number (if you have one)</label><input id="npi" inputmode="numeric" placeholder="10 digits"></div>
+      <label class="jf-check"><input type="checkbox" id="nolic"> I don't hold a license for this work</label>
+      <div id="nolic-wrap" class="jf-hide"><label for="nolic_why">Tell us what qualifies you instead <span class="req">*</span></label>
+        <textarea id="nolic_why" placeholder="For example: crisis line training and hours, peer support certification, supervised by a licensed clinician at..."></textarea></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="jf-step" data-step="3" data-name="Training">
+      <h3>Training and certifications</h3>
+      <p class="jf-help">Tick any you have. Then add others below, one per box.</p>
+      <div class="jf-pills" id="train-pills"></div>
+      <div id="cert-list"></div>
+      <button type="button" class="jf-add" id="cert-add">+ Add a certification</button>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="jf-step" data-step="4" data-name="Experience">
+      <h3>Your experience</h3>
+      <div class="row">
+        <div><label for="yrs">Years in this field <span class="req">*</span></label><select id="yrs"><option value="">Choose</option><option>Less than 1</option><option>1 to 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option></select></div>
+        <div><label for="yrs_crisis">Years helping people in crisis <span class="req">*</span></label><select id="yrs_crisis"><option value="">Choose</option><option>None yet</option><option>Less than 1</option><option>1 to 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option></select></div>
+      </div>
+      <label for="current">Where you work now, and your role</label>
+      <input id="current" placeholder="e.g. Staff therapist at a community clinic">
+      <label>Places you have worked</label>
+      <div class="jf-pills" id="set-pills"></div>
+      <label>People you have served</label>
+      <div class="jf-pills" id="pop-pills"></div>
+      <label for="specialty">Your focus, in a few words</label>
+      <input id="specialty" placeholder="e.g. trauma, eviction defense, teens">
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="jf-step" data-step="5" data-name="Your story">
+      <h3>Your story, in your own words</h3>
+      <p class="jf-help">There are no right answers. A few honest sentences for each is plenty. Please leave out names or anything that could identify someone you helped.</p>
+      <label for="q_why">What brought you to this work? <span class="req">*</span></label>
+      <textarea id="q_why" data-min="60" rows="4"></textarea><div class="jf-count" data-for="q_why"></div>
+      <label for="q_time">Tell us about a time you helped someone through a hard moment. What did you do? <span class="req">*</span></label>
+      <textarea id="q_time" data-min="60" rows="5"></textarea><div class="jf-count" data-for="q_time"></div>
+      <label for="q_bring">What would you bring to someone who reaches InnerLight in a crisis? <span class="req">*</span></label>
+      <textarea id="q_bring" data-min="60" rows="4"></textarea><div class="jf-count" data-for="q_bring"></div>
+      <label for="q_care">How do you take care of yourself after a hard day?</label>
+      <textarea id="q_care" rows="3"></textarea>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="jf-step" data-step="6" data-name="Availability">
+      <h3>Availability and background</h3>
+      <label for="hours">Hours a week you could give <span class="req">*</span></label>
+      <select id="hours"><option value="">Choose</option><option>1 to 3</option><option>4 to 8</option><option>9 to 15</option><option>16 or more</option></select>
+      <label>When you are usually free</label>
+      <div class="jf-pills" id="when-pills"></div>
+      <label>Help you can offer at low or no cost</label>
+      <div class="jf-pills" id="cost-pills"></div>
+      <label>Has any license or bar admission of yours ever been suspended, revoked or put on probation, or is a complaint or investigation open now? <span class="req">*</span></label>
+      <div class="jf-yn"><label><input type="radio" name="disc" value="no"> No</label><label><input type="radio" name="disc" value="yes"> Yes</label></div>
+      <div id="disc-wrap" class="jf-hide"><label for="disc_why">Please explain what happened and how it was resolved <span class="req">*</span></label><textarea id="disc_why" rows="3"></textarea></div>
+      <label for="notes">Anything else we should know</label>
+      <textarea id="notes" rows="3"></textarea>
+    </section>
+
+    <!-- STEP 7 -->
+    <section class="jf-step" data-step="7" data-name="Review">
+      <h3>Look it over</h3>
+      <p class="jf-help">Tap Change on any box to fix it.</p>
+      <div id="jf-review"></div>
+      <label class="jf-check"><input type="checkbox" id="truthful"> What I wrote is true and current, and I understand InnerLight checks my license and record before anyone is connected to me. <span class="req">*</span></label>
+    </section>
+
+    <div class="jf-err" id="jf-err" role="alert"></div>
+    <div class="jf-nav"><button type="button" id="jf-back" class="jf-ghost">Back</button><button type="button" id="jf-next">Next</button></div>
+    <p class="note">We never share this with anyone outside our review team.</p>
   </div>
   <div class="ok il-formcard" id="ok-card">
-    <h2>Thank you &mdash; we've got it.</h2>
-    <p>Your information is in our review queue. Our team verifies every provider before anyone is connected. We'll reach out at the contact you gave once the review is complete.</p>
+    <h2>Thank you, we've got it.</h2>
+    <p>Your application is in our review queue. We check every license and record before anyone is connected to you, and we'll reach out at the contact you gave once the review is done.</p>
   </div>
   </main>
   <a class="back" href="/">&larr; Back to InnerLight</a>
@@ -21160,30 +21325,270 @@ JOIN_PAGE = r"""<!doctype html>
 </div>
 @@JUMP@@
 <script>
-function submitJoin(){
-  var role=document.getElementById('role').value;
-  var org=document.getElementById('org').value.trim();
-  var reach=document.getElementById('reach').value.trim();
-  if(!org){ alert('Please enter your organization or practice name.'); return; }
-  if(!reach){ alert('Please enter an email or phone so we can reach you.'); return; }
-  var btn=document.getElementById('submit-btn'); btn.textContent='Submitting\u2026'; btn.disabled=true;
-  fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-    role:role, org:org, contact:document.getElementById('contact').value,
-    credential_id:document.getElementById('credential_id').value,
-    credential_state:document.getElementById('credential_state').value,
-    credential_type:document.getElementById('credential_type').value,
-    specialty:document.getElementById('specialty').value,
-    reach:reach, notes:document.getElementById('notes').value
-  })}).then(function(r){return r.json();}).then(function(d){
-    if(d&&d.ok){ document.getElementById('form-card').style.display='none'; document.getElementById('ok-card').style.display='block'; window.scrollTo(0,0); }
-    else { alert('Something went wrong. Please try again.'); btn.textContent='Submit for review'; btn.disabled=false; }
-  }).catch(function(){ alert('Could not connect. Please try again.'); btn.textContent='Submit for review'; btn.disabled=false; });
-}
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var STEPS = Array.prototype.slice.call(document.querySelectorAll('.jf-step'));
+  var cur = 1, KEY = 'il-join-draft';
+  var LEGAL = {housing_attorney:1,family_attorney:1,criminal_attorney:1,civil_attorney:1,legal_aid:1};
+  var NOLIC_OK = {crisis_counselor:1, legal_aid:1};
+  function side(){ return LEGAL[$('role').value] ? 'legal' : 'care'; }
+  var LIC_TYPES = {
+    care: ['LMFT (Marriage and family therapist)','LCSW (Clinical social worker)','LPCC / LPC (Professional counselor)','Psychologist (PhD / PsyD)','Psychiatrist (MD / DO)','Nurse practitioner (NP / PMHNP)','Registered nurse (RN)','Associate / pre-licensed (AMFT, ASW, APCC)','Other'],
+    legal: ['State bar admission','Other']
+  };
+  var TRAIN = {
+    care: ['988 or crisis line training','ASIST','QPR','Mental Health First Aid','CAMS','CALM (safe storage counseling)','Trauma-informed care','Peer support specialist','Motivational interviewing','Safety planning (Stanley-Brown)'],
+    legal: ['Eviction / tenant defense training','Trauma-informed legal practice','Pro bono program member','Domestic violence advocacy training','Immigration basics','Mental health first aid']
+  };
+  var SETTINGS = ['Crisis line','Hospital or ER','Community clinic','Private practice','School or college','Shelter or housing program','Court or legal aid','Online / telehealth','Faith or community group'];
+  var POPS = ['Teens and young adults','College students','Adults','Older adults','Veterans','LGBTQ+ people','Black and Brown communities','People without housing','People leaving foster care','People with disabilities','Families'];
+  var WHEN = ['Weekday daytime','Weekday evenings','Overnight','Weekends'];
+  var COST = ['Free (pro bono)','Sliding scale','Medi-Cal / Medicaid','Not at this time'];
+
+  function pills(box, list, name){
+    box.innerHTML = list.map(function(t){
+      return '<label class="jf-pill"><input type="checkbox" name="' + name + '" value="' + t.replace(/"/g,'&quot;') + '"><span>' + t + '</span></label>';
+    }).join('');
+  }
+  function picked(name){ return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(i){ return i.value; }); }
+
+  function licBox(v){
+    v = v || {};
+    var d = document.createElement('div'); d.className = 'jf-item';
+    var opts = LIC_TYPES[side()].map(function(t){ return '<option' + (t===v.type?' selected':'') + '>' + t + '</option>'; }).join('');
+    d.innerHTML = '<div class="jf-item-h">License <button type="button" class="jf-x" aria-label="Remove this license">Remove</button></div>'
+      + '<label>Type</label><select class="l-type"><option value="">Choose</option>' + opts + '</select>'
+      + '<div class="row"><div><label>Number</label><input class="l-num" placeholder="As printed on your license"></div>'
+      + '<div><label>State</label><input class="l-state" maxlength="20" placeholder="e.g. CA"></div></div>'
+      + '<label>Expires</label><input class="l-exp" type="month">';
+    d.querySelector('.l-num').value = v.number || ''; d.querySelector('.l-state').value = v.state || ''; d.querySelector('.l-exp').value = v.expires || '';
+    $('lic-list').appendChild(d);
+  }
+  function certBox(v){
+    v = v || {};
+    var d = document.createElement('div'); d.className = 'jf-item';
+    d.innerHTML = '<div class="jf-item-h">Certification <button type="button" class="jf-x" aria-label="Remove this certification">Remove</button></div>'
+      + '<label>Name</label><input class="c-name" placeholder="e.g. Certified Trauma Professional">'
+      + '<div class="row"><div><label>Given by</label><input class="c-by" placeholder="Organization"></div>'
+      + '<div><label>Year</label><input class="c-year" inputmode="numeric" maxlength="4" placeholder="e.g. 2023"></div></div>';
+    d.querySelector('.c-name').value = v.name || ''; d.querySelector('.c-by').value = v.by || ''; d.querySelector('.c-year').value = v.year || '';
+    $('cert-list').appendChild(d);
+  }
+  function licenses(){ return Array.prototype.slice.call(document.querySelectorAll('#lic-list .jf-item')).map(function(d){
+    return {type:d.querySelector('.l-type').value, number:d.querySelector('.l-num').value.trim(), state:d.querySelector('.l-state').value.trim(), expires:d.querySelector('.l-exp').value};
+  }).filter(function(l){ return l.type || l.number || l.state; }); }
+  function certs(){ return Array.prototype.slice.call(document.querySelectorAll('#cert-list .jf-item')).map(function(d){
+    return {name:d.querySelector('.c-name').value.trim(), by:d.querySelector('.c-by').value.trim(), year:d.querySelector('.c-year').value.trim()};
+  }).filter(function(c){ return c.name; }); }
+  function val(id){ var e = $(id); return e ? e.value.trim() : ''; }
+
+  function data(){
+    var dr = document.querySelector('input[name="disc"]:checked');
+    return {
+      role:$('role').value, contact:val('contact'), org:val('org'), reach:val('reach'), states:val('states'), languages:val('languages'),
+      licenses:licenses(), npi:val('npi'), no_license:$('nolic').checked, no_license_why:val('nolic_why'),
+      trainings:picked('train'), certifications:certs(),
+      years:val('yrs'), years_crisis:val('yrs_crisis'), current:val('current'), settings:picked('set'), populations:picked('pop'), specialty:val('specialty'),
+      story_why:val('q_why'), story_time:val('q_time'), story_bring:val('q_bring'), story_care:val('q_care'),
+      hours:val('hours'), when:picked('when'), low_cost:picked('cost'), discipline:dr ? dr.value : '', discipline_why:val('disc_why'), notes:val('notes')
+    };
+  }
+  function problems(n){
+    var d = data(), out = [];
+    if(n === 1){
+      if(!d.contact) out.push('your full name');
+      if(!d.org) out.push('your practice or organization');
+      if(!d.reach) out.push('an email or phone');
+      if(!d.states) out.push('the state(s) where you can practice');
+    } else if(n === 2){
+      if(d.no_license){ if(d.no_license_why.length < 20) out.push('a few words on what qualifies you'); }
+      else if(!d.licenses.some(function(l){ return l.type && l.number && l.state; })) out.push('at least one license with its type, number and state');
+    } else if(n === 4){
+      if(!d.years) out.push('your years in this field');
+      if(!d.years_crisis) out.push('your years helping people in crisis');
+    } else if(n === 5){
+      [['story_why','what brought you to this work'],['story_time','a time you helped someone'],['story_bring','what you would bring']].forEach(function(q){
+        if(d[q[0]].length < 60) out.push(q[1] + ' (a couple of sentences)');
+      });
+    } else if(n === 6){
+      if(!d.hours) out.push('hours a week');
+      if(!d.discipline) out.push('the yes or no question about your license record');
+      if(d.discipline === 'yes' && d.discipline_why.length < 10) out.push('what happened and how it was resolved');
+    } else if(n === 7){
+      if(!$('truthful').checked) out.push('the box confirming what you wrote is true');
+    }
+    return out;
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function list(a){ return a && a.length ? a.map(esc).join(', ') : '<i>none given</i>'; }
+  function review(){
+    var d = data(), lic = d.no_license ? 'No license. ' + esc(d.no_license_why) :
+      d.licenses.map(function(l){ return esc(l.type) + ' #' + esc(l.number) + ' (' + esc(l.state) + (l.expires ? ', expires ' + esc(l.expires) : '') + ')'; }).join('<br>');
+    var role = $('role').options[$('role').selectedIndex].text;
+    var B = [
+      [1,'About you', esc(d.contact) + ', ' + esc(role) + '<br>' + esc(d.org) + '<br>' + esc(d.reach) + '<br>States: ' + esc(d.states) + (d.languages ? '<br>Languages: ' + esc(d.languages) : '')],
+      [2,'Licenses', lic + (d.npi ? '<br>NPI ' + esc(d.npi) : '')],
+      [3,'Training', list(d.trainings.concat(d.certifications.map(function(c){ return c.name + (c.by ? ' (' + c.by + (c.year ? ', ' + c.year : '') + ')' : ''); })))],
+      [4,'Experience', esc(d.years) + ' years in the field, ' + esc(d.years_crisis) + ' with people in crisis' + (d.current ? '<br>' + esc(d.current) : '') + '<br>Places: ' + list(d.settings) + '<br>People: ' + list(d.populations)],
+      [5,'Your story', '<b>Why:</b> ' + esc(d.story_why) + '<br><b>A time you helped:</b> ' + esc(d.story_time) + '<br><b>What you bring:</b> ' + esc(d.story_bring) + (d.story_care ? '<br><b>Care for yourself:</b> ' + esc(d.story_care) : '')],
+      [6,'Availability', esc(d.hours) + ' hours a week<br>Free times: ' + list(d.when) + '<br>Low or no cost: ' + list(d.low_cost) + '<br>License record question: ' + (d.discipline === 'yes' ? 'Yes. ' + esc(d.discipline_why) : 'No')]
+    ];
+    $('jf-review').innerHTML = B.map(function(b){
+      return '<div class="jf-rbox"><div class="jf-item-h">' + b[1] + ' <button type="button" class="jf-x" data-goto="' + b[0] + '">Change</button></div><div class="jf-rtext">' + b[2] + '</div></div>';
+    }).join('');
+  }
+  function chips(){
+    $('jf-chips').innerHTML = STEPS.map(function(s, i){
+      var n = i + 1; return '<span class="' + (n === cur ? 'on' : (n < cur ? 'done' : '')) + '">' + n + '. ' + s.getAttribute('data-name') + '</span>';
+    }).join('');
+    $('jf-bar').style.width = Math.round(cur / STEPS.length * 100) + '%';
+  }
+  function go(n){
+    cur = Math.max(1, Math.min(STEPS.length, n));
+    STEPS.forEach(function(s, i){ s.classList.toggle('on', i + 1 === cur); });
+    $('jf-back').style.visibility = cur === 1 ? 'hidden' : 'visible';
+    $('jf-next').textContent = cur === STEPS.length ? 'Send my application' : 'Next';
+    $('jf-err').textContent = '';
+    var rd = document.querySelector('.jf-ready'); if(rd) rd.style.display = cur === 1 ? '' : 'none';
+    if(cur === STEPS.length) review();
+    chips(); save();
+    var top = $('form-card').getBoundingClientRect().top + (window.pageYOffset || 0) - 70;
+    if(window.scrollTo) window.scrollTo(0, Math.max(0, top));
+  }
+  function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify({step:cur, d:data()})); }catch(e){} }
+  function restore(){
+    var s; try{ s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); }catch(e){}
+    if(!s || !s.d) return 1;
+    var d = s.d;
+    ['role','contact','org','reach','states','languages','npi','nolic_why','current','specialty','notes','disc_why','hours'].forEach(function(k){ if($(k) && d[k === 'nolic_why' ? 'no_license_why' : k === 'disc_why' ? 'discipline_why' : k] != null) $(k).value = d[k === 'nolic_why' ? 'no_license_why' : k === 'disc_why' ? 'discipline_why' : k]; });
+    $('yrs').value = d.years || ''; $('yrs_crisis').value = d.years_crisis || '';
+    $('q_why').value = d.story_why || ''; $('q_time').value = d.story_time || ''; $('q_bring').value = d.story_bring || ''; $('q_care').value = d.story_care || '';
+    $('nolic').checked = !!d.no_license;
+    (d.licenses || []).forEach(licBox); (d.certifications || []).forEach(certBox);
+    var tick = function(name, arr){ (arr || []).forEach(function(v){ var i = document.querySelector('input[name="' + name + '"][value="' + String(v).replace(/"/g,'\\"') + '"]'); if(i) i.checked = true; }); };
+    tick('set', d.settings); tick('pop', d.populations); tick('when', d.when); tick('cost', d.low_cost);
+    if(d.discipline){ var r = document.querySelector('input[name="disc"][value="' + d.discipline + '"]'); if(r) r.checked = true; }
+    s.train = d.trainings; restore.train = d.trainings;
+    return s.step || 1;
+  }
+  function roleChanged(){
+    var sd = side();
+    pills($('train-pills'), TRAIN[sd], 'train');
+    if(restore.train){ restore.train.forEach(function(v){ var i = document.querySelector('input[name="train"][value="' + String(v).replace(/"/g,'\\"') + '"]'); if(i) i.checked = true; }); restore.train = null; }
+    $('npi-wrap').style.display = sd === 'care' ? '' : 'none';
+    $('nolic').parentNode.style.display = NOLIC_OK[$('role').value] ? '' : 'none';
+    if(!NOLIC_OK[$('role').value]) $('nolic').checked = false;
+    Array.prototype.forEach.call(document.querySelectorAll('#lic-list .l-type'), function(sel){
+      var v = sel.value; sel.innerHTML = '<option value="">Choose</option>' + LIC_TYPES[sd].map(function(t){ return '<option' + (t===v?' selected':'') + '>' + t + '</option>'; }).join('');
+    });
+    toggles();
+  }
+  function toggles(){
+    $('nolic-wrap').classList.toggle('jf-hide', !$('nolic').checked);
+    $('lic-list').style.display = $('lic-add').style.display = $('nolic').checked ? 'none' : '';
+    var dr = document.querySelector('input[name="disc"]:checked');
+    $('disc-wrap').classList.toggle('jf-hide', !(dr && dr.value === 'yes'));
+    Array.prototype.forEach.call(document.querySelectorAll('.jf-count'), function(c){
+      var t = $(c.getAttribute('data-for')), n = t.value.trim().length, min = +t.getAttribute('data-min');
+      c.textContent = n >= min ? 'Thank you' : (n ? 'A little more, please' : '');
+      c.classList.toggle('good', n >= min);
+    });
+  }
+
+  pills($('set-pills'), SETTINGS, 'set'); pills($('pop-pills'), POPS, 'pop'); pills($('when-pills'), WHEN, 'when'); pills($('cost-pills'), COST, 'cost');
+  var start = restore();
+  if(!document.querySelector('#lic-list .jf-item')) licBox();
+  roleChanged();
+
+  document.addEventListener('input', function(){ toggles(); save(); });
+  document.addEventListener('change', function(ev){ if(ev.target.id === 'role') roleChanged(); toggles(); save(); });
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(t.id === 'lic-add'){ licBox(); return; }
+    if(t.id === 'cert-add'){ certBox(); return; }
+    if(t.classList && t.classList.contains('jf-x') && !t.hasAttribute('data-goto')){ var it = t.closest('.jf-item'); if(it) it.remove(); save(); return; }
+    if(t.hasAttribute && t.hasAttribute('data-goto')){ go(+t.getAttribute('data-goto')); return; }
+    if(t.id === 'jf-back'){ go(cur - 1); return; }
+    if(t.id === 'jf-next'){
+      var p = problems(cur);
+      if(p.length){ $('jf-err').textContent = cur === STEPS.length ? 'Please tick the box to confirm what you wrote is true.' : 'Please add ' + p.join(', ') + '.'; return; }
+      if(cur < STEPS.length){ go(cur + 1); return; }
+      submitJoin();
+    }
+  });
+  function submitJoin(){
+    var btn = $('jf-next'); btn.textContent = 'Sending…'; btn.disabled = true;
+    fetch('/api/join', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data())})
+      .then(function(r){ return r.json(); }).then(function(d){
+        if(d && d.ok){ try{ sessionStorage.removeItem(KEY); }catch(e){}
+          $('form-card').style.display = 'none'; $('ok-card').style.display = 'block'; window.scrollTo(0, 0); }
+        else { $('jf-err').textContent = (d && d.error === 'rate') ? 'Too many tries from here just now. Please try again in an hour.' : 'Something went wrong. Please try again.'; btn.textContent = 'Send my application'; btn.disabled = false; }
+      }).catch(function(){ $('jf-err').textContent = 'Could not connect. Your answers are still here. Please try again.'; btn.textContent = 'Send my application'; btn.disabled = false; });
+  }
+  go(start);
+})();
 </script></body></html>"""
 # The join page wears the same day / evening looks as the other pages (no language menu: the form is English).
 JOIN_PAGE = (JOIN_PAGE.replace("@@LOOK@@", _INFO_LOOK_HEAD)
              .replace("@@TOP@@", _INFO_TOP.replace('<details class="il-lang"><summary aria-label="Language">&#127760; @@LANGNAME@@</summary><div class="il-lang-list">@@PICKER@@</div></details>', ''))
              .replace("@@JUMP@@", _INFO_JUMP_JS))
+
+_JOIN_PICKS = {
+    "trainings": {"988 or crisis line training", "ASIST", "QPR", "Mental Health First Aid", "CAMS",
+                  "CALM (safe storage counseling)", "Trauma-informed care", "Peer support specialist",
+                  "Motivational interviewing", "Safety planning (Stanley-Brown)",
+                  "Eviction / tenant defense training", "Trauma-informed legal practice",
+                  "Pro bono program member", "Domestic violence advocacy training", "Immigration basics",
+                  "Mental health first aid"},
+    "settings": {"Crisis line", "Hospital or ER", "Community clinic", "Private practice", "School or college",
+                 "Shelter or housing program", "Court or legal aid", "Online / telehealth", "Faith or community group"},
+    "populations": {"Teens and young adults", "College students", "Adults", "Older adults", "Veterans",
+                    "LGBTQ+ people", "Black and Brown communities", "People without housing",
+                    "People leaving foster care", "People with disabilities", "Families"},
+    "when": {"Weekday daytime", "Weekday evenings", "Overnight", "Weekends"},
+    "low_cost": {"Free (pro bono)", "Sliding scale", "Medi-Cal / Medicaid", "Not at this time"},
+}
+_JOIN_STORY_SCRUB = _SCRUB_PATTERNS[:3]   # emails, phone numbers, handles (years stay)
+
+def _join_text(v, cap):
+    out = str(v or "")
+    for pat, repl in _JOIN_STORY_SCRUB:
+        out = pat.sub(repl, out)
+    return out.strip()[:cap]
+
+def _join_application(d):
+    """Shape and cap the step-by-step /join answers. Free text is scrubbed of
+    emails, phone numbers and handles so no one the applicant helped can be
+    identified; picks are kept only if they are on the page's own lists."""
+    def plain(k, cap): return str(d.get(k, "") or "").strip()[:cap]
+    def picks(k):
+        raw = d.get(k) if isinstance(d.get(k), list) else []
+        return [x for x in raw if isinstance(x, str) and x in _JOIN_PICKS[k]][:20]
+    lic = []
+    for l in (d.get("licenses") if isinstance(d.get("licenses"), list) else [])[:6]:
+        if not isinstance(l, dict): continue
+        e = {"type": str(l.get("type", ""))[:60].strip(), "number": str(l.get("number", ""))[:40].strip(),
+             "state": str(l.get("state", ""))[:20].strip(), "expires": str(l.get("expires", ""))[:7].strip()}
+        if e["type"] or e["number"]: lic.append(e)
+    certs = []
+    for c in (d.get("certifications") if isinstance(d.get("certifications"), list) else [])[:10]:
+        if not isinstance(c, dict): continue
+        e = {"name": _join_text(c.get("name"), 100), "by": _join_text(c.get("by"), 100), "year": str(c.get("year", ""))[:4]}
+        if e["name"]: certs.append(e)
+    return {
+        "version": 2, "states": plain("states", 80), "languages": plain("languages", 120),
+        "licenses": lic, "npi": re.sub(r"\D", "", str(d.get("npi", "")))[:10],
+        "no_license": bool(d.get("no_license")), "no_license_why": _join_text(d.get("no_license_why"), 800),
+        "trainings": picks("trainings"), "certifications": certs,
+        "years": plain("years", 20), "years_crisis": plain("years_crisis", 20), "current": _join_text(d.get("current"), 160),
+        "settings": picks("settings"), "populations": picks("populations"), "specialty": _join_text(d.get("specialty"), 160),
+        "story_why": _join_text(d.get("story_why"), 1500), "story_time": _join_text(d.get("story_time"), 1500),
+        "story_bring": _join_text(d.get("story_bring"), 1500), "story_care": _join_text(d.get("story_care"), 1000),
+        "hours": plain("hours", 20), "when": picks("when"), "low_cost": picks("low_cost"),
+        "discipline": "yes" if d.get("discipline") == "yes" else ("no" if d.get("discipline") == "no" else ""),
+        "discipline_why": _join_text(d.get("discipline_why"), 1000),
+        "reach": plain("reach", 120), "notes": _join_text(d.get("notes"), 800),
+    }
 
 @app.route("/join")
 def public_join_page():
@@ -21212,9 +21617,14 @@ def api_public_join():
     ctype = str(data.get("credential_type", ""))[:40].strip()
     specialty = _partner_scrub(data.get("specialty", ""), 120).strip()
     reach = str(data.get("reach", ""))[:120].strip()
-    notes = _partner_scrub(data.get("notes", ""), 500).strip()
-    # fold the reach + notes into discipline_notes so the founder sees it in
-    # the existing vetting card; mark it self-submitted for clarity.
+    notes = _join_text(data.get("notes", ""), 800)
+    app_json = _join_application(data)
+    # the first license fills the summary columns the founder card already shows
+    lic0 = (app_json.get("licenses") or [{}])[0]
+    if not cid: cid = lic0.get("number", "")[:60]
+    if not cstate: cstate = lic0.get("state", "")[:24]
+    if not ctype: ctype = lic0.get("type", "")[:40]
+    if not specialty: specialty = _partner_scrub(app_json.get("specialty", ""), 120)
     combined = ("SELF-SUBMITTED via /join. Contact: " + reach +
                 (" | " + notes if notes else ""))[:500]
     with _VETTING_LOCK:
@@ -21224,10 +21634,10 @@ def api_public_join():
                 "INSERT INTO vetted_providers (org, contact_name, side, role, "
                 "credential_type, credential_id, credential_state, category, "
                 "specialty, discipline_checked, discipline_notes, status, "
-                "is_sample, created_at, decided_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?,0,?,'pending',0,?,NULL)",
+                "is_sample, created_at, decided_at, application) "
+                "VALUES (?,?,?,?,?,?,?,?,?,0,?,'pending',0,?,NULL,?)",
                 (org, contact, side, role, ctype, cid, cstate, "self-submitted",
-                 specialty, combined, utc_now()))
+                 specialty, combined, utc_now(), json.dumps(app_json, ensure_ascii=False)))
             conn.commit()
         finally:
             conn.close()

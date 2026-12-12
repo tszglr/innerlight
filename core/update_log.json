@@ -2058,6 +2058,13 @@
    "kind": "Improved",
    "what": "The founder page now opens to a short home screen: a hello, the count of new sign-ups, four big boxes (People, Live, Safety, Research), and a More box for Sound, Money, and Site & team. Each box opens to a simple list, and each item opens one section on its own screen with a Back link. Explanations fold under About this section. All brown colors were replaced with bright blues, violets, pinks, teal and green.",
    "why": "Toshay asked for the founder page to be boxed and sectioned instead of one long scroll, with no brown of any kind: \"It must be brighter colors more engaging, more popping more vibrant.\" After the second preview he said \"still tooo much scrolling\" and then \"the entire founders page still seems to stuffy\", so it was opened up with fewer things on each screen."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Sign-up page redone: friendly steps, more detailed questions",
+   "kind": "site",
+   "what": "The provider sign-up form on /join is now 7 short steps with a progress bar: About you, Licenses, Training, Experience, Your story, Availability and Review. Each license or bar admission has its own box, training is tap-to-pick with room for other certificates, experience has its own step, and applicants answer story questions in their own words. A Review step shows every answer with Change buttons. The founder Vetting card now shows the full application under Read their application.",
+   "why": "Toshay asked: \"make it user freindly for ther person to try and sign up but make them answer more detailed questions\" and to make it easier to understand where to put licenses, certifications and experience."
   }
  ]
 }
