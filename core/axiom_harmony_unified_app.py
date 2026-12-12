@@ -3291,31 +3291,49 @@ PUBLIC_PAGE = """
       if (RM) return;
 
       // What moves in each photo (matched by file name, so the re-lit versions
-      // of a photo move the same way). The waves keep their water motion.
-      // Every other moving photo has a motion map made from that photo alone:
-      // only the items in it move (each petal, each peach, the outer leaves,
-      // the stars, the light rays) and everything else stays perfectly still.
-      // Each entry: [how far the items may move in photo pixels, seconds per
-      // sway, 1 if it also has a light map for sparkle or glow].
-      // Founder's request, Dec 11, 2026. Photos not listed simply stay still.
+      // of a photo move the same way). Founder's rule, Dec 11, 2026, for every
+      // photo, forever: EVERY part of EVERY photo is alive, at a micro level.
+      // Each photo has its own motion map, made from that photo alone:
+      //   - groups of leaves and branches sway together in the wind,
+      //   - every small piece (each petal, leaf, needle, grass blade, ripple)
+      //     also moves on its own path and timing,
+      //   - sky, haze, mist and water flow, and light glints, twinkles and drifts.
+      // Solid things (pots, stones, fences, houses, road, steel rails) do not
+      // sway, because swaying stone looks fake; light and shadows move over them.
+      // Each entry: [sway px, seconds per sway, flutter px, flow px per loop,
+      // seconds per flow loop, 1 if it also has a light map].
       var MOTION = {
-        photo_5_sunflower: [16, 3.4, 0], photo_12_sunflowers: [15, 3.6, 0],
-        photo_21_peaches: [8, 4.2, 0], photo_22_chilis: [9, 3.8, 0],
-        photo_19_bougainvillea: [9, 4.0, 0], photo_1_rosemary: [8, 3.2, 0],
-        photo_24_lavender_drops: [7, 3.6, 1], photo_23_rosemary_mist: [5, 4.0, 1],
-        photo_16_canopy_sky: [4, 4.4, 0], photo_2_sunset_trees: [5, 4.6, 1],
-        photo_6_golden_horizon: [17, 6.0, 1], photo_13_pine_stars: [5, 5.0, 1],
-        photo_14_moon_haze: [1, 6.0, 1], photo_7_moon_leaves: [4, 6.0, 1]
+        photo_1_rosemary: [7.38, 3.3, 3.37, 0.01, 8.0, 1],
+        photo_2_sunset_trees: [4.77, 4.4, 2.66, 39.81, 10, 1],
+        photo_3_moon_night: [2.97, 6.0, 1.53, 0.01, 8.0, 1],
+        photo_4_moon_day: [4.55, 5.0, 2.35, 39.78, 12, 1],
+        photo_5_sunflower: [13.5, 3.4, 4.3, 27.54, 8.0, 1],
+        photo_6_golden_horizon: [3.67, 5.0, 3.11, 52.02, 12, 1],
+        photo_7_moon_leaves: [4.58, 4.6, 2.69, 24.48, 12, 1],
+        photo_8_lettuce: [7.79, 3.6, 3.94, 0.01, 8.0, 1],
+        photo_9_wave: [8.32, 4.0, 1.9, 54.97, 4.5, 1],
+        photo_10_pepper: [6.11, 3.6, 3.86, 0.01, 8.0, 1],
+        photo_11_red_pepper: [8.83, 3.6, 3.93, 0.01, 8.0, 1],
+        photo_12_sunflowers: [13.84, 3.6, 5.02, 0.01, 8.0, 1],
+        photo_13_pine_stars: [3.67, 4.8, 2.05, 18.36, 14, 1],
+        photo_14_moon_haze: [2.31, 5.5, 1.27, 21.42, 12, 1],
+        photo_16_canopy_sky: [4.58, 4.2, 2.4, 27.54, 11, 1],
+        photo_17_pumpkin_garden: [4.89, 3.6, 2.94, 0.01, 8.0, 1],
+        photo_19_bougainvillea: [6.21, 3.8, 3.9, 0.01, 8.0, 1],
+        photo_20_trunks_fronds: [4.94, 4.0, 2.78, 21.18, 10, 1],
+        photo_21_peaches: [9.48, 4.0, 2.84, 0.01, 8.0, 1],
+        photo_22_chilis: [10.78, 3.7, 2.79, 0.01, 8.0, 1],
+        photo_23_rosemary_mist: [3.97, 3.8, 2.78, 39.78, 3.0, 1],
+        photo_24_lavender_drops: [3.97, 3.6, 2.3, 0.01, 8.0, 1]
       };
       function profileFor(src) {
         src = String(src || '');
-        if (src.indexOf('9_wave') >= 0) return { water: 1 };
         for (var k in MOTION) {
           if (!MOTION.hasOwnProperty(k)) continue;
           if (src.indexOf(k + '.') >= 0 || src.indexOf(k + '_') >= 0) {
             var e = MOTION[k];
-            return { map: '/scenes/motion/' + k + '.png', light: e[2] ? '/scenes/motion/' + k + '_light.png' : '',
-                     maxpx: e[0], period: e[1] };
+            return { map: '/scenes/motion/' + k + '.webp', light: e[5] ? '/scenes/motion/' + k + '_light.webp' : '',
+                     sway: e[0], period: e[1], flutter: e[2], flow: e[3], flowT: e[4] };
           }
         }
         return null;
@@ -3323,36 +3341,41 @@ PUBLIC_PAGE = """
 
       var VS = 'attribute vec2 aP; varying vec2 vUv; void main(){ vUv = vec2(aP.x*0.5+0.5, 0.5-aP.y*0.5); gl_Position = vec4(aP, 0.0, 1.0); }';
       var FS = [
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+        'precision highp float;',
+        '#else',
         'precision mediump float;',
+        '#endif',
         'varying vec2 vUv;',
-        'uniform sampler2D uTex;',
+        'uniform sampler2D uTex; uniform sampler2D uMap; uniform sampler2D uLight;',
         'uniform vec2 uBox; uniform vec2 uOff; uniform vec2 uDisp;',
-        'uniform float uT; uniform float uContain;',
-        'uniform float uWater; uniform sampler2D uMap; uniform sampler2D uLight;',
-        'uniform vec2 uMapScale; uniform float uPeriod; uniform float uHasMap; uniform float uHasLight;',
+        'uniform float uT; uniform float uContain; uniform float uPeriod; uniform float uFlowT;',
+        'uniform vec2 uSway; uniform vec2 uFlut; uniform vec2 uFlow;',
+        'uniform float uHasMap; uniform float uHasLight;',
         'const float TAU = 6.2831853;',
-        'float sat(float x){ return clamp(x, 0.0, 1.0); }',
-        'float lum(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }',
+        'vec3 panel(float i, vec2 iu){ return texture2D(uMap, vec2((i + iu.x) * 0.25, iu.y)).rgb; }',
+        'vec2 vec(vec3 p){ return (p.rg * 255.0 - 128.0) / 127.0; }',
         'void main(){',
         '  vec2 uv = (vUv * uBox - uOff) / uDisp;',
         '  if (uContain > 0.5 && (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0)) { gl_FragColor = vec4(0.0); return; }',
-        '  float U = uv.x; float V = uv.y;',
-        '  vec2 d = vec2(0.0);',
-        '  if (uWater > 0.0) {',
-        '    float A = uWater * (1.0 + 4.5 * V);',
-        '    d.y += A * (sin(V*34.0 - TAU*uT/2.2 + U*1.5)*0.65 + sin(V*61.0 - TAU*uT/1.4 - U*2.2)*0.35);',
-        '    d.x += A * 0.45 * sin(U*7.0 + V*20.0 - TAU*uT/3.1);',
-        '  }',
-        '  vec2 dm = vec2(0.0);',
+        '  vec2 dm = vec2(0.0); vec2 fl = vec2(0.0);',
         '  if (uHasMap > 0.5) {',
-        '    vec2 iu = clamp(uv, vec2(0.0), vec2(1.0));',
-        '    vec2 A2 = (texture2D(uMap, vec2(iu.x * 0.5, iu.y)).rg * 255.0 - 128.0) / 127.0;',
-        '    vec2 B2 = (texture2D(uMap, vec2(0.5 + iu.x * 0.5, iu.y)).rg * 255.0 - 128.0) / 127.0;',
-        '    float w1 = TAU * uT / uPeriod; float w2 = TAU * uT / (uPeriod * 0.61);',
-        '    dm = (A2 * sin(w1) + B2 * cos(w1) + 0.35 * (B2 * sin(w2) - A2 * cos(w2))) * uMapScale;',
+        '    vec2 iu = clamp(uv, vec2(0.004), vec2(0.996));',
+        '    vec3 p0 = panel(0.0, iu); vec3 p1 = panel(1.0, iu); vec3 p2 = panel(2.0, iu); vec3 p3 = panel(3.0, iu);',
+        '    float sp = 0.5 + p0.b * 1.5;',
+        '    float w1 = TAU * uT / uPeriod * sp; float w2 = w1 * 1.63;',
+        '    vec2 A = vec(p0); vec2 B = vec(p1);',
+        '    dm = (A * sin(w1) + B * cos(w1) + 0.35 * (B * sin(w2) - A * cos(w2))) * uSway;',
+        '    float f1 = TAU * uT / (uPeriod * 0.29) * sp; float f2 = f1 * 1.41;',
+        '    vec2 FA = vec(p2); vec2 FB = vec(p3);',
+        '    dm += (FA * sin(f1) + FB * cos(f1) + 0.45 * (FB * sin(f2) - FA * cos(f2))) * uFlut;',
+        '    fl = (vec2(p2.b, p3.b) * 255.0 - 128.0) / 127.0 * uFlow;',
         '  }',
-        '  vec2 suv = clamp(uv + d / uDisp - dm, vec2(0.0005), vec2(0.9995));',
-        '  vec4 c = texture2D(uTex, suv);',
+        '  vec2 suv = uv - dm;',
+        '  float q1 = fract(uT / uFlowT); float q2 = fract(q1 + 0.5);',
+        '  vec4 c1 = texture2D(uTex, clamp(suv - fl * (q1 - 0.5), vec2(0.0005), vec2(0.9995)));',
+        '  vec4 c2 = texture2D(uTex, clamp(suv - fl * (q2 - 0.5), vec2(0.0005), vec2(0.9995)));',
+        '  vec4 c = mix(c2, c1, 1.0 - abs(2.0 * q1 - 1.0));',
         '  if (uHasLight > 0.5) {',
         '    vec3 L3 = texture2D(uLight, clamp(uv, vec2(0.0), vec2(1.0))).rgb;',
         '    float k = 0.5 + 0.5 * sin(TAU * uT / uPeriod * (L3.b * 255.0 / 127.5) * 2.0 + L3.g * TAU);',
@@ -3361,7 +3384,7 @@ PUBLIC_PAGE = """
         '  }',
         '  gl_FragColor = vec4(clamp(c.rgb, 0.0, 1.0), 1.0);',
         '}'
-      ].join(' ');
+      ].join(String.fromCharCode(10));   // the shader needs real line breaks
 
       function shader(gl, type, src) {
         var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -3389,7 +3412,7 @@ PUBLIC_PAGE = """
         var aP = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(aP);
         gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
         var U = {};
-        ['uTex','uBox','uOff','uDisp','uT','uContain','uWater','uMap','uLight','uMapScale','uPeriod','uHasMap','uHasLight'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+        ['uTex','uBox','uOff','uDisp','uT','uContain','uMap','uLight','uSway','uFlut','uFlow','uPeriod','uFlowT','uHasMap','uHasLight'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
         function newTex(unit) {
           var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -3481,11 +3504,13 @@ PUBLIC_PAGE = """
           gl.uniform2f(U.uDisp, dw, dh);
           gl.uniform1f(U.uT, t);
           gl.uniform1f(U.uContain, contain ? 1 : 0);
-          gl.uniform1f(U.uWater, pf.water || 0);
           gl.uniform1f(U.uHasMap, pf.map ? 1 : 0);
           gl.uniform1f(U.uHasLight, pf.light ? 1 : 0);
           gl.uniform1f(U.uPeriod, pf.period || 4);
-          gl.uniform2f(U.uMapScale, (pf.maxpx || 0) / life.nw, (pf.maxpx || 0) / life.nh);
+          gl.uniform1f(U.uFlowT, pf.flowT || 8);
+          gl.uniform2f(U.uSway, (pf.sway || 0) / life.nw, (pf.sway || 0) / life.nh);
+          gl.uniform2f(U.uFlut, (pf.flutter || 0) / life.nw, (pf.flutter || 0) / life.nh);
+          gl.uniform2f(U.uFlow, (pf.flow || 0) / life.nw, (pf.flow || 0) / life.nh);
           gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           return true;
@@ -3508,7 +3533,7 @@ PUBLIC_PAGE = """
         if (!LIVES.length) return;
         if (now - last >= 32) {
           last = now;
-          var t = (now - T0) / 1000;
+          var t = ((now - T0) / 1000) % 3600;
           for (var i = LIVES.length - 1; i >= 0; i--) {
             var L = LIVES[i];
             if (L.dead) { LIVES.splice(i, 1); continue; }
@@ -11501,7 +11526,9 @@ def serve_scene(filename):
     file_path = scenes_dir / filename
     if file_path.exists() and file_path.is_file():
         from flask import send_file
-        return send_file(str(file_path))
+        # Motion maps are WebP; name the type so every server and browser agrees.
+        mt = "image/webp" if str(filename).lower().endswith(".webp") else None
+        return send_file(str(file_path), mimetype=mt)
     # File not present -> 404 so the frontend uses its animated fallback
     return ("scene not found", 404)
 
