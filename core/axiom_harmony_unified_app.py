@@ -13989,7 +13989,7 @@ LOGIN_PAGE = """
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-      font-family:Arial;background:linear-gradient(135deg,#0f2447 0%,#1d4ed8 55%,#da8c4d 100%);}
+      font-family:Arial;background:linear-gradient(135deg,#0f2447 0%,#1d4ed8 55%,#e0338f 100%);}
  .card{background:rgba(255,255,255,0.97);border-radius:16px;padding:36px 34px;width:330px;
        box-shadow:0 18px 50px rgba(10,20,60,0.45);}
  h1{font-size:19px;color:#1e3a8a;margin:0 0 4px;} .sub{font-size:12px;color:#64748b;margin-bottom:22px;}
@@ -13997,7 +13997,7 @@ LOGIN_PAGE = """
  input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;
        font-size:15px;} input:focus{outline:2px solid #3b82f6;border-color:#3b82f6;}
  button{margin-top:20px;width:100%;padding:12px;border:0;border-radius:9px;font-size:15px;font-weight:700;
-        color:#fff;background:linear-gradient(90deg,#1d4ed8,#da8c4d);cursor:pointer;}
+        color:#fff;background:linear-gradient(90deg,#1d4ed8,#e0338f);cursor:pointer;}
  .err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;
       font-size:13px;margin-bottom:6px;display:{{ 'block' if err else 'none' }};}
 </style></head><body>
@@ -15076,7 +15076,7 @@ def admin_dashboard():
     """Founder-only operations room. Open /admin?key=YOUR_ADMIN_KEY"""
     _sim_banner = ""
     if session.get("team_scope") == "admin" and not session.get("founder_ok"):
-        _sim_banner = ('<div style="position:sticky;top:0;z-index:9999;background:#5a3d12;color:#ffe8bf;'
+        _sim_banner = ('<div style="position:sticky;top:0;z-index:9999;background:#ffd60a;color:#1b2559;'
             'text-align:center;font-weight:700;letter-spacing:.06em;padding:8px;font-size:12px;">'
             'TEMPORARY ADMIN &mdash; you can fix and adjust the room. Every change you make is recorded, '
             'and the founder can undo it. You cannot create access links, arm the emergency engine, or touch the money engine.</div>')
@@ -15177,14 +15177,14 @@ def admin_dashboard():
         avg = h_sum/h_n; ttot=sum(tiers.values()) or 1
         order=["measured","estimated","baseline-held"]
         bars="".join(
-            f'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(244,201,119,.14);">'
-            f'<span>{k.capitalize()}</span><b style="color:{"#f4c977" if k=="measured" else "#e8a34c" if k=="estimated" else "rgba(242,231,210,.55)"};">'
+            f'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(106,61,240,.14);">'
+            f'<span>{k.capitalize()}</span><b style="color:{"#6a3df0" if k=="measured" else "#2f6bff" if k=="estimated" else "rgba(27,37,89,.55)"};">'
             f'{tiers.get(k,0)} ({100*tiers.get(k,0)/ttot:.0f}%)</b></div>'
             for k in order if tiers.get(k,0))
         meas_pct = 100*tiers.get("measured",0)/ttot
         heart_rows = (f'<div style="font-size:15px;margin-bottom:8px;">Average heart rate: <b>{avg:.0f} bpm</b> '
-                      f'across <b>{h_n}</b> readings &mdash; <b style="color:#9a561f;">100% session coverage</b>, '
-                      f'{meas_pct:.0f}% high-confidence.</div>' + bars).replace("#9a561f","#f4c977")
+                      f'across <b>{h_n}</b> readings &mdash; <b style="color:#5b3df0;">100% session coverage</b>, '
+                      f'{meas_pct:.0f}% high-confidence.</div>' + bars).replace("#5b3df0","#6a3df0")
     else:
         heart_rows = "<i>No heart readings recorded yet. They gather as people use the camera.</i>"
     # Experimental sub-zone accuracy across all shown days
@@ -15200,8 +15200,8 @@ def admin_dashboard():
               "mouth_corner_l":"Left of mouth","mouth_corner_r":"Right of mouth"}
     if zagg:
         subzone_rows = "".join(
-            f'<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(244,201,119,.14);">'
-            f'<span>{ZLABEL.get(z, z)}</span><b style="color:#e8a34c;">{(a["sum"]/a["n"]):.0f}% agreement</b></div>'
+            f'<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(106,61,240,.14);">'
+            f'<span>{ZLABEL.get(z, z)}</span><b style="color:#2f6bff;">{(a["sum"]/a["n"]):.0f}% agreement</b></div>'
             for z, a in sorted(zagg.items(), key=lambda x: -(x[1]["sum"]/max(1,x[1]["n"]))))
     else:
         subzone_rows = '<i>No experimental sub-zone data yet. It gathers as people use the camera.</i>'
@@ -15259,11 +15259,11 @@ def admin_dashboard():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
  :root{
-   --night:#17100a; --night-2:#211508; --field:#1d1309;
-   --ember:#e8a34c; --candle:#f4c977; --core:#ffe8bf;
-   --accent:#e8a34c;   /* drifts slowly through warm hues over ~8 min */
-   --cream:#f2e7d2; --cream-dim:rgba(242,231,210,.62); --cream-faint:rgba(242,231,210,.38);
-   --hairline:rgba(232,163,76,.16);
+   --night:#f3f6ff; --night-2:#f7f3ff; --field:#ffffff;
+   --ember:#2f6bff; --candle:#6a3df0; --core:#1b2559;
+   --accent:#2f6bff;   /* drifts slowly through warm hues over ~8 min */
+   --cream:#1b2559; --cream-dim:rgba(27,37,89,.62); --cream-faint:rgba(27,37,89,.38);
+   --hairline:rgba(47,107,255,.16);
    --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
    --sans:"Gill Sans","Gill Sans MT",Seravek,"Segoe UI","Trebuchet MS",Verdana,sans-serif;
  }
@@ -15271,9 +15271,9 @@ def admin_dashboard():
  html,body{min-height:100%;}
  body{
    background:
-     radial-gradient(1200px 700px at 50% -10%, rgba(232,163,76,.10), transparent 60%),
-     radial-gradient(900px 600px at 85% 110%, rgba(160,90,30,.10), transparent 55%),
-     linear-gradient(180deg,#140d07 0%, var(--night) 40%, #100a05 100%);
+     radial-gradient(1200px 700px at 50% -10%, rgba(47,107,255,.10), transparent 60%),
+     radial-gradient(900px 600px at 85% 110%, rgba(224,51,143,.10), transparent 55%),
+     linear-gradient(180deg,#eef4ff 0%, var(--night) 40%, #f6efff 100%);
    background-color:var(--night);
    color:var(--cream); font-family:var(--sans);
    -webkit-font-smoothing:antialiased; overflow-x:hidden; position:relative;
@@ -15287,67 +15287,67 @@ def admin_dashboard():
  header{display:flex;align-items:baseline;justify-content:space-between;padding:34px 6px 10px;}
  .wordmark{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:.14em;color:var(--cream);}
  .wordmark .flame{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--candle);
-   margin:0 16px 3px 2px;box-shadow:0 0 12px 3px rgba(244,201,119,.55);animation:flamebreath 5.2s ease-in-out infinite;}
+   margin:0 16px 3px 2px;box-shadow:0 0 12px 3px rgba(106,61,240,.55);animation:flamebreath 5.2s ease-in-out infinite;}
  @keyframes flamebreath{0%,100%{transform:scale(1);opacity:.85;}50%{transform:scale(1.35);opacity:1;}}
  .header-right{text-align:right;}
  .clock{font-family:var(--serif);font-size:19px;color:var(--cream-dim);font-variant-numeric:tabular-nums;}
  .status{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-faint);margin-top:7px;}
  .status .quiet-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ember);
-   margin-right:9px;vertical-align:2px;box-shadow:0 0 8px 2px rgba(232,163,76,.5);animation:flamebreath 6.4s ease-in-out infinite;}
+   margin-right:9px;vertical-align:2px;box-shadow:0 0 8px 2px rgba(47,107,255,.5);animation:flamebreath 6.4s ease-in-out infinite;}
  .quiet-nav{text-align:center;padding:6px 0 22px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;}
  .quiet-nav a{color:var(--cream-faint);text-decoration:none;margin:0 11px;padding:4px 2px;}
  .quiet-nav a:hover{color:var(--candle);}
  .field-wrap{position:relative;margin-top:6px;}
  .field-frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--hairline);
    background:
-     radial-gradient(120% 90% at 50% 118%, rgba(190,110,40,.20), transparent 55%),
-     radial-gradient(90% 70% at 50% -20%, rgba(232,163,76,.09), transparent 60%),
-     linear-gradient(180deg,#1b1108 0%,#170e07 55%,#1e1207 100%);
-   box-shadow:inset 0 0 90px rgba(0,0,0,.55), 0 22px 60px -30px rgba(0,0,0,.8);}
+     radial-gradient(120% 90% at 50% 118%, rgba(224,51,143,.20), transparent 55%),
+     radial-gradient(90% 70% at 50% -20%, rgba(47,107,255,.09), transparent 60%),
+     linear-gradient(180deg,#ffffff 0%,#ffffff 55%,#ffffff 100%);
+   box-shadow:0 18px 44px -26px rgba(47,107,255,.35);}
  canvas#field{display:block;width:100%;height:420px;}
  .field-caption{position:absolute;top:22px;left:0;right:0;text-align:center;font-size:10.5px;
-   letter-spacing:.34em;text-transform:uppercase;color:rgba(242,231,210,.30);pointer-events:none;}
+   letter-spacing:.34em;text-transform:uppercase;color:rgba(27,37,89,.30);pointer-events:none;}
  .field-empty{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);text-align:center;
-   font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(242,231,210,.34);
+   font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(27,37,89,.34);
    pointer-events:none;transition:opacity 2s ease;}
  .counter-lines{text-align:center;padding:30px 20px 8px;}
  .counter-main{font-family:var(--serif);font-style:italic;font-size:25px;color:var(--cream);letter-spacing:.01em;}
  .counter-main b{font-style:normal;font-weight:400;color:var(--candle);}
  .counter-sub{font-family:var(--serif);font-size:15.5px;color:var(--cream-dim);margin-top:11px;font-style:italic;}
- .counter-sub b{font-style:normal;color:rgba(244,201,119,.85);font-weight:400;}
+ .counter-sub b{font-style:normal;color:rgba(106,61,240,.85);font-weight:400;}
  .moments{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;padding:74px 8px 0;text-align:center;}
  .moment .num{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1;color:var(--cream);
-   text-shadow:0 0 34px rgba(232,163,76,.22);font-variant-numeric:tabular-nums;}
+   text-shadow:0 0 34px rgba(47,107,255,.22);font-variant-numeric:tabular-nums;}
  .moment .num small{font-size:24px;color:var(--cream-dim);margin-left:4px;letter-spacing:.02em;}
- .moment .cap{margin-top:15px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,201,119,.62);}
+ .moment .cap{margin-top:15px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(106,61,240,.62);}
  .moment .sub{margin-top:9px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--cream-faint);line-height:1.5;}
  .rule{height:1px;margin:70px auto 0;max-width:520px;
-   background:linear-gradient(90deg, transparent, rgba(232,163,76,.35), transparent);}
+   background:linear-gradient(90deg, transparent, rgba(47,107,255,.35), transparent);}
  .room{padding-top:64px;}
  h2.sect{font-family:var(--serif);font-weight:400;font-size:23px;color:var(--cream);text-align:center;letter-spacing:.03em;}
  .sect-sub{text-align:center;margin-top:10px;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--cream-faint);}
  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:26px 90px;max-width:980px;margin:44px auto 0;padding:0 8px;}
- .lane-col-title{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,201,119,.5);margin-bottom:4px;}
+ .lane-col-title{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(106,61,240,.5);margin-bottom:4px;}
  .lane-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
  .lane-name{font-family:var(--serif);font-size:16.5px;color:var(--cream-dim);font-style:italic;}
  .lane-count{font-size:11px;letter-spacing:.14em;color:var(--cream-faint);text-transform:uppercase;}
- .band{height:8px;border-radius:6px;background:rgba(232,163,76,.07);overflow:visible;position:relative;}
+ .band{height:8px;border-radius:6px;background:rgba(47,107,255,.07);overflow:visible;position:relative;}
  .band-fill{height:100%;border-radius:6px;width:0%;
-   background:linear-gradient(90deg, rgba(190,110,40,.55), var(--ember) 70%, var(--candle));
-   box-shadow:0 0 16px rgba(232,163,76,.45), 0 0 3px rgba(255,232,191,.6);
+   background:linear-gradient(90deg, rgba(224,51,143,.55), var(--ember) 70%, var(--candle));
+   box-shadow:0 0 16px rgba(47,107,255,.45), 0 0 3px rgba(27,37,89,.6);
    transition:width 4.5s cubic-bezier(.4,0,.2,1);animation:bandglow 7s ease-in-out infinite;}
  @keyframes bandglow{0%,100%{filter:brightness(.92);}50%{filter:brightness(1.12);}}
  .log{padding-top:82px;max-width:720px;margin:0 auto;}
  .log-lines{margin-top:40px;}
- .log-line{display:flex;gap:26px;align-items:baseline;padding:15px 4px;border-bottom:1px solid rgba(232,163,76,.09);
+ .log-line{display:flex;gap:26px;align-items:baseline;padding:15px 4px;border-bottom:1px solid rgba(47,107,255,.09);
    opacity:0;transform:translateY(10px);transition:opacity 1.9s ease, transform 1.9s ease;}
  .log-line.shown{opacity:1;transform:none;}
  .log-line.dimming{opacity:.35;}
- .log-time{font-family:var(--serif);font-size:13px;color:rgba(244,201,119,.55);min-width:46px;font-variant-numeric:tabular-nums;}
+ .log-time{font-family:var(--serif);font-size:13px;color:rgba(106,61,240,.55);min-width:46px;font-variant-numeric:tabular-nums;}
  .log-text{font-family:var(--serif);font-size:16.5px;line-height:1.65;color:var(--cream-dim);}
- .log-text em{color:rgba(244,201,119,.9);font-style:normal;}
+ .log-text em{color:rgba(106,61,240,.9);font-style:normal;}
  .vow{text-align:center;padding-top:88px;font-family:var(--serif);font-style:italic;font-size:13.5px;
-   color:rgba(242,231,210,.30);line-height:1.8;}
+   color:rgba(27,37,89,.30);line-height:1.8;}
  /* ---------- the ledgers (everything the operations room already had) ---------- */
  .ledgers{margin-top:96px;}
  /* Gentle life in the palette: the accent hue drifts slowly through warm
@@ -15361,10 +15361,10 @@ def admin_dashboard():
  /* ---- BOX LAYOUT: paired sections sit side by side in cards ---- */
  .lgrid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:20px;}
  @media(min-width:920px){ .lgrid.pair{grid-template-columns:1fr 1fr;} }
- .lbox{background:rgba(30,19,9,.55);border:1px solid var(--hairline);border-radius:18px;padding:20px 22px;}
+ .lbox{background:rgba(255,255,255,.55);border:1px solid var(--hairline);border-radius:18px;padding:20px 22px;}
  .lbox h2.ledger{margin-top:0;}
  /* collapsible folders (security, music) */
- details.fold{background:rgba(30,19,9,.55);border:1px solid var(--hairline);border-radius:18px;padding:6px 20px;margin-top:20px;}
+ details.fold{background:rgba(255,255,255,.55);border:1px solid var(--hairline);border-radius:18px;padding:6px 20px;margin-top:20px;}
  details.fold>summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:19px;color:var(--cream);
    padding:16px 0;display:flex;align-items:center;gap:12px;}
  details.fold>summary::-webkit-details-marker{display:none;}
@@ -15376,38 +15376,38 @@ def admin_dashboard():
  h2.ledger{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--cream);letter-spacing:.02em;
    margin:58px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--hairline);scroll-margin-top:24px;}
  h2.ledger::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ember);
-   margin-right:12px;vertical-align:4px;box-shadow:0 0 8px 2px rgba(232,163,76,.4);}
- .panel{background:rgba(30,19,9,.72);border:1px solid var(--hairline);border-radius:14px;padding:18px;
-   box-shadow:0 18px 50px -34px rgba(0,0,0,.9);}
+   margin-right:12px;vertical-align:4px;box-shadow:0 0 8px 2px rgba(47,107,255,.4);}
+ .panel{background:rgba(255,255,255,.72);border:1px solid var(--hairline);border-radius:14px;padding:18px;
+   box-shadow:0 14px 36px -26px rgba(47,107,255,.30);}
  .hint{font-size:12px;color:var(--cream-faint);margin-bottom:10px;line-height:1.65;}
  .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px;}
- .kpi{background:rgba(30,19,9,.72);border:1px solid var(--hairline);border-radius:14px;padding:15px 16px;}
+ .kpi{background:rgba(255,255,255,.72);border:1px solid var(--hairline);border-radius:14px;padding:15px 16px;}
  .kpi-v{font-family:var(--serif);font-size:27px;color:var(--cream);line-height:1;font-variant-numeric:tabular-nums;}
- .kpi-l{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,201,119,.6);margin-top:9px;}
+ .kpi-l{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-top:9px;}
  .kpi-s{font-size:11px;color:var(--cream-faint);margin-top:3px;}
  .kpi .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);
-   margin-right:7px;vertical-align:3px;box-shadow:0 0 8px 2px rgba(232,163,76,.5);animation:flamebreath 3.2s ease-in-out infinite;}
- .tablewrap{overflow-x:auto;background:rgba(30,19,9,.72);border:1px solid var(--hairline);border-radius:14px;}
+   margin-right:7px;vertical-align:3px;box-shadow:0 0 8px 2px rgba(47,107,255,.5);animation:flamebreath 3.2s ease-in-out infinite;}
+ .tablewrap{overflow-x:auto;background:rgba(255,255,255,.72);border:1px solid var(--hairline);border-radius:14px;}
  table{border-collapse:collapse;width:100%;}
  th,td{padding:10px 12px;text-align:left;font-size:12.5px;white-space:nowrap;}
- th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,201,119,.55);
-   background:rgba(232,163,76,.06);border-bottom:1px solid rgba(232,163,76,.22);}
- td{color:var(--cream-dim);border-bottom:1px solid rgba(232,163,76,.09);}
+ th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(106,61,240,.55);
+   background:rgba(47,107,255,.06);border-bottom:1px solid rgba(47,107,255,.22);}
+ td{color:var(--cream-dim);border-bottom:1px solid rgba(47,107,255,.09);}
  tr:last-child td{border-bottom:0;}
- tr:hover td{background:rgba(232,163,76,.04);}
- .graph{display:flex;align-items:flex-end;gap:8px;background:rgba(30,19,9,.72);border:1px solid var(--hairline);
+ tr:hover td{background:rgba(47,107,255,.04);}
+ .graph{display:flex;align-items:flex-end;gap:8px;background:rgba(255,255,255,.72);border:1px solid var(--hairline);
    padding:18px;border-radius:14px;overflow-x:auto;}
  .bar-col{display:flex;flex-direction:column;align-items:center;min-width:44px;}
- .bar{width:22px;background:linear-gradient(180deg, rgba(244,201,119,.85), rgba(190,110,40,.45));
-   border-radius:5px 5px 0 0;box-shadow:0 0 14px rgba(232,163,76,.3);}
+ .bar{width:22px;background:linear-gradient(180deg, rgba(106,61,240,.85), rgba(224,51,143,.45));
+   border-radius:5px 5px 0 0;box-shadow:0 0 14px rgba(47,107,255,.3);}
  .bar-lbl{font-size:10px;color:var(--cream-faint);margin-top:5px;}
  .bar-num{font-size:11px;color:var(--candle);}
  .sci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
- .sci{background:rgba(30,19,9,.72);border:1px solid var(--hairline);border-top:2px solid rgba(232,163,76,.4);
+ .sci{background:rgba(255,255,255,.72);border:1px solid var(--hairline);border-top:2px solid rgba(47,107,255,.4);
    border-radius:14px;padding:16px 18px;font-size:12.6px;line-height:1.62;color:var(--cream-dim);}
  .sci b{color:var(--candle);font-size:13px;}
- .note{margin-top:18px;font-size:12.6px;color:var(--cream-dim);background:rgba(30,19,9,.72);
-   border:1px solid var(--hairline);border-left:3px solid rgba(232,163,76,.5);border-radius:14px;
+ .note{margin-top:18px;font-size:12.6px;color:var(--cream-dim);background:rgba(255,255,255,.72);
+   border:1px solid var(--hairline);border-left:3px solid rgba(47,107,255,.5);border-radius:14px;
    padding:16px 18px;line-height:1.7;}
  @media (max-width:700px){
    .page{padding:0 20px 70px;}
@@ -15424,6 +15424,58 @@ def admin_dashboard():
    .lanes{grid-template-columns:1fr;gap:22px;}
    .log{padding-top:64px;}
    .log-line{gap:16px;}
+ }
+
+ /* ===== FOUNDER HOME (Dec 2026): boxed sections you tap to open ===== */
+ .lh{margin-top:18px;}
+ .lh-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+ .lh-kpis .kpi{background:#fff;border:0;box-shadow:0 8px 22px -16px rgba(47,107,255,.6);border-top:4px solid #2f6bff;}
+ .lh-kpis .kpi:nth-child(6n+2){border-top-color:#e0338f;} .lh-kpis .kpi:nth-child(6n+3){border-top-color:#00a99d;}
+ .lh-kpis .kpi:nth-child(6n+4){border-top-color:#6a3df0;} .lh-kpis .kpi:nth-child(6n+5){border-top-color:#ff4d6d;}
+ .lh-kpis .kpi:nth-child(6n+6){border-top-color:#12b76a;}
+ .lh-needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px;}
+ .lh-need{display:flex;align-items:center;gap:14px;border:0;cursor:pointer;text-decoration:none;text-align:left;border-radius:18px;padding:16px 18px;
+   color:#fff;font-family:var(--sans);font-size:15px;font-weight:700;box-shadow:0 12px 28px -16px rgba(224,51,143,.8);
+   background:linear-gradient(120deg,#e0338f,#ff4d6d);}
+ .lh-need.calm{background:linear-gradient(120deg,#2f6bff,#6a3df0);box-shadow:0 12px 28px -16px rgba(47,107,255,.8);}
+ .lh-need .n{min-width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;
+   justify-content:center;font-size:22px;font-weight:800;}
+ .lh-need small{display:block;font-weight:500;font-size:12.5px;opacity:.92;margin-top:2px;}
+ .lh-folder{margin-top:26px;}
+ .lh-ftitle{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.16em;
+   text-transform:uppercase;color:var(--fc,#2f6bff);margin:0 2px 10px;}
+ .lh-ftitle::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--fc,#2f6bff);}
+ .lh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+ .lh-card{position:relative;display:block;text-decoration:none;text-align:left;cursor:pointer;background:#fff;border:0;border-radius:16px;
+   padding:15px 40px 15px 16px;border-left:6px solid var(--fc,#2f6bff);box-shadow:0 8px 22px -16px rgba(27,37,89,.45);
+   font-family:var(--sans);color:#1b2559;transition:transform .15s ease, box-shadow .15s ease;}
+ .lh-card:hover,.lh-card:focus-visible{transform:translateY(-2px);box-shadow:0 14px 28px -16px var(--fc,#2f6bff);outline:none;}
+ .lh-card b{display:block;font-size:14.5px;line-height:1.3;}
+ .lh-card span{display:block;font-size:12.5px;color:#5a6488;margin-top:4px;line-height:1.4;}
+ .lh-card::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--fc,#2f6bff);}
+ .lh-card .badge{position:absolute;top:-8px;right:-6px;background:#ff4d6d;color:#fff;border-radius:999px;font-size:12px;
+   font-weight:800;padding:3px 9px;box-shadow:0 4px 10px -4px rgba(255,77,109,.9);}
+ .lh-panel{display:none;margin-top:8px;}
+ .lh-panel.open{display:block;}
+ .lh-back{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 -6px 14px;
+   background:linear-gradient(90deg,#2f6bff,#6a3df0 60%,#e0338f);color:#fff;border-radius:0 0 16px 16px;
+   box-shadow:0 10px 24px -14px rgba(47,107,255,.9);}
+ .lh-back a{background:#fff;color:#2f6bff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap;}
+ details.lh-add{margin:6px 0 16px;background:#f5f8ff;border-radius:14px;padding:4px 14px;}
+ details.lh-add>summary{cursor:pointer;font-weight:800;color:#2f6bff;padding:12px 0;font-size:14px;}
+ details.lh-add[open]{padding-bottom:12px;}
+ .lh-back .t{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+ .lh-panel .lh-body{background:#fff;border-radius:18px;padding:6px 18px 20px;box-shadow:0 10px 30px -22px rgba(27,37,89,.5);}
+ .lh-panel .lh-body h2.ledger{margin-top:22px;}
+ body.lh-on .quiet-nav, body.lh-on .moments, body.lh-on .ledgers-title, body.lh-on .ledgers-sub,
+ body.lh-on .ledgers>.rule, body.lh-on .page>.rule, body.lh-on .lh-hide{display:none !important;}
+ body.lh-on .ledgers{margin-top:10px;}
+ body.lh-viewing .lh{display:none;}
+ body.lh-viewing .vow{display:none;}
+ @media (max-width:700px){
+   .lh-kpis{grid-template-columns:repeat(2,1fr);}
+   .lh-grid{grid-template-columns:1fr;}
+   .lh-panel .lh-body{padding:4px 12px 16px;}
  }
 </style></head><body>
 <div class="page">
@@ -15515,16 +15567,16 @@ def admin_dashboard():
     <div class="hero">{{ kpi_cards|safe }}</div>
 
     <h2 class="ledger" id="zenisyslab" data-sec="sec-zenlab">Zenisys Lab</h2>
-    <div class="card" style="background:linear-gradient(135deg,#0b0e1a,#141b33 60%,#1a1040);border:1px solid #2a3564;">
-      <p style="margin-top:0;color:#aab6e8;font-size:13.5px;">The sound studio is its own room now &mdash; a night studio with the Creator&rsquo;s plans, a live console, and the Calm DNA of every track.</p>
+    <div class="card" style="background:linear-gradient(135deg,#5b3df0,#2f6bff 60%,#00a9c9);border:1px solid #8fb0ff;">
+      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">The sound studio is its own room now &mdash; a night studio with the Creator&rsquo;s plans, a live console, and the Calm DNA of every track.</p>
       <a href="/watch/lab" style="display:inline-block;background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 24px rgba(109,93,240,.35);">Enter the Lab &rarr;</a>
     </div>
     <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
-    <div class="card" style="background:linear-gradient(135deg,#08120e,#0d2a1e 60%,#0a1f2e);border:1px solid #1d5c42;">
-      <p style="margin-top:0;color:#9ccbb2;font-size:13.5px;">A fully simulated InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
+    <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">
+      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">A fully simulated InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="sim-mode-on" style="background:linear-gradient(90deg,#1d9e63,#2fc98c);color:#04150c;border:0;border-radius:12px;padding:12px 26px;font-weight:800;cursor:pointer;">Light THIS dashboard (Simulation Mode)</button>
-        <a href="/watch/sim" style="display:inline-block;background:transparent;border:1px solid #1d5c42;color:#9ccbb2;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Research console &rarr;</a>
+        <a href="/watch/sim" style="display:inline-block;background:transparent;border:1px solid #1d5c42;color:#ffffff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Research console &rarr;</a>
       </div>
     </div>
     <script>
@@ -15541,7 +15593,7 @@ def admin_dashboard():
     <div class="card" id="exigent-card">
       <p style="margin-top:0;"><b>Status:</b> <span id="exigent-status" style="font-weight:700;">loading&hellip;</span>
         <button id="exigent-toggle" onclick="exigentToggle()" style="margin-left:14px;padding:6px 16px;border-radius:8px;border:1px solid #b89;background:#fff;cursor:pointer;font-weight:700;">&hellip;</button></p>
-      <p style="font-size:13px;color:#665;">Built, dormant, ready. Three tiers: <b>Tier 1</b> (person taps 988/911 —
+      <p style="font-size:13px;color:#4a5578;">Built, dormant, ready. Three tiers: <b>Tier 1</b> (person taps 988/911 —
       always live, ungated). <b>Tier 2</b> (person explicitly asks "send help to my location" — appears on the crisis
       card only when this engine is active AND a provider below is configured). <b>Tier 3</b> break-glass stays locked
       behind separate legal review. Current law mandates crisis <i>referral</i> (SB 243, OR SB 1546, NY &sect;1700);
@@ -15555,7 +15607,7 @@ def admin_dashboard():
       </div>
       <div id="exigent-providers" style="font-size:13.5px;line-height:1.55;"></div>
       <div id="exigent-never" style="font-size:13px;margin-top:10px;padding:10px 12px;background:#f0f6f3;color:#26332c;border-radius:8px;"></div>
-      <div id="exigent-log" style="font-size:12px;color:#776;margin-top:10px;"></div>
+      <div id="exigent-log" style="font-size:12px;color:#5a6488;margin-top:10px;"></div>
     </div>
     <script>
       async function exigentLoad(){
@@ -15564,7 +15616,7 @@ def admin_dashboard():
           var d = await r.json();
           var st = document.getElementById('exigent-status');
           st.textContent = d.active ? (d.available ? 'ACTIVE + provider ready — Tier 2 live' : 'ARMED (no provider configured yet)') : 'DORMANT (ready)';
-          st.style.color = d.available ? '#1c7a3d' : (d.active ? '#a06a1f' : '#8a6d3b');
+          st.style.color = d.available ? '#1c7a3d' : (d.active ? '#5b3df0' : '#5b3df0');
           var btn = document.getElementById('exigent-toggle');
           btn.textContent = d.active ? 'Deactivate' : 'Activate';
           window._exigentActive = !!d.active;
@@ -15591,14 +15643,14 @@ def admin_dashboard():
     <div class="card" id="dispatch-card">
       <p style="margin-top:0;"><b>Status:</b> <span id="dispatch-status" style="font-weight:700;">loading&hellip;</span>
         <button id="dispatch-toggle" onclick="dispatchToggle()" style="margin-left:14px;padding:6px 16px;border-radius:8px;border:1px solid #b89; background:#fff; cursor:pointer; font-weight:700;">&hellip;</button></p>
-      <p id="dispatch-identity" style="font-size:14px;font-weight:600;color:#4a3b2c;"></p>
-      <p style="font-size:13px;color:#665;">Built, dormant, ready — activation arms the revenue engine that partner
+      <p id="dispatch-identity" style="font-size:14px;font-weight:600;color:#1b2559;"></p>
+      <p style="font-size:13px;color:#4a5578;">Built, dormant, ready — activation arms the revenue engine that partner
       and billing surfaces consult. By construction it has <b>zero hooks into care</b>: flipping this switch cannot
       change what any person in crisis experiences, and money can never buy routing (Principle 3, enforced in code
       and by a repository test).</p>
       <div id="dispatch-streams" style="font-size:13.5px;line-height:1.55;"></div>
-      <div id="dispatch-never" style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fdf3f0;color:#4a2a20;border-radius:8px;"></div>
-      <div id="dispatch-log" style="font-size:12px;color:#776;margin-top:10px;"></div>
+      <div id="dispatch-never" style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff0f6;color:#8a1243;border-radius:8px;"></div>
+      <div id="dispatch-log" style="font-size:12px;color:#5a6488;margin-top:10px;"></div>
     </div>
     <script>
       async function dispatchLoad(){
@@ -15607,7 +15659,7 @@ def admin_dashboard():
           var d = await r.json();
           var st = document.getElementById('dispatch-status');
           st.textContent = d.active ? ('ACTIVE since ' + (d.activated_at||'')) : 'DORMANT (ready)';
-          st.style.color = d.active ? '#1c7a3d' : '#8a6d3b';
+          st.style.color = d.active ? '#1c7a3d' : '#5b3df0';
           var btn = document.getElementById('dispatch-toggle');
           btn.textContent = d.active ? 'Deactivate' : 'Activate';
           window._dispatchActive = !!d.active;
@@ -15674,19 +15726,19 @@ def admin_dashboard():
           var accomplished, room='';
           if(x.t==='connect'){
             accomplished = 'Reached '+esc(x.pro||kindLabel(x.kind))+' — live handoff opened';
-            if(x.room) room = ' <a href="'+esc(x.room)+'" target="_blank" style="color:#e8a34c;font-weight:700;">Join room</a>';
+            if(x.room) room = ' <a href="'+esc(x.room)+'" target="_blank" style="color:#2f6bff;font-weight:700;">Join room</a>';
           } else {
             accomplished = 'Reached the point of asking for '+kindLabel(x.kind);
           }
-          return '<div style="border-bottom:1px solid rgba(232,163,76,.12);padding:10px 0;">'
-            +'<div><b style="color:#f4c977;">'+esc(x.when)+'</b> &mdash; <span style="color:#7ee8a0;">completed</span>'+room+'</div>'
-            +'<div style="color:rgba(242,231,210,.82);margin-top:2px;">'+accomplished+'</div>'
-            +(x.summary?'<div style="color:rgba(242,231,210,.66);margin-top:4px;white-space:pre-wrap;">'+esc(x.summary)+'</div>':'')
+          return '<div style="border-bottom:1px solid rgba(47,107,255,.12);padding:10px 0;">'
+            +'<div><b style="color:#6a3df0;">'+esc(x.when)+'</b> &mdash; <span style="color:#7ee8a0;">completed</span>'+room+'</div>'
+            +'<div style="color:rgba(27,37,89,.82);margin-top:2px;">'+accomplished+'</div>'
+            +(x.summary?'<div style="color:rgba(27,37,89,.66);margin-top:4px;white-space:pre-wrap;">'+esc(x.summary)+'</div>':'')
             +'</div>';
         });
-        el.innerHTML = '<div style="font-size:13px;color:#f4c977;font-weight:700;margin-bottom:6px;">'
+        el.innerHTML = '<div style="font-size:13px;color:#6a3df0;font-weight:700;margin-bottom:6px;">'
           + 'Newest entry on record: ' + esc(items[0].when || 'no date recorded') + '</div>'
-          + '<div style="font-size:12px;color:rgba(242,231,210,.55);margin-bottom:8px;">'
+          + '<div style="font-size:12px;color:rgba(27,37,89,.55);margin-bottom:8px;">'
           + 'Newest first. Every conversation that reached the point of wanting a human is logged as completed, with what was accomplished. '
           + 'A live handoff is the fullest step &mdash; not the only success.</div>'
           + rows.join('');
@@ -15696,20 +15748,20 @@ def admin_dashboard():
 
     <h2 class="ledger" id="oncall" data-sec="sec-oncall">On call right now</h2>
     <div class="panel">
-    <div class="hint">The founder rule, kept: <b style="color:#f4c977;">for anyone to click on a provider, they must be there and available.</b>
+    <div class="hint">The founder rule, kept: <b style="color:#6a3df0;">for anyone to click on a provider, they must be there and available.</b>
     Every role below starts off. Turn a role on only while a real person is truly reachable behind it &mdash;
     the clinical and legal handoff pages show exactly what is lit here, and nothing else. When everything is off,
     those pages say so honestly and hold people with 988, Crisis Text Line, legal aid, and 211 instead.</div>
-    <div style="margin:10px 0;padding:12px;background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.18);border-radius:10px;">
-      <span style="font-size:12px;color:rgba(244,201,119,.85);letter-spacing:.06em;text-transform:uppercase;">How people reach the pool</span>
+    <div style="margin:10px 0;padding:12px;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.18);border-radius:10px;">
+      <span style="font-size:12px;color:rgba(106,61,240,.85);letter-spacing:.06em;text-transform:uppercase;">How people reach the pool</span>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;" id="pool-mode-bar">
-        <button data-pool-mode="auto" style="background:rgba(232,163,76,.12);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;">Auto-connect (random, fair)</button>
-        <button data-pool-mode="choose" style="background:rgba(232,163,76,.12);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;">Let them choose</button>
-        <button data-pool-mode="both" style="background:rgba(232,163,76,.12);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;">Offer both</button>
+        <button data-pool-mode="auto" style="background:rgba(47,107,255,.12);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;">Auto-connect (random, fair)</button>
+        <button data-pool-mode="choose" style="background:rgba(47,107,255,.12);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;">Let them choose</button>
+        <button data-pool-mode="both" style="background:rgba(47,107,255,.12);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;">Offer both</button>
       </div>
-      <div style="font-size:11.5px;color:rgba(242,231,210,.5);margin-top:8px;">Auto connects to the next available provider by fair random rotation (quality tiebreak) &mdash; never matched to what the person said. Choose lets the person pick from the vetted pool. This is guidance by quality, never diagnosis.</div>
+      <div style="font-size:11.5px;color:rgba(27,37,89,.5);margin-top:8px;">Auto connects to the next available provider by fair random rotation (quality tiebreak) &mdash; never matched to what the person said. Choose lets the person pick from the vetted pool. This is guidance by quality, never diagnosis.</div>
     </div>
-    <div id="oncall-list"><i style="color:rgba(242,231,210,.45);">Loading the on-call board&hellip;</i></div>
+    <div id="oncall-list"><i style="color:rgba(27,37,89,.45);">Loading the on-call board&hellip;</i></div>
     </div>
     <script>
       (function(){
@@ -15718,8 +15770,8 @@ def admin_dashboard():
           b.addEventListener('click', function(){
             fetch('/api/admin/pool/mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:b.getAttribute('data-pool-mode')})})
               .then(function(r){return r.json();}).then(function(d){
-                bar.querySelectorAll('[data-pool-mode]').forEach(function(x){ x.style.background='rgba(232,163,76,.12)'; x.style.color='#f4c977'; });
-                if(d&&d.mode){ var on=bar.querySelector('[data-pool-mode="'+d.mode+'"]'); if(on){ on.style.background='linear-gradient(90deg,#b06a2a,#e8a34c)'; on.style.color='#ffe8bf'; } }
+                bar.querySelectorAll('[data-pool-mode]').forEach(function(x){ x.style.background='rgba(47,107,255,.12)'; x.style.color='#6a3df0'; });
+                if(d&&d.mode){ var on=bar.querySelector('[data-pool-mode="'+d.mode+'"]'); if(on){ on.style.background='linear-gradient(90deg,#5b3df0,#2f6bff)'; on.style.color='#1b2559'; } }
               });
           });
         });
@@ -15752,15 +15804,15 @@ def admin_dashboard():
           var roles = d.roles || [];
           var html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;">';
           ['clinical','legal'].forEach(function(side){
-            html += '<div><div style="font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(244,201,119,.8);'
-              + 'padding-bottom:8px;border-bottom:1px solid rgba(232,163,76,.2);margin-bottom:4px;">' + SIDE_NAMES[side] + '</div>';
+            html += '<div><div style="font-family:var(--serif);font-style:italic;font-size:16px;color:rgba(106,61,240,.8);'
+              + 'padding-bottom:8px;border-bottom:1px solid rgba(47,107,255,.2);margin-bottom:4px;">' + SIDE_NAMES[side] + '</div>';
             roles.filter(function(x){ return x.side === side; }).forEach(function(x){
-              var onStyle = 'background:linear-gradient(90deg,#b06a2a,#e8a34c);color:#ffe8bf;border:1px solid rgba(255,232,191,.5);'
-                + 'box-shadow:0 0 14px rgba(232,163,76,.45);';
-              var offStyle = 'background:rgba(232,163,76,.08);color:rgba(242,231,210,.5);border:1px solid rgba(232,163,76,.3);';
-              html += '<div style="display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(232,163,76,.1);">'
-                + '<span style="flex:1;color:' + (x.available ? '#ffe8bf' : 'rgba(242,231,210,.62)') + ';">' + esc2(x.label)
-                + '<span style="display:block;font-size:10.5px;color:rgba(242,231,210,.38);margin-top:3px;font-variant-numeric:tabular-nums;">' + whenText(x.updated_at) + '</span></span>'
+              var onStyle = 'background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:1px solid rgba(27,37,89,.5);'
+                + 'box-shadow:0 0 14px rgba(47,107,255,.45);';
+              var offStyle = 'background:rgba(47,107,255,.08);color:rgba(27,37,89,.5);border:1px solid rgba(47,107,255,.3);';
+              html += '<div style="display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid rgba(47,107,255,.1);">'
+                + '<span style="flex:1;color:' + (x.available ? '#1b2559' : 'rgba(27,37,89,.62)') + ';">' + esc2(x.label)
+                + '<span style="display:block;font-size:10.5px;color:rgba(27,37,89,.38);margin-top:3px;font-variant-numeric:tabular-nums;">' + whenText(x.updated_at) + '</span></span>'
                 + '<button data-oncall-role="' + esc2(x.role) + '" data-oncall-side="' + esc2(x.side) + '" data-oncall-on="' + (x.available ? '1' : '0') + '"'
                 + ' style="border-radius:999px;padding:7px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-width:96px;'
                 + (x.available ? onStyle : offStyle) + '">' + (x.available ? 'On call' : 'Off') + '</button>'
@@ -15770,16 +15822,16 @@ def admin_dashboard():
               if (provs.length){
                 html += '<div style="margin:2px 0 10px 4px;font-size:12px;">';
                 provs.forEach(function(p){
-                  var dot = p.online ? '<span style="color:#7ee8a0;">&#9679; online</span>' : '<span style="color:rgba(242,231,210,.35);">&#9679; offline</span>';
-                  var sc = (p.score!=null) ? (' &middot; <span style="color:#f4c977;">'+p.score+'&#9733; ('+p.ratings+')</span>') : ' &middot; <span style="color:rgba(242,231,210,.3);">no ratings yet</span>';
-                  html += '<div style="padding:4px 0;color:rgba(242,231,210,.7);border-bottom:1px dotted rgba(232,163,76,.12);">'
-                    + esc2(p.org) + ' &middot; ' + dot + sc + ' &middot; <span style="color:rgba(242,231,210,.5);">' + p.people_seen + ' seen</span>'
-                    + (p.has_portal ? '' : ' &middot; <span style="color:#e8988e;">no portal yet</span>')
+                  var dot = p.online ? '<span style="color:#7ee8a0;">&#9679; online</span>' : '<span style="color:rgba(27,37,89,.35);">&#9679; offline</span>';
+                  var sc = (p.score!=null) ? (' &middot; <span style="color:#6a3df0;">'+p.score+'&#9733; ('+p.ratings+')</span>') : ' &middot; <span style="color:rgba(27,37,89,.3);">no ratings yet</span>';
+                  html += '<div style="padding:4px 0;color:rgba(27,37,89,.7);border-bottom:1px dotted rgba(47,107,255,.12);">'
+                    + esc2(p.org) + ' &middot; ' + dot + sc + ' &middot; <span style="color:rgba(27,37,89,.5);">' + p.people_seen + ' seen</span>'
+                    + (p.has_portal ? '' : ' &middot; <span style="color:#ff4d6d;">no portal yet</span>')
                     + '</div>';
                 });
                 html += '</div>';
               } else {
-                html += '<div style="margin:0 0 8px 4px;font-size:11.5px;color:rgba(242,231,210,.3);font-style:italic;">No vetted providers in this role yet.</div>';
+                html += '<div style="margin:0 0 8px 4px;font-size:11.5px;color:rgba(27,37,89,.3);font-style:italic;">No vetted providers in this role yet.</div>';
               }
             });
             html += '</div>';
@@ -15806,36 +15858,36 @@ def admin_dashboard():
 
     <h2 class="ledger" id="vetting" data-sec="sec-vetting">Vetting — scrutinize a provider before anyone reaches them</h2>
     <div class="panel">
-    <div class="hint">Principle 4, kept: we do not toss a person to just any provider. Enter a provider here, check their credential and record, and categorize them &mdash; nothing is exposed to anyone by this. A new provider starts <b style="color:#f4c977;">pending</b>. Review, then mark <b style="color:#f4c977;">Vetted</b> or <b>Rejected</b>. Only after that can you (separately, by choice) promote a vetted provider into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
+    <div class="hint">Principle 4, kept: we do not toss a person to just any provider. Enter a provider here, check their credential and record, and categorize them &mdash; nothing is exposed to anyone by this. A new provider starts <b style="color:#6a3df0;">pending</b>. Review, then mark <b style="color:#6a3df0;">Vetted</b> or <b>Rejected</b>. Only after that can you (separately, by choice) promote a vetted provider into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:14px 0 14px;">
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
-        <input id="vt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:210px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Contact name</div>
-        <input id="vt-contact" placeholder="optional" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:150px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Side</div>
-        <select id="vt-side" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;">
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
+        <input id="vt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:210px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Contact name</div>
+        <input id="vt-contact" placeholder="optional" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:150px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Side</div>
+        <select id="vt-side" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;">
           <option value="clinical">Clinical</option><option value="legal">Legal</option></select></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Role</div>
-        <select id="vt-role" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:190px;"></select></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Credential type</div>
-        <select id="vt-ctype" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;"></select></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Credential ID</div>
-        <input id="vt-cid" placeholder="license / NPI / bar #" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:150px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">State</div>
-        <input id="vt-cstate" placeholder="e.g. CA" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;width:80px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Category</div>
-        <input id="vt-category" placeholder="e.g. Housing / trauma" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:160px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Specialty / fit</div>
-        <input id="vt-specialty" placeholder="e.g. eviction defense, EMDR" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:180px;"></div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(242,231,210,.8);cursor:pointer;">
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Role</div>
+        <select id="vt-role" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:190px;"></select></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Credential type</div>
+        <select id="vt-ctype" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;"></select></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Credential ID</div>
+        <input id="vt-cid" placeholder="license / NPI / bar #" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:150px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">State</div>
+        <input id="vt-cstate" placeholder="e.g. CA" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;width:80px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Category</div>
+        <input id="vt-category" placeholder="e.g. Housing / trauma" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:160px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Specialty / fit</div>
+        <input id="vt-specialty" placeholder="e.g. eviction defense, EMDR" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:180px;"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(27,37,89,.8);cursor:pointer;">
         <input type="checkbox" id="vt-disc"> Discipline history checked</label>
       <div style="flex-basis:100%;height:0;"></div>
-      <div style="flex:1;min-width:260px;"><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Discipline notes (auto-scrubbed of identifiers)</div>
-        <textarea id="vt-notes" placeholder="What the license / bar record showed. Any identifiers are scrubbed before saving." style="width:100%;background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-height:52px;"></textarea></div>
-      <button id="vt-create" style="background:linear-gradient(90deg,#b06a2a,#e8a34c);color:#ffe8bf;border:0;border-radius:999px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;">Add for vetting</button>
+      <div style="flex:1;min-width:260px;"><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Discipline notes (auto-scrubbed of identifiers)</div>
+        <textarea id="vt-notes" placeholder="What the license / bar record showed. Any identifiers are scrubbed before saving." style="width:100%;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-height:52px;"></textarea></div>
+      <button id="vt-create" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;">Add for vetting</button>
     </div>
-    <div id="vt-code" style="display:none;background:rgba(232,163,76,.1);border:1px solid rgba(232,163,76,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
-    <div id="vt-list"><i style="color:rgba(242,231,210,.45);">Loading the vetting board&hellip;</i></div>
+    <div id="vt-code" style="display:none;background:rgba(47,107,255,.1);border:1px solid rgba(47,107,255,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
+    <div id="vt-list"><i style="color:rgba(27,37,89,.45);">Loading the vetting board&hellip;</i></div>
     </div>
     <script>
     (function(){
@@ -15855,11 +15907,11 @@ def admin_dashboard():
         });
       }
       function statusPill(st, sample){
-        var col = st === 'vetted' ? 'background:rgba(232,163,76,.18);color:#f4c977;'
-          : st === 'rejected' ? 'background:rgba(150,150,150,.16);color:rgba(242,231,210,.5);'
-          : 'background:rgba(197,106,44,.2);color:#e8a34c;';
+        var col = st === 'vetted' ? 'background:rgba(47,107,255,.18);color:#6a3df0;'
+          : st === 'rejected' ? 'background:rgba(150,150,150,.16);color:rgba(27,37,89,.5);'
+          : 'background:rgba(224,51,143,.2);color:#2f6bff;';
         var s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;' + col + '">' + esc(st) + '</span>';
-        if (sample) s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(197,106,44,.28);color:#ffd28a;border:1px solid rgba(255,210,138,.6);margin-right:6px;">Sample</span>' + s;
+        if (sample) s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(224,51,143,.28);color:#6a3df0;border:1px solid rgba(106,61,240,.6);margin-right:6px;">Sample</span>' + s;
         return s;
       }
       async function loadVetting(){
@@ -15870,29 +15922,29 @@ def admin_dashboard():
           if(!document.getElementById('vt-role').options.length) fillRoles();
           var el = document.getElementById('vt-list'); if(!el) return;
           var ps = d.providers || [];
-          if(!ps.length){ el.innerHTML = '<i style="color:rgba(242,231,210,.45);">No providers yet. Add one above.</i>'; return; }
+          if(!ps.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No providers yet. Add one above.</i>'; return; }
           el.innerHTML = ps.map(function(p){
             var cred = [p.credential_type, p.credential_id, p.credential_state].filter(Boolean).join(' &middot; ');
             var cat = [p.category, p.specialty].filter(Boolean).join(' &mdash; ');
             var disc = p.discipline_checked ? 'discipline checked' : 'discipline not yet checked';
             var actions = '';
             if(p.status === 'pending'){
-              actions = '<button data-vt-decide="' + p.id + '" data-vt-to="vetted" style="background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Mark vetted</button>'
-                + '<button data-vt-decide="' + p.id + '" data-vt-to="rejected" style="background:rgba(150,150,150,.12);color:rgba(242,231,210,.6);border:1px solid rgba(150,150,150,.3);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Reject</button>';
+              actions = '<button data-vt-decide="' + p.id + '" data-vt-to="vetted" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Mark vetted</button>'
+                + '<button data-vt-decide="' + p.id + '" data-vt-to="rejected" style="background:rgba(150,150,150,.12);color:rgba(27,37,89,.6);border:1px solid rgba(150,150,150,.3);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Reject</button>';
             } else if(p.status === 'vetted' && !p.is_sample){
-              actions = '<button data-vt-promote="' + p.id + '" data-vt-target="partner" style="background:linear-gradient(90deg,#b06a2a,#e8a34c);color:#ffe8bf;border:0;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Promote to partner</button>'
-                + '<button data-vt-promote="' + p.id + '" data-vt-target="oncall" style="background:rgba(232,163,76,.14);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Light on-call</button>'
+              actions = '<button data-vt-promote="' + p.id + '" data-vt-target="partner" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Promote to partner</button>'
+                + '<button data-vt-promote="' + p.id + '" data-vt-target="oncall" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Light on-call</button>'
                 + '<button data-issue-portal="' + p.id + '" style="background:rgba(90,169,230,.16);color:#a9d3f2;border:1px solid rgba(90,169,230,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Issue portal login</button>';
             } else if(p.status === 'vetted' && p.is_sample){
-              actions = '<span style="font-size:11px;color:rgba(242,231,210,.4);margin-left:8px;">sample &mdash; not promotable</span>';
+              actions = '<span style="font-size:11px;color:rgba(27,37,89,.4);margin-left:8px;">sample &mdash; not promotable</span>';
             }
-            return '<div style="padding:12px 0;border-bottom:1px solid rgba(232,163,76,.12);">'
+            return '<div style="padding:12px 0;border-bottom:1px solid rgba(47,107,255,.12);">'
               + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">'
-              + '<div style="flex:1;min-width:240px;"><b style="color:#ffe8bf;">' + esc(p.org) + '</b>'
-              + '<span style="color:rgba(242,231,210,.5);font-size:12px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.contact) : '') + '</span>'
-              + (cred ? '<div style="font-size:12px;color:rgba(242,231,210,.6);margin-top:3px;">' + cred + '</div>' : '')
-              + (cat ? '<div style="font-size:12px;color:rgba(244,201,119,.65);margin-top:2px;">' + esc(cat) + '</div>' : '')
-              + '<div style="font-size:11px;color:rgba(242,231,210,.4);margin-top:2px;">' + disc + '</div></div>'
+              + '<div style="flex:1;min-width:240px;"><b style="color:#1b2559;">' + esc(p.org) + '</b>'
+              + '<span style="color:rgba(27,37,89,.5);font-size:12px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.contact) : '') + '</span>'
+              + (cred ? '<div style="font-size:12px;color:rgba(27,37,89,.6);margin-top:3px;">' + cred + '</div>' : '')
+              + (cat ? '<div style="font-size:12px;color:rgba(106,61,240,.65);margin-top:2px;">' + esc(cat) + '</div>' : '')
+              + '<div style="font-size:11px;color:rgba(27,37,89,.4);margin-top:2px;">' + disc + '</div></div>'
               + '<div style="text-align:right;">' + statusPill(p.status, p.is_sample) + '<div style="margin-top:8px;">' + actions + '</div></div>'
               + '</div></div>';
           }).join('');
@@ -15936,14 +15988,14 @@ def admin_dashboard():
             if(d && d.code){
               var box = document.getElementById('vt-code'); box.style.display = 'block'; box.innerHTML = '';
               var line = document.createElement('div');
-              line.style.cssText = 'font-size:13px;color:rgba(242,231,210,.78);margin-bottom:9px;';
+              line.style.cssText = 'font-size:13px;color:rgba(27,37,89,.78);margin-bottom:9px;';
               line.textContent = 'Partner access code for ' + d.org + ' (' + d.role_label + ') — shown once. Copy it now and give it to them privately.';
               var codeEl = document.createElement('span');
-              codeEl.style.cssText = 'font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:#ffe8bf;';
+              codeEl.style.cssText = 'font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:#1b2559;';
               codeEl.textContent = d.code;
               var copyBtn = document.createElement('button');
               copyBtn.textContent = 'Copy';
-              copyBtn.style.cssText = 'margin-left:16px;background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:6px 16px;font-size:12px;cursor:pointer;';
+              copyBtn.style.cssText = 'margin-left:16px;background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 16px;font-size:12px;cursor:pointer;';
               copyBtn.addEventListener('click', function(){ try{ navigator.clipboard.writeText(codeEl.textContent); copyBtn.textContent = 'Copied'; }catch(e){} });
               box.appendChild(line); box.appendChild(codeEl); box.appendChild(copyBtn);
             }
@@ -15969,11 +16021,11 @@ def admin_dashboard():
 
     <h2 class="ledger" id="teamaccess" data-sec="sec-team">Team access &mdash; add people to the Watch &amp; Study</h2>
     <div class="card" data-founder-only="1">
-      <p style="margin-top:0;font-size:13.5px;color:rgba(242,231,210,.72);">Give a researcher or trusted person time-limited access without sharing your password. Two kinds: a <b>view</b> link (they can see everything, change nothing) or a <b>temporary admin</b> link (they can fix and adjust the operations room &mdash; but never create or revoke links, arm the emergency engine, touch the money engine, or undo). Admin links default to 10 days. Every change an admin makes is recorded below in <b>Admin activity</b>, where your master key can undo it. You can revoke any link any second. No permanent access (90-day maximum).</p>
+      <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Give a researcher or trusted person time-limited access without sharing your password. Two kinds: a <b>view</b> link (they can see everything, change nothing) or a <b>temporary admin</b> link (they can fix and adjust the operations room &mdash; but never create or revoke links, arm the emergency engine, touch the money engine, or undo). Admin links default to 10 days. Every change an admin makes is recorded below in <b>Admin activity</b>, where your master key can undo it. You can revoke any link any second. No permanent access (90-day maximum).</p>
       <div style="display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;align-items:end;margin:12px 0;">
-        <div><label style="font-size:11px;color:rgba(244,201,119,.7);">Who is this for?</label><input id="grant-label" placeholder="e.g. Dr. Rivera, McNair reviewer" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(232,163,76,.3);border-radius:8px;padding:9px;color:#f2e7d2;"></div>
-        <div><label style="font-size:11px;color:rgba(244,201,119,.7);">Access to</label><select id="grant-scope" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(232,163,76,.3);border-radius:8px;padding:9px;color:#f2e7d2;"><option value="watch">The Watch only (view)</option><option value="watch+study">The Watch + the Study (view)</option><option value="admin">Temporary admin &mdash; can fix &amp; adjust</option></select></div>
-        <div><label style="font-size:11px;color:rgba(244,201,119,.7);">Days</label><select id="grant-days" style="background:rgba(0,0,0,.3);border:1px solid rgba(232,163,76,.3);border-radius:8px;padding:9px;color:#f2e7d2;"><option>1</option><option>3</option><option selected>7</option><option>10</option><option>14</option><option>30</option><option>90</option></select></div>
+        <div><label style="font-size:11px;color:rgba(106,61,240,.7);">Who is this for?</label><input id="grant-label" placeholder="e.g. Dr. Rivera, McNair reviewer" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:9px;color:#1b2559;"></div>
+        <div><label style="font-size:11px;color:rgba(106,61,240,.7);">Access to</label><select id="grant-scope" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:9px;color:#1b2559;"><option value="watch">The Watch only (view)</option><option value="watch+study">The Watch + the Study (view)</option><option value="admin">Temporary admin &mdash; can fix &amp; adjust</option></select></div>
+        <div><label style="font-size:11px;color:rgba(106,61,240,.7);">Days</label><select id="grant-days" style="background:rgba(0,0,0,.3);border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:9px;color:#1b2559;"><option>1</option><option>3</option><option selected>7</option><option>10</option><option>14</option><option>30</option><option>90</option></select></div>
         <button id="grant-create" style="background:#1c7a3d;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;">Create link</button>
       </div>
       <div id="grant-new" style="display:none;background:rgba(28,122,61,.12);border:1px solid rgba(90,200,140,.35);border-radius:10px;padding:12px;margin-bottom:12px;"></div>
@@ -15990,12 +16042,12 @@ def admin_dashboard():
         function load(){
           fetch('/api/admin/grants').then(function(r){return r.json();}).then(function(d){
             var g=d.grants||[];
-            if(!g.length){ ls.innerHTML='<i style="color:rgba(242,231,210,.45);">No access links yet.</i>'; return; }
+            if(!g.length){ ls.innerHTML='<i style="color:rgba(27,37,89,.45);">No access links yet.</i>'; return; }
             ls.innerHTML=g.map(function(x){
-              var status = x.revoked?'<span style="color:#e8534e;">revoked</span>':(x.live?'<span style="color:#7ee8a0;">live</span>':'<span style="color:rgba(242,231,210,.4);">expired</span>');
-              return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(232,163,76,.12);padding:8px 0;">'
-                +'<span><b>'+esc(x.label)+'</b> &middot; '+esc(scopeName(x.scope))+' &middot; '+status+'<br><span style="font-size:11px;color:rgba(242,231,210,.45);">expires '+esc(x.expires_at.slice(0,10))+'</span></span>'
-                +(x.live?'<button data-revoke="'+x.id+'" style="background:transparent;border:1px solid rgba(232,83,78,.5);color:#e8988e;border-radius:8px;padding:6px 12px;cursor:pointer;">Revoke</button>':'')
+              var status = x.revoked?'<span style="color:#e8534e;">revoked</span>':(x.live?'<span style="color:#7ee8a0;">live</span>':'<span style="color:rgba(27,37,89,.4);">expired</span>');
+              return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(47,107,255,.12);padding:8px 0;">'
+                +'<span><b>'+esc(x.label)+'</b> &middot; '+esc(scopeName(x.scope))+' &middot; '+status+'<br><span style="font-size:11px;color:rgba(27,37,89,.45);">expires '+esc(x.expires_at.slice(0,10))+'</span></span>'
+                +(x.live?'<button data-revoke="'+x.id+'" style="background:transparent;border:1px solid rgba(232,83,78,.5);color:#ff4d6d;border-radius:8px;padding:6px 12px;cursor:pointer;">Revoke</button>':'')
                 +'</div>';
             }).join('');
             ls.querySelectorAll('[data-revoke]').forEach(function(b){
@@ -16013,7 +16065,7 @@ def admin_dashboard():
               if(d&&d.ok){
                 var full=location.origin+d.url;
                 nw.style.display='block';
-                nw.innerHTML='<b style="color:#7ee8a0;">Access link created for '+esc(d.label)+'</b><br><span style="font-size:12px;color:rgba(242,231,210,.7);">Send them this private link. It works for '+d.days+' days and you can revoke it anytime.</span><br><input readonly value="'+full+'" onclick="this.select()" style="width:100%;margin-top:8px;background:rgba(0,0,0,.35);border:1px solid rgba(90,200,140,.4);border-radius:8px;padding:9px;color:#dff5e8;font-size:12px;">';
+                nw.innerHTML='<b style="color:#7ee8a0;">Access link created for '+esc(d.label)+'</b><br><span style="font-size:12px;color:rgba(27,37,89,.7);">Send them this private link. It works for '+d.days+' days and you can revoke it anytime.</span><br><input readonly value="'+full+'" onclick="this.select()" style="width:100%;margin-top:8px;background:rgba(0,0,0,.35);border:1px solid rgba(90,200,140,.4);border-radius:8px;padding:9px;color:#dff5e8;font-size:12px;">';
                 lbl.value=''; load();
               } else { alert('Could not create the link.'); }
             }).catch(function(){ cb.disabled=false; cb.textContent='Create link'; });
@@ -16024,14 +16076,14 @@ def admin_dashboard():
 
     <h2 class="ledger" id="updatelog" data-sec="sec-updates">Site update log &mdash; every change and why</h2>
     <div class="card">
-      <p style="margin-top:0;font-size:13.5px;color:rgba(242,231,210,.72);">Every update made to the InnerLight site since June 29, 2026, newest first: what changed and why. {{ update_log_count }} updates so far.</p>
+      <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Every update made to the InnerLight site since June 29, 2026, newest first: what changed and why. {{ update_log_count }} updates so far.</p>
       <div style="font-size:13.5px;">{{ update_log_html|safe }}</div>
     </div>
 
     <h2 class="ledger" id="adminactivity" data-sec="sec-adminlog">Admin activity &amp; undo &mdash; your master key</h2>
     <div class="card" data-founder-only="1">
-      <p style="margin-top:0;font-size:13.5px;color:rgba(242,231,210,.72);">Every change a temporary admin makes shows here. Settings changes &mdash; the on-call board, how people reach the pool, songs on/off &mdash; can be erased in one click. Other changes are listed so you can see them and reverse them in their own panel. Your own changes are never listed; the master key is above the log.</p>
-      <div style="margin:10px 0;"><button id="undo-all-btn" style="background:transparent;border:1px solid rgba(232,83,78,.55);color:#e8988e;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;">Erase ALL settings changes still in effect</button></div>
+      <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Every change a temporary admin makes shows here. Settings changes &mdash; the on-call board, how people reach the pool, songs on/off &mdash; can be erased in one click. Other changes are listed so you can see them and reverse them in their own panel. Your own changes are never listed; the master key is above the log.</p>
+      <div style="margin:10px 0;"><button id="undo-all-btn" style="background:transparent;border:1px solid rgba(232,83,78,.55);color:#ff4d6d;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;">Erase ALL settings changes still in effect</button></div>
       <div id="admin-log" style="font-size:13px;">Loading&hellip;</div>
     </div>
     <script>
@@ -16043,15 +16095,15 @@ def admin_dashboard():
           fetch('/api/admin/journal').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
             var e=d.entries||[];
             if(allBtn) allBtn.style.display = (d.live_undoable>0)?'inline-block':'none';
-            if(!e.length){ box.innerHTML='<i style="color:rgba(242,231,210,.45);">No temporary-admin changes yet.</i>'; return; }
+            if(!e.length){ box.innerHTML='<i style="color:rgba(27,37,89,.45);">No temporary-admin changes yet.</i>'; return; }
             box.innerHTML=e.map(function(x){
               var right = x.undone
-                ? '<span style="color:rgba(242,231,210,.4);font-size:12px;">undone</span>'
+                ? '<span style="color:rgba(27,37,89,.4);font-size:12px;">undone</span>'
                 : (x.undoable
-                    ? '<button data-undo="'+esc(x.id)+'" style="background:transparent;border:1px solid rgba(232,83,78,.5);color:#e8988e;border-radius:8px;padding:6px 12px;cursor:pointer;">Undo</button>'
-                    : '<span style="color:rgba(242,231,210,.4);font-size:11px;">reverse in its panel</span>');
-              return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(232,163,76,.12);padding:9px 0;'+(x.undone?'opacity:.55;':'')+'">'
-                +'<span><b style="color:#f4c977;">'+esc(x.what)+'</b><br><span style="font-size:11px;color:rgba(242,231,210,.5);">'+esc(x.when)+' &middot; by '+esc(x.who)+'</span></span>'
+                    ? '<button data-undo="'+esc(x.id)+'" style="background:transparent;border:1px solid rgba(232,83,78,.5);color:#ff4d6d;border-radius:8px;padding:6px 12px;cursor:pointer;">Undo</button>'
+                    : '<span style="color:rgba(27,37,89,.4);font-size:11px;">reverse in its panel</span>');
+              return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(47,107,255,.12);padding:9px 0;'+(x.undone?'opacity:.55;':'')+'">'
+                +'<span><b style="color:#6a3df0;">'+esc(x.what)+'</b><br><span style="font-size:11px;color:rgba(27,37,89,.5);">'+esc(x.when)+' &middot; by '+esc(x.who)+'</span></span>'
                 +right+'</div>';
             }).join('');
             box.querySelectorAll('[data-undo]').forEach(function(b){
@@ -16060,7 +16112,7 @@ def admin_dashboard():
                 fetch('/api/admin/journal/undo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.getAttribute('data-undo')})}).then(function(r){return r.json();}).then(function(){ load(); });
               });
             });
-          }).catch(function(){ box.innerHTML='<i style="color:rgba(242,231,210,.45);">(Master-key view &mdash; founder only.)</i>'; if(allBtn) allBtn.style.display='none'; });
+          }).catch(function(){ box.innerHTML='<i style="color:rgba(27,37,89,.45);">(Master-key view &mdash; founder only.)</i>'; if(allBtn) allBtn.style.display='none'; });
         }
         if(allBtn){ allBtn.addEventListener('click', function(){
           if(!confirm('Erase every settings change temporary admins have made that is still in effect? This puts the on-call board, pool mode and songs back to how they were before those changes.')) return;
@@ -16073,21 +16125,21 @@ def admin_dashboard():
 
     <h2 class="ledger" id="demo" data-sec="sec-demo">Demonstration mode — show the whole flow, safely</h2>
     <div class="panel">
-    <div class="hint">Turn on a <b style="color:#f4c977;">sample</b> network so you can show how InnerLight works start to finish &mdash; even when nobody real is on call. <b>This only affects your own session (or a visitor who opens your demo link).</b> Real people are never touched: while demo is on for you, anyone else opening a handoff page still sees the honest empty state. Every demo page carries a fixed <b style="color:#e8a34c;">SAMPLE &mdash; DEMONSTRATION MODE</b> banner, and a demo send opens no room and pages no one. Turn it off and your session returns to the real, honest product.</div>
-    <div id="demo-state" style="font-size:14px;color:rgba(242,231,210,.8);margin:12px 0;">Loading&hellip;</div>
+    <div class="hint">Turn on a <b style="color:#6a3df0;">sample</b> network so you can show how InnerLight works start to finish &mdash; even when nobody real is on call. <b>This only affects your own session (or a visitor who opens your demo link).</b> Real people are never touched: while demo is on for you, anyone else opening a handoff page still sees the honest empty state. Every demo page carries a fixed <b style="color:#2f6bff;">SAMPLE &mdash; DEMONSTRATION MODE</b> banner, and a demo send opens no room and pages no one. Turn it off and your session returns to the real, honest product.</div>
+    <div id="demo-state" style="font-size:14px;color:rgba(27,37,89,.8);margin:12px 0;">Loading&hellip;</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px;">
-      <button data-demo-side="clinical" style="background:rgba(232,163,76,.14);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn on clinical sample network</button>
-      <button data-demo-side="legal" style="background:rgba(232,163,76,.14);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn on legal sample network</button>
-      <button data-demo-side="both" style="background:linear-gradient(90deg,#b06a2a,#e8a34c);color:#ffe8bf;border:0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Turn on both</button>
-      <button data-demo-off="1" style="background:rgba(150,150,150,.14);color:rgba(242,231,210,.75);border:1px solid rgba(150,150,150,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn demo OFF</button>
+      <button data-demo-side="clinical" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn on clinical sample network</button>
+      <button data-demo-side="legal" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn on legal sample network</button>
+      <button data-demo-side="both" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Turn on both</button>
+      <button data-demo-off="1" style="background:rgba(150,150,150,.14);color:rgba(27,37,89,.75);border:1px solid rgba(150,150,150,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn demo OFF</button>
     </div>
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(232,163,76,.14);">
-      <div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Shareable demo link (for a class or investors, from their own device)</div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(47,107,255,.14);">
+      <div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Shareable demo link (for a class or investors, from their own device)</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <input id="demo-link" readonly style="flex:1;min-width:280px;background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:13px;">
-        <button id="demo-copy" style="background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:8px 18px;font-size:12px;cursor:pointer;">Copy demo link</button>
+        <input id="demo-link" readonly style="flex:1;min-width:280px;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:13px;">
+        <button id="demo-copy" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:8px 18px;font-size:12px;cursor:pointer;">Copy demo link</button>
       </div>
-      <div style="font-size:12px;color:rgba(242,231,210,.5);margin-top:8px;">This link carries a one-way code derived from your admin key &mdash; it is not the key itself, and it turns on demo mode only in the browser that opens it.</div>
+      <div style="font-size:12px;color:rgba(27,37,89,.5);margin-top:8px;">This link carries a one-way code derived from your admin key &mdash; it is not the key itself, and it turns on demo mode only in the browser that opens it.</div>
     </div>
     </div>
     <script>
@@ -16096,7 +16148,7 @@ def admin_dashboard():
       function render(d){
         var el = document.getElementById('demo-state'); if(!el) return;
         if(d.on){
-          el.innerHTML = '<b style="color:#e8a34c;">Demonstration mode is ON</b> for your session &mdash; sample network(s): <b style="color:#f4c977;">' + (d.sides||[]).join(', ') + '</b>. Open <a href="/handoff/clinical" target="_blank" style="color:#e8a34c;">/handoff/clinical</a> or <a href="/handoff/legal" target="_blank" style="color:#e8a34c;">/handoff/legal</a> to walk the flow. Real visitors are unaffected.';
+          el.innerHTML = '<b style="color:#2f6bff;">Demonstration mode is ON</b> for your session &mdash; sample network(s): <b style="color:#6a3df0;">' + (d.sides||[]).join(', ') + '</b>. Open <a href="/handoff/clinical" target="_blank" style="color:#2f6bff;">/handoff/clinical</a> or <a href="/handoff/legal" target="_blank" style="color:#2f6bff;">/handoff/legal</a> to walk the flow. Real visitors are unaffected.';
         } else {
           el.innerHTML = 'Demonstration mode is <b>off</b> for your session. You are seeing the real, honest product &mdash; exactly what every visitor sees.';
         }
@@ -16132,7 +16184,7 @@ def admin_dashboard():
     <h2 class="ledger" data-sec="sec-said">What people said — voices from real sessions</h2>
     <div class="panel">
     <div class="hint">Anonymous feedback from people who used InnerLight. Identifying details are automatically removed. This is the human evidence alongside the numbers.</div>
-    <div id="fb-report"><i style="color:rgba(242,231,210,.45);">Loading feedback…</i></div>
+    <div id="fb-report"><i style="color:rgba(27,37,89,.45);">Loading feedback…</i></div>
     </div>
     <script>
     (function(){
@@ -16141,20 +16193,20 @@ def admin_dashboard():
           const r=await fetch('/api/admin/feedback'); if(!r.ok) return;
           const d=await r.json();
           const el=document.getElementById('fb-report'); if(!el) return;
-          if(!d.total){ el.innerHTML='<i style="color:rgba(242,231,210,.45);">No feedback yet. As people share, their words appear here.</i>'; return; }
+          if(!d.total){ el.innerHTML='<i style="color:rgba(27,37,89,.45);">No feedback yet. As people share, their words appear here.</i>'; return; }
           const h=d.helped||{}, tot=d.total||1;
           const pct=function(n){return Math.round(100*(n||0)/tot);};
           let html='<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;">'
-            +'<div style="flex:1;min-width:120px;background:rgba(232,163,76,.09);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:#f4c977;">'+pct(h.yes)+'%</b><br>said it helped</div>'
-            +'<div style="flex:1;min-width:120px;background:rgba(232,163,76,.06);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:rgba(242,231,210,.6);">'+pct(h.somewhat)+'%</b><br>somewhat</div>'
-            +'<div style="flex:1;min-width:120px;background:rgba(232,163,76,.06);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:rgba(242,231,210,.6);">'+pct(h.no)+'%</b><br>not really</div>'
-            +'<div style="flex:1;min-width:120px;background:rgba(232,163,76,.09);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:#f4c977;">'+d.total+'</b><br>total responses</div>'
+            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.09);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:#6a3df0;">'+pct(h.yes)+'%</b><br>said it helped</div>'
+            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.06);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:rgba(27,37,89,.6);">'+pct(h.somewhat)+'%</b><br>somewhat</div>'
+            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.06);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:rgba(27,37,89,.6);">'+pct(h.no)+'%</b><br>not really</div>'
+            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.09);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:#6a3df0;">'+d.total+'</b><br>total responses</div>'
             +'</div>';
           if(d.quotes&&d.quotes.length){
-            html+='<div style="font-size:12px;color:rgba(244,201,119,.6);letter-spacing:.14em;text-transform:uppercase;margin:6px 0;">In their own words</div>';
+            html+='<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:6px 0;">In their own words</div>';
             html+=d.quotes.map(function(q){
-              return '<div style="border-left:3px solid rgba(232,163,76,.5);background:rgba(232,163,76,.05);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;font-size:14px;color:rgba(242,231,210,.8);font-style:italic;">“'
-                +(q.words||'').replace(/</g,'&lt;')+'”<span style="display:block;font-style:normal;font-size:11px;color:rgba(242,231,210,.45);margin-top:4px;">'+(q.when||'')+(q.helped?' · '+q.helped:'')+'</span></div>';
+              return '<div style="border-left:3px solid rgba(47,107,255,.5);background:rgba(47,107,255,.05);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;font-size:14px;color:rgba(27,37,89,.8);font-style:italic;">“'
+                +(q.words||'').replace(/</g,'&lt;')+'”<span style="display:block;font-style:normal;font-size:11px;color:rgba(27,37,89,.45);margin-top:4px;">'+(q.when||'')+(q.helped?' · '+q.helped:'')+'</span></div>';
             }).join('');
           }
           el.innerHTML=html;
@@ -16167,7 +16219,7 @@ def admin_dashboard():
     <h2 class="ledger" data-sec="sec-referrals">Crisis referrals — the count for the state report</h2>
     <div class="panel">
     <div class="hint">Each time the crisis protocol activates and 988 is put in front of a person, it is counted here — counts only, never content. This is the number for the state Office of Suicide Prevention report (due each July starting 2027).</div>
-    <div id="crisis-referrals"><i style="color:rgba(242,231,210,.45);">Loading&hellip;</i></div>
+    <div id="crisis-referrals"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
     </div>
     <script>
     (async function(){
@@ -16176,10 +16228,10 @@ def admin_dashboard():
         var d = await r.json();
         var el = document.getElementById('crisis-referrals'); if(!el) return;
         var months = Object.keys(d.by_month || {}).sort().reverse();
-        if(!months.length){ el.innerHTML = '<i style="color:rgba(242,231,210,.45);">No crisis-protocol activations recorded yet. Counting began with this deploy.</i>'; return; }
-        var html = '<div style="font-weight:700;color:#f4c977;margin-bottom:8px;">' + d.total + ' total activation' + (d.total===1?'':'s') + ' since counting began</div>';
+        if(!months.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No crisis-protocol activations recorded yet. Counting began with this deploy.</i>'; return; }
+        var html = '<div style="font-weight:700;color:#6a3df0;margin-bottom:8px;">' + d.total + ' total activation' + (d.total===1?'':'s') + ' since counting began</div>';
         for (var i=0; i<months.length; i++){
-          html += '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(232,163,76,.12);"><span>' + months[i] + '</span><b style="color:#f4c977;">' + d.by_month[months[i]] + '</b></div>';
+          html += '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.12);"><span>' + months[i] + '</span><b style="color:#6a3df0;">' + d.by_month[months[i]] + '</b></div>';
         }
         el.innerHTML = html;
       }catch(e){}
@@ -16188,19 +16240,19 @@ def admin_dashboard():
 
     <h2 class="ledger" id="security" data-sec="sec-security">Security — the watch on the walls</h2>
     <div class="panel">
-    <div class="hint">Lawful active defense only &mdash; <b style="color:#f4c977;">deter, deceive, withstand, deliver-to-justice</b>.
+    <div class="hint">Lawful active defense only &mdash; <b style="color:#6a3df0;">deter, deceive, withstand, deliver-to-justice</b>.
     InnerLight never hacks back. These are attacker/security metadata counts pulled from the forensic evidence log &mdash;
     <b>never any person's words, session, or content</b>. The crisis and conversation paths are never delayed or blocked by this.</div>
-    <div id="sec-readout"><i style="color:rgba(242,231,210,.45);">Loading the watch&hellip;</i></div>
+    <div id="sec-readout"><i style="color:rgba(27,37,89,.45);">Loading the watch&hellip;</i></div>
     </div>
     <script>
     (function(){
       function esc3(s){ return String(s == null ? '' : s).replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
       function tile(v, lbl, warm){
-        var col = warm ? '#e8534e' : '#f4c977';
-        return '<div style="flex:1;min-width:120px;background:rgba(232,163,76,.07);border:1px solid rgba(232,163,76,.18);border-radius:12px;padding:14px;text-align:center;">'
+        var col = warm ? '#e8534e' : '#6a3df0';
+        return '<div style="flex:1;min-width:120px;background:rgba(47,107,255,.07);border:1px solid rgba(47,107,255,.18);border-radius:12px;padding:14px;text-align:center;">'
           + '<b style="font-size:24px;color:' + col + ';font-variant-numeric:tabular-nums;">' + v + '</b>'
-          + '<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,201,119,.6);margin-top:6px;">' + lbl + '</div></div>';
+          + '<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-top:6px;">' + lbl + '</div></div>';
       }
       async function load(){
         try{
@@ -16215,49 +16267,49 @@ def admin_dashboard():
             + '</div>';
           var tp = d.top_paths || [];
           if(tp.length){
-            html += '<div style="font-size:12px;color:rgba(244,201,119,.6);letter-spacing:.14em;text-transform:uppercase;margin:10px 0 4px;">Top offending paths</div>';
+            html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:10px 0 4px;">Top offending paths</div>';
             html += tp.map(function(p){
-              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(232,163,76,.12);">'
-                + '<span style="color:rgba(242,231,210,.78);">' + esc3(p.path) + '</span>'
-                + '<b style="color:#e8a34c;">' + (p.count||0) + '</b></div>';
+              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.12);">'
+                + '<span style="color:rgba(27,37,89,.78);">' + esc3(p.path) + '</span>'
+                + '<b style="color:#2f6bff;">' + (p.count||0) + '</b></div>';
             }).join('');
           }
           window._secKB = d.kb || {};
           window._secEvents = d.recent || [];
           var rec = d.recent || [];
           if(rec.length){
-            html += '<div style="font-size:12px;color:rgba(244,201,119,.6);letter-spacing:.14em;text-transform:uppercase;margin:16px 0 4px;">Recent events &mdash; tap any block to learn exactly what happened</div>';
+            html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:16px 0 4px;">Recent events &mdash; tap any block to learn exactly what happened</div>';
             html += rec.slice(0,40).map(function(e, i){
               var kb = (e.kb && window._secKB[e.kb]) ? window._secKB[e.kb] : null;
               var nm = kb ? kb.name : e.reason;
-              return '<div class="sec-ev" data-i="' + i + '" role="button" tabindex="0" style="cursor:pointer;border-left:3px solid rgba(232,83,78,.5);background:rgba(232,163,76,.04);border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0;font-size:12.5px;color:rgba(242,231,210,.78);">'
+              return '<div class="sec-ev" data-i="' + i + '" role="button" tabindex="0" style="cursor:pointer;border-left:3px solid rgba(232,83,78,.5);background:rgba(47,107,255,.04);border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0;font-size:12.5px;color:rgba(27,37,89,.78);">'
                 + '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">'
                 + '<span><b style="color:#e8534e;">' + esc3(nm) + '</b> &middot; ' + esc3(e.method) + ' ' + esc3(e.path) + '</span>'
-                + '<span style="color:rgba(244,201,119,.55);font-size:14px;">&#8250;</span></div>'
-                + '<span style="display:block;font-size:11px;color:rgba(242,231,210,.45);margin-top:3px;">' + esc3(e.ip) + ' &middot; ' + esc3(e.ts) + '</span></div>';
+                + '<span style="color:rgba(106,61,240,.55);font-size:14px;">&#8250;</span></div>'
+                + '<span style="display:block;font-size:11px;color:rgba(27,37,89,.45);margin-top:3px;">' + esc3(e.ip) + ' &middot; ' + esc3(e.ts) + '</span></div>';
             }).join('');
           } else {
-            html += '<div style="color:rgba(242,231,210,.45);font-style:italic;margin-top:10px;">No attempts recorded. The walls are quiet.</div>';
+            html += '<div style="color:rgba(27,37,89,.45);font-style:italic;margin-top:10px;">No attempts recorded. The walls are quiet.</div>';
           }
           // THE LEARNING MODULE: every defense explained even when quiet
-          html += '<div style="font-size:12px;color:rgba(244,201,119,.6);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px;">Legal response</div>'
-            + '<div style="background:rgba(232,163,76,.05);border:1px solid rgba(232,163,76,.14);border-radius:10px;padding:12px 14px;">'
-            + '<div style="color:rgba(242,231,210,.8);font-size:13px;line-height:1.55;">Every event above is hash-chained evidence. Prepare the attorney package &mdash; verified chain, attacker dossiers with network ownership, the statute sheet (CFAA &sect;1030(g), Cal. Penal &sect;502(e)), and a preservation-letter skeleton.</div>'
+          html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px;">Legal response</div>'
+            + '<div style="background:rgba(47,107,255,.05);border:1px solid rgba(47,107,255,.14);border-radius:10px;padding:12px 14px;">'
+            + '<div style="color:rgba(27,37,89,.8);font-size:13px;line-height:1.55;">Every event above is hash-chained evidence. Prepare the attorney package &mdash; verified chain, attacker dossiers with network ownership, the statute sheet (CFAA &sect;1030(g), Cal. Penal &sect;502(e)), and a preservation-letter skeleton.</div>'
             + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
             + '<button id="inv-start" style="background:#1c7a3d;color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;">Start investigation</button>'
-            + '<button id="inv-stop" style="background:transparent;color:rgba(242,231,210,.75);border:1px solid rgba(232,163,76,.3);border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;">Stop</button>'
-            + '<span id="inv-clock" style="color:#f4c977;font-size:13px;font-variant-numeric:tabular-nums;"></span></div>'
-            + '<div id="inv-ledger" style="font-size:12px;color:rgba(242,231,210,.6);margin-top:6px;"></div>'
-            + '<button id="legal-pack-btn" style="margin-top:10px;background:#b8783a;color:#fff;border:0;border-radius:9px;padding:9px 18px;font-weight:700;cursor:pointer;">Prepare attorney package (opens the document)</button> <a href="/api/admin/legal/evidence?enrich=1" target="_blank" style="font-size:11.5px;color:rgba(244,201,119,.6);margin-left:8px;">raw data</a>'
-            + '<pre id="legal-pack-out" style="display:none;background:rgba(0,0,0,.35);border:1px solid rgba(232,163,76,.2);border-radius:10px;padding:12px;font-size:11.5px;color:#e8d9b8;max-height:340px;overflow:auto;margin-top:10px;white-space:pre-wrap;"></pre></div>';
+            + '<button id="inv-stop" style="background:transparent;color:rgba(27,37,89,.75);border:1px solid rgba(47,107,255,.3);border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;">Stop</button>'
+            + '<span id="inv-clock" style="color:#6a3df0;font-size:13px;font-variant-numeric:tabular-nums;"></span></div>'
+            + '<div id="inv-ledger" style="font-size:12px;color:rgba(27,37,89,.6);margin-top:6px;"></div>'
+            + '<button id="legal-pack-btn" style="margin-top:10px;background:#e0338f;color:#fff;border:0;border-radius:9px;padding:9px 18px;font-weight:700;cursor:pointer;">Prepare attorney package (opens the document)</button> <a href="/api/admin/legal/evidence?enrich=1" target="_blank" style="font-size:11.5px;color:rgba(106,61,240,.6);margin-left:8px;">raw data</a>'
+            + '<pre id="legal-pack-out" style="display:none;background:rgba(0,0,0,.35);border:1px solid rgba(47,107,255,.2);border-radius:10px;padding:12px;font-size:11.5px;color:#dfe7ff;max-height:340px;overflow:auto;margin-top:10px;white-space:pre-wrap;"></pre></div>';
           var kbKeys = Object.keys(window._secKB || {});
           if (kbKeys.length){
-            html += '<div style="font-size:12px;color:rgba(244,201,119,.6);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px;">The defenses, explained &mdash; tap to open each lesson</div>';
+            html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px;">The defenses, explained &mdash; tap to open each lesson</div>';
             html += kbKeys.map(function(k){
               var kb = window._secKB[k];
-              return '<div class="sec-kb" data-k="' + esc3(k) + '" role="button" tabindex="0" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(232,163,76,.05);border:1px solid rgba(232,163,76,.14);border-radius:10px;padding:9px 12px;margin:6px 0;">'
-                + '<span style="color:rgba(242,231,210,.85);font-size:13px;"><b style="color:#f4c977;">' + esc3(kb.name) + '</b></span>'
-                + '<span style="color:rgba(244,201,119,.55);font-size:14px;">&#8250;</span></div>';
+              return '<div class="sec-kb" data-k="' + esc3(k) + '" role="button" tabindex="0" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(47,107,255,.05);border:1px solid rgba(47,107,255,.14);border-radius:10px;padding:9px 12px;margin:6px 0;">'
+                + '<span style="color:rgba(27,37,89,.85);font-size:13px;"><b style="color:#6a3df0;">' + esc3(kb.name) + '</b></span>'
+                + '<span style="color:rgba(106,61,240,.55);font-size:14px;">&#8250;</span></div>';
             }).join('');
           }
           el.innerHTML = html;
@@ -16265,16 +16317,16 @@ def admin_dashboard():
             var old = document.getElementById('sec-window'); if (old) old.remove();
             var w = document.createElement('div');
             w.id = 'sec-window';
-            w.style.cssText = 'position:fixed;inset:0;z-index:9600;background:rgba(12,8,5,0.72);display:flex;align-items:center;justify-content:center;padding:18px;';
+            w.style.cssText = 'position:fixed;inset:0;z-index:9600;background:rgba(27,37,89,0.72);display:flex;align-items:center;justify-content:center;padding:18px;';
             var body = rows.map(function(r){
               if (!r[1]) return '';
-              return '<div style="margin:10px 0;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b98a4e;">' + r[0] + '</div>'
-                + '<div style="font-size:14px;color:#3d2f22;line-height:1.6;margin-top:2px;">' + esc3(r[1]) + '</div></div>';
+              return '<div style="margin:10px 0;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e0338f;">' + r[0] + '</div>'
+                + '<div style="font-size:14px;color:#1b2559;line-height:1.6;margin-top:2px;">' + esc3(r[1]) + '</div></div>';
             }).join('');
-            w.innerHTML = '<div style="background:#faf5ec;border-radius:16px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);">'
+            w.innerHTML = '<div style="background:#f5f8ff;border-radius:16px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);">'
               + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
-              + '<b style="color:#8a5a28;font-size:16px;">' + esc3(title) + '</b>'
-              + '<button id="sec-window-close" style="background:none;border:1px solid #d9c4a6;border-radius:999px;padding:5px 14px;color:#8a5a28;cursor:pointer;font-size:13px;">Close</button></div>'
+              + '<b style="color:#5b3df0;font-size:16px;">' + esc3(title) + '</b>'
+              + '<button id="sec-window-close" style="background:none;border:1px solid #c9d6ff;border-radius:999px;padding:5px 14px;color:#5b3df0;cursor:pointer;font-size:13px;">Close</button></div>'
               + body + '</div>';
             w.addEventListener('click', function(ev){ if (ev.target === w) w.remove(); });
             document.body.appendChild(w);
@@ -16365,9 +16417,9 @@ def admin_dashboard():
 
     <h2 class="ledger" id="music" data-sec="sec-music">Music control — listen to any track, switch any track off</h2>
     <div class="panel">
-    <div class="hint">Press <b style="color:#f4c977;">Listen</b> to hear any track right here. Press <b style="color:#f4c977;">Turn off</b> and that exact song stops being offered — no redeploy needed, and you can turn it back on any time. Honest note: someone already listening may still hear their current list until their music next shifts; every new playlist skips it.</div>
-    <div id="tc-status" style="font-size:12px;color:#e8a34c;font-weight:700;margin-bottom:6px;"></div>
-    <div id="track-control"><i style="color:rgba(242,231,210,.45);">Loading tracks&hellip;</i></div>
+    <div class="hint">Press <b style="color:#6a3df0;">Listen</b> to hear any track right here. Press <b style="color:#6a3df0;">Turn off</b> and that exact song stops being offered — no redeploy needed, and you can turn it back on any time. Honest note: someone already listening may still hear their current list until their music next shifts; every new playlist skips it.</div>
+    <div id="tc-status" style="font-size:12px;color:#2f6bff;font-weight:700;margin-bottom:6px;"></div>
+    <div id="track-control"><i style="color:rgba(27,37,89,.45);">Loading tracks&hellip;</i></div>
     <audio id="tc-audio" preload="none"></audio>
     </div>
     <script>
@@ -16383,20 +16435,20 @@ def admin_dashboard():
           var lanes = d.lanes || {};
           var html = '';
           Object.keys(lanes).sort().forEach(function(lane){
-            html += '<div style="font-weight:700;color:#f4c977;margin:12px 0 4px;">' + esc(LANE_NAMES[lane] || lane) + '</div>';
+            html += '<div style="font-weight:700;color:#6a3df0;margin:12px 0 4px;">' + esc(LANE_NAMES[lane] || lane) + '</div>';
             lanes[lane].forEach(function(t){
               var rowStyle = t.enabled ? '' : 'opacity:0.45;';
-              var btnBg = t.enabled ? 'rgba(169,83,31,.85)' : 'rgba(138,90,38,.85)';
+              var btnBg = t.enabled ? 'rgba(224,51,143,.85)' : 'rgba(224,51,143,.85)';
               var btnLabel = t.enabled ? 'Turn off' : 'Turn on';
-              html += '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(232,163,76,.1);' + rowStyle + '">'
-                + '<button data-listen="' + esc(t.file) + '" style="background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;min-width:66px;">Listen</button>'
-                + '<span style="flex:1;">' + esc(t.file) + (t.enabled ? '' : ' <b style="color:#e8a34c;">(off)</b>') + '</span>'
-                + '<span style="color:rgba(242,231,210,.45);font-size:12px;">' + (t.plays||0) + ' plays</span>'
-                + '<button data-toggle="' + esc(t.file) + '" data-en="' + (t.enabled ? '1' : '0') + '" style="background:' + btnBg + ';color:#ffe8bf;border:0;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;min-width:76px;">' + btnLabel + '</button>'
+              html += '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,107,255,.1);' + rowStyle + '">'
+                + '<button data-listen="' + esc(t.file) + '" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;min-width:66px;">Listen</button>'
+                + '<span style="flex:1;">' + esc(t.file) + (t.enabled ? '' : ' <b style="color:#2f6bff;">(off)</b>') + '</span>'
+                + '<span style="color:rgba(27,37,89,.45);font-size:12px;">' + (t.plays||0) + ' plays</span>'
+                + '<button data-toggle="' + esc(t.file) + '" data-en="' + (t.enabled ? '1' : '0') + '" style="background:' + btnBg + ';color:#1b2559;border:0;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;min-width:76px;">' + btnLabel + '</button>'
                 + '</div>';
             });
           });
-          el.innerHTML = html || '<i style="color:rgba(242,231,210,.45);">No tracks found.</i>';
+          el.innerHTML = html || '<i style="color:rgba(27,37,89,.45);">No tracks found.</i>';
         }catch(e){}
       }
       var tcAudio = document.getElementById('tc-audio');
@@ -16437,8 +16489,8 @@ def admin_dashboard():
 
     <h2 class="ledger" data-sec="sec-playlog">Song play log — every track, every timestamp</h2>
     <div class="panel">
-    <div class="hint">Exactly what played and when. Every play is stamped to the second, so you can see if a track repeats within an hour. Use this to spot any song that plays too often. <button onclick="loadPlays()" style="background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:8px;">Refresh</button></div>
-    <div id="plays-report"><i style="color:rgba(242,231,210,.45);">Loading play log…</i></div>
+    <div class="hint">Exactly what played and when. Every play is stamped to the second, so you can see if a track repeats within an hour. Use this to spot any song that plays too often. <button onclick="loadPlays()" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:8px;">Refresh</button></div>
+    <div id="plays-report"><i style="color:rgba(27,37,89,.45);">Loading play log…</i></div>
     </div>
     <script>
     async function loadPlays(){
@@ -16446,17 +16498,17 @@ def admin_dashboard():
         var r = await fetch('/api/admin/plays'); if(!r.ok) return;
         var d = await r.json();
         var el = document.getElementById('plays-report'); if(!el) return;
-        if(!d.total_plays){ el.innerHTML='<i style="color:rgba(242,231,210,.45);">No plays recorded yet. As sessions run, every song play appears here with its timestamp.</i>'; return; }
-        var html = '<div style="font-weight:700;color:#f4c977;margin-bottom:8px;">' + d.total_plays + ' total plays recorded</div>';
+        if(!d.total_plays){ el.innerHTML='<i style="color:rgba(27,37,89,.45);">No plays recorded yet. As sessions run, every song play appears here with its timestamp.</i>'; return; }
+        var html = '<div style="font-weight:700;color:#6a3df0;margin-bottom:8px;">' + d.total_plays + ' total plays recorded</div>';
         html += '<div style="display:flex;gap:16px;flex-wrap:wrap;">';
-        html += '<div style="flex:1;min-width:240px;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,201,119,.6);margin-bottom:6px;">Plays per track (most played first)</div>'
+        html += '<div style="flex:1;min-width:240px;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-bottom:6px;">Plays per track (most played first)</div>'
           + d.by_track.map(function(t){
-              var heavy = t.count >= 5 ? 'color:#f4c977;font-weight:800;' : 'color:rgba(242,231,210,.75);';
-              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(232,163,76,.1);"><span>' + t.file + '</span><b style="' + heavy + '">' + t.count + '</b></div>';
+              var heavy = t.count >= 5 ? 'color:#6a3df0;font-weight:800;' : 'color:rgba(27,37,89,.75);';
+              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.1);"><span>' + t.file + '</span><b style="' + heavy + '">' + t.count + '</b></div>';
             }).join('') + '</div>';
-        html += '<div style="flex:1;min-width:240px;max-height:340px;overflow:auto;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,201,119,.6);margin-bottom:6px;">Every play, newest first (with timestamp)</div>'
+        html += '<div style="flex:1;min-width:240px;max-height:340px;overflow:auto;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-bottom:6px;">Every play, newest first (with timestamp)</div>'
           + d.recent.map(function(rr){
-              return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(232,163,76,.08);font-size:13px;"><span style="color:rgba(242,231,210,.7);">' + rr.file + '</span><span style="color:rgba(242,231,210,.45);font-variant-numeric:tabular-nums;">' + (rr.ts||'') + '</span></div>';
+              return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(47,107,255,.08);font-size:13px;"><span style="color:rgba(27,37,89,.7);">' + rr.file + '</span><span style="color:rgba(27,37,89,.45);font-variant-numeric:tabular-nums;">' + (rr.ts||'') + '</span></div>';
             }).join('') + '</div>';
         html += '</div>';
         el.innerHTML = html;
@@ -16468,7 +16520,7 @@ def admin_dashboard():
     <h2 class="ledger" id="live" data-sec="sec-live">Live sessions — real-time biometric monitor</h2>
     <div class="panel">
     <div class="hint">Anonymous, live. Each person currently using InnerLight appears here — heart rate, calm state, and a moving trend line, updating every few seconds. No names, no words, just the signal. The small line at the right is that person&rsquo;s heart over the last minutes &mdash; a line drifting downward means a body settling. <span id="bio-clock" style="float:right;"></span></div>
-    <div id="bio-live-list"><i style="color:rgba(242,231,210,.45);">Waiting for a live session…</i></div>
+    <div id="bio-live-list"><i style="color:rgba(27,37,89,.45);">Waiting for a live session…</i></div>
     </div>
 
     <h2 class="ledger" data-sec="sec-heart">Heart signal coverage — research integrity</h2>
@@ -16564,7 +16616,7 @@ def admin_dashboard():
      self-report (wordless calm scales like the Self-Assessment Manikin). InnerLight has lens two running,
      lens one in build (webcam pulse reading), lens three queued — full triangulation is the destination.</div>
     </div>
-    <div class="note"><b style="color:#f4c977;">Plain reading guide:</b> Sessions = entries that day. Avg time to first sound = tap until
+    <div class="note"><b style="color:#6a3df0;">Plain reading guide:</b> Sessions = entries that day. Avg time to first sound = tap until
     music (lower is better; phones cannot legally start sound before a tap). Expression shifts = changes in the
     silent face reading. Hesitations = typed a real thought, erased it unsent. Distractions = an engaged face
     turned away for a couple of seconds. Track verdicts come from each song&rsquo;s opening minute judged against that
@@ -16572,21 +16624,21 @@ def admin_dashboard():
 
     <h2 class="ledger" id="partners">Partners — the providers and attorneys who receive people</h2>
     <div class="panel">
-    <div class="hint">The back-of-house program for real providers and attorneys. They sign in at <b style="color:#f4c977;">/partner</b> &mdash; a separate, warm portal with <b>zero access</b> to The Watch or the Study. They can never see or submit any person&rsquo;s identity, words, or clinical records. Here you create them, pause them, and read what they send back. When you create a partner, a one-time access code shows once &mdash; copy it and give it to them privately; only its hash is stored.</div>
+    <div class="hint">The back-of-house program for real providers and attorneys. They sign in at <b style="color:#6a3df0;">/partner</b> &mdash; a separate, warm portal with <b>zero access</b> to The Watch or the Study. They can never see or submit any person&rsquo;s identity, words, or clinical records. Here you create them, pause them, and read what they send back. When you create a partner, a one-time access code shows once &mdash; copy it and give it to them privately; only its hash is stored.</div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 14px;">
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
-        <input id="pt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:220px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Contact name</div>
-        <input id="pt-contact" placeholder="optional" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:170px;"></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Side</div>
-        <select id="pt-side" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;">
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
+        <input id="pt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:220px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Contact name</div>
+        <input id="pt-contact" placeholder="optional" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:170px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Side</div>
+        <select id="pt-side" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;">
           <option value="clinical">Clinical</option><option value="legal">Legal</option></select></div>
-      <div><div style="font-size:11px;color:rgba(244,201,119,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Role</div>
-        <select id="pt-role" style="background:rgba(232,163,76,.06);border:1px solid rgba(232,163,76,.3);border-radius:9px;color:#ffe8bf;padding:9px 12px;font-size:14px;min-width:200px;"></select></div>
-      <button id="pt-create" style="background:linear-gradient(90deg,#b06a2a,#e8a34c);color:#ffe8bf;border:0;border-radius:999px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;">Create partner</button>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Role</div>
+        <select id="pt-role" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:200px;"></select></div>
+      <button id="pt-create" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;">Create partner</button>
     </div>
-    <div id="pt-code" style="display:none;background:rgba(232,163,76,.1);border:1px solid rgba(232,163,76,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
-    <div id="pt-list"><i style="color:rgba(242,231,210,.45);">Loading partners&hellip;</i></div>
+    <div id="pt-code" style="display:none;background:rgba(47,107,255,.1);border:1px solid rgba(47,107,255,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
+    <div id="pt-list"><i style="color:rgba(27,37,89,.45);">Loading partners&hellip;</i></div>
     </div>
     <script>
     (function(){
@@ -16609,18 +16661,18 @@ def admin_dashboard():
           if(!document.getElementById('pt-role').options.length) fillRoles();
           var el = document.getElementById('pt-list'); if(!el) return;
           var ps = d.partners || [];
-          if(!ps.length){ el.innerHTML = '<i style="color:rgba(242,231,210,.45);">No partners yet. Create one above.</i>'; return; }
+          if(!ps.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No partners yet. Create one above.</i>'; return; }
           el.innerHTML = ps.map(function(p){
             var on = p.status === 'active';
-            var badge = on ? 'background:rgba(232,163,76,.16);color:#f4c977;' : 'background:rgba(150,150,150,.14);color:rgba(242,231,210,.5);';
+            var badge = on ? 'background:rgba(47,107,255,.16);color:#6a3df0;' : 'background:rgba(150,150,150,.14);color:rgba(27,37,89,.5);';
             var btnLbl = on ? 'Pause' : 'Reactivate';
             var newStatus = on ? 'paused' : 'active';
-            return '<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(232,163,76,.12);">'
-              + '<div style="flex:1;"><b style="color:#ffe8bf;">' + esc(p.org) + '</b>'
-              + '<span style="color:rgba(242,231,210,.5);font-size:12px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.contact) : '') + '</span>'
-              + '<div style="font-size:12px;color:rgba(242,231,210,.62);margin-top:3px;">transfers toward them: <b style="color:#e8a34c;">' + p.transfers + '</b> &middot; arrivals they confirmed: <b style="color:#e8a34c;">' + p.received + '</b></div></div>'
+            return '<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(47,107,255,.12);">'
+              + '<div style="flex:1;"><b style="color:#1b2559;">' + esc(p.org) + '</b>'
+              + '<span style="color:rgba(27,37,89,.5);font-size:12px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.contact) : '') + '</span>'
+              + '<div style="font-size:12px;color:rgba(27,37,89,.62);margin-top:3px;">transfers toward them: <b style="color:#2f6bff;">' + p.transfers + '</b> &middot; arrivals they confirmed: <b style="color:#2f6bff;">' + p.received + '</b></div></div>'
               + '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;' + badge + '">' + esc(p.status) + '</span>'
-              + '<button data-pt-id="' + p.id + '" data-pt-status="' + newStatus + '" style="background:rgba(232,163,76,.14);color:#f4c977;border:1px solid rgba(232,163,76,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">' + btnLbl + '</button>'
+              + '<button data-pt-id="' + p.id + '" data-pt-status="' + newStatus + '" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">' + btnLbl + '</button>'
               + '</div>';
           }).join('');
         }catch(e){}
@@ -16644,15 +16696,15 @@ def admin_dashboard():
               box.style.display = 'block';
               box.innerHTML = '';
               var line = document.createElement('div');
-              line.style.cssText = 'font-size:13px;color:rgba(242,231,210,.78);margin-bottom:9px;';
+              line.style.cssText = 'font-size:13px;color:rgba(27,37,89,.78);margin-bottom:9px;';
               line.textContent = 'Access code for ' + d.org + ' (' + d.role_label + ') — shown once. Copy it now and give it to them privately.';
               var codeEl = document.createElement('span');
               codeEl.id = 'pt-code-val';
-              codeEl.style.cssText = 'font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:#ffe8bf;';
+              codeEl.style.cssText = 'font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:#1b2559;';
               codeEl.textContent = d.code;
               var copyBtn = document.createElement('button');
               copyBtn.textContent = 'Copy';
-              copyBtn.style.cssText = 'margin-left:16px;background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:6px 16px;font-size:12px;cursor:pointer;';
+              copyBtn.style.cssText = 'margin-left:16px;background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 16px;font-size:12px;cursor:pointer;';
               copyBtn.addEventListener('click', function(){
                 try{ navigator.clipboard.writeText(codeEl.textContent).then(function(){ copyBtn.textContent = 'Copied'; }, function(){}); }catch(e){}
               });
@@ -16680,7 +16732,7 @@ def admin_dashboard():
     <h2 class="ledger">Partner voices — suggestions from the field</h2>
     <div class="panel">
     <div class="hint">What partners send back about the handoff process &mdash; never anything about a person. The founder reads each one. Mark it read once you have taken it in.</div>
-    <div id="pt-suggestions"><i style="color:rgba(242,231,210,.45);">Loading&hellip;</i></div>
+    <div id="pt-suggestions"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
     </div>
     <script>
     (function(){
@@ -16691,14 +16743,14 @@ def admin_dashboard():
           var d = await r.json();
           var el = document.getElementById('pt-suggestions'); if(!el) return;
           var ss = d.suggestions || [];
-          if(!ss.length){ el.innerHTML = '<i style="color:rgba(242,231,210,.45);">No suggestions yet. When a partner sends one, it appears here.</i>'; return; }
+          if(!ss.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No suggestions yet. When a partner sends one, it appears here.</i>'; return; }
           el.innerHTML = ss.map(function(s){
             var read = s.read;
-            return '<div style="border-left:3px solid ' + (read ? 'rgba(232,163,76,.25)' : 'rgba(232,163,76,.6)') + ';background:rgba(232,163,76,.05);border-radius:0 8px 8px 0;padding:11px 15px;margin:9px 0;font-size:14px;color:rgba(242,231,210,.82);' + (read ? 'opacity:.6;' : '') + '">'
+            return '<div style="border-left:3px solid ' + (read ? 'rgba(47,107,255,.25)' : 'rgba(47,107,255,.6)') + ';background:rgba(47,107,255,.05);border-radius:0 8px 8px 0;padding:11px 15px;margin:9px 0;font-size:14px;color:rgba(27,37,89,.82);' + (read ? 'opacity:.6;' : '') + '">'
               + '<div style="font-style:italic;white-space:pre-wrap;">' + esc(s.text) + '</div>'
-              + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11px;color:rgba(242,231,210,.45);">'
+              + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11px;color:rgba(27,37,89,.45);">'
               + '<span>' + esc(s.org) + ' &middot; ' + esc(s.when) + '</span>'
-              + (read ? '<span>read</span>' : '<button data-sugg-read="' + s.id + '" style="background:rgba(232,163,76,.16);color:#f4c977;border:1px solid rgba(232,163,76,.4);border-radius:999px;padding:4px 12px;font-size:11px;cursor:pointer;">Mark read</button>')
+              + (read ? '<span>read</span>' : '<button data-sugg-read="' + s.id + '" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:4px 12px;font-size:11px;cursor:pointer;">Mark read</button>')
               + '</div></div>';
           }).join('');
         }catch(e){}
@@ -16716,73 +16768,196 @@ def admin_dashboard():
     </script>
   <script>
   (function(){
-    // FOUNDER'S LAYOUT: reorder the operations room into boxes without moving
-    // any script — we relocate whole section nodes (heading + its content) by
-    // their data-sec id. Pairs sit side by side; security & music become
-    // click-to-open folders; demo drops to the bottom.
+    // FOUNDER HOME: every section lives in a box; tap a box to open just that
+    // section. Nothing is deleted - whole section nodes (heading + content) are
+    // moved into panels, so every existing script keeps working.
     var root = document.getElementById('ledgers');
     if(!root) return;
-    // group each h2[data-sec] with the siblings that follow it until the next h2
-    var heads = Array.prototype.slice.call(root.querySelectorAll('h2.ledger[data-sec]'));
-    var groups = {};
-    heads.forEach(function(h){
-      var id = h.getAttribute('data-sec');
-      var nodes = [h];
-      var el = h.nextElementSibling;
-      while(el && !(el.tagName==='H2' && el.classList.contains('ledger'))){
-        var nx = el.nextElementSibling; nodes.push(el); el = nx;
-      }
-      groups[id] = nodes;
+    var page = document.querySelector('.page') || document.body;
+    function tag(el, id){ if(el && !el.getAttribute('data-sec')) el.setAttribute('data-sec', id); }
+    // headings that had no id of their own
+    Array.prototype.forEach.call(root.querySelectorAll('h2.ledger:not([data-sec])'), function(h){
+      var t = (h.textContent||'').toLowerCase();
+      if(t.indexOf('partner voices')===0) tag(h,'sec-pvoices');
+      else if(t.indexOf('partners')===0) tag(h,'sec-partners');
     });
-    function box(ids, cls){
-      var d = document.createElement('div'); d.className = 'lbox';
-      ids.forEach(function(id){ (groups[id]||[]).forEach(function(nd){ d.appendChild(nd); }); });
-      return d;
+    var groups = {}, titles = {};
+    Array.prototype.forEach.call(root.querySelectorAll('h2.ledger[data-sec]'), function(h){
+      var id = h.getAttribute('data-sec'), nodes = [h], el = h.nextElementSibling;
+      while(el && !(el.tagName==='H2' && el.classList.contains('ledger'))){ var nx = el.nextElementSibling; nodes.push(el); el = nx; }
+      groups[id] = nodes; titles[id] = (h.textContent||'').trim();
+    });
+    // the top-of-page pieces become sections too
+    function topSec(sel, id, title){
+      var el = page.querySelector(sel); if(!el) return;
+      groups[id] = [el]; titles[id] = title;
     }
-    function fold(title, ids){
-      var det = document.createElement('details'); det.className='fold';
-      var s = document.createElement('summary'); s.textContent = title; det.appendChild(s);
-      ids.forEach(function(id){ (groups[id]||[]).forEach(function(nd){ det.appendChild(nd); }); });
-      return det;
+    topSec('section.field-wrap', 'sec-field', 'Lights in the room right now');
+    topSec('section.room', 'sec-room', 'What the room is doing now');
+    topSec('section.log', 'sec-nightlog', 'The night log');
+
+    // my short descriptions, in plain words, under each section title
+    var DESC = {
+      'sec-vetting':'Sign-ups from the Join page wait here for your look',
+      'sec-humanreq':'People who asked to talk with a person',
+      'sec-oncall':'Who is ready to answer right now',
+      'sec-partners':'Providers and attorneys who receive people',
+      'sec-pvoices':'Suggestions sent in by partners',
+      'sec-field':'Each light is one person, held anonymously',
+      'sec-live':'Real-time heart-rate monitor for open sessions',
+      'sec-room':'Music lanes ready to play, and today so far',
+      'sec-nightlog':'Recent moments, told without names',
+      'sec-personby':'Today, one anonymous row per session',
+      'sec-exigent':'Emergency dispatch readiness and the free doors',
+      'sec-referrals':'Crisis referral count for the state report',
+      'sec-security':'The watch on the walls',
+      'sec-ledger':'The last fourteen days, day by day',
+      'sec-sessperday':'Sessions per day',
+      'sec-trackreact':'How people responded to each track',
+      'sec-heart':'Heart-signal coverage',
+      'sec-subzones':'The frontier sub-zone map',
+      'sec-scimethod':'Where the study stands',
+      'sec-research-basis':'The research behind every number',
+      'sec-said':'Voices from real sessions',
+      'sec-zenlab':'Your sound studio',
+      'sec-music':'Listen to any track, switch any off',
+      'sec-playlog':'Every track, every timestamp',
+      'sec-dispatch':'Dispatch, the money engine',
+      'sec-updates':'Every change to the site, and why',
+      'sec-adminlog':'Your master key: activity and undo',
+      'sec-team':'Add people to the Watch and the Study',
+      'sec-demo':'Share a simulated view safely',
+      'sec-proving':'Simulation Mode and the research console'
+    };
+    var FOLDERS = [
+      {name:'People & sign-ups', color:'#e0338f', ids:['sec-vetting','sec-humanreq','sec-oncall','sec-partners','sec-pvoices']},
+      {name:'Live now', color:'#2f6bff', ids:['sec-field','sec-live','sec-room','sec-nightlog','sec-personby']},
+      {name:'Safety & crisis', color:'#ff4d6d', ids:['sec-exigent','sec-referrals','sec-security']},
+      {name:'Research', color:'#6a3df0', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
+      {name:'Sound', color:'#00a99d', ids:['sec-zenlab','sec-music','sec-playlog']},
+      {name:'Money', color:'#12b76a', ids:['sec-dispatch']},
+      {name:'Site & team', color:'#00b8d9', ids:['sec-updates','sec-adminlog','sec-team','sec-demo','sec-proving']}
+    ];
+    // anything with an id that no folder lists still gets a home
+    var listed = {}; FOLDERS.forEach(function(f){ f.ids.forEach(function(i){ listed[i]=1; }); });
+    var extra = Object.keys(groups).filter(function(i){ return !listed[i]; });
+    if(extra.length) FOLDERS.push({name:'More', color:'#2f6bff', ids:extra});
+
+    var home = document.createElement('div'); home.className = 'lh'; home.id = 'lh-home';
+    var kpis = root.querySelector(':scope > .hero');
+    if(kpis){ kpis.classList.add('lh-kpis'); home.appendChild(kpis); }
+
+    var needs = document.createElement('div'); needs.className = 'lh-needs';
+    needs.innerHTML = '<a href="#open=sec-vetting" class="lh-need calm" data-open="sec-vetting" id="lh-need-signups"><span class="n" id="lh-signups-n">&hellip;</span><span>New sign-ups<small>Checking the Join page list&hellip;</small></span></a>'
+      + '<a href="#open=sec-humanreq" class="lh-need calm" data-open="sec-humanreq"><span class="n">&#9742;</span><span>People who asked for a human<small>Open the list</small></span></a>';
+    home.appendChild(needs);
+
+    var panels = document.createElement('div'); panels.id = 'lh-panels';
+    var cardById = {};
+    FOLDERS.forEach(function(f){
+      var ids = f.ids.filter(function(i){ return groups[i]; });
+      if(!ids.length) return;
+      var fd = document.createElement('div'); fd.className = 'lh-folder'; fd.style.setProperty('--fc', f.color);
+      var ft = document.createElement('div'); ft.className = 'lh-ftitle'; ft.textContent = f.name; fd.appendChild(ft);
+      var grid = document.createElement('div'); grid.className = 'lh-grid';
+      ids.forEach(function(id){
+        var c = document.createElement('a'); c.href = '#open=' + id; c.className = 'lh-card'; c.setAttribute('data-open', id);
+        var b = document.createElement('b'); b.textContent = (titles[id]||id).replace(/ +[—–-] +.*$/, '');
+        c.appendChild(b);
+        if(DESC[id]){ var sp = document.createElement('span'); sp.textContent = DESC[id]; c.appendChild(sp); }
+        grid.appendChild(c); cardById[id] = c;
+        var pn = document.createElement('div'); pn.className = 'lh-panel'; pn.id = 'lh-p-' + id; pn.style.setProperty('--fc', f.color);
+        var bar = document.createElement('div'); bar.className = 'lh-back';
+        var bk = document.createElement('a'); bk.href = '#'; bk.innerHTML = '&larr; All sections'; bk.setAttribute('data-home','1');
+        var bt = document.createElement('span'); bt.className = 't'; bt.textContent = f.name;
+        bar.appendChild(bk); bar.appendChild(bt); pn.appendChild(bar);
+        var body = document.createElement('div'); body.className = 'lh-body';
+        groups[id].forEach(function(nd){ body.appendChild(nd); });
+        pn.appendChild(body); panels.appendChild(pn);
+      });
+      fd.appendChild(grid); home.appendChild(fd);
+    });
+    root.appendChild(home); root.appendChild(panels);
+    // Vetting: the sign-up list comes first; the add-a-provider form folds away under it
+    (function(){
+      var list = document.getElementById('vt-list'), make = document.getElementById('vt-create');
+      if(!list || !make) return;
+      var form = make.parentElement, code = document.getElementById('vt-code');
+      if(!form || form.parentElement !== list.parentElement) return;
+      var det = document.createElement('details'); det.className = 'lh-add';
+      var sm = document.createElement('summary'); sm.textContent = '+ Add a provider yourself'; det.appendChild(sm);
+      list.parentElement.insertBefore(list, form);
+      list.parentElement.insertBefore(det, form);
+      det.appendChild(form); if(code) det.appendChild(code);
+    })();
+    // the closing note is said once
+    function oneVow(){
+      var vows = Array.prototype.filter.call(page.children, function(c){ return c.classList.contains('vow'); });
+      if(vows.length > 1){ vows[1].classList.add('lh-hide'); page.appendChild(vows[0]); }
     }
-    function row(a, b){ var g=document.createElement('div'); g.className='lgrid pair'; g.appendChild(a); g.appendChild(b); return g; }
-    function single(node){ var g=document.createElement('div'); g.className='lgrid'; g.appendChild(node); return g; }
-    var frag = document.createDocumentFragment();
-    // site update log — every change and why, folded (long list)
-    frag.appendChild(fold('Site update log — every change and why (click to open)', ['sec-updates']));
-    // 2. Zenisys Lab | Light-this-dashboard(proving)  — side by side
-    frag.appendChild(row(box(['sec-zenlab']), box(['sec-proving'])));
-    // 3. live biometric monitor — own box (above people-who-asked)
-    frag.appendChild(single(box(['sec-live'])));
-    // 4. people who asked | on call — side by side
-    frag.appendChild(row(box(['sec-humanreq']), box(['sec-oncall'])));
-    // 5. exigent | dispatch — side by side, lower
-    frag.appendChild(row(box(['sec-exigent']), box(['sec-dispatch'])));
-    // 6. what people said | crisis referrals — side by side
-    frag.appendChild(row(box(['sec-said']), box(['sec-referrals'])));
-    // 7. security — collapsible folder, its own color
-    var secFold = fold('Security — the watch on the walls (click to open)', ['sec-security']);
-    secFold.style.borderColor = 'rgba(90,200,180,.4)';
-    secFold.style.background = 'rgba(10,30,26,.5)';
-    frag.appendChild(secFold);
-    // 8. music + song play log — collapsible folder
-    frag.appendChild(fold('Music control & song play log (click to open)', ['sec-music','sec-playlog']));
-    // 9. heart coverage + sub-zones — one clickable box (folder)
-    frag.appendChild(fold('Biometric research — heart coverage & frontier sub-zones (click to open)', ['sec-heart','sec-subzones']));
-    // 10. person-by-person -> sessions per day -> track reactions
-    frag.appendChild(single(box(['sec-personby'])));
-    frag.appendChild(single(box(['sec-sessperday'])));
-    frag.appendChild(single(box(['sec-trackreact'])));
-    // ledger (daily 14 days) stays visible near its group
-    frag.appendChild(single(box(['sec-ledger'])));
-    // vetting stays (provider tooling)
-    frag.appendChild(single(box(['sec-vetting'])));
-    // 11. scientific method + research basis — bottom, unchanged content
-    frag.appendChild(single(box(['sec-scimethod','sec-research-basis'])));
-    // demo — very bottom, folded
-    frag.appendChild(single(box(['sec-team'])));
-    frag.appendChild(fold('Demo link — share a simulated view (click to open)', ['sec-demo']));
-    root.appendChild(frag);
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', oneVow); else oneVow();
+    document.body.classList.add('lh-on');
+
+    var OLD = {overview:'sec-ledger', live:'sec-live', music:'sec-music', people:'sec-personby', vetting:'sec-vetting',
+      partners:'sec-partners', demo:'sec-demo', security:'sec-security', research:'sec-scimethod', exigent:'sec-exigent',
+      dispatch:'sec-dispatch', oncall:'sec-oncall', updatelog:'sec-updates', adminactivity:'sec-adminlog', teamaccess:'sec-team',
+      zenisyslab:'sec-zenlab', provingground:'sec-proving'};
+    function show(id){
+      var open = document.querySelectorAll('.lh-panel.open');
+      Array.prototype.forEach.call(open, function(p){ p.classList.remove('open'); });
+      var pn = id && document.getElementById('lh-p-' + id);
+      if(pn){
+        pn.classList.add('open'); document.body.classList.add('lh-viewing');
+        window.scrollTo(0, Math.max(0, root.getBoundingClientRect().top + (window.pageYOffset||0) - 8));
+        try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+      } else {
+        document.body.classList.remove('lh-viewing');
+        var back = id && cardById[id];
+        if(back && back.focus) back.focus();
+      }
+    }
+    var lastOpen = null;
+    function route(){
+      var h = (location.hash||'').replace(/^#/, '');
+      var m = /^open=(.+)$/.exec(h);
+      if(m){ lastOpen = m[1]; show(m[1]); return; }
+      if(OLD[h]){ lastOpen = OLD[h]; show(OLD[h]); return; }
+      show(null); if(lastOpen && cardById[lastOpen]) cardById[lastOpen].focus && cardById[lastOpen].focus();
+    }
+    document.addEventListener('click', function(ev){
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-open],[data-home]') : null;
+      if(!t) return;
+      if(t.getAttribute('data-home')){
+        ev.preventDefault();
+        if(/^#open=/.test(location.hash) && history.length > 1){ history.back(); }
+        else { location.hash = ''; route(); }
+        return;
+      }
+      ev.preventDefault(); location.hash = 'open=' + t.getAttribute('data-open');
+    });
+    window.addEventListener('hashchange', route);
+    route();
+
+    // sign-ups waiting: Join page entries still pending, sample rows left out
+    function countSignups(){
+      fetch('/api/admin/vetting/list', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
+        var list = (d && d.providers) || [];
+        var n = list.filter(function(p){ return p && p.status === 'pending' && !p.is_sample; }).length;
+        var nEl = document.getElementById('lh-signups-n'), btn = document.getElementById('lh-need-signups');
+        if(nEl) nEl.textContent = n;
+        if(btn){
+          btn.classList.toggle('calm', n === 0);
+          var sm = btn.querySelector('small');
+          if(sm) sm.textContent = n ? (n === 1 ? '1 is waiting for your look' : n + ' are waiting for your look') : 'None waiting right now';
+        }
+        var c = cardById['sec-vetting'];
+        if(c){ var old = c.querySelector('.badge'); if(old) old.remove();
+          if(n){ var bg = document.createElement('em'); bg.className = 'badge'; bg.textContent = n; c.appendChild(bg); } }
+      }).catch(function(){
+        var nEl = document.getElementById('lh-signups-n'); if(nEl) nEl.textContent = '?';
+      });
+    }
+    countSignups(); setInterval(countSignups, 60000);
   })();
   </script>
 
@@ -16980,8 +17155,8 @@ def admin_dashboard():
         var tr = 2 + (i/e.trail.length)*3;
         ctx.beginPath();
         var gt = ctx.createRadialGradient(tp.x,tp.y,0,tp.x,tp.y,tr*3);
-        gt.addColorStop(0, 'rgba(255,225,175,'+ta+')');
-        gt.addColorStop(1, 'rgba(232,163,76,0)');
+        gt.addColorStop(0, 'rgba(255,122,190,'+ta+')');
+        gt.addColorStop(1, 'rgba(47,107,255,0)');
         ctx.fillStyle = gt;
         ctx.arc(tp.x,tp.y,tr*3,0,7); ctx.fill();
       }
@@ -16990,9 +17165,9 @@ def admin_dashboard():
     var glowA = (0.5 + 0.22*Math.sin(t/e.period*2*Math.PI + e.phase)) * alpha;
 
     var HALO = e.link ? ['rgba(70,200,190,','rgba(50,170,165,','rgba(40,140,140,']
-                      : ['rgba(244,180,90,','rgba(220,140,55,','rgba(200,110,40,'];
+                      : ['rgba(255,92,170,','rgba(160,80,255,','rgba(70,120,255,'];
     var CORE = e.link ? ['rgba(200,248,242,','rgba(120,220,210,','rgba(60,180,175,']
-                      : ['rgba(255,236,200,','rgba(250,196,110,','rgba(226,140,50,'];
+                      : ['rgba(255,60,160,','rgba(160,80,255,','rgba(70,120,255,'];
     var g = ctx.createRadialGradient(px,py,0, px,py, r*5.2);
     g.addColorStop(0,   HALO[0]+(0.34*glowA)+')');
     g.addColorStop(0.4, HALO[1]+(0.13*glowA)+')');
@@ -17007,7 +17182,7 @@ def admin_dashboard():
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(px,py,r*1.9,0,7); ctx.fill();
 
-    ctx.fillStyle = (e.link ? 'rgba(220,255,250,' : 'rgba(255,246,225,')+(0.9*alpha)+')';
+    ctx.fillStyle = (e.link ? 'rgba(220,255,250,' : 'rgba(255,255,255,')+(0.9*alpha)+')';
     ctx.beginPath(); ctx.arc(px,py,r*0.42,0,7); ctx.fill();
   }
 
@@ -17015,11 +17190,11 @@ def admin_dashboard():
     var t = now/1000;
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.clearRect(0,0,W,H);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = 'source-over';
 
     var hg = ctx.createLinearGradient(0,H,0,H*0.55);
-    hg.addColorStop(0,'rgba(196,112,40,'+(0.10+0.03*Math.sin(t/9*2*Math.PI))+')');
-    hg.addColorStop(1,'rgba(196,112,40,0)');
+    hg.addColorStop(0,'rgba(224,51,143,'+(0.10+0.03*Math.sin(t/9*2*Math.PI))+')');
+    hg.addColorStop(1,'rgba(224,51,143,0)');
     ctx.fillStyle = hg; ctx.fillRect(0,0,W,H);
 
     for (var i=0;i<motes.length;i++){
@@ -17028,7 +17203,7 @@ def admin_dashboard():
       if (m.y < -0.03){ m.y = 1.03; m.x = Math.random(); }
       var mx = m.x*W + Math.sin(t*0.4 + m.ph)*8;
       var ma = m.a * (0.6 + 0.4*Math.sin(t*0.7 + m.ph));
-      ctx.fillStyle = 'rgba(244,201,119,'+ma+')';
+      ctx.fillStyle = 'rgba(106,61,240,'+ma+')';
       ctx.beginPath(); ctx.arc(mx, m.y*H, m.r, 0, 7); ctx.fill();
     }
 
@@ -17054,22 +17229,22 @@ def admin_dashboard():
     if(!vals||vals.length<2) return '';
     var w=180,h=34,min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),rng=(max-min)||1;
     var pts=vals.map(function(v,i){return (i/(vals.length-1)*w).toFixed(1)+','+(h-(v-min)/rng*h).toFixed(1);}).join(' ');
-    return '<svg width="'+w+'" height="'+h+'" style="vertical-align:middle;"><polyline points="'+pts+'" fill="none" stroke="#e8a34c" stroke-width="2"/></svg>';
+    return '<svg width="'+w+'" height="'+h+'" style="vertical-align:middle;"><polyline points="'+pts+'" fill="none" stroke="#2f6bff" stroke-width="2"/></svg>';
   }
-  function stateColor(st){ return st==='rising'?'#f0a868':(st==='settling'?'#f4c977':'rgba(242,231,210,.62)'); }
+  function stateColor(st){ return st==='rising'?'#ff4d6d':(st==='settling'?'#6a3df0':'rgba(27,37,89,.62)'); }
   function stateWord(st){ return st==='rising'?'rising / activating':(st==='settling'?'settling / calming':'steady'); }
   /* THE LIVE READ that steers the music — so "is the camera feeding it?" is a
      number you can see, not a guess. 50 = the person's own calm. */
   function readMeter(p){
     if (p.arousal==null) return '';
-    var a=p.arousal, tone=a>58?'#e8956a':(a<42?'#7fc6a6':'#cdb98a');
+    var a=p.arousal, tone=a>58?'#ff4d6d':(a<42?'#7fc6a6':'#7aa2ff');
     var ch=[]; if(p.chF)ch.push('Face'); if(p.chV)ch.push('Voice'); if(p.chT)ch.push('Text');
     var chStr=ch.length?ch.join(' · '):'no signal yet';
     var on=(p.fsrc==='self-hosted'||p.fsrc==='cdn');
     var fsrc=on?('face reader on'+(p.fsrc==='cdn'?' (cdn)':'')):(p.cam?'face reader OFF — did not load':'camera off');
-    var fcolor=on?'#7fc6a6':(p.cam?'#e8534e':'rgba(242,231,210,.4)');
-    return '<div style="font-size:10.5px;color:rgba(242,231,210,.55);margin-top:4px;">'
-      +'read <b style="color:'+tone+';">'+a+'</b>/100 <span style="color:rgba(242,231,210,.4);">(50=calm)</span>'
+    var fcolor=on?'#7fc6a6':(p.cam?'#e8534e':'rgba(27,37,89,.4)');
+    return '<div style="font-size:10.5px;color:rgba(27,37,89,.55);margin-top:4px;">'
+      +'read <b style="color:'+tone+';">'+a+'</b>/100 <span style="color:rgba(27,37,89,.4);">(50=calm)</span>'
       +' · music lane: <b style="color:'+tone+';">'+(p.lane||'—')+'</b>'
       +' · from: '+chStr+' · conf '+(p.conf||0)+'%'
       +' · <span style="color:'+fcolor+';">'+fsrc+'</span></div>';
@@ -17077,30 +17252,30 @@ def admin_dashboard():
   function renderBioList(d){
     var clk=document.getElementById('bio-clock'); if(clk) clk.textContent='server '+(d.server_time||'');
     var el=document.getElementById('bio-live-list'); if(!el) return;
-    if(!d.active||!d.active.length){ el.innerHTML='<i style="color:rgba(242,231,210,.45);">No live sessions right now. When someone is using InnerLight, they appear here live — with or without a heart reading.</i>'; return; }
+    if(!d.active||!d.active.length){ el.innerHTML='<i style="color:rgba(27,37,89,.45);">No live sessions right now. When someone is using InnerLight, they appear here live — with or without a heart reading.</i>'; return; }
     el.innerHTML=d.active.map(function(p){
       var heldTxt = (p.held_min != null) ? ('held ' + Math.max(1, Math.round(p.held_min)) + ' min') : '';
-      var left = '<div style="min-width:96px;"><b style="color:#f4c977;">'+p.who+'</b><div style="font-size:11px;color:rgba(242,231,210,.45);">'+p.ago+'s ago'+(heldTxt?' · '+heldTxt:'')+'</div></div>';
+      var left = '<div style="min-width:96px;"><b style="color:#6a3df0;">'+p.who+'</b><div style="font-size:11px;color:rgba(27,37,89,.45);">'+p.ago+'s ago'+(heldTxt?' · '+heldTxt:'')+'</div></div>';
       if (p.bpm && p.hasheart){
-        return '<div style="padding:10px 0;border-bottom:1px solid rgba(232,163,76,.1);">'
+        return '<div style="padding:10px 0;border-bottom:1px solid rgba(47,107,255,.1);">'
           +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">'
           + left
-          +'<div style="text-align:center;"><span style="font-size:26px;font-family:Georgia,serif;">'+p.bpm+'</span> <span style="font-size:12px;color:rgba(242,231,210,.55);">bpm</span>'
-          +'<div style="font-size:11px;color:rgba(242,231,210,.45);">baseline '+(p.base||p.bpm)+'</div></div>'
+          +'<div style="text-align:center;"><span style="font-size:26px;font-family:Georgia,serif;">'+p.bpm+'</span> <span style="font-size:12px;color:rgba(27,37,89,.55);">bpm</span>'
+          +'<div style="font-size:11px;color:rgba(27,37,89,.45);">baseline '+(p.base||p.bpm)+'</div></div>'
           +'<div style="text-align:center;color:'+stateColor(p.state)+';font-size:13px;font-weight:700;min-width:120px;">'+stateWord(p.state)
-          +'<div style="font-size:10.5px;color:rgba(242,231,210,.45);font-weight:400;">'+(p.tier||'')+(p.face?' · '+p.face:'')+'</div></div>'
+          +'<div style="font-size:10.5px;color:rgba(27,37,89,.45);font-weight:400;">'+(p.tier||'')+(p.face?' · '+p.face:'')+'</div></div>'
           +'<div>'+spark(p.spark)+'</div>'
           +'</div>' + readMeter(p) + '</div>';
       }
       var status = p.cam ? 'camera on — acquiring heart signal…' : 'text-only session (camera off)';
-      var scolor = p.cam ? '#f0a868' : 'rgba(242,231,210,.62)';
-      return '<div style="padding:10px 0;border-bottom:1px solid rgba(232,163,76,.1);">'
+      var scolor = p.cam ? '#ff4d6d' : 'rgba(27,37,89,.62)';
+      return '<div style="padding:10px 0;border-bottom:1px solid rgba(47,107,255,.1);">'
         +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">'
         + left
         +'<div style="text-align:center;flex:1;color:'+scolor+';font-size:13px;font-weight:700;">'+status
-        + (p.face?'<div style="font-size:10.5px;color:rgba(242,231,210,.45);font-weight:400;">expression: '+p.face+'</div>':'')
+        + (p.face?'<div style="font-size:10.5px;color:rgba(27,37,89,.45);font-weight:400;">expression: '+p.face+'</div>':'')
         +'</div>'
-        +'<div style="min-width:60px;text-align:right;color:rgba(242,231,210,.45);font-size:12px;">live</div>'
+        +'<div style="min-width:60px;text-align:right;color:rgba(27,37,89,.45);font-size:12px;">live</div>'
         +'</div>' + readMeter(p) + '</div>';
     }).join('');
   }
