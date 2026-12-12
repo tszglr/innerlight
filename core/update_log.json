@@ -2056,8 +2056,8 @@
    "date": "2026-12-12",
    "title": "Founder page redone: boxed sections, sign-ups first, bright colors",
    "kind": "Improved",
-   "what": "The Watch now opens on a home screen with the key numbers, a sign-ups count, and seven colored folders of boxes. Tap a box to open just that section; a bar at the top goes back. Inside Vetting the sign-up list comes first. Every brown and dark shade on the Founder page and its sign-in screen is replaced with bright colors, and repeated parts were taken out.",
-   "why": "Toshay asked for the Founder page to be boxed and separated into links like a folder layout, so sign-ups can be found without long scrolling, and said no version of brown is to be used: brighter, more vibrant, more engaging colors."
+   "what": "The Watch now opens on one screen: a New sign-ups box and 8 colored boxes (Key numbers and 7 folders). A folder opens to its sections as small boxes; a section opens on its own, and Back steps up one level. Long explanations fold under 'About this section'. Inside Vetting the sign-up list comes first. Every brown and dark shade on the Founder page and its sign-in screen is replaced with bright colors, and repeated parts were taken out.",
+   "why": "Toshay asked for the Founder page to be boxed into folders that open, with boxes that open to other boxes and no scrolling where possible, so sign-ups are quick to find, and said no version of brown is to be used: brighter, more vibrant, more engaging colors."
   }
  ]
 }
