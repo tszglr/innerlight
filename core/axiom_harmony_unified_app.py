@@ -11119,6 +11119,20 @@ def page_privacy():
     return _info_page("Your privacy", inner, "privacy")
 
 
+@app.route("/innerlight-pitch-deck.pdf")
+def pitch_deck_pdf():
+    """The founder's pitch deck as a direct PDF link for investor forms.
+    Not linked from any page or menu; kept out of search results."""
+    from flask import send_file
+    deck = Path(__file__).resolve().parent.parent / "public" / "innerlight-pitch-deck.pdf"
+    if not deck.is_file():
+        return ("not found", 404)
+    resp = send_file(str(deck), mimetype="application/pdf")
+    resp.headers["Content-Disposition"] = 'inline; filename="InnerLight pitch deck - Toshay Zeigler.pdf"'
+    resp.headers["X-Robots-Tag"] = "noindex"
+    return resp
+
+
 @app.route("/robots.txt")
 def robots_txt():
     """Search engines are welcome on public pages; the founder's console and

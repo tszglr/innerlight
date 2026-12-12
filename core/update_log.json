@@ -2044,6 +2044,13 @@
    "kind": "Fixed",
    "what": "On the Research page, the technical part of section 7b and the sections after it had slipped outside the white page area. They now sit inside it like the rest of the page.",
    "why": "A stray line of page code closed the page area too early, right after the AHP diagram."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Pitch deck available as a direct PDF link",
+   "kind": "New",
+   "what": "The founder's InnerLight pitch deck can now be opened at getinnerlight.com/innerlight-pitch-deck.pdf. It is not linked from any page or menu, and it is kept out of search results.",
+   "why": "Investor forms ask for a direct link to a PDF file."
   }
  ]
 }
