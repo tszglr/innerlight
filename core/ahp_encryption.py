@@ -108,7 +108,7 @@ class AxiomHarmonyProtocol:
             return None
         return raw.encode("utf-8")
 
-    def _password_material(self) -> bytes:
+    def _password_material(self, use_pepper: bool | None = None) -> bytes:
         """The secret fed into the KDF.
 
         Without a pepper this is exactly the birth_input bytes, so records written
@@ -118,7 +118,10 @@ class AxiomHarmonyProtocol:
         that is never stored beside the ciphertext."""
         base = self.birth_input.encode("utf-8")
         pepper = self._pepper()
-        if pepper is None:
+        # use_pepper=False reads a record that was locked BEFORE the pepper was
+        # turned on: it must open with the no-pepper material, or turning the
+        # pepper on would lock people out of their own older records.
+        if pepper is None or use_pepper is False:
             return base
         # HKDF-Extract/Expand binds the pepper (as HKDF salt) into the material.
         return HKDF(
@@ -133,7 +136,7 @@ class AxiomHarmonyProtocol:
         return hashlib.sha256(self.birth_input.encode("utf-8")).hexdigest()
 
     # ---- key derivation, versioned --------------------------------------
-    def _derive_scrypt(self, salt: bytes, n: int, r: int, p: int) -> bytes:
+    def _derive_scrypt(self, salt: bytes, n: int, r: int, p: int, use_pepper: bool | None = None) -> bytes:
         kdf = Scrypt(
             salt=salt,
             length=self.KEY_BYTES,
@@ -141,16 +144,16 @@ class AxiomHarmonyProtocol:
             r=r,
             p=p,
         )
-        return kdf.derive(self._password_material())
+        return kdf.derive(self._password_material(use_pepper))
 
-    def _derive_pbkdf2(self, salt: bytes, iterations: int) -> bytes:
+    def _derive_pbkdf2(self, salt: bytes, iterations: int, use_pepper: bool | None = None) -> bytes:
         kdf = PBKDF2HMAC(
             algorithm=hashes.SHA256(),
             length=self.KEY_BYTES,
             salt=salt,
             iterations=iterations,
         )
-        return kdf.derive(self._password_material())
+        return kdf.derive(self._password_material(use_pepper))
 
     @staticmethod
     def _encode_bytes(value: bytes) -> str:
@@ -215,7 +218,7 @@ class AxiomHarmonyProtocol:
         }
 
     # ---- versioned decrypt ----------------------------------------------
-    def _derive_for_record(self, payload: dict, salt: bytes) -> bytes:
+    def _derive_for_record(self, payload: dict, salt: bytes, use_pepper: bool | None = None) -> bytes:
         """Pick the KDF that matches the record's own metadata. This is what
         keeps old data readable: a v1 record derives with PBKDF2, a v2 record
         derives with scrypt, regardless of what encrypt() writes today."""
@@ -228,10 +231,10 @@ class AxiomHarmonyProtocol:
             n = int(payload.get("n", self.SCRYPT_N))
             r = int(payload.get("r", self.SCRYPT_R))
             p = int(payload.get("p", self.SCRYPT_P))
-            return self._derive_scrypt(salt, n, r, p)
+            return self._derive_scrypt(salt, n, r, p, use_pepper)
         # Default / legacy: PBKDF2.
         iterations = int(payload.get("iterations", self.PBKDF2_ITERATIONS))
-        return self._derive_pbkdf2(salt, iterations)
+        return self._derive_pbkdf2(salt, iterations, use_pepper)
 
     def decrypt(self, encrypted_data: str | dict, context: str = ""):
         try:
@@ -255,13 +258,30 @@ class AxiomHarmonyProtocol:
             salt = self._decode_bytes(payload["salt"])
             nonce = self._decode_bytes(payload["nonce"])
             ciphertext = self._decode_bytes(payload["encrypted"])
-            key = self._derive_for_record(payload, salt)
             aad_s = str(payload.get("version", self.VERSION))
             if payload.get("ctx"):
                 # Context-bound record: decrypts only in its own context.
                 aad_s += "|ctx:" + context
             aad = aad_s.encode("utf-8")
-            plaintext = AESGCM(key).decrypt(nonce, ciphertext, aad)
+            # Honor the record's own pepper mark. A record that says it was
+            # locked without the pepper opens without it, so turning the pepper
+            # on later never locks out older records. A record with no mark at
+            # all (the oldest kind) tries today's setting first, then without.
+            if "pepper" in payload:
+                attempts = [bool(payload.get("pepper"))]
+            else:
+                attempts = [None, False] if self._pepper() is not None else [None]
+            plaintext = None
+            last_exc: Exception | None = None
+            for use_pepper in attempts:
+                try:
+                    key = self._derive_for_record(payload, salt, use_pepper)
+                    plaintext = AESGCM(key).decrypt(nonce, ciphertext, aad)
+                    break
+                except Exception as exc:  # wrong key or tampering: GCM refuses
+                    last_exc = exc
+            if plaintext is None:
+                raise last_exc or ValueError("decrypt failed")
             decoded = plaintext.decode("utf-8")
 
             try:

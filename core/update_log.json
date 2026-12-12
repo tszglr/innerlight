@@ -2093,6 +2093,13 @@
    "kind": "Improved",
    "what": "The Updates page has a new section, The work behind the scenes, 2023 to 2026, listed oldest first: the founder's 2023 and 2024 roadmap steps, the first text model and dashboard in March 2025, the 27 prototypes and demos saved on April 2, 2026, the website's first setup on June 29, 2026, the July advising and roadmap, and the founder's August goal.",
    "why": "The founder pointed out that the Updates page only went back to when the website went live, not the years of work done behind the scenes."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Return codes are no longer stored as plain text",
+   "kind": "Improved",
+   "what": "The return code a person gets to come back to their story is no longer written into the story file. The file now keeps only a one-way scrambled stand-in for each code, which cannot be turned back into the code. Each story is locked by the Axiom Harmony Protocol (AHP) with its own secret and a server pepper, both kept only in the server's private settings, never in the file. Stories saved before this change are moved over once, and each one is checked to open again before its old entry is removed, so nobody loses a story and everyone keeps their same code. New codes are now picked with the computer's secure random source. This takes full effect once the two new server settings are added.",
+   "why": "The founder did not want return codes sitting in plain text next to the stories they open, and asked for the strongest current way to protect them."
   }
  ]
 }

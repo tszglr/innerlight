@@ -16,6 +16,7 @@ from typing import Any, Dict, List
 from flask import Flask, jsonify, render_template_string, request, session, redirect
 
 from ahp_encryption import AxiomHarmonyProtocol
+import ahp_save_codes
 from clarion_engine import Clarion
 from crisis_response_core import CrisisResponseCore
 from cultural_detector import CulturalDetector
@@ -13763,7 +13764,14 @@ def admin_security():
 
 _MEMORY_FILE = os.environ.get("MEMORY_FILE", _DATA_DIR + "/innerlight_memory.json")
 _MEMORY_LOCK = threading.Lock()
-_CODE_WORDS = ["MOON","CALM","LEAF","WAVE","STAR","DAWN","FERN","TIDE","SAGE","GLOW","PINE","REST"]
+_CODE_WORDS = ahp_save_codes.CODE_WORDS
+
+# SAVE CODES (Claude's design, approved by the founder Dec 13, 2026): return codes are
+# no longer written into the story file as plain text. Once AHP_DATA_SECRET and
+# AHP_PEPPER are both set in Render, each code is stored only as a scrambled
+# stand-in, each story is locked with AHP's own secret plus the pepper, and
+# stories saved before the change are moved over once, in the background.
+# With either setting missing, everything below behaves exactly as before.
 
 def _memory_load():
     try:
@@ -13774,18 +13782,70 @@ def _memory_load():
 
 def _memory_save(d):
     try:
-        with open(_MEMORY_FILE, "w") as f:
-            json.dump(d, f)
+        ahp_save_codes.save_file_atomically(_MEMORY_FILE, d)
     except Exception as e:
         print("[InnerLight] memory save failed:", e)
 
 def _new_code():
-    import random
-    return f"{random.choice(_CODE_WORDS)}-{random.randint(1000,9999)}-{random.choice(_CODE_WORDS)}"
+    return ahp_save_codes.new_code()
 
 def _code_key(code):
     # normalize so entry is forgiving of case/spacing
-    return "".join(ch for ch in code.upper() if ch.isalnum())
+    return ahp_save_codes.code_key(code)
+
+def _legacy_memory_secret():
+    # The secret every story saved before this change was locked with. Today
+    # that is the value derived from ADMIN_KEY (app.secret_key). It is read
+    # here on purpose, NOT from AHP_DATA_SECRET, so setting AHP's own secret
+    # never stops older stories from opening.
+    return os.environ.get("AHP_LEGACY_DATA_SECRET") or app.secret_key
+
+_MEMORY_MOVE = {"started": False, "done": False, "moved": 0, "left_as_is": 0, "total_old": 0}
+
+def _memory_move_old_stories():
+    """One-time move of stories saved under plain-text codes. Runs in the
+    background so the site starts right away; a person returning before their
+    story has moved is still served (see memory_resume)."""
+    secret = ahp_save_codes.data_secret()
+    legacy = _legacy_memory_secret()
+    with _MEMORY_LOCK:
+        old_keys = [k for k in _memory_load() if ahp_save_codes.is_legacy_key(k)]
+    _MEMORY_MOVE["total_old"] = len(old_keys)
+    batch = {}
+    def _flush():
+        if not batch:
+            return
+        with _MEMORY_LOCK:
+            store = _memory_load()
+            for old_k, (new_k, new_rec) in batch.items():
+                if old_k in store:  # still there and not already moved
+                    store[new_k] = new_rec
+                    store.pop(old_k, None)
+            _memory_save(store)
+        batch.clear()
+    for k in old_keys:
+        with _MEMORY_LOCK:
+            rec = _memory_load().get(k)
+        if not rec:
+            continue
+        result = ahp_save_codes.move_one(k, rec, legacy, secret)
+        if result is None:
+            _MEMORY_MOVE["left_as_is"] += 1
+            continue
+        batch[k] = result
+        _MEMORY_MOVE["moved"] += 1
+        if len(batch) >= 25:
+            _flush()
+    _flush()
+    _MEMORY_MOVE["done"] = True
+    print(f"[InnerLight] save-code move: {_MEMORY_MOVE['moved']} moved, "
+          f"{_MEMORY_MOVE['left_as_is']} left as they were, of {_MEMORY_MOVE['total_old']}")
+
+def _memory_start_move():
+    if _MEMORY_MOVE["started"] or not ahp_save_codes.new_way_ready():
+        return
+    _MEMORY_MOVE["started"] = True
+    threading.Thread(target=_memory_move_old_stories, daemon=True).start()
 
 @app.route("/api/memory/save", methods=["POST"])
 def memory_save():
@@ -13809,17 +13869,27 @@ def memory_save():
             convo.pop(0)  # drop the oldest turns first
     except Exception:
         convo = []
+    _memory_start_move()
+    story = {"summary": summary, "conversation": convo, "saved": time.strftime("%Y-%m-%d %H:%M")}
+    new_way = ahp_save_codes.new_way_ready()
+    secret = ahp_save_codes.data_secret()
+    legacy = _legacy_memory_secret()
+    def _slot(ck):
+        return ahp_save_codes.index_of(ck, secret) if new_way else ck
     # generate a unique code
     with _MEMORY_LOCK:
         store = _memory_load()
         code = _new_code()
         tries = 0
-        while _code_key(code) in store and tries < 20:
+        # a code is "taken" if it is in use the new way or the old way
+        while (_slot(_code_key(code)) in store or _code_key(code) in store) and tries < 20:
             code = _new_code(); tries += 1
-        # encrypt the summary with a key that includes the code
-        enc = AxiomHarmonyProtocol(encryption_key("memory::" + _code_key(code))).encrypt(
-            {"summary": summary, "conversation": convo, "saved": time.strftime("%Y-%m-%d %H:%M")}, context="memory")
-        store[_code_key(code)] = {"enc": enc, "saved": time.strftime("%Y-%m-%d %H:%M")}
+        ck = _code_key(code)
+        if new_way:
+            enc = ahp_save_codes.lock_story(ck, story, secret)
+        else:
+            enc = AxiomHarmonyProtocol(ahp_save_codes.legacy_lock_input(ck, legacy)).encrypt(story, context="memory")
+        store[_slot(ck)] = {"enc": enc, "saved": time.strftime("%Y-%m-%d %H:%M")}
         # cap total stored
         if len(store) > 5000:
             oldest = sorted(store.items(), key=lambda kv: kv[1].get("saved",""))[:100]
@@ -13837,13 +13907,35 @@ def memory_resume():
     k = _code_key(code)
     if not k:
         return jsonify({"status": "invalid"}), 200
+    _memory_start_move()
+    new_way = ahp_save_codes.new_way_ready()
+    secret = ahp_save_codes.data_secret()
+    legacy = _legacy_memory_secret()
     with _MEMORY_LOCK:
         store = _memory_load()
-        rec = store.get(k)
-    if not rec:
-        return jsonify({"status": "notfound"}), 200
+        slot = ahp_save_codes.index_of(k, secret) if new_way else None
+        rec = store.get(slot) if slot else None
+        old_rec = None if rec else store.get(k)
     try:
-        out = AxiomHarmonyProtocol(encryption_key("memory::" + k)).decrypt(rec["enc"], context="memory").get("original_data", {})
+        if rec:
+            out = ahp_save_codes.open_story(k, rec["enc"], secret)
+        elif old_rec:
+            out = ahp_save_codes.open_legacy(k, old_rec["enc"], legacy)
+            if out is not None and new_way:
+                # Their story had not moved yet: move it now, while they're here.
+                moved = ahp_save_codes.move_one(k, old_rec, legacy, secret)
+                if moved:
+                    with _MEMORY_LOCK:
+                        store = _memory_load()
+                        if k in store:
+                            store[moved[0]] = moved[1]
+                            store.pop(k, None)
+                            _memory_save(store)
+            rec = old_rec
+        else:
+            return jsonify({"status": "notfound"}), 200
+        if out is None:
+            return jsonify({"status": "error"}), 200
         return jsonify({"status": "ok", "summary": out.get("summary",""),
                         "conversation": out.get("conversation") or [],
                         "saved": rec.get("saved","")})
