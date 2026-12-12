@@ -2037,6 +2037,13 @@
    "kind": "Improved",
    "what": "The Terms of Service page now shows Version 2.0, written in a formal legal style with a plain-words summary after each section. Disputes go to the regular courts of Santa Clara County, with small claims court always open, and notices go by email to toshay@duck.com. It says InnerLight is for adults 18 and older. It is marked as a draft for review by a licensed attorney, and Version 1.0 still applies until Version 2.0 takes effect.",
    "why": "The founder asked for Terms that limit liability in a legal style, chose regular courts over arbitration, and asked that only his email be listed for now."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Research page: the AHP section stays inside the page",
+   "kind": "Fixed",
+   "what": "On the Research page, the technical part of section 7b and the sections after it had slipped outside the white page area. They now sit inside it like the rest of the page.",
+   "why": "A stray line of page code closed the page area too early, right after the AHP diagram."
   }
  ]
 }

@@ -10920,7 +10920,6 @@ def page_research():
       <text x="360" y="132" text-anchor="middle" font-size="11" fill="#4a6472">A copy of the stored file, taken without the server&rsquo;s secret, cannot be turned back into your words.</text>
     </svg>
     </div>
-    </div>
 
     <p><strong>In technical terms,</strong> for reviewers: AHP InnerLight locks each saved story with <strong>AES-256-GCM</strong> &mdash; the Advanced Encryption Standard with a 256-bit key, in Galois/Counter Mode, an <em>authenticated</em> cipher, so altered data refuses to open instead of opening wrong. The key is built with <strong>scrypt</strong>, a memory-hard key stretch (N&nbsp;=&nbsp;2<sup>15</sup>, r&nbsp;=&nbsp;8, p&nbsp;=&nbsp;1, about 32&nbsp;MiB of memory per guess), from the return code joined with a secret held only on the server. An optional server pepper can be mixed in first with HKDF, and it is never stored beside the data. Every save gets a fresh random 16-byte salt and 12-byte nonce (a number used once), and the protocol version and the label &ldquo;memory&rdquo; are bound in as authenticated associated data, so a saved story cannot be opened anywhere else in the system. The key itself is never written down. Stories saved under AHP InnerLight&rsquo;s first version (PBKDF2-HMAC-SHA256 at 390,000 rounds) still open, because each record carries its own version and AHP uses the matching method. Code guessing is limited to 10 tries an hour per connection.</p>
 
