@@ -2065,6 +2065,13 @@
    "kind": "site",
    "what": "The provider sign-up form on /join is now 7 short steps with a progress bar: About you, Licenses, Training, Experience, Your story, Availability and Review. Each license or bar admission has its own box, training is tap-to-pick with room for other certificates, experience has its own step, and applicants answer story questions in their own words. A Review step shows every answer with Change buttons. The founder Vetting card now shows the full application under Read their application.",
    "why": "Toshay asked: \"make it user freindly for ther person to try and sign up but make them answer more detailed questions\" and to make it easier to understand where to put licenses, certifications and experience."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "About page: the founder's story rewritten, no AI program names anywhere on the site",
+   "kind": "Improved",
+   "what": "The About page section is now titled Built by Toshay, with the help of AI. It says he had already written a good deal of code on his own before he ever used an AI tool, and that the design, direction and responsibility stay with him. No AI program or company is named anywhere on the public site now: the How it works, FAQ and Research pages describe an outside AI provider and an outside transcription service instead of naming them.",
+   "why": "The founder said the old wording made him look dependent on one AI program and as if he started with very little code, when he had written a good deal of code before using any AI tool. He asked that no program ever be named."
   }
  ]
 }

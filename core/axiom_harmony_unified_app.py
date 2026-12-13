@@ -7492,7 +7492,7 @@ async function startVoiceCapture() {
   document.body.classList.add('mic-live');
   // FOUNDER DIRECTIVE: transcription must "just work" automatically on every
   // device (iPhone, Android, Windows) the moment the mic is allowed — the way
-  // it does in Claude/ChatGPT. That reliability comes from the SERVER path
+  // it does in other chat apps. That reliability comes from the SERVER path
   // (Deepgram), not the flaky in-browser engine. So we try Deepgram FIRST on
   // every device; the browser recognizer is only a free fallback if the
   // server has no transcription key configured.
@@ -8709,7 +8709,7 @@ async function continueConversation() {
   innerLightContext = Object.assign(innerLightContext, data);
   if (data.minor_signal) { window._minorLock = true; try { showMinorBridge(); } catch(e){} }
   if (data.substitution_signal) { try { gentlyRedirectFromSubstitution(); } catch(e){} }
-  // When comprehension (Claude) is active, its ONE deeper question is already
+  // When comprehension (the language model) is active, its ONE deeper question is already
   // inside the reply — so we do NOT tack on a separate canned question.
   const rawQ = (data.questions || [])[0] || '';
   const nextQ = rawQ && rawQ.trim() ? rawQ : '';
@@ -9991,8 +9991,8 @@ _load_page_i18n()
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
-_WARM_PAGES = ("about-v3", "how-it-works-v3", "stories-v3", "resources-v3", "research-v2",
-               "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v3", "terms-v2")
+_WARM_PAGES = ("about-v4", "how-it-works-v4", "stories-v3", "resources-v3", "research-v3",
+               "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -10001,7 +10001,9 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "about-v3": "/about", "how-it-works-v3": "/how-it-works", "stories-v3": "/stories",
                "resources-v3": "/resources", "safety-v3": "/safety", "privacy-promise-v3": "/privacy",
                "contact-v3": "/contact", "faq-v3": "/faq", "terms-v2": "/terms",
-               "research-v2": "/research", "updates-v3": "/updates"}
+               "research-v2": "/research", "updates-v3": "/updates",
+               "about-v4": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
+               "research-v3": "/research"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -10421,10 +10423,10 @@ def page_about():
     <p>InnerLight is founded by <strong>Toshay S. Zeigler</strong>, founder of <strong>God&rsquo;s Love For Us LLC</strong>. A dedicated adult learner, he earned two associate degrees and a university-transfer certificate while working, and is continuing his studies in Justice Studies, with a minor in Legal Studies, with the goal of law school, driven by a determination to understand and improve the systems that shape people&rsquo;s lives. His professional background spans logistics, operations, transportation, and in-home care: work grounded in getting people and things where they need to be, reliably and under pressure.</p>
     <p>The calming core of InnerLight began with a practical observation. Across years of driving and thousands of trips, he noticed that when calm instrumental music was already playing, agitated people settled, reliably and often without a word. That repeatable effect, the right sound at the right level at the right moment, became the seed of InnerLight&rsquo;s approach.</p>
 
-    <h2>Built by a person, with the help of AI</h2>
-    <p>InnerLight began as Toshay&rsquo;s idea, and its first code passed through his own hands. When an AI assistant (ChatGPT, at the time) produced the opening lines, he read them closely, did not like the direction they were taking, and rewrote most of them himself. He kept reading and rewriting until the program matched what he saw for it.</p>
-    <p>As the work grew, he came to trust AI as a capable collaborator and handed it more of the building. What he never handed over is the direction. Every decision about what InnerLight is, what it promises, and how it treats the people who come to it is his, and he reviews and approves each change before it goes live.</p>
-    <p>We say this plainly because honesty about how a tool is made is part of trusting it. InnerLight is human in its purpose and its responsibility, and modern in how it is built.</p>
+    <h2>Built by Toshay, with the help of AI</h2>
+    <p>InnerLight is Toshay&rsquo;s idea, and its code began in his own hands. He had already written a good deal of code on his own before he ever used an AI tool. When he later brought AI into the work, he read what it produced closely, rewrote what did not match his plan, and kept working until the program did what he saw for it.</p>
+    <p>Today AI helps with parts of the building. The design, the direction and the responsibility stay with him. Every decision about what InnerLight is, what it promises, and how it treats the people who come to it is his, and he reviews and approves each change before it goes live.</p>
+    <p>We say this plainly because honesty about how a tool is made is part of trusting it. InnerLight is human in its purpose, its direction and its responsibility.</p>
 
     <h2>Our standards and ethics</h2>
     <p>We hold ourselves to explicit, published rules. Technology should <strong>strengthen</strong> human decision-making, not replace it. A mental-health tool should <strong>complement</strong> human care, never pretend to be it. Privacy is the foundation, not a feature to trade away. And no one reaching out for help should have a waitlist as their first response. InnerLight never diagnoses, never names a clinical condition, never practices medicine or law, and uses <strong>no engagement tricks</strong>: no streaks, no badges, no pressure to stay. We operate strictly within the law, and we will report results honestly, including negative ones.</p>
@@ -10450,7 +10452,7 @@ def page_about():
       <p style="margin:0;">InnerLight does not diagnose, prescribe, or practice medicine or law. It is a place to be heard and steadied, and a bridge to the right human help, never a replacement for it. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("About", inner, "about-v3")
+    return _info_page("About", inner, "about-v4")
 
 
 
@@ -10793,7 +10795,7 @@ def page_faq():
     <h2>What happens to what I say?</h2>
     <p>Nothing you share is shown to a counselor, a provider, or anyone outside InnerLight without your permission. Nothing is sold, shared, or used for advertising, ever. If you choose to save your place, your conversation is locked with our own encryption, the Axiom Harmony Protocol, under a code only you are given. If you choose to share a summary with a counselor so you don&rsquo;t have to start over, that happens only when you tick the consent box yourself.</p>
     <details class="tech"><summary><b>The technical detail</b></summary>
-    <p>Your message goes to InnerLight&rsquo;s server, and a language model (Claude, by Anthropic) helps write the reply. To keep improving its care, InnerLight keeps a short working copy of recent turns, readable only from its signed-in admin room. Before it is written, email addresses, phone numbers, @handles, and any number three digits or longer are replaced with placeholders. Names and places are not removed automatically. Crisis activations are kept only as a count per month, never with words.</p>
+    <p>Your message goes to InnerLight&rsquo;s server, and a language model from an outside AI provider helps write the reply. To keep improving its care, InnerLight keeps a short working copy of recent turns, readable only from its signed-in admin room. Before it is written, email addresses, phone numbers, @handles, and any number three digits or longer are replaced with placeholders. Names and places are not removed automatically. Crisis activations are kept only as a count per month, never with words.</p>
     </details>
 
     <h2>Will InnerLight call the police or 911 on me?</h2>
@@ -10802,7 +10804,7 @@ def page_faq():
     <p>What we will never do: sell your words, report you for being in pain, or punish you for asking for help. Being in crisis is not a crime, and coming here will never be treated like one. The full step-by-step protocol is public on the <a href="/safety">Safety page</a>.</p>
 
     <h2>Do I have to use my camera or microphone?</h2>
-    <p>No. Everything works by typing alone, and InnerLight does not save audio or video. If you allow the camera, your heartbeat reading and facial signals are worked out on your own device; while it is on, one small still picture travels with each message you send, and our server does not save it. If you speak, your voice goes straight from your browser to a transcription service (Deepgram, or your browser&rsquo;s own recognizer when Deepgram is unavailable) to become words. InnerLight&rsquo;s server never receives the sound itself.</p>
+    <p>No. Everything works by typing alone, and InnerLight does not save audio or video. If you allow the camera, your heartbeat reading and facial signals are worked out on your own device; while it is on, one small still picture travels with each message you send, and our server does not save it. If you speak, your voice goes straight from your browser to an outside transcription service (or your browser&rsquo;s own recognizer when that service is unavailable) to become words. InnerLight&rsquo;s server never receives the sound itself.</p>
 
     <h2>What languages does InnerLight speak?</h2>
     <p>English, Spanish, Chinese, Hindi, Punjabi, Bengali, Tagalog, Tongan, Swahili, Amharic, Hausa, Russian, Ukrainian (Українська), and Bosnian (Bosanski). In a crisis, every safety surface holds your language. If your device has no speaking voice for your language, InnerLight stays respectfully silent rather than speak the wrong one; the words remain on screen.</p>
@@ -10843,7 +10845,7 @@ def page_faq():
     <h2>Something is broken or wrong. What do I do?</h2>
     <p>Please tell us, and it gets fixed. This project runs on a standing law: when a problem is found, it is repaired and the surrounding system is improved, right away. Every page footer has the contact path, and every report makes InnerLight safer for the next person.</p>
     """
-    return _info_page("Frequently Asked Questions", _fold_sections(inner), page_key="faq-v3")
+    return _info_page("Frequently Asked Questions", _fold_sections(inner), page_key="faq-v4")
 
 @app.route("/research")
 def page_research():
@@ -10948,7 +10950,7 @@ def page_research():
     <h2>10. Speaking every language honestly &mdash; translation with a quality judge</h2>
     <p>InnerLight serves people in eight languages. Machine translation of safety and legal content is held to a published research standard: every translated legal-guidance card and spoken hand-off passes an independent model-judge scoring pass for semantic equivalence and natural phrasing before a person sees it, with 0.8 as the acceptance bar. Content that scores below the bar is withheld rather than shown wrong. Every new-language interface string additionally awaits native-speaker review, and that status is documented in our repository. If a device has no speech voice for the chosen language, InnerLight stays silent rather than speak the wrong language &mdash; the words remain on screen.</p>
     <p class="cite">LLM-as-a-Judge reference-less quality estimation for machine translation, with a &ge;0.8 semantic-equivalence acceptance threshold (arXiv:2503.24102).</p>
-    <p class="cite">Enomoto et al. &ldquo;From LLM to NMT: Advancing Low-Resource Machine Translation with Claude&rdquo; (arXiv:2404.13813) &mdash; documents where large language models still lag specialized systems on low-resource language pairs, the reason a verification pass is required.</p>
+    <p class="cite">Enomoto et al. (2024), a study of large language models in low-resource machine translation (arXiv:2404.13813) &mdash; documents where large language models still lag specialized systems on low-resource language pairs, the reason a verification pass is required.</p>
     <p class="cite">In-context machine translation for low-resource languages (arXiv:2502.11862) &mdash; documents rare-word failure modes in underrepresented languages.</p>
 
     <h2>11. What the microphone reads &mdash; voice prosody</h2>
@@ -11003,7 +11005,7 @@ def page_research():
 
     <p style="margin-top:20px;font-size:13px;color:#8aa;">Citations above reference published, peer-reviewed literature supporting the <em>principles</em> InnerLight applies. They do not constitute evidence that InnerLight itself is effective; that evaluation is ongoing. Full reference details are available on request.</p>
     """
-    return _info_page("Research &amp; Methods", inner, "research-v2")
+    return _info_page("Research &amp; Methods", inner, "research-v3")
 
 
 @app.route("/how-it-works")
@@ -11020,8 +11022,8 @@ def page_how():
     <h3>2. You tell your story, your way</h3>
     <p>Type or speak, whichever is easier. InnerLight listens for what you mean, reflects it back, and asks one gentle question at a time, never a wall of forms. Nothing answers over you, and spoken words wait in the box until you choose to send them.</p>
     <details class="tech"><summary><b>What happens to a message when you send it</b></summary>
-    <p>Your message and the recent conversation go to InnerLight&rsquo;s server, where a crisis check reads it first (see <a href="/safety">Safety</a>). A language model, Claude by Anthropic, then helps write a reply in your language. A reply that names a condition or gives a medical or legal instruction is rewritten, and if it still crosses that line, InnerLight&rsquo;s own engine answers instead.</p>
-    <p>If you speak, your voice goes straight from your browser to Deepgram, a transcription service, with a pass that expires in 60 seconds (if that service is unavailable, your browser&rsquo;s own recognizer does this). InnerLight&rsquo;s server never receives the sound, only the words you send.</p>
+    <p>Your message and the recent conversation go to InnerLight&rsquo;s server, where a crisis check reads it first (see <a href="/safety">Safety</a>). A language model from an outside AI provider then helps write a reply in your language. A reply that names a condition or gives a medical or legal instruction is rewritten, and if it still crosses that line, InnerLight&rsquo;s own engine answers instead.</p>
+    <p>If you speak, your voice goes straight from your browser to an outside transcription service, with a pass that expires in 60 seconds (if that service is unavailable, your browser&rsquo;s own recognizer does this). InnerLight&rsquo;s server never receives the sound, only the words you send.</p>
     </details>
     <h3>3. You are met where you are</h3>
     <p>Using what you tell us, and the breathing guide if you like, the sound shifts to meet the moment and then eases toward calm. We do <strong>not</strong> use your heart rate to judge how you feel; beats per minute is an ambiguous signal, and we would rather listen to you. The aim is to help you feel heard and steadier while you wait.</p>
@@ -11085,7 +11087,7 @@ def page_how():
       <p style="margin:0;">InnerLight is a companion for the wait and a bridge to care. It does not diagnose or treat, and it is not a substitute for professional or emergency help. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("How it works", inner, "how-it-works-v3")
+    return _info_page("How it works", inner, "how-it-works-v4")
 
 
 @app.route("/privacy")
