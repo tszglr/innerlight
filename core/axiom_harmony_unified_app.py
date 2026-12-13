@@ -9991,7 +9991,7 @@ _load_page_i18n()
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
-_WARM_PAGES = ("about-v4", "how-it-works-v4", "stories-v3", "resources-v3", "research-v3",
+_WARM_PAGES = ("about-v5", "how-it-works-v4", "stories-v3", "resources-v3", "research-v3",
                "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
@@ -10002,7 +10002,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "resources-v3": "/resources", "safety-v3": "/safety", "privacy-promise-v3": "/privacy",
                "contact-v3": "/contact", "faq-v3": "/faq", "terms-v2": "/terms",
                "research-v2": "/research", "updates-v3": "/updates",
-               "about-v4": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
+               "about-v4": "/about", "about-v5": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
                "research-v3": "/research"}
 
 def _warm_boot_translations():
@@ -10423,9 +10423,9 @@ def page_about():
     <p>InnerLight is founded by <strong>Toshay S. Zeigler</strong>, founder of <strong>God&rsquo;s Love For Us LLC</strong>. A dedicated adult learner, he earned two associate degrees and a university-transfer certificate while working, and is continuing his studies in Justice Studies, with a minor in Legal Studies, with the goal of law school, driven by a determination to understand and improve the systems that shape people&rsquo;s lives. His professional background spans logistics, operations, transportation, and in-home care: work grounded in getting people and things where they need to be, reliably and under pressure.</p>
     <p>The calming core of InnerLight began with a practical observation. Across years of driving and thousands of trips, he noticed that when calm instrumental music was already playing, agitated people settled, reliably and often without a word. That repeatable effect, the right sound at the right level at the right moment, became the seed of InnerLight&rsquo;s approach.</p>
 
-    <h2>Built by Toshay, with the help of AI</h2>
-    <p>InnerLight is Toshay&rsquo;s idea, and its code began in his own hands. He had already written a good deal of code on his own before he ever used an AI tool. When he later brought AI into the work, he read what it produced closely, rewrote what did not match his plan, and kept working until the program did what he saw for it.</p>
-    <p>Today AI helps with parts of the building. The design, the direction and the responsibility stay with him. Every decision about what InnerLight is, what it promises, and how it treats the people who come to it is his, and he reviews and approves each change before it goes live.</p>
+    <h2>Built by Toshay, with the help of AI tools</h2>
+    <p>InnerLight is Toshay&rsquo;s idea, and its code began in his own hands. His coding started in a Python programming class at Mission College, where his final project was the first code of his own birth detection system. Getting the timing right down to the nanosecond was the hard part, and he kept working through it. He had written a good deal of code on his own before he ever used an AI tool.</p>
+    <p>Since then he has used several AI tools for help, for review and for rewrites. He reads what they produce closely, rewrites what does not match his plan, and keeps working until the program does what he sees for it. The design, the direction and the responsibility have always been his. Every decision about what InnerLight is, what it promises, and how it treats the people who come to it is his, and he reviews and approves each change before it goes live.</p>
     <p>We say this plainly because honesty about how a tool is made is part of trusting it. InnerLight is human in its purpose, its direction and its responsibility.</p>
 
     <h2>Our standards and ethics</h2>
@@ -10452,7 +10452,7 @@ def page_about():
       <p style="margin:0;">InnerLight does not diagnose, prescribe, or practice medicine or law. It is a place to be heard and steadied, and a bridge to the right human help, never a replacement for it. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("About", inner, "about-v4")
+    return _info_page("About", inner, "about-v5")
 
 
 

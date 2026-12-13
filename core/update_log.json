@@ -2072,6 +2072,13 @@
    "kind": "Improved",
    "what": "The About page section is now titled Built by Toshay, with the help of AI. It says he had already written a good deal of code on his own before he ever used an AI tool, and that the design, direction and responsibility stay with him. No AI program or company is named anywhere on the public site now: the How it works, FAQ and Research pages describe an outside AI provider and an outside transcription service instead of naming them.",
    "why": "The founder said the old wording made him look dependent on one AI program and as if he started with very little code, when he had written a good deal of code before using any AI tool. He asked that no program ever be named."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "About page: how the founder's coding began",
+   "kind": "Improved",
+   "what": "The About page section is now titled Built by Toshay, with the help of AI tools. It tells that his coding started in a Python programming class at Mission College, where his final project was the first code of his own birth detection system, and that he had written a good deal of code before he used any AI tool. It says he has since used several AI tools for help, review and rewrites, with the design, direction and responsibility always his. No AI program is named.",
+   "why": "The founder shared how his coding really began and asked that the story show that the direction is his, without naming any AI program."
   }
  ]
 }
