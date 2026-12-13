@@ -9992,7 +9992,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v3",
-               "safety-v3", "privacy", "updates-v3", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v4", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -10003,7 +10003,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "contact-v3": "/contact", "faq-v3": "/faq", "terms-v2": "/terms",
                "research-v2": "/research", "updates-v3": "/updates",
                "about-v4": "/about", "about-v5": "/about", "about-v6": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
-               "research-v3": "/research"}
+               "research-v3": "/research", "updates-v4": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -11607,6 +11607,63 @@ def page_updates():
 
     </div></details>
 
+    <h2>The work behind the scenes, 2023 to 2026</h2>
+    <p>The website was first set up on June 29, 2026, but InnerLight did not start there. The work behind it reaches back to 2023. Here it is, oldest first.</p>
+    <details class="il-fold il-behind"><summary>Three years of work before and around the launch, oldest first</summary><div>
+    <h3 style="margin-top:6px;">2023 to 2025, from the founder&rsquo;s roadmap</h3>
+    <p>These steps come from the founder&rsquo;s own roadmap, <em>The Evolution of Inner Light</em>, which lays out how the idea grew.</p>
+    <div class="card">
+      <h3 style="margin-top:0;">2023: the idea and its first building blocks</h3>
+      <p style="margin-bottom:0;"><b>Early 2023:</b> the original idea, a private identity key built from an encrypted timestamp, which the roadmap calls Birth Detection and Encrypted Timestamp. <b>Spring 2023:</b> the Axiom Harmony Protocol (AHP), a way for the system to learn without exposing anyone&rsquo;s identity. <b>Summer 2023:</b> a secure memory design, where records are encrypted and owned by the person. <b>Fall 2023:</b> a pattern-learning engine meant to find useful patterns without revealing who anyone is.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">2024: support for therapists, rights, research and policy</h3>
+      <p style="margin-bottom:0;"><b>Early 2024:</b> therapist tools, including session notes, progress tracking and secure export. <b>Spring 2024:</b> legal rights and user ownership of data placed at the center of the design. <b>Summer 2024:</b> a research engine for de-identified patterns and outcomes. <b>Fall 2024:</b> working with public policy and government, carrying lessons from one person&rsquo;s support up to the system level.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">2025 onward: one complete ecosystem</h3>
+      <p style="margin-bottom:0;">The roadmap&rsquo;s direction from 2025 on is a complete ecosystem that joins all of these pieces.</p>
+    </div>
+    <h3>March 2025</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">The first text model and the first dashboard</h3>
+      <p style="margin-bottom:0;"><b>March 23:</b> the founder set up the AHP Protocol project on his own computer and completed the first training run of InnerLight&rsquo;s text model. <b>March 24:</b> he widened the training beyond suicide-focused material to a broader mental-health dataset and retrained the model, and his computer reported, &ldquo;Training complete. Model saved.&rdquo; The same day he built the first dashboard, the InnerLight Dashboard API and the InnerLight Live Console, with pages for live logs and event recording.</p>
+    </div>
+    <h3>April 2026</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">27 prototypes and demos in one day</h3>
+      <p style="margin-bottom:0;">On April 2 the founder saved 27 working files that explore each part of the platform:</p>
+      <ul style="margin-bottom:0;">
+        <li><b>Privacy:</b> AHP encryption and file protection (VEIL Guardian), an AHP dashboard, sharing only the record types a person allows, and a tamper-evident activity log.</li>
+        <li><b>E.D.E.N.:</b> encryption, session records and a way to pair a person with a provider.</li>
+        <li><b>Clarion:</b> experiments in reading voice and face signals, with an on-screen analyzer demo.</li>
+        <li><b>GuardianAI:</b> the triage design that decides how the system responds, plus a diagnostics tool.</li>
+        <li><b>Zenisys:</b> the voice and audio engine and a map of its sound library.</li>
+        <li><b>C.R.A.S.H. and VEIL legal tools:</b> a legal and policy escalation engine, legal-response drafts and two simulators.</li>
+        <li><b>System care:</b> a watch for unusual activity in system logs, and region settings for the U.S., the EU, Canada and India.</li>
+        <li><b>InnerLight Core v0.2.0-alpha:</b> the design that maps how all of these pieces fit together, from reading signals to deciding, responding, remembering and protecting.</li>
+      </ul>
+    </div>
+    <h3>June and July 2026</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">The purpose written down, and the website is first set up</h3>
+      <p style="margin-bottom:0;"><b>June 28:</b> the founder&rsquo;s written profile set out InnerLight&rsquo;s purpose: privacy, therapeutic support, a personal companion, encryption and legal protections. <b>June 29:</b> the first files of this website were uploaded, and every change since then is listed below.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Mapping InnerLight to law, health care and policy</h3>
+      <p style="margin-bottom:0;"><b>July 7:</b> in a career advising session, the founder mapped how InnerLight connects law, health care, technology, privacy, civil rights and public policy, and how legal knowledge and policy writing can support the project.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">The full roadmap, drawn as one picture</h3>
+      <p style="margin-bottom:0;"><b>July 11:</b> <em>The Evolution of Inner Light</em> laid out six branches: a therapist suite, a personal avatar, family support, a legal engine, research, and policy and impact. It names the core principles: privacy by design, user ownership, transparency, compassion and integrity.</p>
+    </div>
+    <h3>August 2026</h3>
+    <div class="card">
+      <h3 style="margin-top:0;">The goal, said plainly</h3>
+      <p style="margin-bottom:0;"><b>August 23:</b> the founder wrote that his goal is to successfully launch InnerLight and keep developing it to help other people.</p>
+    </div>
+    </div></details>
+
     <h2>Every update, month by month</h2>
     <p class="il-up-count">Every change pushed to the site since June 29, 2026, newest first &mdash; <b>@@UPCOUNT@@ updates</b>. Tap a month to open it.</p>
     @@UPLIST@@
@@ -11624,7 +11681,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v3")
+    return _info_page("Building in the open", inner, "updates-v4")
 
 
 @app.route("/console")

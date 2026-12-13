@@ -2086,6 +2086,13 @@
    "kind": "Improved",
    "what": "The About page section is now titled Invented and built by Toshay. It tells how his coding began with the first code of his birth detection system in a Python class at Mission College, how he went on to design the Axiom Harmony Protocol (AHP) and E.D.E.N., and the countless hours he has spent over years writing, testing and rewriting the code himself.",
    "why": "The founder said the story still made him sound like less than the inventor and did not reflect the years he spent at the screen writing and rewriting the code himself."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Updates page now shows the work behind the scenes, 2023 to 2026",
+   "kind": "Improved",
+   "what": "The Updates page has a new section, The work behind the scenes, 2023 to 2026, listed oldest first: the founder's 2023 and 2024 roadmap steps, the first text model and dashboard in March 2025, the 27 prototypes and demos saved on April 2, 2026, the website's first setup on June 29, 2026, the July advising and roadmap, and the founder's August goal.",
+   "why": "The founder pointed out that the Updates page only went back to when the website went live, not the years of work done behind the scenes."
   }
  ]
 }
