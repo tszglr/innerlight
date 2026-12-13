@@ -15781,15 +15781,24 @@ def admin_dashboard():
           var r = await fetch('/api/admin/exigent'); if(!r.ok) return;
           var d = await r.json();
           var st = document.getElementById('exigent-status');
-          st.textContent = d.active ? (d.available ? 'ACTIVE + provider ready — Tier 2 live' : 'ARMED (no provider configured yet)') : 'DORMANT (ready)';
+          st.textContent = d.active ? (d.available ? 'ACTIVE + provider ready — Tier 2 live' : 'ARMED — free public doors live (988, 911, 211, Crisis Text Line); dispatch partner not connected yet') : 'DORMANT (ready) — free public doors live on every screen';
           st.style.color = d.available ? '#1c7a3d' : (d.active ? '#5b3df0' : '#5b3df0');
           var btn = document.getElementById('exigent-toggle');
           btn.textContent = d.active ? 'Deactivate' : 'Activate';
           window._exigentActive = !!d.active;
           document.getElementById('exigent-providers').innerHTML =
             d.providers.map(function(p){ return '<p style="margin:8px 0;"><b>' + p.name + '</b> ' +
-              (p.ready ? '<span style="color:#1c7a3d;font-weight:700;">[READY]</span>' : '<span style="color:#999;">[not configured — set ' + p.env + ']</span>') +
+              (p.ready ? '<span style="color:#1c7a3d;font-weight:700;">[READY]</span>'
+                : (p.key_on_file ? '<span style="color:#b26a00;font-weight:700;">[key on file — dispatch call not built yet, so no button shows]</span>'
+                : '<span style="color:#777;">[waiting on partner approval — key goes in ' + p.env + ']</span>')) +
               '<br>' + p.how + '</p>'; }).join('');
+          if (d.public_doors) {
+            document.getElementById('exigent-providers').innerHTML =
+              '<p style="margin:8px 0 4px;"><b>Reachable right now (free, no partner needed):</b></p>' +
+              d.public_doors.map(function(x){ return '<p style="margin:4px 0;"><span style="color:#1c7a3d;font-weight:700;">[LIVE]</span> <b>' + x.name + '</b> &mdash; ' + x.how + '</p>'; }).join('') +
+              '<p style="margin:12px 0 4px;"><b>Location-aware dispatch partners:</b></p>' +
+              document.getElementById('exigent-providers').innerHTML;
+          }
           document.getElementById('exigent-never').innerHTML =
             '<b>Hard lines, regardless of switch state:</b><br>' + d.never.map(function(x){ return '&bull; ' + x; }).join('<br>');
           document.getElementById('exigent-log').innerHTML = (d.log||[]).slice().reverse()

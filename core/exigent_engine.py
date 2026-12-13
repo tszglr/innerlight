@@ -122,17 +122,39 @@ def _save(st):
         return False
 
 
+# Providers whose dispatch call is actually written and tested in
+# api_exigent_dispatch. A key in the environment is NOT enough on its own:
+# the founder's law is that a button with nothing behind it is forbidden
+# (Worklist item 2, "dead door"). Until a provider's real call is built and
+# its id is added here, its key only marks it "key on file", and the
+# "Send emergency help to my location" button stays hidden.
+INTEGRATED = set()
+
+# The free public doors that work today with no partner and no key.
+# Shown on the founder's Exigent card so ARMED never reads as "nothing
+# reachable" (Worklist item 35).
+PUBLIC_DOORS = [
+    {"name": "988 Suicide & Crisis Lifeline", "how": "Call or text 988, or chat at chat.988lifeline.org. Free, 24/7.", "live": True},
+    {"name": "911", "how": "The person's own phone dials emergency services directly.", "live": True},
+    {"name": "211", "how": "Community crisis and resource line, opened as a web link (211.org).", "live": True},
+    {"name": "Crisis Text Line", "how": "Text HOME to 741741. Free, 24/7.", "live": True},
+]
+
+
 def provider_status():
     out = []
     for p in PROVIDERS:
-        ready = bool(os.environ.get(p["env"], "").strip())
-        out.append({**p, "ready": ready})
+        key_on_file = bool(os.environ.get(p["env"], "").strip())
+        integrated = p["id"] in INTEGRATED
+        out.append({**p, "key_on_file": key_on_file, "integrated": integrated,
+                    "ready": key_on_file and integrated})
     return out
 
 
 def is_available():
     """True only when the founder has activated the engine AND at least one
-    provider is configured. This is the single flag the crisis surface reads."""
+    provider has BOTH its key on file AND its dispatch call built. This is the
+    single flag the crisis surface reads."""
     st = _load()
     if not st.get("active"):
         return False
@@ -147,6 +169,7 @@ def get_status():
         "available": is_available(),
         "activated_at": st.get("activated_at"),
         "providers": provider_status(),
+        "public_doors": PUBLIC_DOORS,
         "legal_basis": LEGAL_BASIS,
         "never": NEVER,
         "log": st.get("log", [])[-12:],

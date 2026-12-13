@@ -2114,6 +2114,13 @@
    "kind": "Improved",
    "what": "The two private server settings for the Axiom Harmony Protocol (AHP) are now in place, so every story saved from now on is stored under a scrambled stand-in for its return code, never the code itself. Stories saved earlier are now moved over to the same protection as soon as the site starts, instead of waiting for someone to save or return. Every story is checked to open again before its old entry is removed.",
    "why": "The founder asked for the return-code protection to be switched on and for the stories already saved to be moved over."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Emergency dispatch button can never lead nowhere",
+   "kind": "Fixed",
+   "what": "The \"Send emergency help to my location\" button on the crisis card now appears only when a dispatch partner's key is on file AND the call to that partner is built and tested. A key alone no longer shows it. The founder's Exigent card now lists the free doors that work today (988 call and text, 911, 211, Crisis Text Line) and shows each dispatch partner as waiting on approval, key on file, or ready.",
+   "why": "A button with no one behind it is forbidden on InnerLight. Before this, a partner key alone would have shown the button while the dispatch call behind it was still unbuilt."
   }
  ]
 }
