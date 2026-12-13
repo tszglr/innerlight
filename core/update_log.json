@@ -2079,6 +2079,13 @@
    "kind": "Improved",
    "what": "The About page section is now titled Built by Toshay, with the help of AI tools. It tells that his coding started in a Python programming class at Mission College, where his final project was the first code of his own birth detection system, and that he had written a good deal of code before he used any AI tool. It says he has since used several AI tools for help, review and rewrites, with the design, direction and responsibility always his. No AI program is named.",
    "why": "The founder shared how his coding really began and asked that the story show that the direction is his, without naming any AI program."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "About page: the founder's story, told as the inventor's",
+   "kind": "Improved",
+   "what": "The About page section is now titled Invented and built by Toshay. It tells how his coding began with the first code of his birth detection system in a Python class at Mission College, how he went on to design the Axiom Harmony Protocol (AHP) and E.D.E.N., and the countless hours he has spent over years writing, testing and rewriting the code himself.",
+   "why": "The founder said the story still made him sound like less than the inventor and did not reflect the years he spent at the screen writing and rewriting the code himself."
   }
  ]
 }
