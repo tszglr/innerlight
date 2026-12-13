@@ -10309,7 +10309,7 @@ _INFO_JUMP_JS = """<script>
   try { ilLookLabel(); } catch(e){}
   try {
     var main = document.getElementById('il-main'); if (!main) return;
-    var hs = main.querySelectorAll('h2'); if (hs.length < 3) return;
+    var hs = main.querySelectorAll('h2:not(.no-jump)'); if (hs.length < 3) return;
     var nav = document.createElement('nav'); nav.className = 'il-jump'; nav.setAttribute('aria-label', 'On this page');
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i]; if (!h.id) h.id = 'part-' + (i + 1);
@@ -21467,7 +21467,7 @@ JOIN_PAGE = r"""<!doctype html>
     <p class="note">We never share this with anyone outside our review team.</p>
   </div>
   <div class="ok il-formcard" id="ok-card">
-    <h2>Thank you, we've got it.</h2>
+    <h2 class="no-jump">Thank you, we've got it.</h2>
     <p>Your application is in our review queue. We check every license and record before anyone is connected to you, and we'll reach out at the contact you gave once the review is done.</p>
   </div>
   </main>
