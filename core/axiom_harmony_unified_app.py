@@ -13980,6 +13980,12 @@ app.secret_key = hashlib.sha256(
     ("innerlight-founder-session::" + os.environ.get("ADMIN_KEY", "unset")).encode()
 ).hexdigest()
 
+# Start the one-time save-code move as soon as the site starts (it runs in the
+# background and does nothing unless AHP_DATA_SECRET and AHP_PEPPER are set).
+# Placed here, after app.secret_key is final, because the move needs that
+# value to open stories saved the old way.
+_memory_start_move()
+
 
 @app.route("/api/metrics/event", methods=["POST"])
 def metrics_event():

@@ -2107,6 +2107,13 @@
    "kind": "Fixed",
    "what": "The On this page menu at the top of the provider sign-up page no longer shows a Thank you button. The thank-you message still appears after someone sends an application.",
    "why": "The menu was picking up the hidden thank-you message as if it were a section of the page. The founder asked for it to be removed."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Return-code protection switched on",
+   "kind": "Improved",
+   "what": "The two private server settings for the Axiom Harmony Protocol (AHP) are now in place, so every story saved from now on is stored under a scrambled stand-in for its return code, never the code itself. Stories saved earlier are now moved over to the same protection as soon as the site starts, instead of waiting for someone to save or return. Every story is checked to open again before its old entry is removed.",
+   "why": "The founder asked for the return-code protection to be switched on and for the stories already saved to be moved over."
   }
  ]
 }
