@@ -2121,6 +2121,27 @@
    "kind": "Fixed",
    "what": "The \"Send emergency help to my location\" button on the crisis card now appears only when a dispatch partner's key is on file AND the call to that partner is built and tested. A key alone no longer shows it. The founder's Exigent card now lists the free doors that work today (988 call and text, 911, 211, Crisis Text Line) and shows each dispatch partner as waiting on approval, key on file, or ready.",
    "why": "A button with no one behind it is forbidden on InnerLight. Before this, a partner key alone would have shown the button while the dispatch call behind it was still unbuilt."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Zenisys rebuild, part one: the music and the words",
+   "kind": "Improved",
+   "what": "The Zenisys Sound System engines were rebuilt. The feelings reader now reads whole words and phrases, notices \"not\", \"no longer\" and words that make a feeling stronger or softer, and reads the same way in the browser as on the server, so a word like \"scared\" is no longer found inside \"unscared\" and a word inside another word no longer counts. After the first track, which stays fully random, the shuffle leans gently toward the calmer tracks in the calm and deep calm groups. No feelings popup or check-in was added.",
+   "why": "The founder asked for a total rebuild of the Zenisys Sound System, built on what already exists."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Three-lens calm reading: the body lens is running",
+   "kind": "New",
+   "what": "The camera heart reading now spaces its samples evenly in time, checks how clean each reading is before trusting it, and, after two minutes of clean signal, reads heart-rate variability (the small changes in time between beats that rise as a body settles). That change is compared only with the same person's own first clean reading. A clear, measured heart rate now joins the face and the words in the personal calm read, and the music changes lanes only after the same wish has held for 20 seconds and at least 30 seconds after the last change. The founder's page shows the body, face and words lenses side by side and whether they agree. Nothing is stored about who a person is. The self-report lens waits on the founder's choice.",
+   "why": "The founder said the three-lens calm measurement must be built: the body (heart), what the camera sees, and the person's own report."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Help cards no longer stop the page when you are at the bottom",
+   "kind": "Fixed",
+   "what": "When a person was already at the bottom of the conversation, the step that scrolls a new card into view (the warm handoff card and the closing card) called itself over and over until the browser stopped it with an error. It now scrolls the card into view once. The card and its buttons were already on screen, so no help was hidden, but the error could stop what came after it.",
+   "why": "Found while testing the Zenisys rebuild. A help card must never stop the page."
   }
  ]
 }

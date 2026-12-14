@@ -5023,7 +5023,8 @@ function gammaTable(g){
   _gammaLUT[key] = t; return t;
 }
 
-function heartTick(){
+let _hrTickN = 0;
+function heartTick(tNow){
   const video = document.getElementById('visual-preview');
   const regions = window._heartRegions;
   if (!video || !video.videoWidth || !regions || !regions.forehead) return;
@@ -5033,15 +5034,20 @@ function heartTick(){
   const ctx = hrCanvas2.getContext('2d',{willReadFrequently:true});
 
   // ---- PASS 1: measure how dark the face is (mean luminance of skin area) ----
-  let lumaSum=0, lumaCnt=0;
-  for (const nm of ['forehead','cheekLeft','cheekRight','noseBridge','underEyeL','underEyeR']){
-    const b = regions[nm]; if (!b || b.w<4 || b.h<4) continue;
-    try { ctx.drawImage(video, b.x, b.y, b.w, b.h, 0,0,36,36); } catch(e){ continue; }
-    const d = ctx.getImageData(0,0,36,36).data;
-    for (let i=0;i<d.length;i+=4){ lumaSum += (d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114); lumaCnt++; }
+  // Light changes slowly, so with one sample per camera frame this pass runs on
+  // every third frame and the last value is reused in between.
+  let luma = (typeof window._faceLuma === 'number') ? window._faceLuma : 128;
+  if ((_hrTickN++ % 3) === 0 || typeof window._faceLuma !== 'number'){
+    let lumaSum=0, lumaCnt=0;
+    for (const nm of ['forehead','cheekLeft','cheekRight','noseBridge','underEyeL','underEyeR']){
+      const b = regions[nm]; if (!b || b.w<4 || b.h<4) continue;
+      try { ctx.drawImage(video, b.x, b.y, b.w, b.h, 0,0,36,36); } catch(e){ continue; }
+      const d = ctx.getImageData(0,0,36,36).data;
+      for (let i=0;i<d.length;i+=4){ lumaSum += (d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114); lumaCnt++; }
+    }
+    luma = lumaCnt ? lumaSum/lumaCnt : 128;
+    window._faceLuma = Math.round(luma);
   }
-  const luma = lumaCnt ? lumaSum/lumaCnt : 128;
-  window._faceLuma = Math.round(luma);
   // PRINCIPLE 14 \u2014 NEVER MORE THAN THEY CAN BEAR. We no longer ask the person
   // to find better light. In dim light the frames are brightened automatically
   // (adaptive gamma below) and the reading simply carries lower confidence;
@@ -5085,9 +5091,16 @@ function heartTick(){
     }
   }
   if (gCnt < 60) return;               // still not enough skin even after lift
-  hrSig.push({r:rSum/gCnt, g:gSum/gCnt, b:bSum/gCnt, v:gSum/gCnt, t:performance.now()});
-  const cutoff = performance.now()-12000;
+  // Each sample keeps the time its camera frame was taken (lens one timing fix).
+  const tS = (typeof tNow === 'number' && isFinite(tNow)) ? tNow : performance.now();
+  if (hrSig.length && tS <= hrSig[hrSig.length-1].t) return;   // same frame twice
+  const smp = {r:rSum/gCnt, g:gSum/gCnt, b:bSum/gCnt, v:gSum/gCnt, t:tS};
+  hrSig.push(smp);
+  const cutoff = tS-12000;
   while (hrSig.length && hrSig[0].t < cutoff) hrSig.shift();
+  hrvSig.push(smp);                    // the longer 2.5-minute record for HRV
+  const cutoff2 = tS-150000;
+  while (hrvSig.length && hrvSig[0].t < cutoff2) hrvSig.shift();
 }
 
 // ---- POS (Plane-Orthogonal-to-Skin, Wang et al. 2017) ----
@@ -5126,21 +5139,23 @@ function posPulse(R, G, B, fs){
 }
 
 function heartEstimate(){
-  const n = hrSig.length;
-  if (n < 120) return;                 // need ~8s of samples
+  let n = hrSig.length;
+  if (n < 90) return;                  // need ~6s of samples
   const dur = (hrSig[n-1].t - hrSig[0].t)/1000;
   if (dur < 6) return;
-  const fs = n/dur;                    // sample rate (Hz)
+  // 0) LENS ONE TIMING FIX: frames arrive unevenly and some drop, so the
+  //    samples are re-spaced onto an even 30-per-second grid before any math.
+  //    (The old code assumed even spacing.)
+  const rs = heartResample(hrSig, HR_FS); if (!rs || rs.n < 6*HR_FS) return;
+  const fs = HR_FS; n = rs.n;
   // 1) Build the pulse waveform with POS (all three channels). Fall back to the
   //    green channel only if older samples lack full color (transition safety).
   let pulse;
-  if (hrSig[0].r != null && hrSig[n-1].r != null){
-    const R = hrSig.map(s=>s.r), G = hrSig.map(s=>s.g), B = hrSig.map(s=>s.b);
-    pulse = posPulse(R, G, B, fs);
+  if (hrSig[0].r != null && hrSig[hrSig.length-1].r != null){
+    pulse = posPulse(rs.R, rs.G, rs.B, fs);
   } else {
-    const vals = hrSig.map(s=>s.v);
-    const mean = vals.reduce((a,b)=>a+b,0)/n;
-    pulse = vals.map(v=>v-mean);
+    let mean = 0; for (let i=0;i<n;i++) mean += rs.G[i]; mean /= n;
+    pulse = Array.prototype.map.call(rs.G, v=>v-mean);
   }
   // 2) BAND-LIMIT to the heart band. High-pass (moving-average detrend) removes
   //    slow drift; a light 3-tap low-pass removes fast noise. Together they keep
@@ -5176,8 +5191,14 @@ function heartEstimate(){
     }
   }
   const bpm = 60*fs/fundLag;
-  // 5) confidence from autocorrelation peak strength (0..1)
-  const conf = Math.max(0, Math.min(1, bestCorr*1.4));
+  // 5) confidence from autocorrelation peak strength (0..1), now checked
+  //    against a signal-to-noise score: a reading that is mostly noise can no
+  //    longer count as "measured" (lens one quality gate).
+  let conf = Math.max(0, Math.min(1, bestCorr*1.4));
+  let snr = -99;
+  try { const sp = heartSpectrum(band, fs); snr = heartSNR(sp, bpm/60); } catch(e){}
+  window._heartSNR = Math.round(snr*10)/10;
+  if (snr < -3 && conf >= 0.5) conf = 0.49;   // mostly noise: at best "estimated"
   _hrConf = conf;
   // 4) smooth gently toward the new reading, weighted by confidence
   const w = 0.25 + 0.35*conf;          // more confident -> move faster
@@ -5196,6 +5217,175 @@ function heartReport(){
     _hrReported = Date.now();
     metric('heart_read', Math.round(window._heartBPM) + '|' + (window._heartTier||'measured'));
     if (window._lowLightBoost) metric('lowlight_rescue', window._lowLightBoost);
+  }
+}
+
+// ================= LENS ONE: CLEAN TIMING, QUALITY AND HEART-RATE VARIABILITY =================
+// December 2026 upgrade, built on the POS reader above (nothing removed).
+//  * TIMING: a phone camera does not hand over frames evenly, and some frames
+//    drop. Every sample keeps its true time, and before any math the signal is
+//    re-spaced onto an even 30-per-second grid. (Chen, Lin and Jeong, Sensors
+//    2025: dropped frames raised the error from 3.4 to 15.7 bpm; re-spacing
+//    brought it back to 3.5.)
+//  * QUALITY: a signal-to-noise score (de Haan and Jeanne, 2013) says how much
+//    of the signal is pulse and how much is noise. A poor reading is left out,
+//    never guessed.
+//  * HEART-RATE VARIABILITY (how much the time between beats changes): needs
+//    about 2 minutes of clean signal (Nasser et al., Frontiers in Digital
+//    Health 2026). Each beat is found, odd beats are set aside, and RMSSD and
+//    SDNN are worked out. Shown nowhere to the person; it only informs the
+//    sound and the founder's anonymous totals. Compared only with the same
+//    person's own first clean reading, never with other people.
+const HR_FS = 30;                 // even grid: 30 samples a second
+const HRV_WINDOW_S = 120;         // 2 minutes of clean signal
+const HRV_MIN_SNR_DB = 2;         // starting threshold, to be tuned on real use
+const HRV_MIN_ACCEPT = 0.8;       // at least 80% of beats must look normal
+const hrvSig = [];                // ~150 s of {r,g,b,t}
+window._hrv = null;               // the latest clean reading, or null
+
+// Re-space samples onto an even grid by straight-line filling between the
+// two nearest real samples.
+function heartResample(sig, fs){
+  const n0 = sig.length; if (n0 < 2) return null;
+  const t0 = sig[0].t, t1 = sig[n0-1].t, step = 1000/fs;
+  const n = Math.floor((t1 - t0)/step) + 1; if (n < 2) return null;
+  const R = new Float64Array(n), G = new Float64Array(n), B = new Float64Array(n);
+  let j = 0;
+  for (let k = 0; k < n; k++){
+    const t = t0 + k*step;
+    while (j < n0 - 2 && sig[j+1].t < t) j++;
+    const a = sig[j], b = sig[j+1], span = (b.t - a.t) || 1;
+    const u = Math.max(0, Math.min(1, (t - a.t)/span));
+    const ar = (a.r != null ? a.r : a.v), br = (b.r != null ? b.r : b.v);
+    const ab = (a.b != null ? a.b : a.v), bb = (b.b != null ? b.b : b.v);
+    R[k] = ar + (br - ar)*u; G[k] = a.v + (b.v - a.v)*u; B[k] = ab + (bb - ab)*u;
+  }
+  return {R: R, G: G, B: B, n: n};
+}
+
+// Second-order filter pair (Butterworth high-pass then low-pass), run forward
+// and then backward so the beats are not shifted in time.
+function _biquad(x, b0, b1, b2, a1, a2){
+  const y = new Float64Array(x.length); let x1=0,x2=0,y1=0,y2=0;
+  for (let i=0;i<x.length;i++){ const v=b0*x[i]+b1*x1+b2*x2-a1*y1-a2*y2; x2=x1; x1=x[i]; y2=y1; y1=v; y[i]=v; }
+  return y;
+}
+function _biq(x, fs, f0, high){
+  const w=2*Math.PI*f0/fs, c=Math.cos(w), al=Math.sin(w)/(2*Math.SQRT1_2), a0=1+al;
+  const b0 = high ? (1+c)/2 : (1-c)/2, b1 = high ? -(1+c) : (1-c);
+  return _biquad(x, b0/a0, b1/a0, b0/a0, (-2*c)/a0, (1-al)/a0);
+}
+function heartBandpass(sig, fs, lo, hi){
+  const n = sig.length; let mu = 0; for (let i=0;i<n;i++) mu += sig[i]; mu /= (n||1);
+  let x = new Float64Array(n); for (let i=0;i<n;i++) x[i] = sig[i] - mu;
+  const run = (v)=> _biq(_biq(v, fs, lo, true), fs, hi, false);
+  x = run(x); x.reverse(); x = run(x); x.reverse();
+  return x;
+}
+
+// Power at each frequency (Hann window, zero-padded radix-2 FFT).
+function heartSpectrum(x, fs){
+  let N = 1; while (N < x.length*4) N <<= 1;
+  const re = new Float64Array(N), im = new Float64Array(N), n = x.length;
+  for (let i=0;i<n;i++) re[i] = x[i]*(0.5 - 0.5*Math.cos(2*Math.PI*i/Math.max(1,n-1)));
+  for (let i=1,j=0;i<N;i++){ let bit=N>>1; for(;j&bit;bit>>=1) j^=bit; j^=bit; if(i<j){ let t=re[i];re[i]=re[j];re[j]=t; t=im[i];im[i]=im[j];im[j]=t; } }
+  for (let len=2; len<=N; len<<=1){
+    const ang=-2*Math.PI/len, wr=Math.cos(ang), wi=Math.sin(ang);
+    for (let i=0;i<N;i+=len){ let cr=1, ci=0;
+      for (let k=0;k<len/2;k++){ const ur=re[i+k], ui=im[i+k];
+        const vr=re[i+k+len/2]*cr - im[i+k+len/2]*ci, vi=re[i+k+len/2]*ci + im[i+k+len/2]*cr;
+        re[i+k]=ur+vr; im[i+k]=ui+vi; re[i+k+len/2]=ur-vr; im[i+k+len/2]=ui-vi;
+        const nr=cr*wr-ci*wi; ci=cr*wi+ci*wr; cr=nr; } }
+  }
+  const P = new Float64Array(N/2); for (let k=0;k<N/2;k++) P[k] = re[k]*re[k] + im[k]*im[k];
+  return {P: P, df: fs/N};
+}
+function heartPeakHz(spec, lo, hi){
+  let best=0, bk=-1; const P=spec.P, df=spec.df;
+  for (let k=Math.ceil(lo/df); k<=Math.floor(hi/df) && k<P.length; k++){ if (P[k] > best){ best=P[k]; bk=k; } }
+  return bk > 0 ? bk*df : 0;
+}
+// Signal-to-noise in decibels: power at the heart rate and its first
+// harmonic, against everything else in the 0.7 to 4 Hz band.
+function heartSNR(spec, hz){
+  if (!hz) return -99;
+  let sig=0, noise=0; const P=spec.P, df=spec.df;
+  for (let k=Math.ceil(0.7/df); k<=Math.floor(4.0/df) && k<P.length; k++){
+    const f=k*df;
+    if (Math.abs(f-hz) <= 0.1 || Math.abs(f-2*hz) <= 0.2) sig += P[k]; else noise += P[k];
+  }
+  return 10*Math.log10((sig||1e-12)/(noise||1e-12));
+}
+
+// Find each beat (peak), refined between samples, then the time between beats.
+function heartBeats(f, fs, hz){
+  const minGap = Math.max(1, Math.floor(fs*0.6/Math.max(0.7, hz)));
+  const peaks = [];
+  for (let i=1;i<f.length-1;i++){
+    if (f[i] > 0 && f[i] > f[i-1] && f[i] >= f[i+1]){
+      if (peaks.length && i - peaks[peaks.length-1].i < minGap){
+        if (f[i] > peaks[peaks.length-1].a) peaks[peaks.length-1] = {i:i, a:f[i]};
+      } else peaks.push({i:i, a:f[i]});
+    }
+  }
+  return peaks.map(p=>{ const i=p.i, d=f[i-1]-2*f[i]+f[i+1];
+    const off = d ? Math.max(-0.5, Math.min(0.5, 0.5*(f[i-1]-f[i+1])/d)) : 0;
+    return (i + off)*1000/fs; });
+}
+function _median(a){ const s=a.slice().sort((x,y)=>x-y); const m=s.length>>1; return s.length ? (s.length%2 ? s[m] : (s[m-1]+s[m])/2) : 0; }
+
+// Turn beat times into RMSSD and SDNN, setting aside any beat-to-beat time
+// that is impossible (under 333 ms or over 1.5 s) or far (25%) from its
+// neighbours, which is almost always a missed or extra beat, not the heart.
+function heartHRVFromBeats(times){
+  const ibi = []; for (let i=1;i<times.length;i++) ibi.push(times[i]-times[i-1]);
+  if (ibi.length < 20) return null;
+  const ok = ibi.map((v,i)=>{
+    if (v < 333 || v > 1500) return false;
+    const nb = ibi.slice(Math.max(0,i-3), Math.min(ibi.length,i+4)).filter(x=>x>=333 && x<=1500);
+    const md = _median(nb); return md > 0 && Math.abs(v-md)/md <= 0.25;
+  });
+  const good = ibi.filter((v,i)=>ok[i]);
+  if (good.length < 2) return null;
+  let ss=0, sn=0;
+  for (let i=1;i<ibi.length;i++){ if (ok[i] && ok[i-1]){ const d=ibi[i]-ibi[i-1]; ss+=d*d; sn++; } }
+  const mu = good.reduce((a,b)=>a+b,0)/good.length;
+  let vv = 0; good.forEach(v=>{ vv += (v-mu)*(v-mu); });
+  return { rmssd: sn ? Math.sqrt(ss/sn) : 0, sdnn: Math.sqrt(vv/Math.max(1,good.length-1)),
+           beats: good.length, accept: good.length/ibi.length, meanIbi: mu };
+}
+
+// Every few seconds: is there a clean 2-minute stretch? If so, read it.
+function heartHRV(){
+  const n = hrvSig.length; if (n < 60) return;
+  let s = n - 1;
+  while (s > 0 && hrvSig[s].t - hrvSig[s-1].t <= 400) s--;   // no gap over 0.4 s
+  const seg = hrvSig.slice(s);
+  const span = (seg[seg.length-1].t - seg[0].t)/1000;
+  window._hrvGathered = Math.round(Math.min(span, HRV_WINDOW_S));
+  if (span < HRV_WINDOW_S) return;
+  const cut = seg[seg.length-1].t - HRV_WINDOW_S*1000;
+  const use = seg.filter(x=>x.t >= cut);
+  const rs = heartResample(use, HR_FS); if (!rs) return;
+  const pulse = (use[0].r != null) ? posPulse(rs.R, rs.G, rs.B, HR_FS) : rs.G;
+  const f = heartBandpass(pulse, HR_FS, 0.7, 3.0);
+  const spec = heartSpectrum(f, HR_FS), hz = heartPeakHz(spec, 0.7, 3.0), snr = heartSNR(spec, hz);
+  const h = heartHRVFromBeats(heartBeats(f, HR_FS, hz));
+  const clean = !!h && snr >= HRV_MIN_SNR_DB && h.accept >= HRV_MIN_ACCEPT && h.beats >= 60;
+  window._hrvQuality = clean ? 'clean' : 'poor';
+  window._hrvSNR = Math.round(snr*10)/10;
+  if (!clean){ return; }   // a poor reading is left out, never guessed
+  const prev = window._hrv;
+  window._hrv = { rmssd: h.rmssd, sdnn: h.sdnn, beats: h.beats, snr: snr, at: Date.now(),
+                  base: prev && prev.base ? prev.base : h.rmssd };   // own first clean reading
+}
+
+let _hrvReported = 0;
+function hrvReport(){
+  const v = window._hrv;
+  if (v && v.at > _hrvReported && Date.now() - _hrvReported > 120000){
+    _hrvReported = Date.now();
+    metric('hrv_read', Math.round(v.rmssd) + '|' + Math.round(v.sdnn) + '|' + Math.round(v.rmssd/(v.base||v.rmssd)*100));
   }
 }
 
@@ -5773,6 +5963,17 @@ function _bioPingPayload(extra){
     p.lane = (typeof adaptiveLaneNow !== 'undefined') ? adaptiveLaneNow : '';
     p.fsrc = window._faceReaderSource || 'off';
     p.chF = fp.face ? 1 : 0; p.chV = fp.voice ? 1 : 0; p.chT = fp.text ? 1 : 0;
+    p.chH = fp.heart ? 1 : 0;
+  } catch(e){}
+  // Lens one and the three-lens reading, for the founder's live monitor.
+  // Directions only (settling, steady, rising); nothing that identifies anyone.
+  try {
+    p.hrvq = window._hrvQuality || '';
+    p.hrvg = window._hrvGathered || 0;
+    if (window._hrv && Date.now() - window._hrv.at < 30000) p.hrvc = Math.round(window._hrv.rmssd / (window._hrv.base || window._hrv.rmssd) * 100);
+    const t3 = window._threeLens;
+    if (t3 && Date.now() - t3.at < 15000){ const dd = (v)=> _lensDir(v) || '';
+      p.lb = dd(t3.body); p.lf = dd(t3.face); p.lw = dd(t3.words); p.la = t3.agree || ''; }
   } catch(e){}
   if (extra) Object.assign(p, extra);
   return p;
@@ -5808,8 +6009,33 @@ function startBioPing(){
 _hrTickInt=null, _hrEstInt=null;
 function startHeartLoop(){
   if (_hrTickInt) return;
-  _hrTickInt = setInterval(()=>{ try{ heartTick(); }catch(e){} }, 66);   // ~15 Hz
-  _hrEstInt  = setInterval(()=>{ try{ heartEstimate(); heartReport(); }catch(e){} }, 1000);
+  // LENS ONE: one sample per real camera frame, stamped with the time the
+  // frame was taken, where the browser offers it (requestVideoFrameCallback).
+  // If no frame arrives within 3 seconds, the old steady timer takes over, so
+  // the heart reading never stops.
+  const video = document.getElementById('visual-preview');
+  let lastFrame = 0, lastSample = 0;
+  const useTimer = ()=>{ if (_hrTickInt === 'frame' || !_hrTickInt){
+      _hrTickInt = setInterval(()=>{ try{ heartTick(); }catch(e){} }, 33); } };
+  if (video && typeof video.requestVideoFrameCallback === 'function'){
+    _hrTickInt = 'frame';
+    const onFrame = (now, meta)=>{
+      if (_hrTickInt !== 'frame') return;
+      lastFrame = performance.now();
+      const t = (meta && typeof meta.captureTime === 'number' && meta.captureTime > 0) ? meta.captureTime : now;
+      if (t - lastSample >= 30){ lastSample = t; try{ heartTick(t); }catch(e){} }
+      try { video.requestVideoFrameCallback(onFrame); } catch(e){ useTimer(); }
+    };
+    try { video.requestVideoFrameCallback(onFrame); } catch(e){ useTimer(); }
+    setInterval(()=>{ if (_hrTickInt === 'frame' && performance.now() - lastFrame > 3000) useTimer(); }, 3000);
+  } else {
+    useTimer();
+  }
+  let _estN = 0;
+  _hrEstInt  = setInterval(()=>{ try{ heartEstimate(); heartReport(); }catch(e){}
+    if ((++_estN % 5) === 0){ try{ heartHRV(); hrvReport(); }catch(e){}
+                              try{ threeLensRead(); threeLensReport(); }catch(e){} }
+  }, 1000);
   startBioPing();
 }
 
@@ -5963,6 +6189,7 @@ let adaptiveDownSm = 0;      // smoothed "down/flat" reading — one flicker of 
                              // sad detection must never flip the music.
 let adaptiveLaneNow = 'calm'; // which lane the adaptive loop currently favors
 let adaptiveLastSwitch = 0;
+let _adaptWant = null, _adaptWantSince = 0;   // a lane wish must hold before it acts
 
 // ===========================================================================
 // THE PERSONAL READ ("Attunement") — built from scratch on the constructive
@@ -5973,19 +6200,22 @@ let adaptiveLastSwitch = 0;
 //  - Fuse several optional, on-device channels (words, facial engagement, facial
 //    volatility, voice energy) and LEARN which ones track THIS person from their
 //    own occasional one-tap check-ins (personalized models beat universal ones).
-//    The heart is deliberately not used.
+//    The heart was left out while the camera pulse reading was unreliable.
+//    Since December 2026 it joins ONLY when its reading is clean: "measured",
+//    fresh, and passing the signal-to-noise check (lens one). Otherwise it is
+//    simply absent, never guessed.
 //  - Output a HUMBLE scalar — "activation relative to your own calm" — with a
 //    CONFIDENCE, never an emotion label. Low confidence => soften and ask the
 //    person, whose own words and taps are the real truth.
 //  - Everything stays on this device (localStorage). Nothing is shipped out.
 // ===========================================================================
 var ATT = (function(){
-  var CH = ['text','faceAct','faceVol','voiceAct'];
-  var PRIOR_W = { text:0.50, faceAct:0.20, faceVol:0.15, voiceAct:0.15 };
+  var CH = ['text','faceAct','faceVol','voiceAct','heart'];
+  var PRIOR_W = { text:0.50, faceAct:0.20, faceVol:0.15, voiceAct:0.15, heart:0.15 };
   // Neutral-calm starting baseline per channel — NOT the person's first reading,
   // so someone who arrives already activated still reads as activated. The
   // baseline then personalizes over time (see relative()).
-  var PRIOR_M = { text:0.30, faceAct:0.30, faceVol:0.10, voiceAct:0.40 };
+  var PRIOR_M = { text:0.30, faceAct:0.30, faceVol:0.10, voiceAct:0.40, heart:0.31 };
   var st = { base:{}, weights:{}, reports:0, anchor:null, lastFace:null,
              arousal:0.5, down:0, confidence:0, parts:{}, _rels:{} };
   CH.forEach(function(c){ st.base[c]={m:PRIOR_M[c],d:0.15}; st.weights[c]=PRIOR_W[c]; });
@@ -6009,7 +6239,13 @@ var ATT = (function(){
     st.lastFace=vec; if(vol===null) return null; return {v:vol, w:1}; }catch(e){ return null; } }
   function sampleVoiceAct(){ try{ var v=(typeof voiceFeatures!=='undefined'&&voiceFeatures)?voiceFeatures:null; if(!v||(v.energy==null&&v.tremor==null)) return null;
     var a=(v.energy||0.5)*0.5+(v.pitch_variance||0.5)*0.3+(v.tremor||0)*0.6; return {v:Math.max(0,Math.min(1,a)), w:1}; }catch(e){ return null; } }
-  var SAMP={ text:sampleText, faceAct:sampleFaceAct, faceVol:sampleFaceVol, voiceAct:sampleVoiceAct };
+  // Heart: 50 bpm reads 0, 130 bpm reads 1; relative() then compares it with
+  // this person's own calm heart, never with anyone else's.
+  function sampleHeart(){ try{ var b=window._heartBPM, fresh=window._heartUpdatedAt&&(Date.now()-window._heartUpdatedAt<5000);
+    if(!b||!fresh||window._heartTier!=='measured') return null;
+    if(typeof window._heartSNR==='number' && window._heartSNR<0) return null;
+    return {v:Math.max(0,Math.min(1,(b-50)/80)), w:1}; }catch(e){ return null; } }
+  var SAMP={ text:sampleText, faceAct:sampleFaceAct, faceVol:sampleFaceVol, voiceAct:sampleVoiceAct, heart:sampleHeart };
 
   // Track each channel's OWN baseline and return activation relative to it
   // (0.5 = own calm). The baseline learns the person's CALM FLOOR quickly but
@@ -6032,7 +6268,7 @@ var ATT = (function(){
     var out=sensor;
     if(st.anchor){ var age=(Date.now()-st.anchor.at)/1000; if(age<75){ var a=Math.max(0,1-age/75); out=a*st.anchor.v+(1-a)*sensor; conf=Math.max(conf,0.5+0.4*a); } }
     st.arousal=Math.max(0,Math.min(1,out)); st.confidence=conf; st._rels=rels;
-    st.parts={ text:present.text||0, face:(present.faceAct||present.faceVol)?1:0, voice:present.voiceAct||0, self:st.anchor?1:0, conf:Math.round(conf*100) };
+    st.parts={ text:present.text||0, face:(present.faceAct||present.faceVol)?1:0, voice:present.voiceAct||0, heart:present.heart||0, self:st.anchor?1:0, conf:Math.round(conf*100) };
     var dn=0,dw=0;
     try{ if(typeof textWeightNow==='function'&&window._textEmotion){ var tw=textWeightNow(); if(tw>0){ dn+=(window._textEmotion.down||0)*tw; dw+=tw; } } }catch(e){}
     try{ var s2=(typeof faceEmotionScores!=='undefined'&&faceEmotionScores)?faceEmotionScores:null; if(s2){ dn+=(s2.sad||0)*0.6; dw+=0.6; } }catch(e){}
@@ -6054,6 +6290,66 @@ var ATT = (function(){
            confidence:function(){ return st.confidence; }, state:st };
 })();
 window.ATT = ATT;
+
+// ===========================================================================
+// THE THREE-LENS CALM READING (December 2026). The strongest published music
+// and anxiety protocols look through three lenses at once: the body (heart),
+// what can be seen (the face), and what the person says about themselves.
+// Research found the lenses often disagree, and that disagreement is itself
+// information, so this reading reports EACH lens and whether they agree,
+// instead of averaging the disagreement away.
+//  * Each lens is compared only with the same person's own calm.
+//  * A lens counts only when its reading is clean; otherwise it is left out.
+//  * It steers the sound only. It can never lower crisis care or move anyone
+//    away from a human bridge (Principle 10).
+//  * Nothing personal leaves the device: the founder sees only anonymous
+//    directions (settling, steady, rising) and whether the lenses agreed.
+// Lens three (a wordless calm scale) waits on the founder's choice of how it
+// may be offered; until then its place here stays empty.
+// ===========================================================================
+window._threeLens = null;
+function _lensDir(v){ return v == null ? null : (v > 0.6 ? 'rising' : (v < 0.4 ? 'settling' : 'steady')); }
+function threeLensRead(){
+  try {
+    const st = (window.ATT && ATT.state) ? ATT.state : null;
+    const rels = (st && st._rels) || {};
+    // Lens one, the body: heart rate against the person's own calm, joined by
+    // heart-rate variability when a clean 2-minute reading exists (higher
+    // variability than their own first reading reads as settling).
+    let body = (typeof rels.heart === 'number') ? rels.heart : null;
+    const hv = window._hrv;
+    if (hv && hv.base && (Date.now() - hv.at) < 30000){
+      const hrvAct = 0.5 - 0.5*Math.tanh(Math.log(hv.rmssd/hv.base)/0.4);
+      body = (body == null) ? hrvAct : (body + hrvAct)/2;
+    }
+    // Lens two, the face: how active and how changeable the face is, against
+    // the person's own calm. Never a feeling label.
+    const fa = rels.faceAct, fv = rels.faceVol;
+    const face = (typeof fa === 'number' && typeof fv === 'number') ? (fa + fv)/2
+               : (typeof fa === 'number' ? fa : (typeof fv === 'number' ? fv : null));
+    // The person's own typed words (whole words, see the feelings reader).
+    const words = (typeof rels.text === 'number') ? rels.text : null;
+    // Lens three, the person's own wordless rating: not built yet.
+    const self = null;
+    const vals = [body, face, words, self].filter(v => v != null);
+    let agree = null;
+    if (vals.length >= 2){
+      const dirs = [body, face, words, self].map(_lensDir).filter(d => d);
+      agree = dirs.every(d => d === dirs[0]) ? 'agree' : 'mixed';
+    } else if (vals.length === 1) agree = 'single';
+    window._threeLens = { body: body, face: face, words: words, self: self, agree: agree,
+                          n: vals.length, at: Date.now() };
+    return window._threeLens;
+  } catch(e){ return null; }
+}
+let _triReported = 0;
+function threeLensReport(){
+  const t = window._threeLens;
+  if (!t || !t.n || Date.now() - _triReported < 120000) return;
+  _triReported = Date.now();
+  const d = (v)=> _lensDir(v) || 'none';
+  metric('three_lens', 'b:' + d(t.body) + '|f:' + d(t.face) + '|w:' + d(t.words) + '|s:' + d(t.self) + '|a:' + (t.agree || 'none'));
+}
 
 // ---- The wordless one-tap CHECK-IN — the person's own truth, and what teaches
 // the personal read which of their signals to trust. Gentle, optional, dismissible.
@@ -6246,8 +6542,8 @@ function ilMaybeAnchor(){ try{
 window.showAnchor=showAnchor; window.hideAnchor=hideAnchor;
 
 function readArousalSignal() {
-  // Personal, baseline-relative, multi-channel read (see ATT above). The heart is
-  // deliberately excluded; this compares the person to their OWN calm, learns which
+  // Personal, baseline-relative, multi-channel read (see ATT above). The heart
+  // joins only when its reading is clean (lens one); this compares the person to their OWN calm, learns which
   // signals track THEM from their own check-ins, and returns a humble activation
   // (0.5 = their own calm) with a confidence — never an emotion label.
   if (!window._attStarted){ window._attStarted = 1;
@@ -6294,12 +6590,22 @@ function adaptiveTick() {
   //    (deep-calm to bring an activated person DOWN; lifting to reach a flat/
   //    down person UP). Rate-limited so it can't flip back and forth.
   const now = Date.now();
-  if (now - adaptiveLastSwitch < 10000) return; // at most one shift per 10s
   let want = null;
   if (adaptiveArousal > 0.55 && adaptiveLaneNow !== 'deepcalm') want = 'deepcalm';
   else if (down > 0.45 && adaptiveArousal < 0.5 && adaptiveLaneNow !== 'lifting') want = 'lifting';
   else if (adaptiveArousal < 0.4 && down < 0.35 && adaptiveLaneNow !== 'calm') want = 'calm';
+  // ZENISYS REBUILD (December 2026): closed-loop music research updates on
+  // readings held over 30 seconds or more and never answers one spike. So a
+  // lane change now needs the same wish to hold for 20 seconds in a row, at
+  // least 30 seconds after the last change, and a read with some confidence
+  // behind it. (Before: one shift allowed every 10 seconds.)
+  if (want !== _adaptWant){ _adaptWant = want; _adaptWantSince = now; }
+  if (!want) return;
+  if (now - _adaptWantSince < 20000) return;
+  if (now - adaptiveLastSwitch < 30000) return;
+  try { if (window.ATT && ATT.confidence() < 0.25) return; } catch(e){}
   if (want) {
+    _adaptWant = null;
     const prevLane = adaptiveLaneNow;
     adaptiveLaneNow = want;
     adaptiveLastSwitch = now;
@@ -7053,7 +7359,12 @@ function nearBottom(el){
   return (el.scrollTop + el.clientHeight) >= (el.scrollHeight - 160);
 }
 function politeScrollIntoView(el){
-  if (nearBottom(document.body)) politeScrollIntoView(el);
+  // Scroll a new card into view only when the person is already at the
+  // bottom. (This used to call itself, which crashed the page script with a
+  // "too much recursion" error whenever the person was at the bottom.)
+  if (!el || !nearBottom(document.body)) return;
+  try { el.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  catch(e){ try { el.scrollIntoView(false); } catch(_){} }
 }
 
 // ---- LENS THREE: wordless calm scale (tap a face, or ignore it) ----
@@ -10100,8 +10411,8 @@ _load_page_i18n()
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
-_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v3",
-               "safety-v3", "privacy", "updates-v4", "contact-v3", "faq-v4", "terms-v2")
+_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v4",
+               "safety-v3", "privacy", "updates-v5", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -10112,7 +10423,8 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "contact-v3": "/contact", "faq-v3": "/faq", "terms-v2": "/terms",
                "research-v2": "/research", "updates-v3": "/updates",
                "about-v4": "/about", "about-v5": "/about", "about-v6": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
-               "research-v3": "/research", "updates-v4": "/updates"}
+               "research-v3": "/research", "updates-v4": "/updates",
+               "research-v4": "/research", "updates-v5": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -11115,7 +11427,7 @@ def page_research():
 
     <p style="margin-top:20px;font-size:13px;color:#8aa;">Citations above reference published, peer-reviewed literature supporting the <em>principles</em> InnerLight applies. They do not constitute evidence that InnerLight itself is effective; that evaluation is ongoing. Full reference details are available on request.</p>
     """
-    return _info_page("Research &amp; Methods", inner, "research-v3")
+    return _info_page("Research &amp; Methods", inner, "research-v4")
 
 
 @app.route("/how-it-works")
@@ -11147,7 +11459,7 @@ def page_how():
 
     <h2>System two: the heartbeat reading</h2>
     <p><strong>In plain terms:</strong> if you allow the camera, InnerLight can estimate your heart rate without touching you, from the tiny color changes in your face as blood pulses beneath the skin. The reading is worked out <strong>entirely on your own device</strong>; the video stream is never sent to us or stored. The reading is shown to you, powers an anonymous, words-free view a supporter can watch, and is recorded for research. We do <strong>not</strong> treat a higher heart rate as &ldquo;distress&rdquo;; it never decides anything on its own. One thing to know: while the camera is on, one small still picture travels with each message you send, and our server does not save it.</p>
-    <div class="tech"><b>Technical detail:</b> this is <b>remote photoplethysmography (rPPG)</b>. We sample skin from the forehead and both cheeks (avoiding eyes and mouth, which add motion noise), combine the red, green, and blue channels with the <b>Plane-Orthogonal-to-Skin (POS)</b> algorithm to cancel motion and lighting, band-limit the signal to the plausible heart range (about 0.7&ndash;2.8&nbsp;Hz, or 42 to 170 beats per minute), and add a sub-harmonic guard so the estimator cannot latch onto half the true rate. Dim images are brightened first (adaptive gamma correction) so poor lighting does not exclude anyone. Every reading carries a confidence tier: <b>measured</b>, <b>estimated</b>, or <b>baseline-held</b>.</div>
+    <div class="tech"><b>Technical detail:</b> this is <b>remote photoplethysmography (rPPG)</b>. We sample skin from the forehead and both cheeks (avoiding eyes and mouth, which add motion noise), combine the red, green, and blue channels with the <b>Plane-Orthogonal-to-Skin (POS)</b> algorithm to cancel motion and lighting, band-limit the signal to the plausible heart range (about 0.7&ndash;2.8&nbsp;Hz, or 42 to 170 beats per minute), and add a sub-harmonic guard so the estimator cannot latch onto half the true rate. Dim images are brightened first (adaptive gamma correction) so poor lighting does not exclude anyone. Every reading carries a confidence tier: <b>measured</b>, <b>estimated</b>, or <b>baseline-held</b>. Camera frames arrive unevenly, so each sample keeps the time its frame was taken and the signal is re-spaced onto an even 30-per-second grid before it is read. A signal-to-noise check (how much of the signal sits at the heartbeat compared with everything else) decides whether a reading may count as measured. After two minutes of clean signal, heart-rate variability (RMSSD and SDNN, the beat-to-beat changes that rise as a body settles) is read and compared only with the same person&rsquo;s own first clean reading, because webcam variability is less exact than a chest strap.</div>
     <p class="cite">Why a webcam and not a wearable: a crisis tool must work for anyone, instantly, with nothing to buy or pair. It needs reasonable light and a mostly still face, and every reading is labeled by confidence rather than claiming clinical accuracy. Facial-expression signals use Google&rsquo;s MediaPipe Face Landmarker, which runs in your browser; only the resulting numbers travel with your message. Method citations are on the <a href="/research">Research</a> page.</p>
 
     <h2>System three: the Axiom Harmony Protocol, our encryption (AHP InnerLight)</h2>
@@ -11593,6 +11905,10 @@ def page_updates():
     <h2>The most important updates</h2>
     <h3 style="margin-top:6px;">December 2026</h3>
     <div class="card">
+      <h3 style="margin-top:0;">Zenisys rebuilt, and the body joins the calm reading</h3>
+      <p style="margin-bottom:0;">The Zenisys Sound System was rebuilt. It now reads whole words and phrases the same way everywhere, and after the first random track it leans gently toward the calmer music. The camera heart reading now checks how clean it is before it is trusted, and after two minutes of clean signal it reads the small changes between heartbeats that rise as a body settles, compared only with that same person&rsquo;s own first reading. The music changes only when a wish holds steady, not on one spike. No feelings popup was added.</p>
+    </div>
+    <div class="card">
       <h3 style="margin-top:0;">A new look for day and for evening</h3>
       <p style="margin-bottom:0;">The public page now has a daytime look, Still Water, and an evening look, Lantern at Night. It changes with the time of day, and a sun and moon button lets you switch. The 988 button stays at the top, and help buttons are always shown.</p>
     </div>
@@ -11790,7 +12106,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v4")
+    return _info_page("Building in the open", inner, "updates-v5")
 
 
 @app.route("/console")
@@ -13336,7 +13652,14 @@ def bio_ping():
                     "fsrc": str(data.get("fsrc", ""))[:12],
                     "chF": 1 if data.get("chF") else 0,
                     "chV": 1 if data.get("chV") else 0,
-                    "chT": 1 if data.get("chT") else 0})
+                    "chT": 1 if data.get("chT") else 0,
+                    "chH": 1 if data.get("chH") else 0,
+                    # lens one and the three-lens reading (directions only)
+                    "hrvq": str(data.get("hrvq", ""))[:6],
+                    "hrvg": _ci(data.get("hrvg", 0), 0, 120, 0),
+                    "hrvc": _ci(data.get("hrvc", 0), 0, 1000, 0),
+                    "lb": str(data.get("lb", ""))[:9], "lf": str(data.get("lf", ""))[:9],
+                    "lw": str(data.get("lw", ""))[:9], "la": str(data.get("la", ""))[:7]})
         if bpm:
             rec["history"].append({"t": time.strftime("%H:%M:%S"), "bpm": bpm})
             rec["history"] = rec["history"][-40:]   # last ~40 readings
@@ -13373,7 +13696,10 @@ def admin_bio_live():
                 # live READ that steers the music
                 "arousal": v.get("arousal", 50), "conf": v.get("conf", 0),
                 "lane": v.get("lane", ""), "fsrc": v.get("fsrc", ""),
-                "chF": v.get("chF", 0), "chV": v.get("chV", 0), "chT": v.get("chT", 0)
+                "chF": v.get("chF", 0), "chV": v.get("chV", 0), "chT": v.get("chT", 0),
+                "chH": v.get("chH", 0), "hrvq": v.get("hrvq", ""), "hrvg": v.get("hrvg", 0),
+                "hrvc": v.get("hrvc", 0), "lb": v.get("lb", ""), "lf": v.get("lf", ""),
+                "lw": v.get("lw", ""), "la": v.get("la", "")
             })
     last_write = max([v.get("last", 0) for v in live.values()], default=0)
     return jsonify({"active": active, "count": len(active), "server_time": time.strftime("%H:%M:%S"),
@@ -14130,7 +14456,8 @@ def metrics_event():
                "face_shift", "scene_change", "hesitation",
                "soundbox_open_ms", "track_skip", "track_react", "distraction",
                "gaze_aversion", "heart_read", "selfreport", "wordplay", "subzone",
-               "activity_open", "reengage_prompt", "bloom", "lowlight_rescue", "substitution_redirect", "minor_redirect", "lane_switch", "face_shift", "facilities_search", "legal_surfaced", "help_requested"}
+               "activity_open", "reengage_prompt", "bloom", "lowlight_rescue", "substitution_redirect", "minor_redirect", "lane_switch", "face_shift", "facilities_search", "legal_surfaced", "help_requested",
+               "hrv_read", "three_lens"}
     if etype not in allowed:
         return jsonify({"status": "ignored"}), 200
     day = time.strftime("%Y-%m-%d")
@@ -14227,6 +14554,37 @@ def metrics_event():
                     h["tiers"][tier] = h["tiers"].get(tier, 0) + 1
                     if sess is not None:
                         sess["heart_last"] = bpm; sess["heart_tier"] = tier
+            except Exception:
+                pass
+        elif etype == "hrv_read" and value is not None:
+            # LENS ONE: a clean 2-minute heart-rate variability reading.
+            # "rmssd|sdnn|change" where change is percent of the person's own
+            # first clean reading (100 = the same). Anonymous numbers only.
+            try:
+                rm_s, sd_s, ch_s = (str(value).split("|") + ["", "", ""])[:3]
+                rm = float(rm_s); sd = float(sd_s); ch = float(ch_s)
+                if 2 <= rm <= 300 and 2 <= sd <= 300 and 10 <= ch <= 1000:
+                    hv = d.setdefault("hrv", {"n": 0, "rmssd_sum": 0.0, "sdnn_sum": 0.0,
+                                              "higher": 0, "same": 0, "lower": 0})
+                    hv["n"] += 1; hv["rmssd_sum"] += rm; hv["sdnn_sum"] += sd
+                    hv["higher" if ch > 110 else ("lower" if ch < 90 else "same")] += 1
+            except Exception:
+                pass
+        elif etype == "three_lens" and value:
+            # THE THREE-LENS READING: which way each lens moved, against the
+            # person's own calm, and whether the lenses agreed.
+            try:
+                parts = dict(x.split(":", 1) for x in str(value)[:80].split("|") if ":" in x)
+                tl = d.setdefault("three_lens", {})
+                for key, name in (("b", "body"), ("f", "face"), ("w", "words"), ("s", "self")):
+                    v = parts.get(key, "none")
+                    if v in ("settling", "steady", "rising", "none"):
+                        e3 = tl.setdefault(name, {})
+                        e3[v] = e3.get(v, 0) + 1
+                ag = parts.get("a", "none")
+                if ag in ("agree", "mixed", "single", "none"):
+                    e3 = tl.setdefault("agree", {})
+                    e3[ag] = e3.get(ag, 0) + 1
             except Exception:
                 pass
         elif etype == "minor_redirect":
@@ -15474,6 +15832,42 @@ def admin_dashboard():
                       f'{meas_pct:.0f}% high-confidence.</div>' + bars).replace("#5b3df0","#6a3df0")
     else:
         heart_rows = "<i>No heart readings recorded yet. They gather as people use the camera.</i>"
+    # LENS ONE (heart-rate variability) and THE THREE-LENS READING, across
+    # the shown days. Anonymous directions and averages only.
+    hv_n = 0; hv_rm = hv_sd = 0.0; hv_dir = {"higher": 0, "same": 0, "lower": 0}
+    tl_agg = {}
+    for d0 in days:
+        hv = m[d0].get("hrv", {})
+        hv_n += hv.get("n", 0); hv_rm += hv.get("rmssd_sum", 0.0); hv_sd += hv.get("sdnn_sum", 0.0)
+        for k in hv_dir:
+            hv_dir[k] += hv.get(k, 0)
+        for lens, e in m[d0].get("three_lens", {}).items():
+            a = tl_agg.setdefault(lens, {})
+            for k, v in e.items():
+                a[k] = a.get(k, 0) + v
+    if hv_n:
+        lens_rows = (f'<div style="font-size:14px;margin-bottom:6px;">Clean 2-minute variability readings: <b>{hv_n}</b>. '
+                     f'Average RMSSD <b>{hv_rm/hv_n:.0f} ms</b>, SDNN <b>{hv_sd/hv_n:.0f} ms</b>. '
+                     f'Against each person&rsquo;s own first reading: higher (settling) <b>{hv_dir["higher"]}</b>, '
+                     f'about the same <b>{hv_dir["same"]}</b>, lower <b>{hv_dir["lower"]}</b>.</div>')
+    else:
+        lens_rows = ('<div style="font-size:14px;margin-bottom:6px;"><i>No clean variability readings yet. '
+                     'Each needs about 2 minutes of steady, clean camera signal; noisy readings are left out.</i></div>')
+    LNAME = {"body": "Body (heart)", "face": "Face (camera)", "words": "Words typed", "self": "Self-report (lens three)"}
+    if tl_agg:
+        for lens in ("body", "face", "words", "self"):
+            e = tl_agg.get(lens, {})
+            tot = sum(e.values())
+            if not tot:
+                continue
+            lens_rows += (f'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(106,61,240,.14);">'
+                          f'<span>{LNAME[lens]}</span><span>settling <b>{e.get("settling",0)}</b> · steady <b>{e.get("steady",0)}</b> · '
+                          f'rising <b>{e.get("rising",0)}</b> · no clean reading <b>{e.get("none",0)}</b></span></div>')
+        ag = tl_agg.get("agree", {})
+        lens_rows += (f'<div style="padding:8px 0 0;">Two or more lenses read at once: agreed <b>{ag.get("agree",0)}</b> times, '
+                      f'disagreed <b>{ag.get("mixed",0)}</b> times. Only one lens available: <b>{ag.get("single",0)}</b>.</div>')
+    else:
+        lens_rows += '<i>No three-lens readings yet. They gather as people use InnerLight.</i>'
     # Experimental sub-zone accuracy across all shown days
     zagg = {}
     for d0 in days:
@@ -16856,6 +17250,12 @@ def admin_dashboard():
     {{ heart_rows|safe }}
     </div>
 
+    <h2 class="ledger" data-sec="sec-lenses">The three-lens calm reading — body, face, self-report</h2>
+    <div class="panel" style="font-size:13.5px;">
+    <div class="hint">Each lens is read against that person&rsquo;s OWN calm, never against other people, and counts only when its reading is clean. Settling = calmer than their own start; rising = more stirred. When lenses disagree, that is recorded rather than averaged away, because the published research finds the body and what people say often move differently. Self-report (lens three) is not built yet: it waits on your choice of how it may be offered. Anonymous directions only.</div>
+    {{ lens_rows|safe }}
+    </div>
+
     <h2 class="ledger" data-sec="sec-subzones">Experimental biometric sub-zones — the frontier map</h2>
     <div class="panel" id="subzones" style="font-size:13.5px;">
     <div class="hint">How often each experimental skin zone (near eyes/mouth) agreed with the trusted forehead+cheek reading. Higher % = more trustworthy. This is your own data revealing which frontier zones can be read accurately.</div>
@@ -16940,8 +17340,11 @@ def admin_dashboard():
      <div class="sci"><b>Coming next, per the measurement model</b><br>
      The strongest published protocols triangulate three lenses: physiological (heart rate and heart-rate
      variability — the autonomic markers used across music-anxiety trials), observational (our camera), and
-     self-report (wordless calm scales like the Self-Assessment Manikin). InnerLight has lens two running,
-     lens one in build (webcam pulse reading), lens three queued — full triangulation is the destination.</div>
+     self-report (wordless calm scales like the Self-Assessment Manikin). InnerLight has lens two running and
+     lens one running (webcam pulse reading, now with even frame timing, a signal-to-noise check, and
+     heart-rate variability from 2 minutes of clean signal). Lens three is built into the reading as an empty
+     place; how it may be offered waits on your choice. The three-lens reading box shows each lens and whether
+     they agree.</div>
     </div>
     <div class="note"><b style="color:#6a3df0;">Plain reading guide:</b> Sessions = entries that day. Avg time to first sound = tap until
     music (lower is better; phones cannot legally start sound before a tap). Expression shifts = changes in the
@@ -17132,6 +17535,7 @@ def admin_dashboard():
       'sec-live':'Live sessions',
       'sec-personby':'Today, person by person',
       'sec-subzones':'Biometric sub-zones',
+      'sec-lenses':'Three-lens calm reading',
       'sec-research-basis':'Research basis',
       'sec-scimethod':'Scientific method',
       'sec-ledger':'Daily ledger',
@@ -17144,7 +17548,7 @@ def admin_dashboard():
       {name:'People', color:'#e0338f', c2:'#ff4d6d', ids:['sec-vetting','sec-humanreq','sec-oncall','sec-partners','sec-pvoices']},
       {name:'Live', color:'#2f6bff', c2:'#6a3df0', ids:['numbers','sec-field','sec-live','sec-room','sec-nightlog','sec-personby']},
       {name:'Safety', color:'#ff4d6d', c2:'#ff8a3d', ids:['sec-exigent','sec-referrals','sec-security']},
-      {name:'Research', color:'#6a3df0', c2:'#b04dff', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
+      {name:'Research', color:'#6a3df0', c2:'#b04dff', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-lenses','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
       {name:'Sound', color:'#00a99d', c2:'#12b76a', more:1, ids:['sec-zenlab','sec-music','sec-playlog']},
       {name:'Money', color:'#12b76a', c2:'#00a99d', more:1, ids:['sec-dispatch']},
       {name:'Site & team', color:'#00b8d9', c2:'#2f6bff', more:1, ids:['sec-updates','sec-adminlog','sec-team','sec-demo','sec-proving']}
@@ -17610,7 +18014,7 @@ def admin_dashboard():
   function readMeter(p){
     if (p.arousal==null) return '';
     var a=p.arousal, tone=a>58?'#ff4d6d':(a<42?'#7fc6a6':'#7aa2ff');
-    var ch=[]; if(p.chF)ch.push('Face'); if(p.chV)ch.push('Voice'); if(p.chT)ch.push('Text');
+    var ch=[]; if(p.chF)ch.push('Face'); if(p.chV)ch.push('Voice'); if(p.chT)ch.push('Text'); if(p.chH)ch.push('Heart');
     var chStr=ch.length?ch.join(' · '):'no signal yet';
     var on=(p.fsrc==='self-hosted'||p.fsrc==='cdn');
     var fsrc=on?('face reader on'+(p.fsrc==='cdn'?' (cdn)':'')):(p.cam?'face reader OFF — did not load':'camera off');
@@ -17619,7 +18023,18 @@ def admin_dashboard():
       +'read <b style="color:'+tone+';">'+a+'</b>/100 <span style="color:rgba(27,37,89,.4);">(50=calm)</span>'
       +' · music lane: <b style="color:'+tone+';">'+(p.lane||'—')+'</b>'
       +' · from: '+chStr+' · conf '+(p.conf||0)+'%'
-      +' · <span style="color:'+fcolor+';">'+fsrc+'</span></div>';
+      +' · <span style="color:'+fcolor+';">'+fsrc+'</span></div>' + lensLine(p);
+  }
+  // Lens one and the three-lens reading: which way each lens is moving against
+  // this person's own calm, and whether they agree. Directions only.
+  function lensLine(p){
+    var w=function(v){ return v||'—'; };
+    var hv = p.hrvq==='clean' ? ('variability '+(p.hrvc||100)+'% of their own first reading')
+           : (p.hrvq==='poor' ? 'variability: signal too noisy, left out' : ('variability: gathering '+(p.hrvg||0)+' of 120 s'));
+    var ag = p.la==='agree' ? 'lenses agree' : (p.la==='mixed' ? 'lenses disagree' : (p.la==='single' ? 'one lens only' : ''));
+    return '<div style="font-size:10.5px;color:rgba(27,37,89,.55);margin-top:2px;">'
+      +'body: <b>'+w(p.lb)+'</b> · face: <b>'+w(p.lf)+'</b> · words: <b>'+w(p.lw)+'</b> · self-report: <b>not built yet</b>'
+      +(ag?' · '+ag:'')+' · '+hv+'</div>';
   }
   function renderBioList(d){
     var clk=document.getElementById('bio-clock'); if(clk) clk.textContent='server '+(d.server_time||'');
@@ -17765,7 +18180,7 @@ def admin_dashboard():
   tickClock();
 })();
 </script>
-</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count)
+</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, lens_rows=lens_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count)
 
 
 # ===========================================================================
