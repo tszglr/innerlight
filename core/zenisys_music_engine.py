@@ -5,14 +5,14 @@ Uses the Freesound.org API to fetch real CC-licensed instrumental/ambient tracks
 matched to the user's emotional state (detected from voice input), learns
 preferences over time, and plays them in the browser.
 
-Setup:
-1. Sign up at https://freesound.org/register/ (instant, free)
-2. Get your API key from your profile
-3. Set: export FREESOUND_API_KEY="your_key_here"
-
-This module is imported by the unified app. When a user checks in and their
-emotion is detected, Zenisys searches Freesound for matching tracks, stores
-the results, and the frontend plays the audio.
+December 2026 update:
+* Feelings are read by zenisys_feelings.py (whole words, understands "not").
+* Freesound is OFF by default. The app plays its own 45 tracks from the
+  audio/ folder, and the Freesound tracks were never played, so every
+  message was waiting up to 10 seconds for nothing.
+* The Freesound key is no longer written in the code. To turn Freesound on
+  later, set two settings on the server (on Render: your service, then
+  Environment): FREESOUND_API_KEY=<your key> and ZENISYS_FREESOUND=on.
 """
 
 from __future__ import annotations
@@ -26,7 +26,18 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-FREESOUND_API_KEY = os.environ.get("FREESOUND_API_KEY", "fobd3ArM7QgxdQqD0hQ6yFXBiLTounH7dgY9Nz4a")
+try:
+    from zenisys_feelings import read as read_feelings
+except ImportError:  # when imported as core.zenisys_music_engine
+    from .zenisys_feelings import read as read_feelings
+
+FREESOUND_API_KEY = os.environ.get("FREESOUND_API_KEY", "")
+
+
+def freesound_on() -> bool:
+    """Freesound runs only when the server has both settings."""
+    return bool(FREESOUND_API_KEY) and \
+        os.environ.get("ZENISYS_FREESOUND", "").lower() in ("on", "1", "true", "yes")
 FREESOUND_BASE = "https://freesound.org/apiv2"
 
 # Emotion → Freesound mood tags mapping
@@ -89,7 +100,7 @@ def search_freesound(emotion: str, limit: int = 5) -> list[dict]:
     Search Freesound.org for tracks matching an emotion.
     Returns a list of {id, name, url, duration_seconds, license}.
     """
-    if not FREESOUND_API_KEY:
+    if not freesound_on():
         return []
 
     moods = EMOTION_TO_MOODS.get((emotion or "").lower(), ["ambient"])
@@ -160,22 +171,30 @@ class ZenisysSound:
         Detect emotion from text, search Freesound, return playable tracks.
         This is what the app calls when a user checks in or continues.
         """
-        emotion = self._detect_emotion(user_input)
+        reading = read_feelings(user_input)
+        emotion = str(reading["emotion"])
         self.last_emotion = emotion
 
-        # Try cache first
-        if emotion in self.cache:
-            tracks = self.cache[emotion]
-        else:
-            tracks = search_freesound(emotion, limit=5)
-            self.cache[emotion] = tracks
+        tracks: list = []
+        cache_hit = False
+        if freesound_on():
+            cache_hit = emotion in self.cache
+            if cache_hit:
+                tracks = self.cache[emotion]
+            else:
+                tracks = search_freesound(emotion, limit=5)
+                self.cache[emotion] = tracks
 
         return {
             "emotion": emotion,
             "emotion_label": emotion.replace("_", " ").title(),
+            "intensity": reading["intensity"],
+            "feeling_words": reading["found"],
+            "crisis_words": reading["crisis_words"],
             "tracks": tracks,
-            "cache_hit": emotion in self.cache,
-            "status": "ready" if tracks else "no_tracks_found",
+            "cache_hit": cache_hit,
+            "status": ("ready" if tracks else "no_tracks_found")
+                      if freesound_on() else "local_tracks",
         }
 
     def log_playback(self, track_id: int, track_name: str):
@@ -184,30 +203,8 @@ class ZenisysSound:
             _log_freesound_access(self.current_session, self.last_emotion, track_id, track_name)
 
     def _detect_emotion(self, text: str) -> str:
-        """
-        Rough emotion detection from text keywords.
-        This is a simple version; a real one would use ML.
-        """
-        text_lower = (text or "").lower()
-
-        keywords = {
-            "calm": ["calm", "peaceful", "relaxed", "content", "serene"],
-            "peaceful": ["peaceful", "tranquil", "still", "quiet"],
-            "hopeful": ["hopeful", "optimistic", "encouraged", "inspired"],
-            "happy": ["happy", "joyful", "glad", "excited", "cheerful"],
-            "sadness": ["sad", "down", "blue", "unhappy", "melancholy"],
-            "fear": ["afraid", "scared", "fearful", "terrified", "panic"],
-            "anxiety": ["anxious", "worried", "nervous", "stressed", "tense"],
-            "anger": ["angry", "furious", "rage", "mad", "upset"],
-            "despair": ["hopeless", "despair", "suicidal", "worthless"],
-            "numb": ["numb", "empty", "blank", "disconnected"],
-        }
-
-        for emotion, words in keywords.items():
-            if any(w in text_lower for w in words):
-                return emotion
-
-        return "neutral"
+        """The main feeling in the text (see zenisys_feelings.py)."""
+        return str(read_feelings(text)["emotion"])
 
 
 # Singleton instance
@@ -222,11 +219,6 @@ def get_zenisys_engine() -> ZenisysSound:
 if __name__ == "__main__":
     import sys
 
-    if not FREESOUND_API_KEY:
-        print("Error: Set FREESOUND_API_KEY environment variable")
-        print("Get a free key at https://freesound.org/register/")
-        sys.exit(1)
-
     zen = get_zenisys_engine()
     zen.set_session("test-session")
 
@@ -240,6 +232,7 @@ if __name__ == "__main__":
         print(f"\n--- Input: '{inp}' ---")
         result = zen.detect_and_fetch(inp)
         print(f"Detected emotion: {result['emotion_label']}")
-        print(f"Tracks found: {len(result['tracks'])}")
+        print(f"Feeling words: {result['feeling_words']}")
+        print(f"Tracks found: {len(result['tracks'])} (Freesound on: {freesound_on()})")
         for t in result["tracks"][:2]:
             print(f"  • {t['name']} ({t['duration']:.0f}s) — {t['url'][:60]}...")

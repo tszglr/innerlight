@@ -425,10 +425,12 @@ def sound_engine_status() -> Dict[str, Any]:
         "spelling": "Z-E-N-I-S-Y-S",
         "purpose": "Adaptive therapeutic sound that shifts tone, tempo, and texture while the person responds.",
         "modules": [
+            "zenisys_core.py",
+            "zenisys_feelings.py",
+            "zenisys_music_engine.py",
             "zenisys_voice_engine.py",
             "zenisys_symphonic_engine.py",
-            "zenisys_audio_mapper.py",
-            "clarion_voiceprint_phase15.py",
+            "zenisys_lab.py",
         ],
         "instrument_bank": INSTRUMENT_BANK,
         "audio_assets": assets,
@@ -531,6 +533,7 @@ PUBLIC_PAGE = """
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="creator" content="Toshay S. Zeigler">
   <meta name="company" content="God's Love for Us LLC">
+  <meta name="zenisys-feel-lex" content="{{ feel_lex }}">
   <meta name="theme-color" content="#2a1e14">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/scenes/app_icon_192.png">
@@ -5838,13 +5841,110 @@ const TXT_LOW = ['hopeless','worthless','empty','numb','alone','lonely','tired',
   'crying','cry','hurts','pain','lost','dark','heavy','defeated','miss'];
 const TXT_CALM = ['better','calmer','okay','ok','breathing','relaxed','safe','thank','grateful',
   'peaceful','settling','easier','helps','helping','calm'];
+// ZENISYS FEELINGS READER, browser side (December 2026). The old check
+// above matched PIECES of words, so "I made dinner" read as anger and
+// "not calm" read as calm. This reader uses the same word lists and rules as
+// the server's zenisys_feelings.py (sent in by the server, so the two never
+// drift): whole words and phrases only, "not" flips a feeling, "very" makes
+// it stronger, and what comes after "but" or "now" counts more. Runs only on
+// this device; nothing is sent anywhere. It never makes a crisis decision.
+const FEEL_LEX = (function(){ try { var m = document.querySelector('meta[name="zenisys-feel-lex"]'); return m && m.content ? JSON.parse(m.content) : null; } catch(e){ return null; } })();
+function _feelTokens(text){
+  return (String(text||'').toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)?|[,.;:!?]/g)) || [];
+}
+function feelRead(text){
+  const L = FEEL_LEX; if (!L) return null;
+  const tok = _feelTokens(text), n = tok.length, used = new Array(n).fill(false), scores = {};
+  const BR = new Set([',','.',';',':','!','?']), NEG = new Set(L.negators), STR = new Set(L.stronger),
+        SOFT = new Set(L.softer), CUE = new Set(L.cues), NEED = new Set(L.needs_cue),
+        TURN = new Set(L.turn), CRISIS = new Set(L.crisis);
+  let crisis = false, lastTurn = -1;
+  for (let i = 0; i < n; i++) {
+    if (!TURN.has(tok[i])) continue;
+    const rest = tok.slice(i + 1);
+    if (rest.some(t => !BR.has(t)) && !rest.every(t => TURN.has(t) || BR.has(t))) lastTurn = i;
+  }
+  function negated(s){
+    for (let j = s - 1; j >= Math.max(0, s - 3); j--) {
+      const w = tok[j];
+      if (TURN.has(w) || BR.has(w)) return false;
+      if (NEG.has(w)) return true;
+      if (w === 'longer' && j > 0 && (tok[j-1] === 'no' || tok[j-1] === 'not')) return true;
+    }
+    return false;
+  }
+  function strength(s){
+    let v = 1;
+    for (let j = Math.max(0, s - 2); j < s; j++) { if (STR.has(tok[j])) v = 1.5; else if (SOFT.has(tok[j])) v = Math.min(v, 0.6); }
+    return v;
+  }
+  function bump(f, w){ scores[f] = (scores[f] || 0) + w; }
+  function add(f, s, label, w){
+    if (lastTurn >= 0 && s > lastTurn) w *= 1.5;
+    if (negated(s)) {
+      if (Object.prototype.hasOwnProperty.call(L.flipped_to, f)) {
+        bump(Object.prototype.hasOwnProperty.call(L.flipped_word_to, label) ? L.flipped_word_to[label] : L.flipped_to[f], w * 0.8);
+      } else if (L.flip_to_ease.indexOf(f) >= 0) bump('calm', w * 0.4);
+      return;
+    }
+    bump(f, w);
+  }
+  Object.keys(L.phrases).forEach(f => {
+    L.phrases[f].forEach(ph => {
+      const atEnd = /\\$$/.test(ph), pt = _feelTokens(ph.replace(/[\\s$]+$/, '')), m = pt.length;
+      for (let i = 0; i + m <= n; i++) {
+        if (atEnd && i + m < n && !BR.has(tok[i + m])) continue;
+        let ok = true;
+        for (let k = 0; k < m; k++) { if (tok[i+k] !== pt[k] || used[i+k]) { ok = false; break; } }
+        if (!ok) continue;
+        for (let k = 0; k < m; k++) used[i+k] = true;
+        if (CRISIS.has(ph)) crisis = true;
+        if (f === 'despair') bump('despair', 2 * ((lastTurn >= 0 && i > lastTurn) ? 1.5 : 1));
+        else add(f, i, ph, 1.2 * strength(i));
+      }
+    });
+  });
+  const look = new Map();
+  Object.keys(L.words).forEach(f => L.words[f].forEach(w => look.set(w, f)));
+  for (let i = 0; i < n; i++) {
+    const w = tok[i];
+    if (used[i] || !look.has(w)) continue;
+    if (CRISIS.has(w)) crisis = true;
+    if (NEED.has(w) && !tok.slice(Math.max(0, i - 3), i).some(x => CUE.has(x))) continue;
+    add(look.get(w), i, w, strength(i));
+  }
+  let emotion = 'neutral', top = 0;
+  Object.keys(scores).forEach(f => { if (scores[f] > top + 1e-9) top = scores[f]; });
+  if (top > 0) {
+    const tied = Object.keys(scores).filter(f => Math.abs(scores[f] - top) < 1e-9);
+    tied.sort((a, b) => L.tie_order.indexOf(a) - L.tie_order.indexOf(b));
+    emotion = tied[0];
+  }
+  if (crisis) emotion = 'despair';
+  return { emotion: emotion, scores: scores, crisis: crisis };
+}
+function _wholeWordCount(t, list){
+  let c = 0;
+  list.forEach(w => {
+    const e = w.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+    if (new RegExp('(^|[^a-z’\\'])' + e + '($|[^a-z])').test(t)) c++;
+  });
+  return c;
+}
 function analyzeText(text){
   if (!text) return;
-  const t = ' ' + text.toLowerCase() + ' ';
-  let up=0, down=0, calm=0;
-  TXT_ACTIVATED.forEach(w=>{ if (t.indexOf(w)>=0) up++; });
-  TXT_LOW.forEach(w=>{ if (t.indexOf(w)>=0) down++; });
-  TXT_CALM.forEach(w=>{ if (t.indexOf(w)>=0) calm++; });
+  let up = 0, down = 0, calm = 0;
+  const r = feelRead(text);
+  if (r) {
+    const s = r.scores;
+    up = (s.fear||0) + (s.anxiety||0) + (s.anger||0);
+    down = (s.sadness||0) + (s.despair||0) + (s.numb||0);
+    calm = (s.calm||0) + (s.peaceful||0) + (s.hopeful||0) + (s.happy||0);
+  } else {
+    // Fallback if the word lists did not arrive: the old lists, whole words only.
+    const t = String(text).toLowerCase();
+    up = _wholeWordCount(t, TXT_ACTIVATED); down = _wholeWordCount(t, TXT_LOW); calm = _wholeWordCount(t, TXT_CALM);
+  }
   // normalize to 0..1, calm words pull activation down
   const upN = Math.min(1, up*0.34 - calm*0.2);
   const downN = Math.min(1, down*0.34);
@@ -9900,9 +10000,17 @@ def _security_headers(resp):
     resp.headers.setdefault("Content-Security-Policy", _CSP)
     return resp
 
+# The browser-side feelings reader gets the same word lists as the server.
+try:
+    from zenisys_feelings import lexicon_for_browser as _feel_lexicon
+    _FEEL_LEX_JSON = json.dumps(_feel_lexicon())
+except Exception:
+    _FEEL_LEX_JSON = ""
+
+
 @app.route("/")
 def index():
-    return render_template_string(PUBLIC_PAGE)
+    return render_template_string(PUBLIC_PAGE, feel_lex=_FEEL_LEX_JSON)
 
 
 @app.route("/manifest.json")
@@ -11910,6 +12018,27 @@ def zenisys_ambient():
         # genre and can switch any track off from the operations page.
         import random as _rnd
         _rnd.shuffle(files)
+        # CALM LEAN (December 2026, founder approved): the FIRST track stays
+        # fully random, exactly as above. The tracks AFTER it are still in a
+        # random order, but a track's measured calm score (from
+        # track_fingerprints.json) makes it more likely to come sooner. The
+        # calmest track is about four times as likely to be picked next as
+        # the least calm one, so no track is ever fixed in place and the
+        # order is different every visit. Used for the calm and deep-calm
+        # lanes only; the lifting lane keeps a plain shuffle.
+        if calmest_first and len(files) > 2:
+            rest = files[1:]
+            def _calm(n):
+                try:
+                    return float(_FINGERPRINTS.get(n, {}).get("calm_score", 0.5))
+                except (TypeError, ValueError):
+                    return 0.5
+            # Weighted random order (Efraimidis-Spirakis): each track draws
+            # u ** (1 / weight) and the largest draws go first.
+            keyed = [(_rnd.random() ** (1.0 / (0.25 + max(0.0, min(1.0, _calm(n))))), n)
+                     for n in rest]
+            keyed.sort(reverse=True)
+            files = [files[0]] + [n for _, n in keyed]
         return [{"url": f"/audio/{n}", "name": label,
                  "fp": _FINGERPRINTS.get(n, {})} for n in files]
 

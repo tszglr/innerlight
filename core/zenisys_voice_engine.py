@@ -7,6 +7,11 @@ from typing import Optional
 import numpy as np
 
 try:
+    from zenisys_feelings import distress_of
+except ImportError:  # when imported as core.zenisys_voice_engine
+    from .zenisys_feelings import distress_of
+
+try:
     import pygame
 except ImportError:
     pygame = None
@@ -78,7 +83,7 @@ class ZenisysSound:
             "classical": {"freq_range": (200, 500), "tempo": 80},
             "nature": {"freq_range": (50, 200), "tempo": 50},
         }
-        self.distress_level = 0
+        self.distress_level = None  # unknown until the person says how they feel
         self.audio_enabled = _audio_available()
         print("[Zenisys] ZenisysSound initialized.")
 
@@ -102,7 +107,10 @@ class ZenisysSound:
         genre = genre.lower()
         params = self.genres.get(genre, self.genres["ambient"])
         freq_min, freq_max = params["freq_range"]
-        freq = freq_min + (freq_max - freq_min) * (1 - self.distress_level / 10)
+        # Unknown distress uses the middle of the range (a tone choice only;
+        # it is not a reading of the person).
+        level = self.distress_level if self.distress_level is not None else 5
+        freq = freq_min + (freq_max - freq_min) * (1 - level / 10)
         sample_rate = 44100
         t = np.linspace(0, duration, int(sample_rate * duration), False)
         base_wave = 0.5 * np.sin(2 * np.pi * freq * t)
@@ -115,12 +123,12 @@ class ZenisysSound:
         return True
 
     def detect_distress(self, face_data=None, voice_data=None, user_input: Optional[str] = None):
-        if user_input:
-            mood = user_input.strip().lower()
-            self.distress_level = {"calm": 2, "stressed": 7, "anxious": 9}.get(mood, 5)
-        else:
-            self.distress_level = random.randint(0, 10)
-        print(f"[Zenisys] Detected distress level: {self.distress_level}/10")
+        """Distress from 0 to 10, read from the person's own words by
+        zenisys_feelings.py. Returns None when it is unknown: no words, or
+        words that do not say how the person feels. It never makes up a
+        number. (face_data and voice_data are accepted for older callers;
+        they are not read here.)"""
+        self.distress_level = distress_of(user_input) if user_input else None
         return self.distress_level
 
     def adjust_soundscape(self, emotional_score):
@@ -132,19 +140,31 @@ class ZenisysSound:
         category = emotional_score.get("category", "neutral") if isinstance(emotional_score, dict) else "neutral"
         return {"status": "scene_selected", "emotion": category, "culture": culture_profile}
 
-    async def therapy_session(self, genre: str = "ambient", duration: int = 5):
-        try:
-            user_input = input("How are you feeling? (calm/stressed/anxious): ")
-        except Exception:
-            user_input = "calm"
-        self.detect_distress(user_input=user_input)
-        if self.distress_level > 7:
-            self.play_voice_clip("calming")
-        elif self.distress_level > 4:
-            self.play_voice_clip("encouragement")
+    async def therapy_session(self, genre: str = "ambient", duration: int = 5,
+                              user_input: Optional[str] = None,
+                              interactive: bool = False):
+        """One short session. On a server, pass the person's words as
+        user_input. Only when interactive=True (running this file yourself)
+        does it ask in the console. It never stops a server to wait for
+        typing."""
+        if user_input is None and interactive:
+            try:
+                user_input = input("How are you feeling? ")
+            except Exception:
+                user_input = None
+        if user_input is None:
+            return {"status": "needs_input", "prompt": "How are you feeling?"}
+        level = self.detect_distress(user_input=user_input)
+        if level is not None and level > 7:
+            clip = "calming"
+        elif level is not None and level > 4:
+            clip = "encouragement"
         else:
-            self.play_voice_clip("greeting")
-        self.generate_therapeutic_sound(genre=genre, duration=duration)
+            clip = "greeting"
+        played_clip = self.play_voice_clip(clip)
+        played_tone = self.generate_therapeutic_sound(genre=genre, duration=duration)
+        return {"status": "done", "distress_level": level, "clip": clip,
+                "clip_played": played_clip, "tone_played": played_tone}
 
 
 ZenisysVoiceEngine = ZenisysSound
@@ -152,7 +172,7 @@ ZenisysVoiceEngine = ZenisysSound
 
 async def main():
     engine = ZenisysSound()
-    await engine.therapy_session(genre="nature", duration=5)
+    print(await engine.therapy_session(genre="nature", duration=5, interactive=True))
 
 
 if platform.system() == "Emscripten":
