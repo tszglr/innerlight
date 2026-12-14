@@ -2156,6 +2156,20 @@
    "kind": "Fixed",
    "what": "Choosing a different spoken voice kept the same voice, and none sounded human. The outside natural-voice service the site tried first was shut down by its company on November 13, 2026, so every spoken line fell back to one voice on the person's device, whatever was chosen. That service is removed. The site now uses the newer natural-voice service whose key was already set up, with its newest conversation model (13 of the 14 site languages; Tongan stays on the device voice). The voice list offers those warm voices only while the service is really working, warmest first, women and men. Each spoken line is erased from that service's history right after it is made. A voice picked on the person's own device is now used exactly as picked, the choice is heard right away, robotic novelty voices are left out of the list, and the choice lasts for that visit only.",
    "why": "The founder found that changing the voice did not change it and that the voices did not sound warm or human."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Zenisys music player rebuilt: a new song every press, every song reachable, louder on computers",
+   "kind": "Fixed",
+   "what": "The old music player replayed the same song when Change music was pressed the first time, and again after every chat reply, so one song seemed to play over and over. Presses during a song blend were also ignored, and on computers the music stayed quiet. The new player keeps a shuffled round of every song, so each press brings a different song right away and no song repeats until the round is done. A press in the middle of a blend is never lost. The volume slider now runs the full range, from silence at 0 to full at 100, with a safety limiter so nothing jumps too loud. The song name now shows its number, and a new menu lets a person choose: follow me, Calm, Deep calm, Lifting, or every song. It works the same on computers and on iPhone.",
+   "why": "The founder heard one song over and over, Change music did not change it, and the volume barely rose on his desktop. The cause was found in the live site's own records of his visit and fixed."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Zenisys makes new music live, with real recorded instruments",
+   "kind": "New",
+   "what": "A new choice in the music menu, New music, made live, has Zenisys write brand-new music while it plays: never a recording on repeat, a new piece every time. It plays real recorded instruments (grand piano, concert harp, vibraphone, hand chimes, quiet pipe organ, bowed psaltery, singing wine glasses, kalimba, a mark tree (shimmering chimes) and an ocean drum that sounds like soft waves), each tuned and level-matched, with a room-like echo. The pieces follow real music rules: a key and mode, chords that move and come home, melodies that mostly move by step, and a breath at the end of each phrase. They follow the person the same way the songs do: Deep calm pieces when someone needs settling, Lifting pieces when they are ready to rise. Change music starts a new piece at once, blended, and a new piece begins by itself when one ends. The person's song keeps playing until the instruments are ready, and if a browser cannot play them, the songs carry on. The choice is remembered on that device. The instrument recordings are free for any use (public domain, Versilian Community Sample Library). Shown in all 14 site languages.",
+   "why": "The founder asked that Zenisys generate new music with real music tones and instrument sounds."
   }
  ]
 }

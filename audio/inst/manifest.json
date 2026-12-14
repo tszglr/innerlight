@@ -1,0 +1,1593 @@
+{
+ "license": "CC0 1.0 (Versilian Community Sample Library, Versilian Studios)",
+ "instruments": {
+  "piano": [
+   {
+    "note": "C2",
+    "midi": 36,
+    "file": "piano/C2.mp3",
+    "sounding_midi": 35.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -3.2,
+     "hz": 130.57
+    },
+    "mean_db": -24.5,
+    "peak_db": -3.1,
+    "gain_db": -4.9
+   },
+   {
+    "note": "D2",
+    "midi": 38,
+    "file": "piano/D2.mp3",
+    "sounding_midi": 37.72,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -28.4,
+     "hz": 72.22
+    },
+    "mean_db": -24.7,
+    "peak_db": -2.7,
+    "gain_db": -5.3
+   },
+   {
+    "note": "E2",
+    "midi": 40,
+    "file": "piano/E2.mp3",
+    "sounding_midi": 39.95,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -5.3,
+     "hz": 82.16
+    },
+    "mean_db": -23.2,
+    "peak_db": -3.7,
+    "gain_db": -4.3
+   },
+   {
+    "note": "F#2",
+    "midi": 42,
+    "file": "piano/Fs2.mp3",
+    "sounding_midi": 41.99,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -1.2,
+     "hz": 184.86
+    },
+    "mean_db": -22.8,
+    "peak_db": -0.7,
+    "gain_db": -7.3
+   },
+   {
+    "note": "G#2",
+    "midi": 44,
+    "file": "piano/Gs2.mp3",
+    "sounding_midi": 44.01,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 0.7,
+     "hz": 207.74
+    },
+    "mean_db": -24.7,
+    "peak_db": -3.2,
+    "gain_db": -4.8
+   },
+   {
+    "note": "A#2",
+    "midi": 46,
+    "file": "piano/As2.mp3",
+    "sounding_midi": 45.96,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -4.1,
+     "hz": 232.53
+    },
+    "mean_db": -26.6,
+    "peak_db": -6.1,
+    "gain_db": -1.9
+   },
+   {
+    "note": "C3",
+    "midi": 48,
+    "file": "piano/C3.mp3",
+    "sounding_midi": 48.02,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 2.4,
+     "hz": 130.99
+    },
+    "mean_db": -26.1,
+    "peak_db": -4.3,
+    "gain_db": -3.7
+   },
+   {
+    "note": "D3",
+    "midi": 50,
+    "file": "piano/D3.mp3",
+    "sounding_midi": 50.02,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 1.6,
+     "hz": 146.97
+    },
+    "mean_db": -26.0,
+    "peak_db": -4.1,
+    "gain_db": -3.9
+   },
+   {
+    "note": "E3",
+    "midi": 52,
+    "file": "piano/E3.mp3",
+    "sounding_midi": 51.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -2.8,
+     "hz": 329.09
+    },
+    "mean_db": -26.0,
+    "peak_db": -5.2,
+    "gain_db": -2.8
+   },
+   {
+    "note": "F#3",
+    "midi": 54,
+    "file": "piano/Fs3.mp3",
+    "sounding_midi": 53.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -3.0,
+     "hz": 369.35
+    },
+    "mean_db": -26.5,
+    "peak_db": -5.9,
+    "gain_db": -2.1
+   },
+   {
+    "note": "G#3",
+    "midi": 56,
+    "file": "piano/Gs3.mp3",
+    "sounding_midi": 55.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -2.8,
+     "hz": 414.64
+    },
+    "mean_db": -26.4,
+    "peak_db": -6.0,
+    "gain_db": -2.0
+   },
+   {
+    "note": "A#3",
+    "midi": 58,
+    "file": "piano/As3.mp3",
+    "sounding_midi": 57.98,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -2.5,
+     "hz": 465.5
+    },
+    "mean_db": -27.6,
+    "peak_db": -4.7,
+    "gain_db": -3.3
+   },
+   {
+    "note": "C4",
+    "midi": 60,
+    "file": "piano/C4.mp3",
+    "sounding_midi": 59.98,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -2.4,
+     "hz": 261.26
+    },
+    "mean_db": -25.9,
+    "peak_db": -3.3,
+    "gain_db": -4.7
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "file": "piano/D4.mp3",
+    "sounding_midi": 61.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -3.0,
+     "hz": 293.15
+    },
+    "mean_db": -26.3,
+    "peak_db": -3.9,
+    "gain_db": -4.1
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "file": "piano/E4.mp3",
+    "sounding_midi": 63.96,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -4.1,
+     "hz": 328.84
+    },
+    "mean_db": -26.1,
+    "peak_db": -2.7,
+    "gain_db": -5.3
+   },
+   {
+    "note": "F#4",
+    "midi": 66,
+    "file": "piano/Fs4.mp3",
+    "sounding_midi": 65.96,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -3.7,
+     "hz": 369.2
+    },
+    "mean_db": -25.8,
+    "peak_db": -5.6,
+    "gain_db": -2.4
+   },
+   {
+    "note": "G#4",
+    "midi": 68,
+    "file": "piano/Gs4.mp3",
+    "sounding_midi": 67.98,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -1.7,
+     "hz": 414.89
+    },
+    "mean_db": -25.9,
+    "peak_db": -3.4,
+    "gain_db": -4.6
+   },
+   {
+    "note": "A#4",
+    "midi": 70,
+    "file": "piano/As4.mp3",
+    "sounding_midi": 69.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -2.9,
+     "hz": 465.38
+    },
+    "mean_db": -28.0,
+    "peak_db": -6.3,
+    "gain_db": -1.7
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "file": "piano/C5.mp3",
+    "sounding_midi": 71.94,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -5.6,
+     "hz": 521.56
+    },
+    "mean_db": -27.5,
+    "peak_db": -2.5,
+    "gain_db": -5.5
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "file": "piano/D5.mp3",
+    "sounding_midi": 73.99,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -1.3,
+     "hz": 586.89
+    },
+    "mean_db": -29.4,
+    "peak_db": -5.1,
+    "gain_db": -2.9
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "file": "piano/E5.mp3",
+    "sounding_midi": 76.01,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 1.4,
+     "hz": 659.8
+    },
+    "mean_db": -29.7,
+    "peak_db": -7.0,
+    "gain_db": -1.0
+   },
+   {
+    "note": "F#5",
+    "midi": 78,
+    "file": "piano/Fs5.mp3",
+    "sounding_midi": 77.98,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -2.0,
+     "hz": 739.14
+    },
+    "mean_db": -29.7,
+    "peak_db": -3.6,
+    "gain_db": -4.4
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "file": "piano/Gs5.mp3",
+    "sounding_midi": 79.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -3.1,
+     "hz": 829.12
+    },
+    "mean_db": -29.3,
+    "peak_db": -4.0,
+    "gain_db": -4.0
+   },
+   {
+    "note": "A#5",
+    "midi": 82,
+    "file": "piano/As5.mp3",
+    "sounding_midi": 82.02,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 2.4,
+     "hz": 933.6
+    },
+    "mean_db": -30.0,
+    "peak_db": -4.3,
+    "gain_db": -3.7
+   },
+   {
+    "note": "C6",
+    "midi": 84,
+    "file": "piano/C6.mp3",
+    "sounding_midi": 84.03,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 3.0,
+     "hz": 1048.33
+    },
+    "mean_db": -30.6,
+    "peak_db": -4.6,
+    "gain_db": -3.4
+   }
+  ],
+  "vibes": [
+   {
+    "note": "F2",
+    "midi": 41,
+    "file": "vibes/F2.mp3",
+    "sounding_midi": 53.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.7,
+     "hz": 174.69
+    },
+    "mean_db": -39.6,
+    "peak_db": -16.5,
+    "gain_db": 8.5
+   },
+   {
+    "note": "A2",
+    "midi": 45,
+    "file": "vibes/A2.mp3",
+    "sounding_midi": 57.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.0,
+     "hz": 220.0
+    },
+    "mean_db": -38.8,
+    "peak_db": -15.9,
+    "gain_db": 7.9
+   },
+   {
+    "note": "C3",
+    "midi": 48,
+    "file": "vibes/C3.mp3",
+    "sounding_midi": 60.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.4,
+     "hz": 261.56
+    },
+    "mean_db": -37.7,
+    "peak_db": -23.7,
+    "gain_db": 15.7
+   },
+   {
+    "note": "E3",
+    "midi": 52,
+    "file": "vibes/E3.mp3",
+    "sounding_midi": 64.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.1,
+     "hz": 329.61
+    },
+    "mean_db": -28.2,
+    "peak_db": -16.6,
+    "gain_db": 8.6
+   },
+   {
+    "note": "G3",
+    "midi": 55,
+    "file": "vibes/G3.mp3",
+    "sounding_midi": 67.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.2,
+     "hz": 391.96
+    },
+    "mean_db": -29.6,
+    "peak_db": -18.5,
+    "gain_db": 10.5
+   },
+   {
+    "note": "B3",
+    "midi": 59,
+    "file": "vibes/B3.mp3",
+    "sounding_midi": 71.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.1,
+     "hz": 493.86
+    },
+    "mean_db": -28.8,
+    "peak_db": -15.2,
+    "gain_db": 7.2
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "file": "vibes/D4.mp3",
+    "sounding_midi": 74.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.0,
+     "hz": 587.32
+    },
+    "mean_db": -25.5,
+    "peak_db": -11.2,
+    "gain_db": 3.2
+   },
+   {
+    "note": "F4",
+    "midi": 65,
+    "file": "vibes/F4.mp3",
+    "sounding_midi": 77.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.0,
+     "hz": 698.47
+    },
+    "mean_db": -28.9,
+    "peak_db": -15.3,
+    "gain_db": 7.3
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "file": "vibes/A4.mp3",
+    "sounding_midi": 81.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.0,
+     "hz": 880.01
+    },
+    "mean_db": -26.0,
+    "peak_db": -11.1,
+    "gain_db": 3.1
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "file": "vibes/C5.mp3",
+    "sounding_midi": 84.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.0,
+     "hz": 1046.52
+    },
+    "mean_db": -26.3,
+    "peak_db": -8.6,
+    "gain_db": 0.6
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "file": "vibes/E5.mp3",
+    "sounding_midi": 88.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.0,
+     "hz": 1318.52
+    },
+    "mean_db": -27.5,
+    "peak_db": -12.0,
+    "gain_db": 4.0
+   }
+  ],
+  "chimes": [
+   {
+    "note": "C3",
+    "midi": 48,
+    "file": "chimes/C3.mp3",
+    "sounding_midi": 60.14,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 13.8,
+     "hz": 263.71
+    },
+    "mean_db": -29.5,
+    "peak_db": -14.5,
+    "gain_db": 6.5
+   },
+   {
+    "note": "D3",
+    "midi": 50,
+    "file": "chimes/D3.mp3",
+    "sounding_midi": 62.12,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 11.7,
+     "hz": 295.65
+    },
+    "mean_db": -26.4,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "E3",
+    "midi": 52,
+    "file": "chimes/E3.mp3",
+    "sounding_midi": 64.06,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 6.3,
+     "hz": 330.83
+    },
+    "mean_db": -32.4,
+    "peak_db": -15.1,
+    "gain_db": 7.1
+   },
+   {
+    "note": "F#3",
+    "midi": 54,
+    "file": "chimes/Fs3.mp3",
+    "sounding_midi": 66.12,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 12.3,
+     "hz": 372.63
+    },
+    "mean_db": -33.2,
+    "peak_db": -15.1,
+    "gain_db": 7.1
+   },
+   {
+    "note": "G#3",
+    "midi": 56,
+    "file": "chimes/Gs3.mp3",
+    "sounding_midi": 68.02,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 2.1,
+     "hz": 415.8
+    },
+    "mean_db": -32.3,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "A#3",
+    "midi": 58,
+    "file": "chimes/As3.mp3",
+    "sounding_midi": 70.03,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 3.1,
+     "hz": 467.0
+    },
+    "mean_db": -28.9,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "C4",
+    "midi": 60,
+    "file": "chimes/C4.mp3",
+    "sounding_midi": 72.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.8,
+     "hz": 523.49
+    },
+    "mean_db": -28.0,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "file": "chimes/D4.mp3",
+    "sounding_midi": 74.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.1,
+     "hz": 587.37
+    },
+    "mean_db": -31.1,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "file": "chimes/E4.mp3",
+    "sounding_midi": 76.03,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 2.8,
+     "hz": 660.3
+    },
+    "mean_db": -33.0,
+    "peak_db": -15.1,
+    "gain_db": 7.1
+   },
+   {
+    "note": "F#4",
+    "midi": 66,
+    "file": "chimes/Fs4.mp3",
+    "sounding_midi": 78.05,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 4.8,
+     "hz": 742.04
+    },
+    "mean_db": -29.7,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "G#4",
+    "midi": 68,
+    "file": "chimes/Gs4.mp3",
+    "sounding_midi": 80.03,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 2.8,
+     "hz": 831.96
+    },
+    "mean_db": -33.4,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "file": "chimes/A4.mp3",
+    "sounding_midi": 81.02,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 1.5,
+     "hz": 880.75
+    },
+    "mean_db": -44.4,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "file": "chimes/C5.mp3",
+    "sounding_midi": 84.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 1.2,
+     "hz": 1047.2
+    },
+    "mean_db": -34.4,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "file": "chimes/D5.mp3",
+    "sounding_midi": 85.98,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -2.4,
+     "hz": 1173.01
+    },
+    "mean_db": -41.8,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "file": "chimes/E5.mp3",
+    "sounding_midi": 88.04,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 3.6,
+     "hz": 1321.28
+    },
+    "mean_db": -36.7,
+    "peak_db": -14.8,
+    "gain_db": 6.8
+   },
+   {
+    "note": "F#5",
+    "midi": 78,
+    "file": "chimes/Fs5.mp3",
+    "sounding_midi": 90.02,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 2.1,
+     "hz": 1481.76
+    },
+    "mean_db": -34.1,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "G#5",
+    "midi": 80,
+    "file": "chimes/Gs5.mp3",
+    "sounding_midi": 92.05,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 4.5,
+     "hz": 1665.54
+    },
+    "mean_db": -32.8,
+    "peak_db": -15.1,
+    "gain_db": 7.1
+   },
+   {
+    "note": "A#5",
+    "midi": 82,
+    "file": "chimes/As5.mp3",
+    "sounding_midi": 94.03,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 3.2,
+     "hz": 1868.15
+    },
+    "mean_db": -40.7,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "C6",
+    "midi": 84,
+    "file": "chimes/C6.mp3",
+    "sounding_midi": 95.98,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -1.6,
+     "hz": 2091.1
+    },
+    "mean_db": -38.8,
+    "peak_db": -14.8,
+    "gain_db": 6.8
+   }
+  ],
+  "organ": [
+   {
+    "note": "C2",
+    "midi": 36,
+    "file": "organ/C2.mp3",
+    "sounding_midi": 47.99,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.6,
+     "hz": 130.77
+    },
+    "mean_db": -32.5,
+    "peak_db": -24.9,
+    "gain_db": 16.9
+   },
+   {
+    "note": "D#2",
+    "midi": 39,
+    "file": "organ/Ds2.mp3",
+    "sounding_midi": 51.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 1.2,
+     "hz": 155.67
+    },
+    "mean_db": -38.2,
+    "peak_db": -28.9,
+    "gain_db": 20.9
+   },
+   {
+    "note": "F#2",
+    "midi": 42,
+    "file": "organ/Fs2.mp3",
+    "sounding_midi": 54.05,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 4.7,
+     "hz": 185.5
+    },
+    "mean_db": -26.6,
+    "peak_db": -22.2,
+    "gain_db": 14.2
+   },
+   {
+    "note": "A2",
+    "midi": 45,
+    "file": "organ/A2.mp3",
+    "sounding_midi": 57.03,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 3.5,
+     "hz": 220.45
+    },
+    "mean_db": -40.6,
+    "peak_db": -29.9,
+    "gain_db": 21.9
+   },
+   {
+    "note": "C3",
+    "midi": 48,
+    "file": "organ/C3.mp3",
+    "sounding_midi": 60.02,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 2.4,
+     "hz": 261.98
+    },
+    "mean_db": -37.5,
+    "peak_db": -30.0,
+    "gain_db": 22.0
+   },
+   {
+    "note": "D#3",
+    "midi": 51,
+    "file": "organ/Ds3.mp3",
+    "sounding_midi": 63.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.1,
+     "hz": 311.15
+    },
+    "mean_db": -33.1,
+    "peak_db": -25.1,
+    "gain_db": 17.1
+   },
+   {
+    "note": "F#3",
+    "midi": 54,
+    "file": "organ/Fs3.mp3",
+    "sounding_midi": 66.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.2,
+     "hz": 370.03
+    },
+    "mean_db": -32.5,
+    "peak_db": -26.6,
+    "gain_db": 18.6
+   },
+   {
+    "note": "A3",
+    "midi": 57,
+    "file": "organ/A3.mp3",
+    "sounding_midi": 68.97,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -3.3,
+     "hz": 439.15
+    },
+    "mean_db": -35.1,
+    "peak_db": -27.4,
+    "gain_db": 19.4
+   },
+   {
+    "note": "C4",
+    "midi": 60,
+    "file": "organ/C4.mp3",
+    "sounding_midi": 71.97,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -3.5,
+     "hz": 522.19
+    },
+    "mean_db": -38.9,
+    "peak_db": -23.9,
+    "gain_db": 15.9
+   },
+   {
+    "note": "D#4",
+    "midi": 63,
+    "file": "organ/Ds4.mp3",
+    "sounding_midi": 74.97,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -3.1,
+     "hz": 621.15
+    },
+    "mean_db": -34.3,
+    "peak_db": -27.6,
+    "gain_db": 19.6
+   },
+   {
+    "note": "F#4",
+    "midi": 66,
+    "file": "organ/Fs4.mp3",
+    "sounding_midi": 77.99,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.7,
+     "hz": 739.67
+    },
+    "mean_db": -36.0,
+    "peak_db": -21.0,
+    "gain_db": 13.0
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "file": "organ/A4.mp3",
+    "sounding_midi": 81.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.0,
+     "hz": 880.01
+    },
+    "mean_db": -31.3,
+    "peak_db": -18.0,
+    "gain_db": 10.0
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "file": "organ/C5.mp3",
+    "sounding_midi": 83.97,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -3.4,
+     "hz": 1044.46
+    },
+    "mean_db": -29.6,
+    "peak_db": -22.0,
+    "gain_db": 14.0
+   }
+  ],
+  "bowed": [
+   {
+    "note": "A#3",
+    "midi": 58,
+    "file": "bowed/As3.mp3",
+    "sounding_midi": 70.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.2,
+     "hz": 466.21
+    },
+    "mean_db": -43.4,
+    "peak_db": -23.5,
+    "gain_db": 15.5
+   },
+   {
+    "note": "C4",
+    "midi": 60,
+    "file": "bowed/C4.mp3",
+    "sounding_midi": 71.98,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -1.5,
+     "hz": 522.81
+    },
+    "mean_db": -39.2,
+    "peak_db": -22.9,
+    "gain_db": 14.9
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "file": "bowed/D4.mp3",
+    "sounding_midi": 74.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.8,
+     "hz": 587.6
+    },
+    "mean_db": -34.7,
+    "peak_db": -18.7,
+    "gain_db": 10.7
+   },
+   {
+    "note": "E4",
+    "midi": 64,
+    "file": "bowed/E4.mp3",
+    "sounding_midi": 76.0,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -0.2,
+     "hz": 659.18
+    },
+    "mean_db": -38.9,
+    "peak_db": -20.9,
+    "gain_db": 12.9
+   },
+   {
+    "note": "F#4",
+    "midi": 66,
+    "file": "bowed/Fs4.mp3",
+    "sounding_midi": 78.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.9,
+     "hz": 740.36
+    },
+    "mean_db": -36.4,
+    "peak_db": -14.9,
+    "gain_db": 6.9
+   },
+   {
+    "note": "G#4",
+    "midi": 68,
+    "file": "bowed/Gs4.mp3",
+    "sounding_midi": 80.03,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 2.7,
+     "hz": 831.92
+    },
+    "mean_db": -40.1,
+    "peak_db": -23.3,
+    "gain_db": 15.3
+   },
+   {
+    "note": "A#4",
+    "midi": 70,
+    "file": "bowed/As4.mp3",
+    "sounding_midi": 82.02,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 1.6,
+     "hz": 933.19
+    },
+    "mean_db": -38.9,
+    "peak_db": -19.5,
+    "gain_db": 11.5
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "file": "bowed/C5.mp3",
+    "sounding_midi": 84.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 1.1,
+     "hz": 1047.19
+    },
+    "mean_db": -38.1,
+    "peak_db": -22.2,
+    "gain_db": 14.2
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "file": "bowed/D5.mp3",
+    "sounding_midi": 86.01,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 0.7,
+     "hz": 1175.15
+    },
+    "mean_db": -38.7,
+    "peak_db": -20.9,
+    "gain_db": 12.9
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "file": "bowed/E5.mp3",
+    "sounding_midi": 88.02,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 1.5,
+     "hz": 1319.64
+    },
+    "mean_db": -33.9,
+    "peak_db": -17.8,
+    "gain_db": 9.8
+   },
+   {
+    "note": "F#5",
+    "midi": 78,
+    "file": "bowed/Fs5.mp3",
+    "sounding_midi": 89.98,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -1.9,
+     "hz": 1478.39
+    },
+    "mean_db": -39.4,
+    "peak_db": -22.2,
+    "gain_db": 14.2
+   }
+  ],
+  "glass": [
+   {
+    "note": "D#4",
+    "midi": 63,
+    "file": "glass/Ds4.mp3",
+    "sounding_midi": 75.29,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 29.2,
+     "hz": 632.84
+    },
+    "mean_db": -46.7,
+    "peak_db": -31.4,
+    "gain_db": 23.4
+   },
+   {
+    "note": "F#4",
+    "midi": 66,
+    "file": "glass/Fs4.mp3",
+    "sounding_midi": 77.89,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -11.5,
+     "hz": 735.11
+    },
+    "mean_db": -50.5,
+    "peak_db": -39.6,
+    "gain_db": 31.6
+   },
+   {
+    "note": "A#4",
+    "midi": 70,
+    "file": "glass/As4.mp3",
+    "sounding_midi": 82.55,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 54.7,
+     "hz": 962.27
+    },
+    "mean_db": -43.4,
+    "peak_db": -32.5,
+    "gain_db": 24.5
+   },
+   {
+    "note": "D5",
+    "midi": 74,
+    "file": "glass/D5.mp3",
+    "sounding_midi": 86.09,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 9.5,
+     "hz": 1181.14
+    },
+    "mean_db": -46.3,
+    "peak_db": -34.6,
+    "gain_db": 26.6
+   }
+  ],
+  "kalimba": [
+   {
+    "note": "B2",
+    "midi": 47,
+    "file": "kalimba/B2.mp3",
+    "sounding_midi": 58.92,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -7.8,
+     "hz": 245.83
+    },
+    "mean_db": -45.3,
+    "peak_db": -12.9,
+    "gain_db": 4.9
+   },
+   {
+    "note": "C#3",
+    "midi": 49,
+    "file": "kalimba/Cs3.mp3",
+    "sounding_midi": 61.2,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 20.0,
+     "hz": 280.4
+    },
+    "mean_db": -42.9,
+    "peak_db": -14.2,
+    "gain_db": 6.2
+   },
+   {
+    "note": "D#3",
+    "midi": 51,
+    "file": "kalimba/Ds3.mp3",
+    "sounding_midi": 63.09,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 8.6,
+     "hz": 312.68
+    },
+    "mean_db": -38.2,
+    "peak_db": -10.2,
+    "gain_db": 2.2
+   },
+   {
+    "note": "F#3",
+    "midi": 54,
+    "file": "kalimba/Fs3.mp3",
+    "sounding_midi": 66.16,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 16.4,
+     "hz": 373.51
+    },
+    "mean_db": -43.1,
+    "peak_db": -17.4,
+    "gain_db": 9.4
+   },
+   {
+    "note": "G#3",
+    "midi": 56,
+    "file": "kalimba/Gs3.mp3",
+    "sounding_midi": 68.44,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 44.4,
+     "hz": 426.1
+    },
+    "mean_db": -35.1,
+    "peak_db": -7.4,
+    "gain_db": -0.6
+   },
+   {
+    "note": "B3",
+    "midi": 59,
+    "file": "kalimba/B3.mp3",
+    "sounding_midi": 71.18,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 18.3,
+     "hz": 499.14
+    },
+    "mean_db": -39.2,
+    "peak_db": -13.9,
+    "gain_db": 5.9
+   },
+   {
+    "note": "C#4",
+    "midi": 61,
+    "file": "kalimba/Cs4.mp3",
+    "sounding_midi": 73.2,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 20.5,
+     "hz": 560.96
+    },
+    "mean_db": -39.0,
+    "peak_db": -15.0,
+    "gain_db": 7.0
+   },
+   {
+    "note": "D#4",
+    "midi": 63,
+    "file": "kalimba/Ds4.mp3",
+    "sounding_midi": 75.27,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 27.1,
+     "hz": 632.08
+    },
+    "mean_db": -41.0,
+    "peak_db": -13.7,
+    "gain_db": 5.7
+   },
+   {
+    "note": "F#4",
+    "midi": 66,
+    "file": "kalimba/Fs4.mp3",
+    "sounding_midi": 78.36,
+    "pitch": {
+     "octave_off": 1,
+     "cents": 36.1,
+     "hz": 755.58
+    },
+    "mean_db": -41.1,
+    "peak_db": -14.5,
+    "gain_db": 6.5
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "file": "kalimba/A4.mp3",
+    "sounding_midi": 80.64,
+    "pitch": {
+     "octave_off": 1,
+     "cents": -36.0,
+     "hz": 861.9
+    },
+    "mean_db": -45.1,
+    "peak_db": -15.3,
+    "gain_db": 7.3
+   },
+   {
+    "note": "B4",
+    "midi": 71,
+    "file": "kalimba/B4.mp3",
+    "sounding_midi": 71.19,
+    "pitch": {
+     "octave_off": 0,
+     "cents": 19.4,
+     "hz": 499.45
+    },
+    "mean_db": -43.8,
+    "peak_db": -10.3,
+    "gain_db": 2.3
+   }
+  ],
+  "harp": [
+   {
+    "note": "B1",
+    "midi": 35,
+    "file": "harp/B1.mp3",
+    "sounding_midi": 34.83,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -16.8,
+     "hz": 122.28
+    },
+    "mean_db": -55.5,
+    "peak_db": -40.2,
+    "gain_db": 32.2
+   },
+   {
+    "note": "D2",
+    "midi": 38,
+    "file": "harp/D2.mp3",
+    "sounding_midi": 37.92,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -8.4,
+     "hz": 146.12
+    },
+    "mean_db": -54.7,
+    "peak_db": -33.0,
+    "gain_db": 25.0
+   },
+   {
+    "note": "F2",
+    "midi": 41,
+    "file": "harp/F2.mp3",
+    "sounding_midi": 40.9,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -9.7,
+     "hz": 86.82
+    },
+    "mean_db": -53.6,
+    "peak_db": -36.5,
+    "gain_db": 28.5
+   },
+   {
+    "note": "A2",
+    "midi": 45,
+    "file": "harp/A2.mp3",
+    "sounding_midi": 44.94,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -6.5,
+     "hz": 109.59
+    },
+    "mean_db": -47.7,
+    "peak_db": -28.4,
+    "gain_db": 20.4
+   },
+   {
+    "note": "C3",
+    "midi": 48,
+    "file": "harp/C3.mp3",
+    "sounding_midi": 47.97,
+    "pitch": {
+     "octave_off": 0,
+     "cents": -3.4,
+     "hz": 261.11
+    },
+    "mean_db": -51.1,
+    "peak_db": -33.6,
+    "gain_db": 25.6
+   },
+   {
+    "note": "E3",
+    "midi": 52,
+    "file": "harp/E3.mp3",
+    "sounding_midi": 51.95,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -5.3,
+     "hz": 164.31
+    },
+    "mean_db": -49.4,
+    "peak_db": -27.3,
+    "gain_db": 19.3
+   },
+   {
+    "note": "G3",
+    "midi": 55,
+    "file": "harp/G3.mp3",
+    "sounding_midi": 54.91,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -9.1,
+     "hz": 194.97
+    },
+    "mean_db": -41.6,
+    "peak_db": -23.6,
+    "gain_db": 15.6
+   },
+   {
+    "note": "B3",
+    "midi": 59,
+    "file": "harp/B3.mp3",
+    "sounding_midi": 58.86,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -13.9,
+     "hz": 244.97
+    },
+    "mean_db": -43.3,
+    "peak_db": -24.2,
+    "gain_db": 16.2
+   },
+   {
+    "note": "D4",
+    "midi": 62,
+    "file": "harp/D4.mp3",
+    "sounding_midi": 61.87,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -13.2,
+     "hz": 291.44
+    },
+    "mean_db": -43.7,
+    "peak_db": -20.6,
+    "gain_db": 12.6
+   },
+   {
+    "note": "F4",
+    "midi": 65,
+    "file": "harp/F4.mp3",
+    "sounding_midi": 64.99,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -0.6,
+     "hz": 349.11
+    },
+    "mean_db": -40.1,
+    "peak_db": -20.3,
+    "gain_db": 12.3
+   },
+   {
+    "note": "A4",
+    "midi": 69,
+    "file": "harp/A4.mp3",
+    "sounding_midi": 68.88,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -11.6,
+     "hz": 437.07
+    },
+    "mean_db": -44.1,
+    "peak_db": -15.6,
+    "gain_db": 7.6
+   },
+   {
+    "note": "C5",
+    "midi": 72,
+    "file": "harp/C5.mp3",
+    "sounding_midi": 71.89,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -11.2,
+     "hz": 519.88
+    },
+    "mean_db": -41.3,
+    "peak_db": -17.1,
+    "gain_db": 9.1
+   },
+   {
+    "note": "E5",
+    "midi": 76,
+    "file": "harp/E5.mp3",
+    "sounding_midi": 75.92,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -7.9,
+     "hz": 656.24
+    },
+    "mean_db": -41.0,
+    "peak_db": -19.9,
+    "gain_db": 11.9
+   },
+   {
+    "note": "G5",
+    "midi": 79,
+    "file": "harp/G5.mp3",
+    "sounding_midi": 78.97,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -3.4,
+     "hz": 782.47
+    },
+    "mean_db": -47.4,
+    "peak_db": -21.1,
+    "gain_db": 13.1
+   },
+   {
+    "note": "B5",
+    "midi": 83,
+    "file": "harp/B5.mp3",
+    "sounding_midi": 82.91,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -8.6,
+     "hz": 982.87
+    },
+    "mean_db": -47.6,
+    "peak_db": -25.2,
+    "gain_db": 17.2
+   },
+   {
+    "note": "D6",
+    "midi": 86,
+    "file": "harp/D6.mp3",
+    "sounding_midi": 85.93,
+    "pitch": {
+     "octave_off": 0.0,
+     "cents": -7.3,
+     "hz": 1169.74
+    },
+    "mean_db": -46.8,
+    "peak_db": -21.9,
+    "gain_db": 13.9
+   }
+  ],
+  "ocean": [
+   {
+    "file": "ocean/ocean_0.mp3",
+    "mean_db": -63.3,
+    "peak_db": -47.3,
+    "gain_db": 33.3
+   }
+  ],
+  "marktree": [
+   {
+    "file": "marktree/marktree_3.mp3",
+    "mean_db": -38.4,
+    "peak_db": -18.6,
+    "gain_db": 8.4
+   },
+   {
+    "file": "marktree/marktree_4.mp3",
+    "mean_db": -47.1,
+    "peak_db": -27.2,
+    "gain_db": 17.1
+   },
+   {
+    "file": "marktree/marktree_5.mp3",
+    "mean_db": -49.6,
+    "peak_db": -29.2,
+    "gain_db": 19.6
+   }
+  ]
+ },
+ "notes": {
+  "sounding_midi": "the pitch the sample really sounds, measured (name + octave + cents); the player tunes from this",
+  "gain_db": "gain that brings each sample to a matched level: instrument note peaks at -8 dB (attack loudness), effects at -30 dB average; the mixer sets the final level"
+ }
+}

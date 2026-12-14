@@ -1,0 +1,6 @@
+Instrument samples in this folder come from the Versilian Community Sample
+Library (VCSL) by Versilian Studios, released under Creative Commons Zero
+(CC0 1.0 Universal, public domain dedication).
+https://github.com/sgossner/VCSL
+Zenisys trims, re-encodes and level-matches them; the notes are written live
+by Zenisys (core/zenisys_gen.js).

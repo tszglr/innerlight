@@ -1261,6 +1261,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Ánimo",
         "music.lane.all": "Todas las canciones",
         "music.song": "canción",
+        "music.lane.made": "Música nueva, creada en vivo",
+        "music.made": "Creada en vivo",
+        "music.piece": "pieza",
         "music.tap": "toca en cualquier lugar para la música",
         "rail.provider": "Proveedor",
         "rail.legal": "Ayuda legal",
@@ -1307,6 +1310,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "振奋",
         "music.lane.all": "全部歌曲",
         "music.song": "歌曲",
+        "music.lane.made": "现场创作的新音乐",
+        "music.made": "现场创作",
+        "music.piece": "乐曲",
         "music.tap": "轻触任意处播放音乐",
         "rail.provider": "医疗资源",
         "rail.legal": "法律帮助",
@@ -1353,6 +1359,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "उत्साह",
         "music.lane.all": "सभी गाने",
         "music.song": "गाना",
+        "music.lane.made": "नया संगीत, अभी रचा गया",
+        "music.made": "अभी रचा गया",
+        "music.piece": "रचना",
         "music.tap": "संगीत के लिए कहीं भी छुएँ",
         "rail.provider": "देखभाल सेवा",
         "rail.legal": "कानूनी मदद",
@@ -1399,6 +1408,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "ਹੌਸਲਾ",
         "music.lane.all": "ਸਾਰੇ ਗੀਤ",
         "music.song": "ਗੀਤ",
+        "music.lane.made": "ਨਵਾਂ ਸੰਗੀਤ, ਹੁਣੇ ਰਚਿਆ",
+        "music.made": "ਹੁਣੇ ਰਚਿਆ",
+        "music.piece": "ਰਚਨਾ",
         "music.tap": "ਸੰਗੀਤ ਲਈ ਕਿਤੇ ਵੀ ਛੂਹੋ",
         "rail.provider": "ਦੇਖਭਾਲ ਸੇਵਾ",
         "rail.legal": "ਕਾਨੂੰਨੀ ਮਦਦ",
@@ -1445,6 +1457,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "উদ্দীপনা",
         "music.lane.all": "সব গান",
         "music.song": "গান",
+        "music.lane.made": "নতুন সংগীত, এখনই তৈরি",
+        "music.made": "এখনই তৈরি",
+        "music.piece": "রচনা",
         "music.tap": "সংগীতের জন্য যেকোনো জায়গায় ছুঁয়ে দিন",
         "rail.provider": "সেবা প্রদানকারী",
         "rail.legal": "আইনি সাহায্য",
@@ -1491,6 +1506,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Pampasigla",
         "music.lane.all": "Lahat ng kanta",
         "music.song": "kanta",
+        "music.lane.made": "Bagong musika, ginagawa ngayon",
+        "music.made": "Ginagawa ngayon",
+        "music.piece": "piyesa",
         "music.tap": "pindutin kahit saan para sa musika",
         "rail.provider": "Pangangalaga",
         "rail.legal": "Tulong legal",
@@ -1537,6 +1555,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Fakalototoʻa",
         "music.lane.all": "Hiva kotoa pē",
         "music.song": "hiva",
+        "music.lane.made": "Hiva foʻou, faʻu he taimi ni",
+        "music.made": "Faʻu he taimi ni",
+        "music.piece": "hiva",
         "music.tap": "lave ki ha feituʻu pē ke ongo ʻa e mūsika",
         "rail.provider": "Tokoni fakafaitoʻo",
         "rail.legal": "Tokoni fakalao",
@@ -1583,6 +1604,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Kuinua moyo",
         "music.lane.all": "Nyimbo zote",
         "music.song": "wimbo",
+        "music.lane.made": "Muziki mpya, unatungwa sasa",
+        "music.made": "Unatungwa sasa",
+        "music.piece": "kipande",
         "music.tap": "gusa popote kupata muziki",
         "rail.provider": "Mtoa huduma",
         "rail.legal": "Kisheria",
@@ -1629,6 +1653,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "የሚያበረታታ",
         "music.lane.all": "ሁሉም ዘፈኖች",
         "music.song": "ዘፈን",
+        "music.lane.made": "አዲስ ሙዚቃ፣ አሁን የተቀናበረ",
+        "music.made": "አሁን የተቀናበረ",
+        "music.piece": "ቅንብር",
         "music.tap": "ለሙዚቃ የትም ቦታ ይንኩ",
         "rail.provider": "አገልግሎት ሰጪ",
         "rail.legal": "ሕጋዊ",
@@ -1675,6 +1702,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Ƙarfafa zuciya",
         "music.lane.all": "Duk waƙoƙi",
         "music.song": "waƙa",
+        "music.lane.made": "Sabuwar waƙa, ana tsara ta yanzu",
+        "music.made": "Ana tsara ta yanzu",
+        "music.piece": "waƙa",
         "music.tap": "taɓa ko'ina don kiɗa",
         "rail.provider": "Mai ba da hidima",
         "rail.legal": "Shari&#39;a",
@@ -1721,6 +1751,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Бодрящая",
         "music.lane.all": "Все песни",
         "music.song": "песня",
+        "music.lane.made": "Новая музыка, создаётся сейчас",
+        "music.made": "Создаётся сейчас",
+        "music.piece": "пьеса",
         "music.tap": "коснитесь где угодно, чтобы включить музыку",
         "rail.provider": "Специалист",
         "rail.legal": "Юридическая помощь",
@@ -1767,6 +1800,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Бадьора",
         "music.lane.all": "Усі пісні",
         "music.song": "пісня",
+        "music.lane.made": "Нова музика, твориться зараз",
+        "music.made": "Твориться зараз",
+        "music.piece": "п’єса",
         "music.tap": "торкніться будь-де, щоб увімкнути музику",
         "rail.provider": "Фахівець",
         "rail.legal": "Юридична допомога",
@@ -1813,6 +1849,9 @@ PUBLIC_PAGE = """
         "music.lane.lifting": "Podizanje",
         "music.lane.all": "Sve pjesme",
         "music.song": "pjesma",
+        "music.lane.made": "Nova muzika, nastaje uživo",
+        "music.made": "Nastaje uživo",
+        "music.piece": "komad",
         "music.tap": "dodirnite bilo gdje za muziku",
         "rail.provider": "Stručnjak",
         "rail.legal": "Pravna pomoć",
@@ -4133,6 +4172,7 @@ PUBLIC_PAGE = """
             <option value="deepcalm" data-i18n="music.lane.deepcalm">Deep calm</option>
             <option value="lifting" data-i18n="music.lane.lifting">Lifting</option>
             <option value="all" data-i18n="music.lane.all">Every song</option>
+            <option value="made" data-i18n="music.lane.made">New music, made live</option>
           </select>
           <button class="music-change" type="button" id="entrain-toggle" onclick="toggleEntrainment()" data-i18n="music.pulseon">&#10041; Calm pulse: on</button>
           <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
@@ -4239,6 +4279,7 @@ PUBLIC_PAGE = """
   </footer>
 <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tone@14/build/Tone.js"></script>
+<script src="/zenisys/gen.js"></script>
 <script>
 /* ===== HOISTED STATE (declared before any function uses them) ===== */
 var faceInterval = null;
@@ -7041,6 +7082,7 @@ var ZM = (function(){
   var blend = { active:false, t0:0, dur:0, timer:null, out:null, inn:null, track:null };
   var user = 0.0631, riseOn = false, muted = false, voiceQuiet = false, soft = false, adapt = 1;
   var voiceTimer = null, fbTimer = null, health = { zeroRun:0, lastT:-1 }, pendingTap = false;
+  var gen = null, genCount = 0, GEN_LANE = { calm:'spa', deepcalm:'deepcalm', lifting:'lifting' };   // new music made live
   var rise = { t0:0, dur:16000, from:0.25 };
 
   function tr(key, fallback){
@@ -7301,7 +7343,54 @@ var ZM = (function(){
     if (inn) inn._zmNow = blend.track;
     setTimeout(prepareIdle, 400);
   }
+  // ---------- new music, made live (real recorded instruments, written as it plays) ----------
+  function made(){ return style === 'made'; }
+  function genLane(){ return GEN_LANE[lane] || 'spa'; }
+  function labelGen(){
+    var nowEl = document.getElementById('music-now');
+    if (!nowEl) return;
+    var name = tr(LANE_KEYS[lane] || LANE_KEYS.calm, LANE_NAMES[lane] || LANE_NAMES.calm);
+    var txt = tr('music.made', 'Made live') + ' · ' + name + ' · ' + tr('music.piece', 'piece') + ' ' + genCount;
+    nowEl.textContent = String.fromCharCode(9834) + ' ' + txt;
+    nowEl.setAttribute('data-zm-file', 'made');
+    try { if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: txt, artist: 'InnerLight', album: 'Zenisys' }); } catch(e){}
+  }
+  function ensureGen(){
+    if (gen) return gen;
+    if (!routed || !graph || !window.ZG) return null;
+    try {
+      gen = new ZG.Player(ctx, graph.mix, '/audio/inst/');
+      gen.onpiece = function(p){ genCount++; labelGen(); try { metric('music_made', p.lane + ':' + p.seed); } catch(e){} };
+    } catch(e){ gen = null; }
+    return gen;
+  }
+  function startMade(){
+    var g = ensureGen();
+    if (!g) {   // this browser has no sound path for it: keep the songs
+      style = 'auto'; var sel = document.getElementById('music-style'); if (sel) sel.value = 'auto';
+      return false;
+    }
+    if (blend.active) { clearTimeout(blend.timer); blend.active = false; }
+    var nowEl = document.getElementById('music-now');
+    if (nowEl) nowEl.textContent = String.fromCharCode(9834) + ' ' + tr('music.made', 'Made live') + ' ...';
+    // the song keeps playing while the instruments load; it fades out only when the first new piece begins
+    g.start(genLane()).then(function(){
+      if (!made()) return;
+      var a = active(); if (a) setFade(a, 0, 3, 'out');
+      var b = idle(); if (b) { zeroFade(b); b._zmNext = null; }
+      current = null;
+      setTimeout(function(){ if (made()) decks().forEach(function(el){ try { if (el) el.pause(); } catch(e){} }); }, 3200);
+    }, function(){
+      if (!made()) return;
+      style = 'auto'; var sel = document.getElementById('music-style'); if (sel) sel.value = 'auto';
+      if (!current) next('retry'); else label(current);
+    });
+    return true;
+  }
+  function stopMade(){ if (gen && gen.playing) gen.stop(3); }
+
   function next(reason){
+    if (made()) { var g = ensureGen(); if (g) { g.next(genLane()); return; } }
     if (!loaded) { load().then(function(){ next(reason); }); return; }
     var el = idle(), t = null;
     if (el && el._zmNext && !blend.active) {
@@ -7423,10 +7512,13 @@ var ZM = (function(){
     }
   }
   function setStyle(s){
-    style = (s === 'calm' || s === 'deepcalm' || s === 'lifting' || s === 'all') ? s : 'auto';
+    var was = style;
+    style = (s === 'calm' || s === 'deepcalm' || s === 'lifting' || s === 'all' || s === 'made') ? s : 'auto';
     window._lastManualMusic = Date.now();
     var el = idle(); if (el) el._zmNext = null;
-    if (style !== 'auto') next('manual');
+    if (style === 'made') { if (was !== 'made') startMade(); }
+    else if (was === 'made') { stopMade(); next('manual'); }
+    else if (style !== 'auto') next('manual');
     else if (current && laneOf(fileOf(current.url)) !== lane) next('manual');   // back to following the person: go where they are now
     try { localStorage.setItem('il_music_style', style); } catch(e){}
     try { metric('music_style', style); } catch(e){}
@@ -7435,6 +7527,7 @@ var ZM = (function(){
     // Automatic steering (words, face, heart, the ISO ease, the spa glide).
     if (!pools[toLane]) return false;
     lane = toLane;
+    if (made()) { if (gen) gen.lane = genLane(); labelGen(); return true; }   // the next piece follows the person
     if (style !== 'auto') return false;          // the person chose a style: theirs wins
     if (current && laneOf(fileOf(current.url)) === toLane) return false;
     var el = idle(); if (el) el._zmNext = null;
@@ -7446,6 +7539,7 @@ var ZM = (function(){
     if (!url) return;
     var f = fileOf(url), l = laneOf(f);
     lane = l;
+    if (made()) { if (gen) gen.lane = genLane(); return; }
     if (style !== 'auto' && style !== 'all' && style !== l) return;
     var t = null;
     poolFor(l).forEach(function(x){ if (fileOf(x.url) === f) t = x; });
@@ -7455,13 +7549,13 @@ var ZM = (function(){
     playTrack(t, 'auto', 4);
   }
   function check(){
-    if (blend.active) return;
+    if (blend.active || made()) return;
     var a = active();
     if (!a || !a.duration || isNaN(a.duration)) return;
     var rem = a.duration - a.currentTime;
     if (rem > 0 && rem <= 8) next('auto');
   }
-  function onEnded(el){ if (!blend.active && el === active()) next('auto'); }
+  function onEnded(el){ if (!blend.active && !made() && el === active()) next('auto'); }
   function onError(el){
     if (!el || !el.src) return;
     var bad = fileOf(el.currentSrc || el.src);
@@ -7475,6 +7569,7 @@ var ZM = (function(){
     // page readied before the tap, and the other songs load alongside.
     if (started) return; started = true;
     try { var sv = localStorage.getItem('il_music_style'); if (sv) { style = sv; var sel = document.getElementById('music-style'); if (sel) sel.value = sv; } } catch(e){}
+    if (style === 'made') { startRise(); if (startMade()) return; }
     var go = function(){
       var a = active();
       var t = (a && a._zmNext) || null;
@@ -7536,10 +7631,10 @@ var ZM = (function(){
     soften: soften, adapt: adaptTo, setStyle: setStyle, steer: steer, playUrl: playUrl,
     next: next, check: check, onEnded: onEnded, onError: onError, start: start,
     preload: preload, unlock: unlock, load: load, wake: wake,
-    state: function(){ return { routed: routed, ctx: ctx ? ctx.state : 'none', style: style, lane: lane,
+    state: function(){ return { routed: routed, ctx: ctx ? ctx.state : 'none', style: style, lane: lane, made: made(), pieces: genCount, genLane: genLane(),
       current: current ? fileOf(current.url) : '', blending: blend.active, user: user, muted: muted,
       voiceQuiet: voiceQuiet, soft: soft, adapt: adapt, pools: { calm: pools.calm.length, deepcalm: pools.deepcalm.length, lifting: pools.lifting.length } }; },
-    _graph: function(){ return graph; }, _ctx: function(){ return ctx; }, _fallBack: fallBack
+    _graph: function(){ return graph; }, _ctx: function(){ return ctx; }, _fallBack: fallBack, _gen: function(){ return gen; }
   };
 })();
 
@@ -13164,6 +13259,19 @@ def zenisys_page():
     return ZENISYS_PAGE
 
 
+@app.route("/zenisys/gen.js")
+def zenisys_gen_js():
+    """Zenisys music maker: writes new pieces as they play, with real recorded
+    instruments (CC0 Versilian Community Sample Library, in audio/inst)."""
+    from flask import send_file
+    gen = Path(__file__).resolve().parent / "zenisys_gen.js"
+    if not gen.exists():
+        return ("not found", 404)
+    resp = send_file(str(gen), mimetype="text/javascript", conditional=True)
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 @app.route("/zenisys/lab")
 def zenisys_lab_page():
     return ZENISYS_LAB_PAGE
@@ -13353,7 +13461,11 @@ def serve_audio(filename):
         from flask import send_file
         # conditional=True enables byte-range requests — iPhone Safari needs
         # them to stream and seek audio reliably.
-        return send_file(str(file_path), mimetype="audio/mpeg", conditional=True)
+        mt = "application/json" if file_path.suffix.lower() == ".json" else "audio/mpeg"
+        resp = send_file(str(file_path), mimetype=mt, conditional=True)
+        if "inst/" in str(filename).replace("\\", "/"):
+            resp.headers["Cache-Control"] = "public, max-age=86400"   # instrument samples rarely change
+        return resp
     return ("audio not found", 404)
 
 
