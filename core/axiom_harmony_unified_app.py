@@ -10989,7 +10989,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v7", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v8", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11003,7 +11003,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v7": "/updates"}
+               "updates-v8": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -12484,6 +12484,10 @@ def page_updates():
     <h2>The most important updates</h2>
     <h3 style="margin-top:6px;">December 2026</h3>
     <div class="card">
+      <h3 style="margin-top:0;">The music changes when you ask, and Zenisys can now make new music live</h3>
+      <p style="margin-bottom:0;">Pressing Change music could replay the same song, and on computers the music stayed quiet. Now every press brings a different song, the song&rsquo;s number shows, and the volume slider runs from silence to full. A new choice in the music menu, New music, made live, has Zenisys write brand-new pieces while they play, with real recorded instruments such as piano, harp, vibraphone and organ. They follow you the way the songs do: slower and softer when you need settling, brighter when you are ready to rise.</p>
+    </div>
+    <div class="card">
       <h3 style="margin-top:0;">Choosing a voice now changes the voice, and the voices sound human again</h3>
       <p style="margin-bottom:0;">Picking a different voice kept the same voice, and the voices sounded flat. The outside natural-voice service InnerLight first used had shut down, so every choice fell back to one voice on your device. InnerLight now uses a newer natural-voice service that speaks 13 of the site&rsquo;s 14 languages, offers its warm voices only while it is really working, and erases each spoken line from that service right after it is made. If you pick a voice on your own device, that exact voice is used, and robotic novelty voices are no longer offered.</p>
     </div>
@@ -12693,7 +12697,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v7")
+    return _info_page("Building in the open", inner, "updates-v8")
 
 
 @app.route("/console")
