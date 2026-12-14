@@ -2142,6 +2142,13 @@
    "kind": "Fixed",
    "what": "When a person was already at the bottom of the conversation, the step that scrolls a new card into view (the warm handoff card and the closing card) called itself over and over until the browser stopped it with an error. It now scrolls the card into view once. The card and its buttons were already on screen, so no help was hidden, but the error could stop what came after it.",
    "why": "Found while testing the Zenisys rebuild. A help card must never stop the page."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Three-lens calm reading: the self-report lens, a quiet calm slider",
+   "kind": "New",
+   "what": "A small slider now sits in the music controls, between a calm face and a tense face, with no words on screen. Nothing asks a person to use it and it never pops up. When a person moves it themselves, that rating becomes the third lens of the calm reading for the next 5 minutes, next to the body (heart) and the face, and the founder page counts where the slider came to rest, anonymously. Its spoken name for screen readers is in all 14 site languages. The Research page now describes it.",
+   "why": "The founder chose this way to add the self-report lens for now, keeping his rule that removed every feelings popup."
   }
  ]
 }

@@ -1253,6 +1253,7 @@ PUBLIC_PAGE = """
         "music.change": "Cambiar m&uacute;sica",
         "music.pulseon": "&#10041; Pulso de calma: activado",
         "music.voiceoff": "&#128263; Voz hablada: desactivada",
+        "music.calm": "Mi nivel de calma",
         "rail.provider": "Proveedor",
         "rail.legal": "Ayuda legal",
         "rail.nearby": "Ayuda cercana",
@@ -1290,6 +1291,7 @@ PUBLIC_PAGE = """
         "music.change": "更换音乐",
         "music.pulseon": "&#10041; 平静脉动：已开启",
         "music.voiceoff": "&#128263; 语音朗读：已关闭",
+        "music.calm": "我的平静程度",
         "rail.provider": "医疗资源",
         "rail.legal": "法律帮助",
         "rail.nearby": "附近的帮助",
@@ -1327,6 +1329,7 @@ PUBLIC_PAGE = """
         "music.change": "संगीत बदलें",
         "music.pulseon": "&#10041; शांति की धड़कन: चालू",
         "music.voiceoff": "&#128263; बोलती आवाज़: बंद",
+        "music.calm": "मेरी शांति का स्तर",
         "rail.provider": "देखभाल सेवा",
         "rail.legal": "कानूनी मदद",
         "rail.nearby": "आस-पास मदद",
@@ -1364,6 +1367,7 @@ PUBLIC_PAGE = """
         "music.change": "ਸੰਗੀਤ ਬਦਲੋ",
         "music.pulseon": "&#10041; ਸ਼ਾਂਤੀ ਦੀ ਧੜਕਣ: ਚਾਲੂ",
         "music.voiceoff": "&#128263; ਬੋਲਦੀ ਆਵਾਜ਼: ਬੰਦ",
+        "music.calm": "ਮੇਰੀ ਸ਼ਾਂਤੀ ਦਾ ਪੱਧਰ",
         "rail.provider": "ਦੇਖਭਾਲ ਸੇਵਾ",
         "rail.legal": "ਕਾਨੂੰਨੀ ਮਦਦ",
         "rail.nearby": "ਨੇੜੇ ਦੀ ਮਦਦ",
@@ -1401,6 +1405,7 @@ PUBLIC_PAGE = """
         "music.change": "সংগীত বদলান",
         "music.pulseon": "&#10041; শান্তির স্পন্দন: চালু",
         "music.voiceoff": "&#128263; কথা-বলা কণ্ঠ: বন্ধ",
+        "music.calm": "আমার শান্তির মাত্রা",
         "rail.provider": "সেবা প্রদানকারী",
         "rail.legal": "আইনি সাহায্য",
         "rail.nearby": "কাছাকাছি সাহায্য",
@@ -1438,6 +1443,7 @@ PUBLIC_PAGE = """
         "music.change": "Palitan ang musika",
         "music.pulseon": "&#10041; Pintig ng kalma: nakabukas",
         "music.voiceoff": "&#128263; Boses na nagsasalita: nakapatay",
+        "music.calm": "Antas ng aking kalmado",
         "rail.provider": "Pangangalaga",
         "rail.legal": "Tulong legal",
         "rail.nearby": "Kalapit na tulong",
@@ -1475,6 +1481,7 @@ PUBLIC_PAGE = """
         "music.change": "Liliu ʻa e hiva",
         "music.pulseon": "&#10041; Tā ʻo e nonga: moʻui",
         "music.voiceoff": "&#128263; Leʻo lea: mate",
+        "music.calm": "Tuʻunga ʻo ʻeku nonga",
         "rail.provider": "Tokoni fakafaitoʻo",
         "rail.legal": "Tokoni fakalao",
         "rail.nearby": "Tokoni ofi",
@@ -1512,6 +1519,7 @@ PUBLIC_PAGE = """
         "music.change": "Badilisha muziki",
         "music.pulseon": "&#10041; Mpigo wa utulivu: umewashwa",
         "music.voiceoff": "&#128263; Sauti ya kusema: Imezimwa",
+        "music.calm": "Kiwango changu cha utulivu",
         "rail.provider": "Mtoa huduma",
         "rail.legal": "Kisheria",
         "rail.nearby": "Msaada wa karibu",
@@ -1549,6 +1557,7 @@ PUBLIC_PAGE = """
         "music.change": "ሙዚቃ ይቀይሩ",
         "music.pulseon": "&#10041; የመረጋጋት ምት፡ በርቷል",
         "music.voiceoff": "&#128263; የንግግር ድምፅ፡ ጠፍቷል",
+        "music.calm": "የመረጋጋቴ መጠን",
         "rail.provider": "አገልግሎት ሰጪ",
         "rail.legal": "ሕጋዊ",
         "rail.nearby": "በአቅራቢያ ያለ እርዳታ",
@@ -1586,6 +1595,7 @@ PUBLIC_PAGE = """
         "music.change": "Canza kiɗa",
         "music.pulseon": "&#10041; Bugun natsuwa: a kunne",
         "music.voiceoff": "&#128263; Muryar magana: A kashe",
+        "music.calm": "Matsayin natsuwata",
         "rail.provider": "Mai ba da hidima",
         "rail.legal": "Shari&#39;a",
         "rail.nearby": "Taimako na kusa",
@@ -1623,6 +1633,7 @@ PUBLIC_PAGE = """
         "music.change": "Сменить музыку",
         "music.pulseon": "&#10041; Пульс спокойствия: включён",
         "music.voiceoff": "&#128263; Голос: выключен",
+        "music.calm": "Мой уровень спокойствия",
         "rail.provider": "Специалист",
         "rail.legal": "Юридическая помощь",
         "rail.nearby": "Помощь рядом",
@@ -1660,6 +1671,7 @@ PUBLIC_PAGE = """
         "music.change": "Змінити музику",
         "music.pulseon": "&#10041; Пульс спокою: увімкнено",
         "music.voiceoff": "&#128263; Голос: вимкнено",
+        "music.calm": "Мій рівень спокою",
         "rail.provider": "Фахівець",
         "rail.legal": "Юридична допомога",
         "rail.nearby": "Допомога поруч",
@@ -1697,6 +1709,7 @@ PUBLIC_PAGE = """
         "music.change": "Promijeni muziku",
         "music.pulseon": "&#10041; Puls smirenosti: uključen",
         "music.voiceoff": "&#128263; Glas: isključen",
+        "music.calm": "Moj nivo smirenosti",
         "rail.provider": "Stručnjak",
         "rail.legal": "Pravna pomoć",
         "rail.nearby": "Pomoć u blizini",
@@ -1749,6 +1762,12 @@ PUBLIC_PAGE = """
           } else if (nodes[i].getAttribute('data-en')){
             nodes[i].innerHTML = nodes[i].getAttribute('data-en');  // restore English
           }
+        }
+        var ars = document.querySelectorAll('[data-i18n-aria]');
+        for (var a=0;a<ars.length;a++){
+          var ak = ars[a].getAttribute('data-i18n-aria');
+          if (!ars[a].getAttribute('data-en-aria')) ars[a].setAttribute('data-en-aria', ars[a].getAttribute('aria-label')||'');
+          ars[a].setAttribute('aria-label', (dict && dict[ak] != null) ? dict[ak] : ars[a].getAttribute('data-en-aria'));
         }
         var phs = document.querySelectorAll('[data-i18n-ph]');
         for (var j=0;j<phs.length;j++){
@@ -4002,7 +4021,7 @@ PUBLIC_PAGE = """
           <button type="button" class="rail-btn" onclick="testMic()" data-i18n="rail.testmic">Test mic</button>
         </div>
         <div class="music-bar">
-          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #ddd1c8;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="24" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
+          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #ddd1c8;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="24" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span class="zen-calm" style="white-space:nowrap;margin-right:8px;"><span aria-hidden="true" style="font-size:15px;">&#128524;</span><input type="range" id="calm-slider" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level" style="width:84px;vertical-align:middle;margin:0 4px;accent-color:#14b8a6;"><span aria-hidden="true" style="font-size:15px;">&#128547;</span></span><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
           <button class="music-change" type="button" onclick="changeMusic()" data-i18n="music.change">Change music</button>
           <button class="music-change" type="button" id="entrain-toggle" onclick="toggleEntrainment()" data-i18n="music.pulseon">&#10041; Calm pulse: on</button>
           <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
@@ -5973,7 +5992,7 @@ function _bioPingPayload(extra){
     if (window._hrv && Date.now() - window._hrv.at < 30000) p.hrvc = Math.round(window._hrv.rmssd / (window._hrv.base || window._hrv.rmssd) * 100);
     const t3 = window._threeLens;
     if (t3 && Date.now() - t3.at < 15000){ const dd = (v)=> _lensDir(v) || '';
-      p.lb = dd(t3.body); p.lf = dd(t3.face); p.lw = dd(t3.words); p.la = t3.agree || ''; }
+      p.lb = dd(t3.body); p.lf = dd(t3.face); p.lw = dd(t3.words); p.ls = dd(t3.self); p.la = t3.agree || ''; }
   } catch(e){}
   if (extra) Object.assign(p, extra);
   return p;
@@ -6304,8 +6323,10 @@ window.ATT = ATT;
 //    away from a human bridge (Principle 10).
 //  * Nothing personal leaves the device: the founder sees only anonymous
 //    directions (settling, steady, rising) and whether the lenses agreed.
-// Lens three (a wordless calm scale) waits on the founder's choice of how it
-// may be offered; until then its place here stays empty.
+// Lens three is the person's own wordless rating: a quiet calm slider in the
+// music controls (the founder's choice, Dec 14 2026, "for now" option 1). It
+// never pops up and nothing asks for it. It counts only when the person moves
+// it themselves, and only for 5 minutes after the last move.
 // ===========================================================================
 window._threeLens = null;
 function _lensDir(v){ return v == null ? null : (v > 0.6 ? 'rising' : (v < 0.4 ? 'settling' : 'steady')); }
@@ -6329,8 +6350,10 @@ function threeLensRead(){
                : (typeof fa === 'number' ? fa : (typeof fv === 'number' ? fv : null));
     // The person's own typed words (whole words, see the feelings reader).
     const words = (typeof rels.text === 'number') ? rels.text : null;
-    // Lens three, the person's own wordless rating: not built yet.
-    const self = null;
+    // Lens three, the person's own wordless rating: the calm slider, only
+    // when they moved it themselves in the last 5 minutes.
+    const sc = window._selfCalm;
+    const self = (sc && typeof sc.v === 'number' && (Date.now() - sc.at) < SELF_CALM_FRESH_MS) ? sc.v : null;
     const vals = [body, face, words, self].filter(v => v != null);
     let agree = null;
     if (vals.length >= 2){
@@ -6342,6 +6365,26 @@ function threeLensRead(){
     return window._threeLens;
   } catch(e){ return null; }
 }
+// The calm slider (lens three). 0 = the calm face, 100 = the tense face.
+// Nothing is recorded until the person moves it themselves.
+const SELF_CALM_FRESH_MS = 5*60*1000;
+window._selfCalm = null;
+let _selfCalmSent = 0, _selfCalmTimer = null;
+function calmSlide(v){
+  const n = Math.max(0, Math.min(100, Number(v)));
+  if (!isFinite(n)) return;
+  window._selfCalm = { v: n/100, at: Date.now() };
+  try { threeLensRead(); } catch(e){}
+  // Count one move per resting place: wait until the slider is still for
+  // 1.5 seconds, and send at most once every 20 seconds.
+  if (_selfCalmTimer) clearTimeout(_selfCalmTimer);
+  _selfCalmTimer = setTimeout(function(){
+    if (Date.now() - _selfCalmSent < 20000) return;
+    _selfCalmSent = Date.now();
+    if (typeof metric === 'function') metric('self_calm', String(Math.min(4, Math.floor(n/20))));
+  }, 1500);
+}
+window.calmSlide = calmSlide;
 let _triReported = 0;
 function threeLensReport(){
   const t = window._threeLens;
@@ -10411,8 +10454,8 @@ _load_page_i18n()
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
-_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v4",
-               "safety-v3", "privacy", "updates-v5", "contact-v3", "faq-v4", "terms-v2")
+_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
+               "safety-v3", "privacy", "updates-v6", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -10424,7 +10467,8 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v2": "/research", "updates-v3": "/updates",
                "about-v4": "/about", "about-v5": "/about", "about-v6": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
                "research-v3": "/research", "updates-v4": "/updates",
-               "research-v4": "/research", "updates-v5": "/updates"}
+               "research-v4": "/research", "updates-v5": "/updates",
+               "research-v5": "/research", "updates-v6": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -11354,7 +11398,7 @@ def page_research():
     <p class="cite">Honest limit: AES-256-GCM with strong key derivation is robust modern cryptography, but neither AHP InnerLight nor AHP Omega is post-quantum yet. The documented path forward adds a post-quantum key exchange (for example ML-KEM, also called Kyber) beside it. We say so rather than overstate the protection.</p>
 
     <h2>8. What we measure, and how we stay honest</h2>
-    <p>InnerLight records anonymous, aggregate research metrics designed around recognized digital-health frameworks: uptake, engagement, session duration, adherence, and completion, alongside expression shifts, sound responses, self-reported calm (a wordless Self-Assessment Manikin scale), and heart-rate trends measured against each person&rsquo;s own baseline. Every heart reading carries a confidence tier so coverage is complete without overstating precision. We follow the scientific method explicitly: a falsifiable hypothesis, stated predictions, an instrument that gathers the data, and a commitment to replication and peer review.</p>
+    <p>InnerLight records anonymous, aggregate research metrics designed around recognized digital-health frameworks: uptake, engagement, session duration, adherence, and completion, alongside expression shifts, sound responses, self-reported calm (a wordless calm slider in the music controls that a person may move if they choose; it is never asked for and never pops up), and heart-rate trends measured against each person&rsquo;s own baseline. Every heart reading carries a confidence tier so coverage is complete without overstating precision. We follow the scientific method explicitly: a falsifiable hypothesis, stated predictions, an instrument that gathers the data, and a commitment to replication and peer review.</p>
 
     <div class="soft"><p style="margin:0;">InnerLight does not diagnose, prescribe, or practice medicine or law. It is a companion for the wait and a bridge to human help &mdash; never a replacement for it. If you are in immediate danger, call or text 988, or call 911.</p></div>
 
@@ -11427,7 +11471,7 @@ def page_research():
 
     <p style="margin-top:20px;font-size:13px;color:#8aa;">Citations above reference published, peer-reviewed literature supporting the <em>principles</em> InnerLight applies. They do not constitute evidence that InnerLight itself is effective; that evaluation is ongoing. Full reference details are available on request.</p>
     """
-    return _info_page("Research &amp; Methods", inner, "research-v4")
+    return _info_page("Research &amp; Methods", inner, "research-v5")
 
 
 @app.route("/how-it-works")
@@ -11905,6 +11949,10 @@ def page_updates():
     <h2>The most important updates</h2>
     <h3 style="margin-top:6px;">December 2026</h3>
     <div class="card">
+      <h3 style="margin-top:0;">A quiet calm slider, only if you want it</h3>
+      <p style="margin-bottom:0;">The music controls now hold a small slider between a calm face and a tense face. Nothing asks you to use it and it never pops up. If you move it, the sound system takes your own sense of calm into account for the next few minutes, next to your heart, your face and your words.</p>
+    </div>
+    <div class="card">
       <h3 style="margin-top:0;">Zenisys rebuilt, and the body joins the calm reading</h3>
       <p style="margin-bottom:0;">The Zenisys Sound System was rebuilt. It now reads whole words and phrases the same way everywhere, and after the first random track it leans gently toward the calmer music. The camera heart reading now checks how clean it is before it is trusted, and after two minutes of clean signal it reads the small changes between heartbeats that rise as a body settles, compared only with that same person&rsquo;s own first reading. The music changes only when a wish holds steady, not on one spike. No feelings popup was added.</p>
     </div>
@@ -12106,7 +12154,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v5")
+    return _info_page("Building in the open", inner, "updates-v6")
 
 
 @app.route("/console")
@@ -13659,7 +13707,8 @@ def bio_ping():
                     "hrvg": _ci(data.get("hrvg", 0), 0, 120, 0),
                     "hrvc": _ci(data.get("hrvc", 0), 0, 1000, 0),
                     "lb": str(data.get("lb", ""))[:9], "lf": str(data.get("lf", ""))[:9],
-                    "lw": str(data.get("lw", ""))[:9], "la": str(data.get("la", ""))[:7]})
+                    "lw": str(data.get("lw", ""))[:9], "ls": str(data.get("ls", ""))[:9],
+                    "la": str(data.get("la", ""))[:7]})
         if bpm:
             rec["history"].append({"t": time.strftime("%H:%M:%S"), "bpm": bpm})
             rec["history"] = rec["history"][-40:]   # last ~40 readings
@@ -13699,7 +13748,7 @@ def admin_bio_live():
                 "chF": v.get("chF", 0), "chV": v.get("chV", 0), "chT": v.get("chT", 0),
                 "chH": v.get("chH", 0), "hrvq": v.get("hrvq", ""), "hrvg": v.get("hrvg", 0),
                 "hrvc": v.get("hrvc", 0), "lb": v.get("lb", ""), "lf": v.get("lf", ""),
-                "lw": v.get("lw", ""), "la": v.get("la", "")
+                "lw": v.get("lw", ""), "ls": v.get("ls", ""), "la": v.get("la", "")
             })
     last_write = max([v.get("last", 0) for v in live.values()], default=0)
     return jsonify({"active": active, "count": len(active), "server_time": time.strftime("%H:%M:%S"),
@@ -14457,7 +14506,7 @@ def metrics_event():
                "soundbox_open_ms", "track_skip", "track_react", "distraction",
                "gaze_aversion", "heart_read", "selfreport", "wordplay", "subzone",
                "activity_open", "reengage_prompt", "bloom", "lowlight_rescue", "substitution_redirect", "minor_redirect", "lane_switch", "face_shift", "facilities_search", "legal_surfaced", "help_requested",
-               "hrv_read", "three_lens"}
+               "hrv_read", "three_lens", "self_calm"}
     if etype not in allowed:
         return jsonify({"status": "ignored"}), 200
     day = time.strftime("%Y-%m-%d")
@@ -14585,6 +14634,17 @@ def metrics_event():
                 if ag in ("agree", "mixed", "single", "none"):
                     e3 = tl.setdefault("agree", {})
                     e3[ag] = e3.get(ag, 0) + 1
+            except Exception:
+                pass
+        elif etype == "self_calm" and value is not None:
+            # LENS THREE: the person moved the calm slider themselves. Only
+            # where it came to rest, in five steps (0 = calm face, 4 = tense
+            # face). Anonymous; never asked for.
+            try:
+                step = int(str(value)[:2])
+                if 0 <= step <= 4:
+                    sc = d.setdefault("self_calm", {"n": 0, "steps": [0, 0, 0, 0, 0]})
+                    sc["n"] += 1; sc["steps"][step] += 1
             except Exception:
                 pass
         elif etype == "minor_redirect":
@@ -15836,7 +15896,12 @@ def admin_dashboard():
     # the shown days. Anonymous directions and averages only.
     hv_n = 0; hv_rm = hv_sd = 0.0; hv_dir = {"higher": 0, "same": 0, "lower": 0}
     tl_agg = {}
+    sc_n = 0; sc_steps = [0, 0, 0, 0, 0]
     for d0 in days:
+        sc = m[d0].get("self_calm", {})
+        sc_n += sc.get("n", 0)
+        for i, c in enumerate(sc.get("steps", [])[:5]):
+            sc_steps[i] += c
         hv = m[d0].get("hrv", {})
         hv_n += hv.get("n", 0); hv_rm += hv.get("rmssd_sum", 0.0); hv_sd += hv.get("sdnn_sum", 0.0)
         for k in hv_dir:
@@ -15853,7 +15918,14 @@ def admin_dashboard():
     else:
         lens_rows = ('<div style="font-size:14px;margin-bottom:6px;"><i>No clean variability readings yet. '
                      'Each needs about 2 minutes of steady, clean camera signal; noisy readings are left out.</i></div>')
-    LNAME = {"body": "Body (heart)", "face": "Face (camera)", "words": "Words typed", "self": "Self-report (lens three)"}
+    if sc_n:
+        lens_rows += (f'<div style="font-size:14px;margin-bottom:6px;">Calm slider moved by people themselves: <b>{sc_n}</b> times. '
+                      f'Where it came to rest, from the calm face to the tense face: '
+                      + ' · '.join(f'<b>{c}</b>' for c in sc_steps) + '.</div>')
+    else:
+        lens_rows += ('<div style="font-size:14px;margin-bottom:6px;"><i>No one has moved the calm slider yet. '
+                      'It sits quietly in the music controls and is never asked for.</i></div>')
+    LNAME = {"body": "Body (heart)", "face": "Face (camera)", "words": "Words typed", "self": "Self-report (calm slider)"}
     if tl_agg:
         for lens in ("body", "face", "words", "self"):
             e = tl_agg.get(lens, {})
@@ -17252,7 +17324,7 @@ def admin_dashboard():
 
     <h2 class="ledger" data-sec="sec-lenses">The three-lens calm reading — body, face, self-report</h2>
     <div class="panel" style="font-size:13.5px;">
-    <div class="hint">Each lens is read against that person&rsquo;s OWN calm, never against other people, and counts only when its reading is clean. Settling = calmer than their own start; rising = more stirred. When lenses disagree, that is recorded rather than averaged away, because the published research finds the body and what people say often move differently. Self-report (lens three) is not built yet: it waits on your choice of how it may be offered. Anonymous directions only.</div>
+    <div class="hint">Each lens is read against that person&rsquo;s OWN calm, never against other people, and counts only when its reading is clean. Settling = calmer than their own start; rising = more stirred. When lenses disagree, that is recorded rather than averaged away, because the published research finds the body and what people say often move differently. Self-report (lens three) is the quiet calm slider in the music controls: it counts only when the person moves it themselves, and only for 5 minutes after. It never pops up. Anonymous directions only.</div>
     {{ lens_rows|safe }}
     </div>
 
@@ -17342,9 +17414,9 @@ def admin_dashboard():
      variability — the autonomic markers used across music-anxiety trials), observational (our camera), and
      self-report (wordless calm scales like the Self-Assessment Manikin). InnerLight has lens two running and
      lens one running (webcam pulse reading, now with even frame timing, a signal-to-noise check, and
-     heart-rate variability from 2 minutes of clean signal). Lens three is built into the reading as an empty
-     place; how it may be offered waits on your choice. The three-lens reading box shows each lens and whether
-     they agree.</div>
+     heart-rate variability from 2 minutes of clean signal). Lens three runs as a quiet calm slider in the music
+     controls (your choice, option 1, for now): wordless, never asked for, counted only when the person moves
+     it. The three-lens reading box shows each lens and whether they agree.</div>
     </div>
     <div class="note"><b style="color:#6a3df0;">Plain reading guide:</b> Sessions = entries that day. Avg time to first sound = tap until
     music (lower is better; phones cannot legally start sound before a tap). Expression shifts = changes in the
@@ -18033,7 +18105,7 @@ def admin_dashboard():
            : (p.hrvq==='poor' ? 'variability: signal too noisy, left out' : ('variability: gathering '+(p.hrvg||0)+' of 120 s'));
     var ag = p.la==='agree' ? 'lenses agree' : (p.la==='mixed' ? 'lenses disagree' : (p.la==='single' ? 'one lens only' : ''));
     return '<div style="font-size:10.5px;color:rgba(27,37,89,.55);margin-top:2px;">'
-      +'body: <b>'+w(p.lb)+'</b> · face: <b>'+w(p.lf)+'</b> · words: <b>'+w(p.lw)+'</b> · self-report: <b>not built yet</b>'
+      +'body: <b>'+w(p.lb)+'</b> · face: <b>'+w(p.lf)+'</b> · words: <b>'+w(p.lw)+'</b> · self (slider): <b>'+(p.ls||'not moved')+'</b>'
       +(ag?' · '+ag:'')+' · '+hv+'</div>';
   }
   function renderBioList(d){

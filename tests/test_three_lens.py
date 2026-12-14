@@ -3,7 +3,8 @@
 Checks: the heart joins the read only when its reading is clean; a noisy heart
 is left out, never guessed; a heart above the person's own calm reads as
 rising; heart-rate variability above the person's own first reading pulls the
-body lens toward settling; disagreement between lenses is reported as mixed.
+body lens toward settling; disagreement between lenses is reported as mixed;
+the calm slider counts only after the person moves it, and only for 5 minutes.
 Skipped when node is not present.
 """
 import ast
@@ -24,7 +25,10 @@ const rising = threeLensRead();
 window._heartSNR=-2; ATT.update(); const noisy = threeLensRead();
 window._heartSNR=5; window._heartTier='estimated'; ATT.update(); const weak = threeLensRead();
 window._heartTier='measured'; window._hrv={rmssd:60,base:30,at:Date.now(),sdnn:50}; ATT.update(); const hrv = threeLensRead();
-console.log(JSON.stringify({calm:calm, rising:rising, noisy:noisy, weak:weak, hrv:hrv}));
+calmSlide(10); const slid = threeLensRead();
+window._selfCalm.at = Date.now() - 6*60*1000; const stale = threeLensRead();
+calmSlide('abc'); const junk = window._selfCalm;
+console.log(JSON.stringify({calm:calm, rising:rising, noisy:noisy, weak:weak, hrv:hrv, slid:slid, stale:stale, junk:junk}));
 '''
 
 
@@ -63,9 +67,19 @@ class ThreeLens(unittest.TestCase):
     def test_higher_variability_pulls_toward_settling(self):
         self.assertLess(self.r["hrv"]["body"], self.r["rising"]["body"])
 
-    def test_lens_three_stays_empty(self):
+    def test_lens_three_empty_until_the_person_moves_the_slider(self):
         for k in ("calm", "rising", "noisy", "weak", "hrv"):
             self.assertIsNone(self.r[k]["self"])
+
+    def test_slider_moved_counts_as_lens_three(self):
+        self.assertAlmostEqual(self.r["slid"]["self"], 0.1)
+        self.assertGreaterEqual(self.r["slid"]["n"], 2)
+
+    def test_old_slider_rating_stops_counting_after_5_minutes(self):
+        self.assertIsNone(self.r["stale"]["self"])
+
+    def test_bad_value_is_ignored(self):
+        self.assertAlmostEqual(self.r["junk"]["v"], 0.1)  # unchanged by a bad value
 
 
 if __name__ == "__main__":
