@@ -1254,6 +1254,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Pulso de calma: activado",
         "music.voiceoff": "&#128263; Voz hablada: desactivada",
         "music.calm": "Mi nivel de calma",
+        "music.style": "Estilo de música",
+        "music.lane.auto": "Música: me sigue",
+        "music.lane.calm": "Calma",
+        "music.lane.deepcalm": "Calma profunda",
+        "music.lane.lifting": "Ánimo",
+        "music.lane.all": "Todas las canciones",
+        "music.song": "canción",
+        "music.tap": "toca en cualquier lugar para la música",
         "rail.provider": "Proveedor",
         "rail.legal": "Ayuda legal",
         "rail.nearby": "Ayuda cercana",
@@ -1292,6 +1300,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; 平静脉动：已开启",
         "music.voiceoff": "&#128263; 语音朗读：已关闭",
         "music.calm": "我的平静程度",
+        "music.style": "音乐风格",
+        "music.lane.auto": "音乐：跟随我",
+        "music.lane.calm": "平静",
+        "music.lane.deepcalm": "深度平静",
+        "music.lane.lifting": "振奋",
+        "music.lane.all": "全部歌曲",
+        "music.song": "歌曲",
+        "music.tap": "轻触任意处播放音乐",
         "rail.provider": "医疗资源",
         "rail.legal": "法律帮助",
         "rail.nearby": "附近的帮助",
@@ -1330,6 +1346,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; शांति की धड़कन: चालू",
         "music.voiceoff": "&#128263; बोलती आवाज़: बंद",
         "music.calm": "मेरी शांति का स्तर",
+        "music.style": "संगीत की शैली",
+        "music.lane.auto": "संगीत: मेरे साथ चले",
+        "music.lane.calm": "शांत",
+        "music.lane.deepcalm": "गहरी शांति",
+        "music.lane.lifting": "उत्साह",
+        "music.lane.all": "सभी गाने",
+        "music.song": "गाना",
+        "music.tap": "संगीत के लिए कहीं भी छुएँ",
         "rail.provider": "देखभाल सेवा",
         "rail.legal": "कानूनी मदद",
         "rail.nearby": "आस-पास मदद",
@@ -1368,6 +1392,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; ਸ਼ਾਂਤੀ ਦੀ ਧੜਕਣ: ਚਾਲੂ",
         "music.voiceoff": "&#128263; ਬੋਲਦੀ ਆਵਾਜ਼: ਬੰਦ",
         "music.calm": "ਮੇਰੀ ਸ਼ਾਂਤੀ ਦਾ ਪੱਧਰ",
+        "music.style": "ਸੰਗੀਤ ਦੀ ਸ਼ੈਲੀ",
+        "music.lane.auto": "ਸੰਗੀਤ: ਮੇਰੇ ਨਾਲ ਚੱਲੇ",
+        "music.lane.calm": "ਸ਼ਾਂਤ",
+        "music.lane.deepcalm": "ਡੂੰਘੀ ਸ਼ਾਂਤੀ",
+        "music.lane.lifting": "ਹੌਸਲਾ",
+        "music.lane.all": "ਸਾਰੇ ਗੀਤ",
+        "music.song": "ਗੀਤ",
+        "music.tap": "ਸੰਗੀਤ ਲਈ ਕਿਤੇ ਵੀ ਛੂਹੋ",
         "rail.provider": "ਦੇਖਭਾਲ ਸੇਵਾ",
         "rail.legal": "ਕਾਨੂੰਨੀ ਮਦਦ",
         "rail.nearby": "ਨੇੜੇ ਦੀ ਮਦਦ",
@@ -1406,6 +1438,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; শান্তির স্পন্দন: চালু",
         "music.voiceoff": "&#128263; কথা-বলা কণ্ঠ: বন্ধ",
         "music.calm": "আমার শান্তির মাত্রা",
+        "music.style": "সংগীতের ধরন",
+        "music.lane.auto": "সংগীত: আমাকে অনুসরণ করে",
+        "music.lane.calm": "শান্ত",
+        "music.lane.deepcalm": "গভীর শান্তি",
+        "music.lane.lifting": "উদ্দীপনা",
+        "music.lane.all": "সব গান",
+        "music.song": "গান",
+        "music.tap": "সংগীতের জন্য যেকোনো জায়গায় ছুঁয়ে দিন",
         "rail.provider": "সেবা প্রদানকারী",
         "rail.legal": "আইনি সাহায্য",
         "rail.nearby": "কাছাকাছি সাহায্য",
@@ -1444,6 +1484,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Pintig ng kalma: nakabukas",
         "music.voiceoff": "&#128263; Boses na nagsasalita: nakapatay",
         "music.calm": "Antas ng aking kalmado",
+        "music.style": "Uri ng musika",
+        "music.lane.auto": "Musika: sumusunod sa akin",
+        "music.lane.calm": "Kalmado",
+        "music.lane.deepcalm": "Malalim na kalmado",
+        "music.lane.lifting": "Pampasigla",
+        "music.lane.all": "Lahat ng kanta",
+        "music.song": "kanta",
+        "music.tap": "pindutin kahit saan para sa musika",
         "rail.provider": "Pangangalaga",
         "rail.legal": "Tulong legal",
         "rail.nearby": "Kalapit na tulong",
@@ -1482,6 +1530,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Tā ʻo e nonga: moʻui",
         "music.voiceoff": "&#128263; Leʻo lea: mate",
         "music.calm": "Tuʻunga ʻo ʻeku nonga",
+        "music.style": "Faʻahinga mūsika",
+        "music.lane.auto": "Mūsika: ʻoku muimui ʻiate au",
+        "music.lane.calm": "Nonga",
+        "music.lane.deepcalm": "Nonga loloto",
+        "music.lane.lifting": "Fakalototoʻa",
+        "music.lane.all": "Hiva kotoa pē",
+        "music.song": "hiva",
+        "music.tap": "lave ki ha feituʻu pē ke ongo ʻa e mūsika",
         "rail.provider": "Tokoni fakafaitoʻo",
         "rail.legal": "Tokoni fakalao",
         "rail.nearby": "Tokoni ofi",
@@ -1520,6 +1576,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Mpigo wa utulivu: umewashwa",
         "music.voiceoff": "&#128263; Sauti ya kusema: Imezimwa",
         "music.calm": "Kiwango changu cha utulivu",
+        "music.style": "Mtindo wa muziki",
+        "music.lane.auto": "Muziki: unanifuata",
+        "music.lane.calm": "Utulivu",
+        "music.lane.deepcalm": "Utulivu wa kina",
+        "music.lane.lifting": "Kuinua moyo",
+        "music.lane.all": "Nyimbo zote",
+        "music.song": "wimbo",
+        "music.tap": "gusa popote kupata muziki",
         "rail.provider": "Mtoa huduma",
         "rail.legal": "Kisheria",
         "rail.nearby": "Msaada wa karibu",
@@ -1558,6 +1622,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; የመረጋጋት ምት፡ በርቷል",
         "music.voiceoff": "&#128263; የንግግር ድምፅ፡ ጠፍቷል",
         "music.calm": "የመረጋጋቴ መጠን",
+        "music.style": "የሙዚቃ ዓይነት",
+        "music.lane.auto": "ሙዚቃ፦ እኔን ይከተላል",
+        "music.lane.calm": "የተረጋጋ",
+        "music.lane.deepcalm": "ጥልቅ እርጋታ",
+        "music.lane.lifting": "የሚያበረታታ",
+        "music.lane.all": "ሁሉም ዘፈኖች",
+        "music.song": "ዘፈን",
+        "music.tap": "ለሙዚቃ የትም ቦታ ይንኩ",
         "rail.provider": "አገልግሎት ሰጪ",
         "rail.legal": "ሕጋዊ",
         "rail.nearby": "በአቅራቢያ ያለ እርዳታ",
@@ -1596,6 +1668,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Bugun natsuwa: a kunne",
         "music.voiceoff": "&#128263; Muryar magana: A kashe",
         "music.calm": "Matsayin natsuwata",
+        "music.style": "Irin kiɗa",
+        "music.lane.auto": "Kiɗa: yana bina",
+        "music.lane.calm": "Natsuwa",
+        "music.lane.deepcalm": "Natsuwa mai zurfi",
+        "music.lane.lifting": "Ƙarfafa zuciya",
+        "music.lane.all": "Duk waƙoƙi",
+        "music.song": "waƙa",
+        "music.tap": "taɓa ko'ina don kiɗa",
         "rail.provider": "Mai ba da hidima",
         "rail.legal": "Shari&#39;a",
         "rail.nearby": "Taimako na kusa",
@@ -1634,6 +1714,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Пульс спокойствия: включён",
         "music.voiceoff": "&#128263; Голос: выключен",
         "music.calm": "Мой уровень спокойствия",
+        "music.style": "Стиль музыки",
+        "music.lane.auto": "Музыка: следует за мной",
+        "music.lane.calm": "Спокойная",
+        "music.lane.deepcalm": "Глубокий покой",
+        "music.lane.lifting": "Бодрящая",
+        "music.lane.all": "Все песни",
+        "music.song": "песня",
+        "music.tap": "коснитесь где угодно, чтобы включить музыку",
         "rail.provider": "Специалист",
         "rail.legal": "Юридическая помощь",
         "rail.nearby": "Помощь рядом",
@@ -1672,6 +1760,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Пульс спокою: увімкнено",
         "music.voiceoff": "&#128263; Голос: вимкнено",
         "music.calm": "Мій рівень спокою",
+        "music.style": "Стиль музики",
+        "music.lane.auto": "Музика: слідує за мною",
+        "music.lane.calm": "Спокійна",
+        "music.lane.deepcalm": "Глибокий спокій",
+        "music.lane.lifting": "Бадьора",
+        "music.lane.all": "Усі пісні",
+        "music.song": "пісня",
+        "music.tap": "торкніться будь-де, щоб увімкнути музику",
         "rail.provider": "Фахівець",
         "rail.legal": "Юридична допомога",
         "rail.nearby": "Допомога поруч",
@@ -1710,6 +1806,14 @@ PUBLIC_PAGE = """
         "music.pulseon": "&#10041; Puls smirenosti: uključen",
         "music.voiceoff": "&#128263; Glas: isključen",
         "music.calm": "Moj nivo smirenosti",
+        "music.style": "Stil muzike",
+        "music.lane.auto": "Muzika: prati mene",
+        "music.lane.calm": "Mirno",
+        "music.lane.deepcalm": "Duboki mir",
+        "music.lane.lifting": "Podizanje",
+        "music.lane.all": "Sve pjesme",
+        "music.song": "pjesma",
+        "music.tap": "dodirnite bilo gdje za muziku",
         "rail.provider": "Stručnjak",
         "rail.legal": "Pravna pomoć",
         "rail.nearby": "Pomoć u blizini",
@@ -4021,8 +4125,15 @@ PUBLIC_PAGE = """
           <button type="button" class="rail-btn" onclick="testMic()" data-i18n="rail.testmic">Test mic</button>
         </div>
         <div class="music-bar">
-          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #ddd1c8;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="24" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span class="zen-calm" style="white-space:nowrap;margin-right:8px;"><span aria-hidden="true" style="font-size:15px;">&#128524;</span><input type="range" id="calm-slider" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level" style="width:84px;vertical-align:middle;margin:0 4px;accent-color:#14b8a6;"><span aria-hidden="true" style="font-size:15px;">&#128547;</span></span><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
+          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #ddd1c8;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="60" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span class="zen-calm" style="white-space:nowrap;margin-right:8px;"><span aria-hidden="true" style="font-size:15px;">&#128524;</span><input type="range" id="calm-slider" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level" style="width:84px;vertical-align:middle;margin:0 4px;accent-color:#14b8a6;"><span aria-hidden="true" style="font-size:15px;">&#128547;</span></span><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
           <button class="music-change" type="button" onclick="changeMusic()" data-i18n="music.change">Change music</button>
+          <select id="music-style" class="music-change" onchange="setMusicStyle(this.value)" aria-label="Music style" data-i18n-aria="music.style" style="max-width:9.5em;">
+            <option value="auto" data-i18n="music.lane.auto">Music: follows me</option>
+            <option value="calm" data-i18n="music.lane.calm">Calm</option>
+            <option value="deepcalm" data-i18n="music.lane.deepcalm">Deep calm</option>
+            <option value="lifting" data-i18n="music.lane.lifting">Lifting</option>
+            <option value="all" data-i18n="music.lane.all">Every song</option>
+          </select>
           <button class="music-change" type="button" id="entrain-toggle" onclick="toggleEntrainment()" data-i18n="music.pulseon">&#10041; Calm pulse: on</button>
           <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
           <select id="voice-picker" onchange="selectVoice(this.value)" aria-label="Spoken voice" style="display:none;"><option value="">Voice: default</option></select>
@@ -4131,7 +4242,8 @@ PUBLIC_PAGE = """
 <script>
 /* ===== HOISTED STATE (declared before any function uses them) ===== */
 var faceInterval = null;
-var TARGET_VOL = 0.035;
+var TARGET_VOL = 0.0631;
+var ZM_DEFAULT_GAIN = 0.0631;   // slider 60 on the 60 dB curve
 var entrainOn = false, entrainPanL = null, entrainPanR = null;
 var _duckActive = false, _duckRestoreTimer = null, _duckFadeTimer = null;
 // Gentle-arrival gate: 0..1 multiplier on the music ceiling during the 16s
@@ -6616,18 +6728,9 @@ function adaptiveTick() {
 
   // 1) Continuously nudge VOLUME within a gentle band. More activated -> a touch
   //    softer and steadier (don't add to their noise). Calm -> normal presence.
-  const deck = getActiveDeck();
-  if (deck && !crossfading) {
-    const band = 0.04; // small, never dramatic
-    if (_duckActive) return; // music is ducked for voice — do not touch volume
-    if (!userMuted) {  // never creep the volume back up on a muted person
-      const ceil = TARGET_VOL * _riseGate;  // respect the gentle 16s arrival rise
-      let target = ceil - (adaptiveArousal - 0.5) * band; // higher arousal => softer
-      target = Math.max(Math.max(0, ceil - band), Math.min(ceil + band*0.5, target));
-      // ease toward target
-      deck.volume = Math.min(1, Math.max(0, deck.volume + (target - deck.volume) * 0.2));
-    }
-  }
+  // (Through the music engine: a small, slow nudge of at most about 1.5 dB,
+  // on its own stage, so it never fights the slider, mute or a voice pause.)
+  try { if (!_duckActive) ZM.adapt(adaptiveArousal); } catch(e){}
 
   // 2) When the read is clearly and persistently one way, gently shift the LANE
   //    (deep-calm to bring an activated person DOWN; lifting to reach a flat/
@@ -6889,39 +6992,557 @@ function toggleEntrainment() {
 // while the person speaks, wait 2s after they finish, then FADE gently back. ----
 /* _duckActive, _duckRestoreTimer, _duckFadeTimer hoisted */
 function duckMusicForVoice(){
+  // Music goes quiet while the person speaks (fast 0.25 s fade), through the
+  // music engine so it works on every device, iPhone included.
   _duckActive = true;
-  if (_duckRestoreTimer){ clearTimeout(_duckRestoreTimer); _duckRestoreTimer = null; }
-  if (_duckFadeTimer){ clearInterval(_duckFadeTimer); _duckFadeTimer = null; }
-  // silence both decks immediately (quick 250ms fade to 0 so it is not a jarring cut)
-  const decks = [document.getElementById('ambient-a'), document.getElementById('ambient-b')];
-  decks.forEach(d=>{ if(!d) return; const from=d.volume; let step=0;
-    const iv=setInterval(()=>{ step++; d.volume=Math.max(0, from*(1-step/8)); if(step>=8){ clearInterval(iv); d.volume=0; } }, 30);
-  });
+  try { ZM.voiceDuck(true); } catch(e){}
 }
 function restoreMusicAfterVoice(){
-  // Wait 2 full seconds after voice ends, THEN fade in gently over ~4s.
-  if (_duckRestoreTimer) clearTimeout(_duckRestoreTimer);
-  _duckRestoreTimer = setTimeout(()=>{
-    _duckActive = false;
-    const active = (typeof getActiveDeck==='function') ? getActiveDeck() : document.getElementById('ambient-a');
-    if (!active) return;
-    const ceiling = (typeof userMuted!=='undefined' && userMuted) ? 0 : TARGET_VOL * _riseGate;
-    if (ceiling <= 0) return;
-    let step = 0; const steps = 80;         // ~4s at 50ms
-    if (_duckFadeTimer) clearInterval(_duckFadeTimer);
-    _duckFadeTimer = setInterval(()=>{
-      step++; const ease = step/steps;
-      active.volume = Math.min(ceiling, ceiling * ease * ease); // ease-in (gentle start)
-      if (step >= steps){ clearInterval(_duckFadeTimer); _duckFadeTimer=null; active.volume = ceiling; }
-    }, 50);
-  }, 2000);
+  // Two full seconds after the voice ends, the music comes back over about 4 s.
+  _duckActive = false;
+  try { ZM.voiceDuck(false); } catch(e){}
 }
 
 let deckA, deckB, activeDeck = 'A';
 let crossfading = false;
 const CROSSFADE_MS = 4000; // 4 second blend
 const CROSSFADE_TRIGGER = 8; // start blend 8 seconds before track ends
-TARGET_VOL = 0.035;    // headphone-safe; user slider can raise it
+TARGET_VOL = ZM_DEFAULT_GAIN;   // set by the slider on the 60 dB curve
+
+// =====================================================================
+// ZENISYS MUSIC ENGINE (rebuilt December 2026, researched)
+// One engine owns the founder's 45 recorded songs: which song plays next,
+// how two songs blend, and how loud the music is.
+//  - Sound path the page controls (Web Audio): each player -> its loudness
+//    trim -> its blend level -> one music mix -> volume -> arrival rise ->
+//    quiet-for-voice -> gentle adaptive nudge -> safety limiter -> speakers.
+//    iPhone ignores audio.volume (Apple's own documentation), so the volume
+//    lives on these gain stages instead and works on every device.
+//  - Every song is measured once (EBU R128 / ITU BS.1770 loudness) and given
+//    its own trim so quiet and loud songs land at the same level (-16 LUFS,
+//    the AES TD1008 target), never louder than -1 dB true peak.
+//  - Volume slider follows the 60 dB listening curve (gain = 0.001 e^(6.908x)),
+//    so every part of the slider changes the loudness evenly, up to full.
+//  - No-repeat shuffle bag per music style: every song plays once before any
+//    song can repeat, and the song that is playing is never picked again.
+//  - Equal-power blends (cosine/sine), so a blend never dips or bumps, and a
+//    new tap in the middle of a blend continues smoothly from where it is.
+//  - The next song waits ready in the quiet player, so a change is instant.
+//  - If a device cannot run the sound path, the engine falls back to the
+//    plain players by itself, so the music never goes silent.
+// =====================================================================
+var ZM = (function(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var LANE_NAMES = { calm:'Calm', deepcalm:'Deep calm', lifting:'Lifting', all:'Every song' };
+  var LANE_KEYS = { calm:'music.lane.calm', deepcalm:'music.lane.deepcalm', lifting:'music.lane.lifting', all:'music.lane.all' };
+  var ctx = null, routed = false, graph = null, dn = new Map();
+  var pools = { calm:[], deepcalm:[], lifting:[] }, bags = {}, loaded = false, loading = null;
+  var style = 'auto', lane = 'calm', current = null, recent = [], started = false;
+  var blend = { active:false, t0:0, dur:0, timer:null, out:null, inn:null, track:null };
+  var user = 0.0631, riseOn = false, muted = false, voiceQuiet = false, soft = false, adapt = 1;
+  var voiceTimer = null, fbTimer = null, health = { zeroRun:0, lastT:-1 }, pendingTap = false;
+  var rise = { t0:0, dur:16000, from:0.25 };
+
+  function tr(key, fallback){
+    try { var lg = window._ilLang || 'en'; var d = (typeof I18N !== 'undefined') ? I18N[lg] : null;
+      if (d && d[key] != null) { var s = document.createElement('span'); s.innerHTML = d[key]; return s.textContent; } } catch(e){}
+    return fallback;
+  }
+  function fileOf(url){ return String(url || '').split('/').pop(); }
+  function laneOf(file){ var p = String(file || '').split('_')[0]; return pools[p] ? p : 'calm'; }
+  function numOf(file){ var m = String(file || '').match(/_([0-9]+)[.]/); return m ? m[1] : ''; }
+  function decks(){ return [document.getElementById('ambient-a'), document.getElementById('ambient-b')]; }
+  function active(){ return (typeof getActiveDeck === 'function') ? getActiveDeck() : decks()[0]; }
+  function idle(){ return (typeof getInactiveDeck === 'function') ? getInactiveDeck() : decks()[1]; }
+  function swapActive(){ activeDeck = (activeDeck === 'A') ? 'B' : 'A'; }
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+
+  // ---------- volume curve: 60 dB range, linear to true silence below 10% ----------
+  function curve(x){
+    x = clamp(x, 0, 1);
+    if (x <= 0) return 0;
+    if (x < 0.1) return (x / 0.1) * 0.001 * Math.exp(0.6908);
+    return Math.min(1, 0.001 * Math.exp(6.908 * x));
+  }
+  function trimOf(t){
+    var db = (t && typeof t.gain_db === 'number') ? t.gain_db : -4;   // unmeasured song: a safe guess
+    return Math.pow(10, clamp(db, -30, 18) / 20);
+  }
+
+  // ---------- the sound path ----------
+  function buildGraph(){
+    if (graph || !AC) return !!graph;
+    try {
+      if (!ctx) { ctx = new AC({ latencyHint:'playback' }); }
+      var g = {};
+      g.mix = ctx.createGain();
+      g.vol = ctx.createGain(); g.vol.gain.value = user;
+      g.rise = ctx.createGain(); g.rise.gain.value = 1;
+      g.quiet = ctx.createGain(); g.quiet.gain.value = 1;
+      g.adapt = ctx.createGain(); g.adapt.gain.value = 1;
+      g.lim = ctx.createDynamicsCompressor();
+      g.lim.threshold.value = -2; g.lim.knee.value = 3; g.lim.ratio.value = 20;
+      g.lim.attack.value = 0.003; g.lim.release.value = 0.25;
+      g.an = ctx.createAnalyser(); g.an.fftSize = 2048;
+      g.mix.connect(g.vol); g.vol.connect(g.rise); g.rise.connect(g.quiet);
+      g.quiet.connect(g.adapt); g.adapt.connect(g.lim); g.lim.connect(ctx.destination);
+      g.mix.connect(g.an);
+      graph = g;
+      return true;
+    } catch(e){ graph = null; return false; }
+  }
+  function routeDeck(el){
+    if (!el || dn.has(el) || !graph) return;
+    try {
+      var src = ctx.createMediaElementSource(el);
+      var trim = ctx.createGain(), fade = ctx.createGain();
+      fade.gain.value = 0;
+      src.connect(trim); trim.connect(fade); fade.connect(graph.mix);
+      el.volume = 1;
+      dn.set(el, { src:src, trim:trim, fade:fade, fv:0, from:0, to:0, t0:0, dur:0, shape:'in' });
+    } catch(e){ /* this element cannot be routed; the plain path takes it */ }
+  }
+  function setParam(p, target, tc){
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    try { var v = p.value; p.cancelScheduledValues(0); p.setValueAtTime(v, now); p.setTargetAtTime(target, now + 0.005, tc); }
+    catch(e){ try { p.value = target; } catch(_){} }
+  }
+  function quietTarget(){ return muted ? 0 : ((voiceQuiet ? 0 : 1) * (soft ? 0.25 : 1)); }
+
+  // ---------- fallback (no sound path): one ticker sets audio.volume ----------
+  function riseNow(){
+    if (!riseOn) return 1;
+    var p = clamp((performance.now() - rise.t0) / rise.dur, 0, 1);
+    var e = p * p * (3 - 2 * p);
+    if (p >= 1) riseOn = false;
+    return rise.from + (1 - rise.from) * e;
+  }
+  var fbQuiet = 1;
+  function fadeValue(el){
+    var s = dn.get(el) || el._zm;
+    if (!s) return 0;
+    if (!s.dur) return s.to;
+    var t = routed ? ctx.currentTime : performance.now() / 1000;
+    var p = clamp((t - s.t0) / s.dur, 0, 1);
+    return (s.shape === 'out') ? s.from * Math.cos(p * Math.PI / 2) : s.from + (s.to - s.from) * Math.sin(p * Math.PI / 2);
+  }
+  function fbTick(){
+    if (routed) return;
+    var q = quietTarget();
+    fbQuiet += (q - fbQuiet) * (q < fbQuiet ? 0.5 : 0.08);
+    var base = user * riseNow() * fbQuiet * adapt;
+    decks().forEach(function(el){
+      if (!el) return;
+      var t = el._zmTrim || 1;
+      try { el.volume = clamp(fadeValue(el) * Math.min(1, t) * base, 0, 1); } catch(e){}
+    });
+  }
+  function ensureFallbackTicker(){ if (!fbTimer) fbTimer = setInterval(fbTick, 60); }
+
+  // ---------- blending two players (equal power, interruptible) ----------
+  function setFade(el, target, dur, shape){
+    var now = routed ? ctx.currentTime : performance.now() / 1000;
+    var cur = fadeValue(el);
+    var s = dn.get(el);
+    if (!s) { s = el._zm || {}; el._zm = s; }
+    s.from = cur; s.to = target; s.t0 = now + 0.01; s.dur = Math.max(0.02, dur); s.shape = shape;
+    if (routed && dn.get(el)) {
+      var p = dn.get(el).fade.gain;
+      try {
+        p.cancelScheduledValues(0); p.setValueAtTime(cur, now);
+        var n = 64, c = new Float32Array(n);
+        for (var i = 0; i < n; i++) {
+          var x = i / (n - 1);
+          c[i] = (shape === 'out') ? cur * Math.cos(x * Math.PI / 2) : cur + (target - cur) * Math.sin(x * Math.PI / 2);
+        }
+        if (shape === 'out') c[n - 1] = target;
+        p.setValueCurveAtTime(c, now + 0.01, s.dur);
+      } catch(e){ try { p.value = target; } catch(_){} }
+    }
+  }
+  function zeroFade(el){
+    var s = dn.get(el);
+    if (!s) { s = el._zm || {}; el._zm = s; }
+    s.from = 0; s.to = 0; s.dur = 0;
+    if (routed && dn.get(el)) { try { var p = dn.get(el).fade.gain; p.cancelScheduledValues(0); p.setValueAtTime(0, ctx.currentTime); } catch(e){} }
+  }
+  function cutQuick(el){
+    // A player that must take a new song right now: bring it to silence in 60 ms.
+    setFade(el, 0, 0.06, 'out');
+  }
+
+  function setTrim(el, track){
+    var t = trimOf(track);
+    el._zmTrim = t;
+    var s = dn.get(el);
+    if (routed && s) { try { var now = ctx.currentTime; s.trim.gain.cancelScheduledValues(0); s.trim.gain.setValueAtTime(t, now); } catch(e){} }
+  }
+
+  function label(track){
+    var nowEl = document.getElementById('music-now');
+    if (!nowEl || !track) return;
+    var f = fileOf(track.url), l = laneOf(f), n = numOf(f);
+    var name = tr(LANE_KEYS[l], LANE_NAMES[l]);
+    var songWord = tr('music.song', 'song');
+    nowEl.textContent = String.fromCharCode(9834) + ' ' + name + (n ? (' · ' + songWord + ' ' + n) : '');
+    nowEl.setAttribute('data-zm-file', f);
+    try {
+      if ('mediaSession' in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: name + (n ? (' · ' + songWord + ' ' + n) : ''), artist: 'InnerLight', album: 'Zenisys' });
+      }
+    } catch(e){}
+  }
+
+  // ---------- choosing the next song ----------
+  function poolFor(key){
+    if (key === 'all') return pools.calm.concat(pools.deepcalm, pools.lifting);
+    return pools[key] || [];
+  }
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function key(){ return (style === 'auto') ? lane : style; }
+  function pick(){
+    var k = key(), pool = poolFor(k);
+    if (!pool.length) { k = 'calm'; pool = poolFor('calm'); }
+    if (!pool.length) return null;
+    var cur = current ? fileOf(current.url) : '';
+    for (var tries = 0; tries < 3; tries++) {
+      if (!bags[k] || !bags[k].length) {
+        bags[k] = shuffle(pool.slice());
+        // a new round never starts with the song that is playing or just played
+        if (bags[k].length > 1 && recent.indexOf(fileOf(bags[k][bags[k].length - 1].url)) !== -1) {
+          var last = bags[k].pop(); bags[k].unshift(last);
+        }
+      }
+      while (bags[k].length) {
+        var t = bags[k].pop();
+        var f = fileOf(t.url);
+        if (f === cur && pool.length > 1) continue;
+        return t;
+      }
+    }
+    return pool[0];
+  }
+  function remember(t){ var f = fileOf(t.url); recent.push(f); if (recent.length > 3) recent.shift(); }
+
+  // ---------- playing ----------
+  function playEl(el){
+    var pr = null;
+    try { pr = el.play(); } catch(e){ pr = null; }
+    if (pr && pr.catch) pr.catch(function(err){
+      if (err && err.name === 'NotAllowedError') { waitForTap(); }
+      else setTimeout(function(){ if (el.paused) { try { el.play().catch(function(){}); } catch(_){} } }, 700);
+    });
+    return pr;
+  }
+  function waitForTap(){
+    if (pendingTap) return; pendingTap = true;
+    var nowEl = document.getElementById('music-now');
+    if (nowEl) nowEl.textContent = String.fromCharCode(9834) + ' ' + tr('music.tap', 'tap anywhere for music');
+    var go = function(){
+      document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true);
+      pendingTap = false; unlock();
+      var a = active(); if (a && a.src) { playEl(a); if (current) label(current); }
+    };
+    document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
+  }
+  function prepareIdle(){
+    // Keep the next song ready in the quiet player so a change is instant.
+    var el = idle();
+    if (!el || blend.active) return;
+    var t = pick();
+    if (!t) return;
+    el._zmNext = t;
+    if (fileOf(el.src) !== fileOf(t.url)) { el.src = t.url; el.preload = 'auto'; try { el.load(); } catch(e){} }
+    if (bags[key()] && bags[key()].indexOf(t) === -1) { /* already taken from the bag */ }
+  }
+  function playTrack(t, reason, dur){
+    var out = active(), inn = idle();
+    if (!t || !out || !inn) return;
+    dur = (dur == null) ? 4 : dur;
+    var restart = false;
+    if (blend.active) {
+      // A change during a blend: the incoming song keeps going as the "out"
+      // side, and the half-faded player takes the new song after a 60 ms hush.
+      clearTimeout(blend.timer);
+      blend.active = false;
+      restart = true;
+    }
+    var go = function(){
+      if (fileOf(inn.src) !== fileOf(t.url)) { inn.src = t.url; try { inn.load(); } catch(e){} }
+      try { inn.currentTime = 0; } catch(e){}
+      setTrim(inn, t);
+      zeroFade(inn);
+      playEl(inn);
+      setFade(out, 0, dur, 'out');
+      setFade(inn, 1, dur, 'in');
+      swapActive();
+      blend.active = true; blend.out = out; blend.inn = inn; blend.track = t;
+      blend.timer = setTimeout(function(){ finishBlend(); }, dur * 1000 + 120);
+      current = t; remember(t); label(t);
+      try { if (typeof reportTrackPlay === 'function') reportTrackPlay({ url: t.url, name: LANE_NAMES[laneOf(fileOf(t.url))] }); } catch(e){}
+      try { if (reason !== 'auto' && typeof beginTrackWatch === 'function') beginTrackWatch(LANE_NAMES[laneOf(fileOf(t.url))]); } catch(e){}
+      try { metric('music_change', reason + ':' + fileOf(t.url)); } catch(e){}
+    };
+    if (restart) { cutQuick(inn); setTimeout(go, 80); } else go();
+  }
+  function finishBlend(){
+    blend.active = false;
+    var out = blend.out, inn = blend.inn;
+    if (inn && inn.paused && !inn.ended) {
+      // the new song never started: hand the sound back, never silence
+      setFade(out, 1, 1.5, 'in'); swapActive();
+      if (out.paused) playEl(out);
+      current = out._zmNow || current; label(current);
+      setTimeout(function(){ next('retry'); }, 1500);
+      return;
+    }
+    try { out.pause(); } catch(e){}
+    if (inn) inn._zmNow = blend.track;
+    setTimeout(prepareIdle, 400);
+  }
+  function next(reason){
+    if (!loaded) { load().then(function(){ next(reason); }); return; }
+    var el = idle(), t = null;
+    if (el && el._zmNext && !blend.active) {
+      t = el._zmNext; el._zmNext = null;
+      var k = key();
+      if (laneOf(fileOf(t.url)) !== k && k !== 'all') t = null;   // style changed since it was readied
+      if (t && current && fileOf(t.url) === fileOf(current.url)) t = null;
+    }
+    if (!t) t = pick();
+    if (!t) { var nowEl = document.getElementById('music-now'); if (nowEl) nowEl.textContent = 'music unavailable - retrying...'; setTimeout(function(){ next(reason); }, 20000); return; }
+    playTrack(t, reason || 'manual', (reason === 'manual') ? 2.5 : 4);
+  }
+
+  // ---------- loading the songs ----------
+  function load(){
+    if (loaded) return Promise.resolve(true);
+    if (loading) return loading;
+    loading = fetch('/api/zenisys/ambient?lanes=all').then(function(r){ return r.json(); }).then(function(d){
+      var L = (d && d.lanes) || {};
+      ['calm','deepcalm','lifting'].forEach(function(k){ pools[k] = (L[k] || []).slice(); });
+      if (!pools.calm.length && d && d.tracks) pools.calm = d.tracks.slice();
+      loaded = pools.calm.length + pools.deepcalm.length + pools.lifting.length > 0;
+      loading = null;
+      return loaded;
+    }).catch(function(){ loading = null; return false; });
+    return loading;
+  }
+
+  // ---------- unlocking sound on the first tap ----------
+  function unlock(){
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+    if (!buildGraph()) { routed = false; ensureFallbackTicker(); return; }
+    try { if (ctx.state !== 'running') ctx.resume(); } catch(e){}
+    if (!routed) {
+      decks().forEach(routeDeck);
+      routed = decks().every(function(el){ return el && dn.has(el); });
+      if (!routed) ensureFallbackTicker();
+    }
+  }
+  function wake(){
+    if (!ctx) return;
+    try {
+      if (ctx.state !== 'running') { ctx.resume(); return; }
+      var t0 = ctx.currentTime;
+      setTimeout(function(){
+        if (ctx.currentTime === t0 && ctx.state === 'running') {
+          // the clock is stuck (an iPhone bug): suspend and resume to restart it
+          ctx.suspend().then(function(){ setTimeout(function(){ ctx.resume(); }, 250); }).catch(function(){});
+        }
+      }, 500);
+    } catch(e){}
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) wake(); });
+  window.addEventListener('pageshow', wake);
+  document.addEventListener('pointerdown', function(){ if (ctx && ctx.state !== 'running') { try { ctx.resume(); } catch(e){} } }, true);
+
+  // ---------- health check: if the sound path is silent, fall back by itself ----------
+  function healthTick(){
+    if (!routed || !graph) return;
+    var a = active();
+    if (!a || a.paused || muted || voiceQuiet || !current) { health.zeroRun = 0; return; }
+    if (ctx.state !== 'running') { health.zeroRun = 0; return; }
+    if (a.currentTime < 3 || a.currentTime === health.lastT) { health.lastT = a.currentTime; return; }
+    health.lastT = a.currentTime;
+    var buf = new Float32Array(graph.an.fftSize); graph.an.getFloatTimeDomainData(buf);
+    var peak = 0; for (var i = 0; i < buf.length; i++) { var v = Math.abs(buf[i]); if (v > peak) peak = v; }
+    if (peak === 0) health.zeroRun++; else health.zeroRun = 0;
+    if (health.zeroRun >= 3) fallBack('silent_path');
+  }
+  setInterval(healthTick, 2000);
+  function fallBack(why){
+    // Swap in two fresh plain players and carry on from the same moment.
+    try { metric('music_fallback', why); } catch(e){}
+    var old = decks(), was = active(), at = 0, src = '';
+    try { at = was.currentTime; src = was.src; } catch(e){}
+    old.forEach(function(el){
+      if (!el) return;
+      var n = document.createElement('audio');
+      n.id = el.id; n.preload = 'auto'; n.setAttribute('playsinline', ''); n.setAttribute('webkit-playsinline', '');
+      try { el.pause(); } catch(e){}
+      el.parentNode.replaceChild(n, el);
+    });
+    routed = false; dn = new Map(); deckA = null;
+    if (typeof initDecks === 'function') initDecks();
+    ensureFallbackTicker();
+    var a = active();
+    if (a && src) { a.src = src; a._zm = { from:1, to:1, t0:0, dur:0, shape:'in' }; a._zmTrim = trimOf(current);
+      a.addEventListener('loadedmetadata', function once(){ a.removeEventListener('loadedmetadata', once); try { a.currentTime = at; } catch(e){} });
+      playEl(a); }
+  }
+
+  // ---------- public controls ----------
+  function setUserVolume(v){
+    user = curve((+v || 0) / 100);
+    if (routed && graph) setParam(graph.vol.gain, user, 0.04);
+    try { localStorage.setItem('il_music_vol', String(v)); } catch(e){}
+  }
+  function setMute(m){ muted = !!m; applyQuiet(0.03); }
+  function applyQuiet(tc){ if (routed && graph) setParam(graph.quiet.gain, quietTarget(), tc); }
+  function voiceDuck(on){
+    if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+    if (on) { voiceQuiet = true; applyQuiet(0.08); return; }
+    // wait two full seconds after the voice ends, then come back over about 4 s
+    voiceTimer = setTimeout(function(){ voiceQuiet = false; applyQuiet(1.2); }, 2000);
+  }
+  function soften(on){ soft = !!on; applyQuiet(on ? 0.15 : 0.5); }
+  function adaptTo(arousal){
+    // a calmer person hears the music at full presence; a more activated person
+    // a touch softer and steadier (at most about 1.5 dB either way)
+    adapt = clamp(1 - (arousal - 0.5) * 0.35, 0.84, 1.06);
+    if (routed && graph) setParam(graph.adapt.gain, adapt, 1.5);
+  }
+  function startRise(){
+    riseOn = true; rise.t0 = performance.now();
+    if (routed && graph) {
+      var p = graph.rise.gain, now = ctx.currentTime, n = 64, c = new Float32Array(n);
+      for (var i = 0; i < n; i++) { var x = i / (n - 1); var e = x * x * (3 - 2 * x); c[i] = rise.from + (1 - rise.from) * e; }
+      try { p.cancelScheduledValues(0); p.setValueAtTime(rise.from, now); p.setValueCurveAtTime(c, now + 0.01, rise.dur / 1000); } catch(e){}
+    }
+  }
+  function setStyle(s){
+    style = (s === 'calm' || s === 'deepcalm' || s === 'lifting' || s === 'all') ? s : 'auto';
+    window._lastManualMusic = Date.now();
+    var el = idle(); if (el) el._zmNext = null;
+    if (style !== 'auto') next('manual');
+    else if (current && laneOf(fileOf(current.url)) !== lane) next('manual');   // back to following the person: go where they are now
+    try { localStorage.setItem('il_music_style', style); } catch(e){}
+    try { metric('music_style', style); } catch(e){}
+  }
+  function steer(toLane, why){
+    // Automatic steering (words, face, heart, the ISO ease, the spa glide).
+    if (!pools[toLane]) return false;
+    lane = toLane;
+    if (style !== 'auto') return false;          // the person chose a style: theirs wins
+    if (current && laneOf(fileOf(current.url)) === toLane) return false;
+    var el = idle(); if (el) el._zmNext = null;
+    next('auto:' + (why || 'steer'));
+    return true;
+  }
+  function playUrl(url, name){
+    // Older callers hand over one song: play it, and follow its music style.
+    if (!url) return;
+    var f = fileOf(url), l = laneOf(f);
+    lane = l;
+    if (style !== 'auto' && style !== 'all' && style !== l) return;
+    var t = null;
+    poolFor(l).forEach(function(x){ if (fileOf(x.url) === f) t = x; });
+    if (!t) t = { url:url, name:name };
+    if (current && fileOf(current.url) === f) return;
+    var el = idle(); if (el) el._zmNext = null;
+    playTrack(t, 'auto', 4);
+  }
+  function check(){
+    if (blend.active) return;
+    var a = active();
+    if (!a || !a.duration || isNaN(a.duration)) return;
+    var rem = a.duration - a.currentTime;
+    if (rem > 0 && rem <= 8) next('auto');
+  }
+  function onEnded(el){ if (!blend.active && el === active()) next('auto'); }
+  function onError(el){
+    if (!el || !el.src) return;
+    var bad = fileOf(el.currentSrc || el.src);
+    ['calm','deepcalm','lifting'].forEach(function(k){ pools[k] = pools[k].filter(function(t){ return fileOf(t.url) !== bad; }); });
+    Object.keys(bags).forEach(function(k){ bags[k] = (bags[k] || []).filter(function(t){ return fileOf(t.url) !== bad; }); });
+    try { metric('music_error', bad); } catch(e){}
+    if (el === active() && !blend.active) setTimeout(function(){ next('retry'); }, 400);
+  }
+  function start(){
+    // Called right after the first tap. Music begins at once from the song the
+    // page readied before the tap, and the other songs load alongside.
+    if (started) return; started = true;
+    try { var sv = localStorage.getItem('il_music_style'); if (sv) { style = sv; var sel = document.getElementById('music-style'); if (sel) sel.value = sv; } } catch(e){}
+    var go = function(){
+      var a = active();
+      var t = (a && a._zmNext) || null;
+      if (a) a._zmNext = null;
+      if (!t || (style !== 'auto' && style !== 'all' && laneOf(fileOf(t.url)) !== style)) t = pick();
+      if (!t || !a) { var nowEl = document.getElementById('music-now'); if (nowEl) nowEl.textContent = 'music loading...'; return false; }
+      if (fileOf(a.src) !== fileOf(t.url)) { a.src = t.url; try { a.load(); } catch(e){} }
+      setTrim(a, t);
+      if (routed) { var s = dn.get(a); s.from = 1; s.to = 1; s.dur = 0; try { s.fade.gain.cancelScheduledValues(0); s.fade.gain.setValueAtTime(1, ctx.currentTime); } catch(e){} }
+      else { a._zm = { from:1, to:1, t0:0, dur:0, shape:'in' }; }
+      startRise();
+      current = t; a._zmNow = t; remember(t); label(t);
+      var p = playEl(a);
+      if (p && p.then) p.then(function(){ try { metric('first_sound_ms', Date.now() - TAP_MS); } catch(e){} });
+      try { if (typeof reportTrackPlay === 'function') reportTrackPlay({ url:t.url, name:LANE_NAMES[laneOf(fileOf(t.url))] }); } catch(e){}
+      // Ready the next song in the quiet player and let this same tap allow it
+      // to play later (iPhone allows each player only after a tap).
+      prepareIdle();
+      var b = idle();
+      if (b && b.src) {
+        zeroFade(b);
+        try { var pb = b.play(); if (pb && pb.then) pb.then(function(){ if (!blend.active && b !== active()) b.pause(); }).catch(function(){}); } catch(e){}
+      } else setTimeout(prepareIdle, 1500);
+      return true;
+    };
+    if (loaded && go()) return;
+    load().then(function(ok){
+      if (ok) { go(); return; }
+      var nowEl = document.getElementById('music-now'); if (nowEl) nowEl.textContent = 'music unavailable - still trying';
+      started = false; setTimeout(start, 5000);
+    });
+  }
+  function preload(){
+    // Before the tap: fetch every style and ready the first song in player A.
+    load().then(function(ok){
+      if (!ok) return;
+      var a = decks()[0];
+      if (!a || a.src) return;
+      var t = pick();
+      if (!t) return;
+      a._zmNext = t; a.src = t.url; a.preload = 'auto'; try { a.load(); } catch(e){}
+    });
+  }
+  function initMediaSession(){
+    try {
+      if (!('mediaSession' in navigator)) return;
+      var ms = navigator.mediaSession;
+      ms.setActionHandler('nexttrack', function(){ window._lastManualMusic = Date.now(); next('manual'); });
+      ms.setActionHandler('play', function(){ var a = active(); if (a) playEl(a); });
+      ms.setActionHandler('pause', function(){ var a = active(); if (a) a.pause(); });
+      try { ms.setActionHandler('seekbackward', null); ms.setActionHandler('seekforward', null); } catch(e){}
+    } catch(e){}
+  }
+  // Re-register on every song start: iPhone drops handlers set too early.
+  document.addEventListener('playing', function(ev){ if (ev.target && /ambient-/.test(ev.target.id || '')) initMediaSession(); }, true);
+
+  return {
+    curve: curve, setUserVolume: setUserVolume, setMute: setMute, voiceDuck: voiceDuck,
+    soften: soften, adapt: adaptTo, setStyle: setStyle, steer: steer, playUrl: playUrl,
+    next: next, check: check, onEnded: onEnded, onError: onError, start: start,
+    preload: preload, unlock: unlock, load: load, wake: wake,
+    state: function(){ return { routed: routed, ctx: ctx ? ctx.state : 'none', style: style, lane: lane,
+      current: current ? fileOf(current.url) : '', blending: blend.active, user: user, muted: muted,
+      voiceQuiet: voiceQuiet, soft: soft, adapt: adapt, pools: { calm: pools.calm.length, deepcalm: pools.deepcalm.length, lifting: pools.lifting.length } }; },
+    _graph: function(){ return graph; }, _ctx: function(){ return ctx; }, _fallBack: fallBack
+  };
+})();
+
 
 function initDecks() {
   deckA = document.getElementById('ambient-a');
@@ -6930,164 +7551,34 @@ function initDecks() {
   [deckA, deckB].forEach(function(d){
     if (!d) return;
     d.dataset.wired = '1';
-    d.volume = 0;
     d.addEventListener('timeupdate', checkCrossfade);
-    // Backstop: if the crossfade never triggered (missing duration, sleeping
-    // tab), the end of a song must still lead into the next one — never silence.
-    d.addEventListener('ended', function(){
-      if (!crossfading && d === getActiveDeck()) playNextTrackBlended();
-    });
-    // Resilience: a track that fails (missing file / bad decode) is skipped —
-    // the person is never left in silence.
+    // Backstop: the end of a song always leads into the next one.
+    d.addEventListener('ended', function(){ try { ZM.onEnded(d); } catch(e){} });
+    // A song that fails to load is skipped, never left in silence.
     d.addEventListener('error', function(){ handleDeckError(d); });
     d.addEventListener('playing', function(){ _musicErrRun = 0; });
   });
 }
 function handleDeckError(d) {
-  if (!d || !d.src) return;               // no source yet — not a real failure
-  const badFile = (d.currentSrc || d.src || '').split('/').pop();
-  if (badFile) {
-    // Drop the broken track from the playlist so we never cycle back into it.
-    const kept = ambientTracks.filter(function(t){ return (t.url || '').split('/').pop() !== badFile; });
-    if (kept.length !== ambientTracks.length) {
-      if (ambientIndex >= kept.length) ambientIndex = 0;
-      ambientTracks = kept;
-    }
-  }
   _musicErrRun++;
   const nowEl = document.getElementById('music-now');
-  if (_musicErrRun > 4) {   // several failures in a row — say so, stop hammering
-    if (nowEl) nowEl.textContent = 'music unavailable right now';
-    return;
-  }
-  if (nowEl) nowEl.textContent = 'finding the next song...';
-  if (d === getActiveDeck() && !crossfading) {
-    setTimeout(function(){ if (!crossfading) playNextTrackBlended(); }, 400);
-  }
-  // If the FAILING deck was the incoming side of a crossfade, the completion
-  // check inside crossfade() hands the sound back to the outgoing deck.
+  if (_musicErrRun > 4) { if (nowEl) nowEl.textContent = 'music unavailable right now'; return; }
+  try { ZM.onError(d); } catch(e){}
 }
 function getActiveDeck() { return activeDeck === 'A' ? deckA : deckB; }
 function getInactiveDeck() { return activeDeck === 'A' ? deckB : deckA; }
 
 function checkCrossfade() {
-  if (crossfading) return;
-  const active = getActiveDeck();
-  if (!active || !active.duration || isNaN(active.duration)) return;
-  const remaining = active.duration - active.currentTime;
-  if (remaining > 0 && remaining <= CROSSFADE_TRIGGER) {
-    // Time to blend into the next track
-    playNextTrackBlended();
-  }
+  try { ZM.check(); } catch(e){}
 }
 
 function crossfade(fadeOut, fadeIn, duration) {
-  // Smooth DJ-style volume crossfade. Reads the LIVE ceiling every tick so the
-  // slider, mute, voice-duck, and the gentle 16s arrival rise are all
-  // respected — the blend can never jump above what the person has chosen.
-  crossfading = true;
-  if (_xfadeTimer) { clearInterval(_xfadeTimer); _xfadeTimer = null; }
-  const steps = 40;
-  const interval = duration / steps;
-  let step = 0;
-  const startVolOut = fadeOut.volume;
-  fadeIn.volume = 0;
-  fadeIn.play().catch(() => {
-    // Playback refused (autoplay hiccup / slow load): one gentle retry; the
-    // completion check below hands the sound back if it still cannot start.
-    setTimeout(() => { if (fadeIn.paused) fadeIn.play().catch(()=>{}); }, 600);
-  });
-  _xfadeTimer = setInterval(() => {
-    step++;
-    const progress = step / steps;
-    // Ease curve for smooth blend
-    const ease = progress * progress * (3 - 2 * progress); // smoothstep
-    const ceil = (userMuted || _duckActive) ? 0 : TARGET_VOL * _riseGate;
-    fadeOut.volume = Math.max(0, Math.min(1, startVolOut * (1 - ease)));
-    fadeIn.volume = Math.min(1, ceil * ease);
-    if (step >= steps) {
-      clearInterval(_xfadeTimer); _xfadeTimer = null;
-      const ceilEnd = (userMuted || _duckActive) ? 0 : TARGET_VOL * _riseGate;
-      if (fadeIn.paused) {
-        // The incoming track never started (blocked or broken): keep the
-        // person in sound — give the outgoing deck back instead of silence.
-        activeDeck = (fadeOut === deckA) ? 'A' : 'B';
-        fadeOut.volume = Math.min(1, ceilEnd);
-        if (fadeOut.ended) {
-          // The old song is OVER and the new one could not start. Replaying a
-          // finished track is the same-song-forever bug the founder caught:
-          // advance instead, gently, until sound returns.
-          setTimeout(function(){ if (!crossfading) playNextTrackBlended(); }, 1500);
-        } else if (fadeOut.paused) {
-          fadeOut.play().catch(()=>{});
-        }
-        // Tell the truth in the little label: this is the song still playing.
-        const nowEl = document.getElementById('music-now');
-        if (nowEl) {
-          const f = (fadeOut.currentSrc || fadeOut.src || '').split('/').pop();
-          const t = ambientTracks.filter(function(x){ return (x.url || '').split('/').pop() === f; })[0];
-          nowEl.textContent = '♪ ' + ((t && t.name) || 'music');
-        }
-      } else {
-        fadeOut.pause();
-        fadeOut.volume = 0;
-        fadeIn.volume = Math.min(1, ceilEnd);
-      }
-      crossfading = false;   // released on EVERY completion path
-    }
-  }, interval);
+  // Kept for older callers: blends now live inside the music engine.
+  try { const f = (fadeIn && (fadeIn.currentSrc || fadeIn.src)) || ''; if (f) ZM.playUrl(f, ''); } catch(e){}
 }
 
 async function playNextTrackBlended() {
-  if (crossfading) return;   // one blend at a time
-  crossfading = true;        // claimed now; handed to crossfade() or released below
-  try {
-    if (ambientTracks.length < 1) {
-      // Only one track (or none) — fetch new ones based on current emotion
-      const emo = currentFaceEmotion || 'calm';
-      const url = '/api/zenisys/ambient?emotion=' + encodeURIComponent(emo);
-      let d = null;
-      try { d = await (await fetch(url)).json(); } catch (e) { d = null; }
-      if (!d || !d.tracks || !d.tracks.length) {
-        // One quiet retry after a short wait — the network may have blinked.
-        await new Promise(res => setTimeout(res, 3000));
-        try { d = await (await fetch(url)).json(); } catch (e) { d = null; }
-      }
-      if (d && d.tracks && d.tracks.length) { ambientTracks = d.tracks; }
-    }
-    if (!ambientTracks.length) {
-      // Still nothing — say so and keep trying gently. Never fail silently.
-      crossfading = false;
-      const nowEl = document.getElementById('music-now');
-      if (nowEl) nowEl.textContent = 'music unavailable - retrying...';
-      setTimeout(() => { if (!crossfading && !ambientTracks.length) playNextTrackBlended(); }, 20000);
-      return;
-    }
-    // NO-REPEAT SHUFFLE BAG (researched): the server deals a fresh uniform
-    // shuffle of the lane; we CONSUME it track by track, so every track plays
-    // once before any can repeat, and a new shuffled bag is dealt when this
-    // one empties. Guided sequencing outperforms static ordering (Lowe-Brown
-    // et al. 2026); repetition of one track defeats the Iso approach outright.
-    window._lastTrackFile = window._lastTrackFile || '';
-    if (ambientTracks.length > 1) {
-      const _f0 = (ambientTracks[0].url || '').split('/').pop();
-      if (_f0 && _f0 === window._lastTrackFile) ambientTracks.push(ambientTracks.shift());
-    }
-    const next = ambientTracks.shift();
-    if (next) window._lastTrackFile = (next.url || '').split('/').pop();
-    const inactive = getInactiveDeck();
-    if (!inactive || !next) { crossfading = false; return; }
-    inactive.src = next.url;
-    inactive.load();
-    // Start crossfade
-    crossfade(getActiveDeck(), inactive, CROSSFADE_MS);
-    activeDeck = activeDeck === 'A' ? 'B' : 'A';
-    const now = document.getElementById('music-now');
-    if (now) now.textContent = '\u266a ' + (next.name || 'music');
-    reportTrackPlay(next);   // record this play with a timestamp
-  } catch (e) {
-    crossfading = false;     // an error must never freeze the volume system
-  }
+  try { ZM.next('auto'); } catch(e){}
 }
 
 // Report every track play (file + lane + timestamp) so the founder page can
@@ -7313,12 +7804,9 @@ _duckActive = false; _duckRestoreTimer = null; _duckFadeTimer = null;
 let userMuted = false;
 function currentTarget(){ return userMuted ? 0 : TARGET_VOL; }
 function setVol(v){
-  TARGET_VOL = 0.12 * (v/100); // slider full = 0.12 ceiling; default 24 ≈ 0.029 (soft)
-  // The real deck ids are ambient-a / ambient-b. Only the ACTIVE deck gets the
-  // new level right away; fades/crossfades read TARGET_VOL live on their own.
-  if (userMuted || _duckActive || crossfading) return;
-  const d = (typeof getActiveDeck === 'function' && getActiveDeck()) || document.getElementById('ambient-a');
-  if (d) d.volume = Math.min(1, TARGET_VOL * _riseGate);
+  // Slider 0-100 on the 60 dB listening curve: 0 is silence, 100 is full.
+  TARGET_VOL = ZM.curve((+v || 0) / 100);
+  try { ZM.setUserVolume(v); } catch(e){}
 }
 function toggleMute(){
   userMuted = !userMuted;
@@ -7326,11 +7814,7 @@ function toggleMute(){
   if (b) b.innerHTML = userMuted ? '&#128263;' : '&#128266;';
   if (b){ b.setAttribute('aria-pressed', userMuted ? 'true' : 'false');
     b.setAttribute('aria-label', userMuted ? 'Unmute music' : 'Mute music'); }
-  ['ambient-a','ambient-b'].forEach(id=>{ const d=document.getElementById(id); if(d) d.volume = 0; });
-  if (!userMuted && !_duckActive){
-    const d = (typeof getActiveDeck === 'function' && getActiveDeck()) || document.getElementById('ambient-a');
-    if (d) d.volume = Math.min(1, TARGET_VOL * _riseGate);
-  }
+  try { ZM.setMute(userMuted); } catch(e){}
 }
 // ================= READINESS CHECK — tests the device, installs nothing =================
 // Runs quietly at start; if something could hurt the experience, it offers a
@@ -7417,14 +7901,9 @@ let TAP_MS = Date.now();
 // PRELOAD: fetch the calm lane and warm up the first track before the tap,
 // so sound begins the instant the person enters.
 (function preloadFirstSound(){
-  fetch('/api/zenisys/ambient').then(r=>r.json()).then(d=>{
-    if (d.tracks && d.tracks.length){
-      window._preloadedTracks = d.tracks;
-      // Warm the REAL music deck (ambient-a) — never a stray audio element.
-      const deck = document.getElementById('ambient-a');
-      if (deck){ deck.src = d.tracks[0].url; deck.preload='auto'; deck.load(); }
-    }
-  }).catch(()=>{});
+  try { const sv = localStorage.getItem('il_music_vol'); const vs = document.getElementById('vol-slider');
+    if (sv != null && vs) { vs.value = sv; TARGET_VOL = ZM.curve((+sv || 0) / 100); ZM.setUserVolume(sv); } } catch(e){}
+  try { ZM.preload(); } catch(e){}
 })();
 // --- HESITATION SENSOR: they almost said something, then erased it. ---
 (function(){
@@ -7445,6 +7924,10 @@ async function startExperience() {
   // Warm the sound engine at the tap so the sound box answers instantly later.
   try { if (typeof ensureZenisysContext === 'function') ensureZenisysContext(); } catch(e){}
   try { const ac = new (window.AudioContext||window.webkitAudioContext)(); if (ac.state==='suspended') ac.resume(); window._warmCtx = ac; } catch(e){}
+  // MUSIC FIRST (Dec 2026): sound is unlocked and the readied song starts
+  // inside this same tap, before the camera or face models load, so the
+  // music is heard right away on every device (iPhone needs the tap).
+  try { initDecks(); ZM.unlock(); ZM.start(); } catch(e){}
   /* SAM arrival popup disabled — removed per founder */
   /* SAM later popup disabled — removed per founder */
   // STEP 1: Show the conversation screen IMMEDIATELY (before anything else).
@@ -7506,62 +7989,8 @@ async function startExperience() {
 // falls back to the tracks warmed up before the tap — the person is never
 // left in silence without the little music label saying so.
 async function startAmbientMusic(attempt) {
-  let data = null;
-  try {
-    const res = await fetch('/api/zenisys/ambient');
-    data = await res.json();
-  } catch (e) { data = null; }
-  let tracks = (data && data.tracks) || [];
-  if (!tracks.length && window._preloadedTracks && window._preloadedTracks.length) {
-    tracks = window._preloadedTracks;   // the fetch failed but the preload worked
-  }
-  if (!tracks.length) {
-    const now = $('music-now');
-    if (now) now.textContent = (attempt <= 1) ? 'music loading...' : 'music unavailable - still trying';
-    if (attempt <= 2) setTimeout(()=>{ startAmbientMusic(attempt + 1); }, 5000);  // quiet retry
-    return;
-  }
-  ambientTracks = tracks;
-  ambientIndex = 0;
-  const deck = getActiveDeck();
-  if (!deck) return;
-  // If the preloader already warmed this deck with the first track of the same
-  // lane, keep that list — the warmed-up track starts instantly.
-  if (window._preloadedTracks && window._preloadedTracks.length && deck.src
-      && deck.src.indexOf(window._preloadedTracks[0].url) !== -1) {
-    ambientTracks = window._preloadedTracks;
-  } else if (deck.src.indexOf(ambientTracks[0].url) === -1) {
-    deck.src = ambientTracks[0].url;
-  }
-  // GENTLE ARRIVAL: enter soft, then rise smoothly into full rich volume —
-  // never an abrupt hit of sound in the ear.
-  _riseGate = 0.08;                 // gates crossfades + nudges during the rise
-  deck.volume = userMuted ? 0 : TARGET_VOL * _riseGate;
-  deck.play().then(()=>metric('first_sound_ms', Date.now()-TAP_MS)).catch(()=>{
-    // Autoplay refused (rare after a real tap): one gentle retry.
-    setTimeout(()=>{ if (deck.paused) deck.play().catch(()=>{}); }, 700);
-  });
-  (function arrivalRise(){
-    const RISE_MS = 16000; // sixteen calm seconds from near-silent to full
-    const start = performance.now();
-    function step(t){
-      const p = Math.min(1, (t - start) / RISE_MS);
-      const ease = p*p*(3-2*p); // smooth, no lurch
-      _riseGate = 0.08 + (1 - 0.08) * ease;
-      // Follow the CURRENT active deck and never fight mute, duck, or a blend.
-      const d = getActiveDeck();
-      if (d && !crossfading && !_duckActive && !userMuted) d.volume = Math.min(1, TARGET_VOL * _riseGate);
-      if (p < 1) requestAnimationFrame(step); else _riseGate = 1;
-    }
-    requestAnimationFrame(step);
-  })();
-  const now = $('music-now'); if (now) now.textContent = '\u266a ' + (ambientTracks[0].name || 'soft music');
-  try { reportTrackPlay(ambientTracks[0]); } catch(e){}   // track the arrival song
-  // If this arrival started on the SYMPHONY lane (person very upset),
-  // ease down into SPA after the proven ~3-minute attention window.
-  if (data && data.lane === 'symphony_to_spa' && data.then && data.then.length) {
-    scheduleSpaTransition(data.then, (data.transition_after_seconds || 180) * 1000);
-  }
+  // The music engine starts the readied song at once and loads every style.
+  try { ZM.start(); } catch(e){}
 }
 // ZENISYS WORD-SPINE: the server reads every message and sends a sound mode.
 // Words are the always-available signal — face and heart are enhancers, never
@@ -7662,7 +8091,10 @@ function ilGrowInput(){
 try { document.addEventListener('input', function(e){ if(e.target && e.target.id==='message') ilGrowInput(); }); } catch(e){}
 function changeMusic() {
   window._lastManualMusic = Date.now();   // the person's own hand outranks any schedule
-  playNextTrackBlended();   // manages the crossfading flag itself (refills if the bag is empty)
+  try { ZM.unlock(); ZM.next('manual'); } catch(e){}
+}
+function setMusicStyle(v) {
+  try { ZM.unlock(); ZM.setStyle(v); } catch(e){}
 }
 
 // ISO EASE (researched): the dose-response literature finds the strongest
@@ -7696,18 +8128,8 @@ let spaTransitionTimer = null;
 function scheduleSpaTransition(spaTracks, delayMs) {
   if (spaTransitionTimer) clearTimeout(spaTransitionTimer);
   spaTransitionTimer = setTimeout(() => {
-    if (!spaTracks || !spaTracks.length) return;
-    // Swap the playlist over to spa and crossfade into it softly.
-    ambientTracks = spaTracks.slice(1);   // the first is consumed right now
-    ambientIndex = 0;
-    window._lastTrackFile = (spaTracks[0].url || '').split('/').pop();
-    const inactive = getInactiveDeck();
-    if (!inactive) return;
-    inactive.src = spaTracks[0].url;
-    inactive.load();
-    crossfade(getActiveDeck(), inactive, CROSSFADE_MS);
-    activeDeck = activeDeck === 'A' ? 'B' : 'A';
-    const now = $('music-now'); if (now) now.textContent = '\u266a ' + (spaTracks[0].name || 'Spa');
+    if (Date.now() - (window._lastManualMusic || 0) < 5*60*1000) return;   // their hand outranks ours
+    try { ZM.steer('calm', 'spa'); } catch(e){}
   }, delayMs);
 }
 
@@ -7755,27 +8177,15 @@ function trackGuardianTick(){
     trackWatch = null;
     metric('track_skip', disliked);
     metric('track_react', disliked + '|disliked');
-    if (ambientTracks.length > 1) {
-      ambientIndex = (ambientIndex + 1) % ambientTracks.length;
-      const t = ambientTracks[ambientIndex];
-      switchAmbient(t.url, t.name);
-    }
+    try { ZM.next('guardian'); } catch(e){}
   }
 }
 setInterval(trackGuardianTick, 1500);
 
 function switchAmbient(url, name, vol) {
-  // DJ-style: crossfade to the new track instead of hard-switching
-  const inactive = getInactiveDeck();
-  if (!inactive) return;
-  inactive.src = url;
-  inactive.load();
-  crossfade(getActiveDeck(), inactive, CROSSFADE_MS);
-  activeDeck = activeDeck === 'A' ? 'B' : 'A';
-  const now = $('music-now'); if (now) now.textContent = '\u266a ' + (name || 'music');
-  try { reportTrackPlay({url: url, name: name}); } catch(e){}  // founder visibility
-  beginTrackWatch(name);
-  // (Synthetic layers disabled — only the real music tracks play.)
+  // Automatic song choices (face, heart, words, the ISO ease) go through the
+  // music engine, which blends smoothly and respects a style the person chose.
+  try { ZM.playUrl(url, name); } catch(e){}
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -9277,21 +9687,12 @@ async function continueInnerLight() { return continueConversation(); }
   let ducked = false, lastTouch = 0, restoreTimer = null;
   function duckMusic(){
     ducked = true;
-    ['ambient-a','ambient-b'].forEach(id=>{ const el=document.getElementById(id);
-      if(el && !el.paused){ el.dataset.fullvol = String(el.volume); el.volume = Math.min(el.volume, 0.06); } });
+    try { ZM.soften(true); } catch(e){}
     const note = document.getElementById('calm-music-note'); if(note) note.textContent = 'music softened - playing your sounds';
   }
   function restoreMusic(){
     ducked = false;
-    // Restore to the remembered level, but NEVER above the current ceiling
-    // (slider x arrival rise, zero when muted) — the music must never blast.
-    const ceil = (typeof userMuted !== 'undefined' && userMuted) ? 0
-      : ((typeof TARGET_VOL !== 'undefined' ? TARGET_VOL : 0.035) * (typeof _riseGate !== 'undefined' ? _riseGate : 1));
-    ['ambient-a','ambient-b'].forEach(id=>{ const el=document.getElementById(id);
-      if(el && !el.paused){
-        const stored = parseFloat(el.dataset.fullvol || '');
-        fadeTo(el, Math.min(isNaN(stored) ? ceil : stored, ceil), 1500);
-      } });
+    try { ZM.soften(false); } catch(e){}
     const note = document.getElementById('calm-music-note'); if(note) note.textContent = 'music softens while you play';
   }
   function fadeTo(el, target, ms){
@@ -12380,7 +12781,15 @@ def zenisys_ambient():
     # LEARNED CALM DNA: fingerprints analyzed from the real tracks (tempo, key,
     # brightness, busyness -> a 0-1 calm score). Lets us order by measured calm,
     # not just filename. This is the analysis half of generative sound.
-    global _FINGERPRINTS
+    global _FINGERPRINTS, _LOUDNESS
+    try:
+        _LOUDNESS
+    except NameError:
+        try:
+            with open(Path(__file__).resolve().parent / "track_loudness.json") as lf:
+                _LOUDNESS = json.load(lf)
+        except Exception:
+            _LOUDNESS = {}
     try:
         _FINGERPRINTS
     except NameError:
@@ -12447,11 +12856,25 @@ def zenisys_ambient():
             keyed.sort(reverse=True)
             files = [files[0]] + [n for _, n in keyed]
         return [{"url": f"/audio/{n}", "name": label,
-                 "fp": _FINGERPRINTS.get(n, {})} for n in files]
+                 "fp": _FINGERPRINTS.get(n, {}),
+                 # LOUDNESS TRIM (Dec 2026): measured once per song with the
+                 # EBU R128 / ITU BS.1770 method; the player applies it so
+                 # every song lands at -16 LUFS without passing -1 dB peak.
+                 # The song files themselves are never changed.
+                 "gain_db": (_LOUDNESS.get(n) or {}).get("gain_db")} for n in files]
 
     calm = lane("calm", "Calm", calmest_first=True)   # gentlest measured track greets arrival
     deepcalm = lane("deepcalm", "Deep calm", calmest_first=True)   # calmest first to settle agitation
     lifting = lane("lifting", "Lifting", calmest_first=False)      # brightest first to lift low mood
+
+    # EVERY STYLE AT ONCE (Dec 2026): the music player asks for all three
+    # styles in one request, so every one of the founder's songs can be
+    # reached by Change music and the music style choice.
+    if (request.args.get("lanes", "") or "").lower() == "all":
+        return jsonify({"lanes": {"calm": calm, "deepcalm": deepcalm,
+                                  "lifting": lifting},
+                        "tracks": calm or deepcalm, "lane": "calm",
+                        "status": "ok"})
 
     agitated_markers = ("anger", "angry", "agitat", "panic", "fear", "rage", "upset",
                         "anxious", "anxiety", "frustrat", "furious", "tense")
