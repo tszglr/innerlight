@@ -30,7 +30,7 @@ from handoff_report_engine import get_report_engine, scan_for_diagnostic_languag
 from handoff_queue import (
     submit_handoff, list_handoffs, get_handoff, set_status, diagnostics as handoff_diagnostics,
 )
-from human_voice import synthesize as voice_synthesize, voice_provider, list_voices as voice_list
+from human_voice import synthesize as voice_synthesize, voice_provider, list_voices as voice_list, provider_report as voice_report
 from zenisys_lab import ZENISYS_LAB_PAGE
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
@@ -8214,52 +8214,56 @@ async function captureVoiceFeatures() {
 }
 
 // --- AI VOICE OUTPUT (speaks responses aloud) ---
+// FOUNDER FIX (Dec 14 2026): choosing a voice kept the same voice. Two causes:
+// (1) the outside human-voice service was retired, so the "human" choices fell
+// back to ONE device voice no matter which was picked; (2) when the outside
+// service did work, picking a device voice was ignored because the server's
+// default voice always spoke first. Now: a device-voice choice is used as is,
+// a human-voice choice is offered only while that service really works, robotic
+// novelty voices are kept out of the list, and the choice is heard at once.
 let voiceEnabled = false;
 let selectedVoice = null;
+let _voiceUseDevice = false;     // true = the person picked a voice on this device
+
+// Voices that are jokes, effects or very old robotic engines. Never offered,
+// never chosen automatically, when anything better exists.
+var _ROBOTIC_VOICE = /\\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ|fred|junior|ralph|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy)\\b|espeak|festival|microsoft (david|mark|zira|hazel|george|susan)( desktop)?\\b(?!.*(online|natural))/i;
+function _voiceIsRobotic(v){ return _ROBOTIC_VOICE.test((v && v.name) || ''); }
+
+function _voiceScore(v, pageLang) {
+  let s = 0;
+  const n = (v.name || '').toLowerCase();
+  var vl = (v.lang || '').toLowerCase();
+  if (/neural|natural|online/.test(n)) s += 100;          // Edge / Windows natural voices
+  if (/premium|enhanced|siri/.test(n)) s += 90;           // Apple's best downloaded voices
+  if (/aria|jenny|guy|sonia|ryan|libby|michelle|ava|andrew|emma|brian/.test(n)) s += 40;
+  if (/samantha|allison|tom|zoe|evan|nicky|joelle|karen|daniel|moira/.test(n)) s += 25;
+  if (/google/.test(n)) s += 30;
+  if (v.localService === false) s += 25;                  // cloud voices = better
+  if (vl.slice(0,2) === pageLang) s += 300; else s -= 200; // the person's language first
+  if (pageLang === 'en' && /en-us|en-gb/.test(vl)) s += 15;
+  if (_voiceIsRobotic(v)) s -= 400;
+  return s;
+}
 
 function initVoices() {
   if (!('speechSynthesis' in window)) return;
   const pick = () => {
     const voices = speechSynthesis.getVoices();
     if (!voices || !voices.length) return;
-    // RANK voices by how human they sound. Neural/Online/Natural voices on
-    // modern Windows & Mac sound dramatically better than the default robotic one.
-    // Higher score = more human.
-    // the page's current language decides which language of voice we prefer.
     var pageLang = (window._ilLang || 'en').slice(0,2).toLowerCase();
-    var score = (v) => {
-      let s = 0;
-      const n = (v.name || '').toLowerCase();
-      var vl = (v.lang || '').toLowerCase();
-      if (/neural|natural|online/.test(n)) s += 100;     // the genuinely good ones
-      if (/aria|jenny|guy|sonia|ryan|libby|michelle/.test(n)) s += 40; // MS neural names
-      if (/samantha|ava|allison|tom|zoe|evan|nicky|joelle/.test(n)) s += 35; // Apple neural names
-      if (/google/.test(n)) s += 30;                     // Google voices are decent
-      if (v.localService === false) s += 25;             // cloud voices = better
-      // MATCH THE PAGE LANGUAGE FIRST — a Spanish page should speak Spanish,
-      // a Chinese page should speak Mandarin. This dominates so the default
-      // voice is always in the person's language.
-      if (vl.slice(0,2) === pageLang) s += 300;
-      else s -= 200;                                     // wrong language: push it down hard
-      if (pageLang === 'en' && /en-us|en-gb/.test(vl)) s += 15;
-      if (/microsoft (david|mark|zira)\b/.test(n)) s -= 30; // the old robotic ones
-      if (/espeak|festival/.test(n)) s -= 50;
-      return s;
-    };
-    const ranked = voices.slice().sort((a, b) => score(b) - score(a));
-    selectedVoice = ranked[0];
-    // expose the list so the person could choose another if they want
+    const ranked = voices.slice().sort((a, b) => _voiceScore(b, pageLang) - _voiceScore(a, pageLang));
     window._voiceRanked = ranked;
-    console.log('[Voice] using:', selectedVoice && selectedVoice.name,
+    // keep the person's own device-voice choice if they made one
+    var keep = null;
+    try { var nm = sessionStorage.getItem('il_voice') || ''; if (nm.indexOf('b:') === 0) keep = ranked.find(function(x){ return x.name === nm.slice(2); }); } catch(e){}
+    selectedVoice = keep || ranked[0];
+    console.log('[Voice] device voice:', selectedVoice && selectedVoice.name,
                 '| best available:', ranked.slice(0,3).map(v=>v.name));
     try { populateVoicePicker(); } catch(e){}
   };
   pick();
-  // voices often load async — re-pick when they arrive
-  if (speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = pick;
-  }
-  // some browsers need a nudge
+  if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = pick;
   setTimeout(pick, 400); setTimeout(pick, 1200);
 }
 
@@ -8267,59 +8271,83 @@ let selectedVoiceId = '';
 function selectVoice(v){
   v = v || '';
   if (v.indexOf('b:') === 0){
-    // a specific BROWSER voice chosen by the person
+    // a specific voice on THIS device: use it directly, skip the server
     var nm = v.slice(2);
     var found = (window._voiceRanked||[]).find(function(x){ return x.name === nm; });
     if (found) selectedVoice = found;
-    selectedVoiceId = '';   // browser voice takes over
+    selectedVoiceId = '';
+    _voiceUseDevice = true;
+  } else if (v) {
+    selectedVoiceId = v;          // a natural human voice from the voice service
+    _voiceUseDevice = false;
   } else {
-    selectedVoiceId = v;    // a premium provider voice id
+    selectedVoiceId = '';         // automatic: natural voice if working, else best device voice
+    _voiceUseDevice = false;
+    var r = window._voiceRanked || []; if (r.length) selectedVoice = r[0];
   }
-  if (voiceEnabled && v){ speak(_ilux('vp.test')); }
+  try { sessionStorage.setItem('il_voice', v); } catch(e){}   // this visit only
+  // let the person HEAR the new voice right away, replacing anything mid-sentence
+  if (voiceEnabled){ try { stopAllSpeech(); } catch(e){} speak(_ilux('vp.test')); }
 }
-// Build the voice picker from BOTH the premium provider (if a key is live) AND
-// the best browser voices, so the person can choose a male/female/accent voice
-// even without a paid voice service. Reveals the picker only when there's a
-// real choice to make. A guess at gender from the voice name, for grouping.
+window.selectVoice = selectVoice;
 function _voiceGender(name){
   var n=(name||'').toLowerCase();
-  if(/(female|aria|jenny|sonia|libby|michelle|samantha|ava|allison|zoe|nicky|joelle|zira|susan|karen|serena|tessa|fiona|moira|catherine)/.test(n)) return 'Female';
-  if(/(male|guy|ryan|tom|evan|david|mark|daniel|fred|alex|oliver|george|james)/.test(n)) return 'Male';
+  if(/(female|aria|jenny|sonia|libby|michelle|samantha|ava|allison|zoe|nicky|joelle|zira|susan|karen|serena|tessa|fiona|moira|catherine|emma|jenny|natasha|clara|salli|joanna|kendra|kimberly|ivy|siri voice 1|paulina|monica|ting-ting|mei-jia|lekha|milena|katya|lesya|vesna)/.test(n)) return 'Female';
+  if(/(male|guy|ryan|tom|evan|david|mark|daniel|alex|oliver|george|james|andrew|brian|christopher|eric|roger|aaron|arthur|gordon|rishi|jorge|diego|yuri|maxim|goran)/.test(n)) return 'Male';
   return 'Voice';
 }
+var _vpCache = {lang:'', at:0, data:null};
+async function _voiceServiceList(pageLang){
+  if (_vpCache.data && _vpCache.lang === pageLang && Date.now() - _vpCache.at < 60000) return _vpCache.data;
+  var r = await fetch('/api/voice/list?lang=' + encodeURIComponent(pageLang)); var d = await r.json();
+  _vpCache = {lang: pageLang, at: Date.now(), data: d};
+  return d;
+}
+function _optEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 async function populateVoicePicker(){
   var sel = document.getElementById('voice-picker'); if(!sel) return;
   var pageLang = (window._ilLang || 'en').slice(0,2).toLowerCase();
   var opts = '<option value="">'+_ilux('vp.auto')+'</option>';
-  var any = false;
-  // premium provider voices for THIS language (only present when a voice key is configured)
+  var any = false, serviceIds = {};
+  // natural human voices: listed ONLY while the voice service is really working
   try{
-    var r = await fetch('/api/voice/list?lang=' + encodeURIComponent(pageLang)); var d = await r.json();
+    var d = await _voiceServiceList(pageLang);
     if (d && d.voices && d.voices.length){
-      opts += '<optgroup label="'+_ilux('vp.human')+'">';
-      d.voices.forEach(function(v){ any=true; opts += '<option value="'+v.id+'">'+(v.label||v.id)+'</option>'; });
+      opts += '<optgroup label="'+_optEsc(_ilux('vp.human'))+'">';
+      d.voices.forEach(function(v){ any=true; serviceIds[v.id]=1; opts += '<option value="'+_optEsc(v.id)+'">'+_optEsc(v.label||v.id)+'</option>'; });
       opts += '</optgroup>';
     }
   }catch(e){}
-  // browser voices — prefer ones that match the page language, grouped by
-  // likely gender, best first. A Spanish page should not offer English voices.
+  // voices on this device, in the page language, best first, no robotic ones
   var ranked = (window._voiceRanked||[]).slice();
   var matching = ranked.filter(function(v){ return (v.lang||'').slice(0,2).toLowerCase() === pageLang; });
-  var pool = (matching.length ? matching : ranked).slice(0,10);
+  var pool = (matching.length ? matching : ranked);
+  var clean = pool.filter(function(v){ return !_voiceIsRobotic(v); });
+  pool = (clean.length ? clean : pool).slice(0,10);
   if (pool.length){
     var groups = {Female:[],Male:[],Voice:[]};
     pool.forEach(function(v){ groups[_voiceGender(v.name)].push(v); });
     ['Female','Male','Voice'].forEach(function(g){
       if(!groups[g].length) return;
-      opts += '<optgroup label="'+(g==='Voice'?_ilux('vp.other'):(g==='Female'?_ilux('vp.female'):_ilux('vp.male')))+'">';
+      opts += '<optgroup label="'+_optEsc(g==='Voice'?_ilux('vp.other'):(g==='Female'?_ilux('vp.female'):_ilux('vp.male')))+'">';
       groups[g].forEach(function(v){ any=true;
         var lang=(v.lang||'').toUpperCase();
-        opts += '<option value="b:'+v.name.replace(/"/g,'')+'">'+v.name+(lang?' ('+lang+')':'')+'</option>';
+        opts += '<option value="b:'+_optEsc(v.name.replace(/"/g,''))+'">'+_optEsc(v.name+(lang?' ('+lang+')':''))+'</option>';
       });
       opts += '</optgroup>';
     });
   }
   sel.innerHTML = opts;
+  // keep showing what the person chose this visit, if it is still offered
+  var want = (_voiceUseDevice && selectedVoice) ? ('b:' + selectedVoice.name.replace(/"/g,'')) : selectedVoiceId;
+  if (!want) { try { want = sessionStorage.getItem('il_voice') || ''; } catch(e){} }
+  if (want && (serviceIds[want] || want.indexOf('b:') === 0) && sel.querySelector('option[value="'+_optEsc(want)+'"]')) {
+    sel.value = want;
+    if (want.indexOf('b:') === 0) _voiceUseDevice = true; else { selectedVoiceId = want; _voiceUseDevice = false; }
+  } else if (selectedVoiceId && !serviceIds[selectedVoiceId]) {
+    selectedVoiceId = '';          // that human voice is not available right now
+    sel.value = '';
+  }
   sel.style.display = any ? '' : 'none';
 }
 function loadVoiceChoices(){ return populateVoicePicker(); }
@@ -8371,8 +8399,12 @@ function _spPump() {
   function finish() { clearTimeout(watchdog); done(); }
   _spPlayOne(text, finish);
 }
+var _spServiceOk = true;
 function _spPlayOne(text, finish) {
-  // Try REAL human audio from the server first; fall back to the browser voice.
+  // A voice the person picked on this device is used exactly as chosen.
+  if (_voiceUseDevice) { _spSpeakBrowser(text, finish); return; }
+  // Otherwise try the natural human voice from the server first; fall back to
+  // the best device voice if the service is not working.
   fetch('/api/voice/speak', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({text: text, voice_id: selectedVoiceId || '', lang: (window._ilLang || 'en')})
@@ -8387,6 +8419,12 @@ function _spPlayOne(text, finish) {
         audio.play().catch(function(){ _spSpeakBrowser(text, finish); });
       } catch(e) { _spSpeakBrowser(text, finish); }
     } else {
+      // the human voice service stopped answering: refresh the choices so the
+      // list never offers a voice that cannot be heard
+      if (_spServiceOk && d && d.reason && d.reason !== 'empty') {
+        _spServiceOk = false; _vpCache.data = null;
+        try { populateVoicePicker(); } catch(e){}
+      }
       _spSpeakBrowser(text, finish);
     }
   }).catch(function(){ _spSpeakBrowser(text, finish); });
@@ -10455,7 +10493,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v6", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v7", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -10468,7 +10506,8 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "about-v4": "/about", "about-v5": "/about", "about-v6": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
-               "research-v5": "/research", "updates-v6": "/updates"}
+               "research-v5": "/research", "updates-v6": "/updates",
+               "updates-v7": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -11949,6 +11988,10 @@ def page_updates():
     <h2>The most important updates</h2>
     <h3 style="margin-top:6px;">December 2026</h3>
     <div class="card">
+      <h3 style="margin-top:0;">Choosing a voice now changes the voice, and the voices sound human again</h3>
+      <p style="margin-bottom:0;">Picking a different voice kept the same voice, and the voices sounded flat. The outside natural-voice service InnerLight first used had shut down, so every choice fell back to one voice on your device. InnerLight now uses a newer natural-voice service that speaks 13 of the site&rsquo;s 14 languages, offers its warm voices only while it is really working, and erases each spoken line from that service right after it is made. If you pick a voice on your own device, that exact voice is used, and robotic novelty voices are no longer offered.</p>
+    </div>
+    <div class="card">
       <h3 style="margin-top:0;">A quiet calm slider, only if you want it</h3>
       <p style="margin-bottom:0;">The music controls now hold a small slider between a calm face and a tense face. Nothing asks you to use it and it never pops up. If you move it, the sound system takes your own sense of calm into account for the next few minutes, next to your heart, your face and your words.</p>
     </div>
@@ -12154,7 +12197,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v6")
+    return _info_page("Building in the open", inner, "updates-v7")
 
 
 @app.route("/console")
@@ -12565,20 +12608,22 @@ def api_voice_list():
 @app.route("/api/voice/status")
 def api_voice_status():
     """Tells you whether a real human-voice service is active, and runs a tiny
-    live test so you can confirm your paid ElevenLabs voice is working — instead
-    of silently getting the browser robot."""
-    provider = voice_provider()
-    if not provider:
-        return jsonify({"active": False, "provider": None,
-                        "message": "No voice service key found. Set ELEVENLABS_API_KEY, then restart. Using browser voice for now."})
+    live test so you can confirm the natural voice is working — instead of
+    silently getting the device voice. Shows each configured service."""
+    if not _rate_ok("voicestatus", 10, 3600):
+        return _gentle_429()
     test = voice_synthesize("Voice check.")
+    report = voice_report()
     if test.get("audio_b64"):
-        return jsonify({"active": True, "provider": provider,
-                        "model": test.get("model"),
-                        "message": f"Real human voice is ACTIVE via {provider}."})
-    return jsonify({"active": False, "provider": provider,
+        return jsonify({"active": True, "provider": test.get("provider"),
+                        "model": test.get("model"), "services": report,
+                        "message": f"Natural human voice is ACTIVE via {test.get('provider')}."})
+    if not report:
+        return jsonify({"active": False, "provider": None, "services": report,
+                        "message": "No voice service key found. Using the device voice for now."})
+    return jsonify({"active": False, "provider": None, "services": report,
                     "reason": test.get("reason"),
-                    "message": "Voice key found but the test call failed. See reason — likely the key, quota, or voice id."})
+                    "message": "A voice key is set but the test failed. See reason (key, credits, plan, or voice)."})
 
 
 @app.route("/api/voice/speak", methods=["POST"])

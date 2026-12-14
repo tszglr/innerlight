@@ -2149,6 +2149,13 @@
    "kind": "New",
    "what": "A small slider now sits in the music controls, between a calm face and a tense face, with no words on screen. Nothing asks a person to use it and it never pops up. When a person moves it themselves, that rating becomes the third lens of the calm reading for the next 5 minutes, next to the body (heart) and the face, and the founder page counts where the slider came to rest, anonymously. Its spoken name for screen readers is in all 14 site languages. The Research page now describes it.",
    "why": "The founder chose this way to add the self-report lens for now, keeping his rule that removed every feelings popup."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Voice choice fixed, natural human voices restored",
+   "kind": "Fixed",
+   "what": "Choosing a different spoken voice kept the same voice, and none sounded human. The outside natural-voice service the site tried first was shut down by its company on November 13, 2026, so every spoken line fell back to one voice on the person's device, whatever was chosen. That service is removed. The site now uses the newer natural-voice service whose key was already set up, with its newest conversation model (13 of the 14 site languages; Tongan stays on the device voice). The voice list offers those warm voices only while the service is really working, warmest first, women and men. Each spoken line is erased from that service's history right after it is made. A voice picked on the person's own device is now used exactly as picked, the choice is heard right away, robotic novelty voices are left out of the list, and the choice lasts for that visit only.",
+   "why": "The founder found that changing the voice did not change it and that the voices did not sound warm or human."
   }
  ]
 }
