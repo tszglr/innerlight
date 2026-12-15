@@ -20387,23 +20387,65 @@ def _study_plan(key, scenario):
         _WS_PLAN_CACHE[h] = (time.time(), plan)
     return plan
 
+def _study_model_call_blocks(key, system, content, max_tokens, timeout):
+    """Model call whose user turn is a list of content blocks (the scenario
+    plus the sources as search results). Returns (content blocks, stop_reason)."""
+    import urllib.request
+    payload = {
+        "model": os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5"),
+        "max_tokens": max_tokens,
+        "system": system,
+        "messages": [{"role": "user", "content": content}],
+    }
+    req = urllib.request.Request(
+        "https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-api-key": key,
+                 "anthropic-version": "2023-06-01"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        out = json.loads(resp.read().decode("utf-8"))
+    return out.get("content", []), out.get("stop_reason")
+
 def _study_with_sources(key, lens, system_prompt, user_text, scenario, max_tokens, timeout):
-    """Plan -> pull sources -> write from them -> check. Returns a dict."""
+    """Plan -> pull sources -> write from them with built-in citations ->
+    check. Returns a dict for the page."""
+    import urllib.error
     plan = _study_plan(key, scenario)
     pulled = _ws.gather(lens, plan)
     sources = pulled["sources"]
-    rules = _ws.CITE_RULES + (_ws.MEDICAL_RULES if lens == "medical" else "")
-    system = system_prompt + rules
-    text, stop = _study_model_call(
-        key, system, user_text + "\n\n" + _ws.sources_prompt_block(sources), max_tokens, timeout)
+    med = (_ws.MEDICAL_RULES if lens == "medical" else "")
+    evidence, grounding, mode = [], None, "plain"
+    text, stop = "", None
+    if sources:
+        try:
+            blocks, stop = _study_model_call_blocks(
+                key, system_prompt + _ws.CITE_RULES_ATTACHED + med,
+                [{"type": "text", "text": user_text}] + _ws.search_result_blocks(sources),
+                max_tokens, timeout)
+            text, evidence, grounding = _ws.assemble_cited(blocks, sources)
+            mode = "attached"
+        except urllib.error.HTTPError as exc:
+            if exc.code != 400:
+                raise
+    if mode == "plain":
+        text, stop = _study_model_call(
+            key, system_prompt + _ws.CITE_RULES + med,
+            user_text + "\n\n" + _ws.sources_prompt_block(sources), max_tokens, timeout)
     if stop == "refusal" or not text.strip():
         return {"status": "error", "text": "The study could not be written for this scenario. "
                 "Try describing it in more general terms.", "sources": sources}
     if stop == "max_tokens":
         text += "\n\n*(The study reached its length limit here.)*"
     check = _ws.check_study(text, sources, lens, diag_scan=scan_for_diagnostic_language)
+    if grounding:
+        check["grounding"] = grounding
+    try:
+        cases = _ws.verify_case_citations(text)
+        if cases is not None:
+            check["case_citations"] = cases
+    except Exception:
+        check["case_citations_error"] = "The court-records check did not answer this time."
     return {"status": "ok", "text": text, "sources": sources, "check": check,
-            "cornell": _ws.lii_links_for(text, sources),
+            "evidence": evidence, "cornell": _ws.lii_links_for(text, sources),
             "searched_for": {k: plan.get(k) for k in ("legal_terms", "regulation_terms",
                              "health_terms", "research_terms", "drug_names", "state")},
             "source_problems": pulled["errors"]}
@@ -20412,7 +20454,7 @@ def _study_with_sources(key, lens, system_prompt, user_text, scenario, max_token
 def admin_study_library():
     if not (_has_admin_access() or session.get("founder_ok")):
         return jsonify({"status": "locked"}), 403
-    return jsonify({"status": "ok", "library": _ws.library_status()})
+    return jsonify({"status": "ok", "library": _ws.library_status(), "notice": _ws.NLM_NOTICE})
 
 @app.route("/api/admin/study", methods=["POST"])
 def admin_study_api():
@@ -20440,7 +20482,7 @@ def admin_study_api():
             _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"), "focus": focus,
                                "scenario": scenario, "walkthrough": result["text"],
                                "sources": result["sources"], "check": result["check"],
-                               "cornell": result["cornell"]})
+                               "cornell": result["cornell"], "evidence": result["evidence"]})
         return jsonify(result)
     except Exception as exc:
         return jsonify({"status": "error", "text": f"Study call failed: {exc}"}), 200
@@ -21034,7 +21076,7 @@ def admin_policy_study():
             _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"), "focus": "legislative-policy",
                                "scenario": pattern, "walkthrough": result["text"],
                                "sources": result["sources"], "check": result["check"],
-                               "cornell": result["cornell"]})
+                               "cornell": result["cornell"], "evidence": result["evidence"]})
         return jsonify(result)
     except Exception as exc:
         return jsonify({"status": "error", "text": "Policy study call failed: " + str(exc)}), 200
@@ -21092,6 +21134,7 @@ def admin_study_page():
  .src-kind{font-size:11px;font-weight:700;color:#0b7f7f;text-transform:uppercase;letter-spacing:.04em;}
  .src-item a{color:#2f6da8;font-weight:700;text-decoration:none;} .src-item a:hover{text-decoration:underline;}
  .src-meta{color:#64748b;font-size:12px;}
+ .src-quote{border-left:3px solid #0fa3a3;background:#effcfa;padding:5px 9px;margin:4px 0;font-size:12.5px;color:#1f1a3a;border-radius:0 6px 6px 0;}
  .chk{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:12.5px;line-height:1.5;font-family:Arial,sans-serif;}
  .chk-ok{background:#e6fbf3;border:1px solid #7fd9b4;color:#0b6b48;}
  .chk-warn{background:#fff0f7;border:1px solid #f3a3cb;color:#a3105e;}
@@ -21197,6 +21240,16 @@ Nothing here is ever shown to users. Nothing here is legal or medical advice.</d
 <script>
 function srcEsc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
 function safeUrl(u){ u = String(u||''); return (u.indexOf('https://')===0) ? srcEsc(u) : ''; }
+function quotesFor(d, n){
+  var ev = (d.evidence || []).filter(function(e){ return e.n === n; });
+  if (!ev.length) return '';
+  var seen = {}, out = '';
+  ev.forEach(function(e){
+    if (seen[e.quote]) return; seen[e.quote] = 1;
+    out += '<div class="src-quote">&ldquo;' + srcEsc(e.quote) + '&rdquo;</div>';
+  });
+  return '<div class="src-meta" style="margin-top:4px;">The exact words the study relied on:</div>' + out;
+}
 function renderSources(d){
   if (!d) return '';
   var srcs = d.sources || [];
@@ -21209,6 +21262,7 @@ function renderSources(d){
       + (u ? '<a href="' + u + '" target="_blank" rel="noopener">' + srcEsc(s.title) + '</a>' : srcEsc(s.title))
       + '<div class="src-meta">' + srcEsc(s.publisher) + (s.date ? ' &middot; ' + srcEsc(s.date) : '') + '</div>'
       + (lii ? '<div class="src-meta"><a href="' + lii + '" target="_blank" rel="noopener">Read it at Cornell LII</a></div>' : '')
+      + quotesFor(d, s.n)
       + '</div></div>';
   });
   var corn = d.cornell || [];
@@ -21219,9 +21273,16 @@ function renderSources(d){
   }
   var c = d.check;
   if (c){
-    var warn = (c.unverified_names && c.unverified_names.length) || (c.missing_numbers && c.missing_numbers.length) || (c.diagnosis_words && c.diagnosis_words.length);
+    var warn = !!((c.unverified_names && c.unverified_names.length) || (c.missing_numbers && c.missing_numbers.length) || (c.diagnosis_words && c.diagnosis_words.length));
     var lines = [];
     lines.push('Cited ' + (c.sources_cited||[]).length + ' of ' + srcs.length + ' sources.');
+    if (c.grounding) lines.push(c.grounding.passages_cited + ' of ' + c.grounding.passages + ' passages are tied to the exact words of a source (shown under each source).');
+    if (c.case_citations){
+      var cc = c.case_citations;
+      if (cc.found && cc.found.length) lines.push('Case citations found in real court records: ' + cc.found.map(srcEsc).join('; ') + '.');
+      if (cc.not_found && cc.not_found.length){ warn = true; lines.push('Case citations NOT found in court records: ' + cc.not_found.map(srcEsc).join('; ') + '.'); }
+      if (cc.unclear && cc.unclear.length){ warn = true; lines.push('Case citations that could not be matched to one case: ' + cc.unclear.map(srcEsc).join('; ') + '.'); }
+    }
     if (c.unverified_names && c.unverified_names.length) lines.push('Named but NOT in the pulled sources, verify before relying on: ' + c.unverified_names.map(srcEsc).join('; ') + '.');
     if (c.marked_for_checking && c.marked_for_checking.length) lines.push('The study itself marked these to verify: ' + c.marked_for_checking.map(srcEsc).join('; ') + '.');
     if (c.missing_numbers && c.missing_numbers.length) lines.push('Cited source numbers that do not exist: ' + c.missing_numbers.join(', ') + '.');
@@ -21238,7 +21299,7 @@ async function loadLibrary(){
   var el = document.getElementById('library');
   try{
     var r = await fetch('/api/admin/study/library'); var d = await r.json();
-    el.innerHTML = (d.library||[]).map(function(x){
+    el.innerHTML = (d.notice ? '<div class="src-meta" style="margin-bottom:8px;">' + srcEsc(d.notice) + '</div>' : '') + (d.library||[]).map(function(x){
       return '<div class="lib-row"><span>' + srcEsc(x.name) + (x.on ? '' : '<div class="src-meta">Turns on with ' + srcEsc(x.needs) + '</div>') + '</span>'
         + '<span class="' + (x.on ? 'lib-on' : 'lib-off') + '">' + (x.on ? 'ON' : 'OFF') + '</span></div>';
     }).join('');

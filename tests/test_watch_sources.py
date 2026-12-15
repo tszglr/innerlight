@@ -47,6 +47,15 @@ PM_SUMMARY = {"result": {"uids": ["38000001", "38000002"],
                                       "pubdate": "2025 Mar", "fulljournalname": "Crisis", "source": "Crisis"},
                          "38000002": {"title": "Safety planning interventions.", "pubdate": "2024",
                                       "fulljournalname": "JAMA Psychiatry", "source": "JAMA Psychiatry"}}}
+PM_FETCH = """<?xml version="1.0"?><PubmedArticleSet><PubmedArticle><MedlineCitation><PMID Version="1">38000001</PMID>
+<Article><Abstract><AbstractText Label="BACKGROUND">Crisis lines are widely used.</AbstractText>
+<AbstractText Label="RESULTS">Callers reported reduced distress by the end of calls.</AbstractText></Abstract></Article>
+</MedlineCitation></PubmedArticle></PubmedArticleSet>"""
+RXNORM = {"approximateGroup": {"inputTerm": None, "candidate": [
+    {"rxcui": "1", "score": "8", "rank": "1", "name": "Zoloft 50 MG Oral Tablet", "source": "MMSL"},
+    {"rxcui": "2", "score": "8", "rank": "1", "name": "sertraline 50 MG Oral Tablet [Zoloft]", "source": "RXNORM"}]}}
+CITE_LOOKUP = [{"citation": "17 Cal. 3d 425", "status": 200, "clusters": [{"case_name": "Tarasoff v. Regents of University of California"}]},
+               {"citation": "999 F.4th 123", "status": 404, "clusters": []}]
 FDA = {"results": [{"openfda": {"generic_name": ["SERTRALINE HYDROCHLORIDE"]}, "set_id": "abc-123",
                     "effective_time": "20250101", "boxed_warning": ["WARNING: SUICIDAL THOUGHTS AND BEHAVIORS"],
                     "indications_and_usage": ["Sertraline is indicated for major depressive disorder."]}]}
@@ -81,7 +90,16 @@ def fake_opener(req, timeout=None):
         body = PM_SEARCH
     elif "esummary" in url:
         body = PM_SUMMARY
+    elif "efetch" in url:
+        return FakeResp(PM_FETCH.encode())
+    elif "rxnav.nlm.nih.gov" in host:
+        body = RXNORM
+    elif "citation-lookup" in url:
+        assert req.get_header("Authorization") == "Token T"
+        assert req.data and b"text=" in req.data
+        body = CITE_LOOKUP
     elif "api.fda.gov" in host:
+        assert "sertraline" in url, "drug name should be normalized to its generic name"
         body = FDA
     elif "courtlistener.com" in host:
         assert req.get_header("Authorization") == "Token T", "token header missing"
@@ -129,8 +147,16 @@ class Sources(unittest.TestCase):
         self.assertEqual([o["cite"] for o in out], ["PMID 38000001", "PMID 38000002"])
         self.assertEqual(out[0]["url"], "https://pubmed.ncbi.nlm.nih.gov/38000001/")
 
+    def test_pubmed_abstracts(self):
+        out = ws.search_pubmed("crisis lines", opener=fake_opener)
+        self.assertIn("RESULTS: Callers reported reduced distress", out[0]["excerpt"])
+        self.assertEqual(out[1]["excerpt"], "")
+
     def test_openfda(self):
-        r = ws.search_openfda_label("sertraline", opener=fake_opener)[0]
+        self.assertEqual(ws.normalize_drug("Zoloft", opener=fake_opener), "sertraline")
+        ws._CACHE.clear()
+        self.assertEqual(ws.normalize_drug("Zoloft", opener=boom), "Zoloft")
+        r = ws.search_openfda_label("Zoloft", opener=fake_opener)[0]
         self.assertIn("BOXED WARNING", r["excerpt"])
         self.assertIn("setid=abc-123", r["url"])
 
@@ -147,6 +173,38 @@ class Sources(unittest.TestCase):
         self.assertEqual(ws.search_govinfo("988", opener=fake_opener)[0]["cite"], "BILLS-118hr498ih")
         self.assertEqual(ws.search_openstates("chatbot", "CA", opener=fake_opener)[0]["cite"], "SB 243")
         self.assertTrue(all(x["on"] for x in ws.library_status()))
+
+    def test_case_citation_check(self):
+        self.assertIsNone(ws.verify_case_citations("Tarasoff, 17 Cal. 3d 425", opener=boom))
+        os.environ["COURTLISTENER_TOKEN"] = "T"
+        r = ws.verify_case_citations("See 17 Cal. 3d 425 and 999 F.4th 123.", opener=fake_opener)
+        self.assertTrue(r["found"][0].startswith("17 Cal. 3d 425"))
+        self.assertEqual(r["not_found"], ["999 F.4th 123"])
+
+    def test_search_results_and_built_in_citations(self):
+        srcs = ws.search_ecfr("x", opener=fake_opener) + ws.search_medlineplus("panic", opener=fake_opener)
+        for i, s in enumerate(srcs, 1):
+            s["n"] = i
+        blocks = ws.search_result_blocks(srcs)
+        self.assertEqual(blocks[0]["type"], "search_result")
+        self.assertTrue(all(b["citations"] == {"enabled": True} for b in blocks))
+        self.assertTrue(all(c["type"] == "text" and c["text"] for b in blocks for c in b["content"]))
+        self.assertEqual(len(blocks[1]["content"]), 3, "MedlinePlus summary split into sentences")
+        answer = [{"type": "text", "text": "## Study\n"},
+                  {"type": "text", "text": "An authorization is needed for therapy notes.",
+                   "citations": [{"type": "search_result_location", "search_result_index": 0,
+                                  "cited_text": "a covered entity must obtain an authorization",
+                                  "source": srcs[0]["url"], "title": "t", "start_block_index": 1,
+                                  "end_block_index": 2}]},
+                  {"type": "text", "text": " Panic attacks are common.",
+                   "citations": [{"type": "search_result_location", "search_result_index": 1,
+                                  "cited_text": "It causes panic attacks."}]},
+                  {"type": "text", "text": "\nUnsupported line."}]
+        text, ev, g = ws.assemble_cited(answer, srcs)
+        self.assertIn("therapy notes. [1]", text)
+        self.assertIn("common. [2]", text)
+        self.assertEqual([e["n"] for e in ev], [1, 2])
+        self.assertEqual(g, {"passages": 4, "passages_cited": 2})
 
     def test_lii_links(self):
         self.assertEqual(ws.lii_link("42 U.S.C. § 290bb-36c"), "https://www.law.cornell.edu/uscode/text/42/290bb-36c")
@@ -240,8 +298,13 @@ class Endpoint(unittest.TestCase):
                                    "state": None}), "end_turn"
             return "## Study\nAn authorization is required under 45 CFR 164.508 [1].", "end_turn"
 
-        orig_model, orig_fetch = m._study_model_call, ws._fetch
+        orig_model, orig_fetch, orig_blocks = m._study_model_call, ws._fetch, m._study_model_call_blocks
         m._study_model_call = fake_model
+
+        def blocks_400(*a, **k):
+            import urllib.error
+            raise urllib.error.HTTPError("u", 400, "bad", {}, None)
+        m._study_model_call_blocks = blocks_400  # exercise the plain fallback here
         ws._fetch = lambda url, **kw: orig_fetch(url, **{**kw, "opener": fake_opener})
         try:
             c = m.app.test_client()
@@ -250,7 +313,7 @@ class Endpoint(unittest.TestCase):
             d = c.post("/api/admin/study", json={"scenario": "A counselor is asked to share therapy notes.",
                                                  "focus": "legal"}).get_json()
         finally:
-            m._study_model_call, ws._fetch = orig_model, orig_fetch
+            m._study_model_call, ws._fetch, m._study_model_call_blocks = orig_model, orig_fetch, orig_blocks
         self.assertEqual(d["status"], "ok")
         self.assertTrue(d["sources"])
         self.assertEqual(d["check"]["sources_cited"], [1])
@@ -259,6 +322,49 @@ class Endpoint(unittest.TestCase):
         study_system, study_user, _ = calls[-1]
         self.assertIn("SOURCE RULES", study_system)
         self.assertIn("[1] Federal regulation", study_user)
+
+    def test_built_in_citations_path_and_fallback(self):
+        import urllib.error
+        m = self.m
+        ws._CACHE.clear()
+        m._WS_PLAN_CACHE.clear()
+        os.environ["ANTHROPIC_API_KEY"] = "test"
+        seen = {}
+
+        def fake_plan(key, system, user_text, max_tokens, timeout, effort=None):
+            if effort == "low":
+                return json.dumps({"legal_terms": ["therapy notes"], "regulation_terms": ["psychotherapy notes"]}), "end_turn"
+            seen["plain"] = user_text
+            return "Plain study [1].", "end_turn"
+
+        def fake_blocks(key, system, content, max_tokens, timeout):
+            seen["content"] = content
+            return [{"type": "text", "text": "Authorization is required.",
+                     "citations": [{"type": "search_result_location", "search_result_index": 0,
+                                    "cited_text": "must obtain an authorization"}]}], "end_turn"
+
+        def fake_blocks_400(*a, **k):
+            raise urllib.error.HTTPError("u", 400, "bad", {}, None)
+
+        om, ob, of = m._study_model_call, m._study_model_call_blocks, ws._fetch
+        m._study_model_call, m._study_model_call_blocks = fake_plan, fake_blocks
+        ws._fetch = lambda url, **kw: of(url, **{**kw, "opener": fake_opener})
+        try:
+            c = m.app.test_client()
+            with c.session_transaction() as s:
+                s["founder_ok"] = True
+            d = c.post("/api/admin/study", json={"scenario": "Therapy notes request, made up.", "focus": "legal"}).get_json()
+            self.assertEqual(d["status"], "ok")
+            self.assertIn("[1]", d["text"])
+            self.assertEqual(d["evidence"][0]["quote"], "must obtain an authorization")
+            self.assertEqual(d["check"]["grounding"]["passages_cited"], 1)
+            self.assertTrue(any(b.get("type") == "search_result" for b in seen["content"]))
+            m._study_model_call_blocks = fake_blocks_400
+            d2 = c.post("/api/admin/study", json={"scenario": "Therapy notes request, made up.", "focus": "legal"}).get_json()
+            self.assertEqual(d2["status"], "ok")
+            self.assertIn("SOURCES PULLED", seen["plain"])
+        finally:
+            m._study_model_call, m._study_model_call_blocks, ws._fetch = om, ob, of
 
     def test_refusal_is_handled(self):
         m = self.m
