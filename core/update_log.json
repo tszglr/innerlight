@@ -2212,6 +2212,13 @@
    "kind": "New",
    "what": "A new Crisis Test Lab on the founder's Watch sends scripted test people through the real InnerLight, the way a real person would use it: the real conversation, the real check-ins, the real page for choosing a professional and the real request for a person, which makes a real private video room. The first round has 25 test people in hard situations, covering every kind of professional on the site: crisis counselor, therapist, psychiatrist, nurse practitioner, housing, family, criminal and civil attorneys, and legal aid. While they run, each one shows as a light on The Watch marked TEST, and every conversation, reading and provider step is kept in the Test Lab for review. Test people are kept apart from everything real: they never reach a real provider, 988, 911 or emergency dispatch, never change the real on-call board that real visitors see, and are never counted in the real case files, crisis counts, partner counts or visit numbers. A test request reaches the founder's phone only if he chooses that, and then it is marked TEST.",
    "why": "The founder asked to see, live, exactly how a person in crisis gets from the first words to a real professional, and whether that path holds, before real people depend on it."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: clear reasons when they fail, and no wasted repeats",
+   "kind": "fix",
+   "what": "When a page cannot be translated, the site now records the exact reason the translation service gave, instead of a bare \"Bad Request\". If the reason is the service account itself (credit used up, a spending limit, or a key that stopped working), page translation pauses for 15 minutes instead of retrying hundreds of times. Parts of a page that already translated and passed the quality check are kept, so a long page that stopped partway never pays again for the parts it finished. Chat replies still always try first.",
+   "why": "Since the evening of Dec 14, pages in the 13 other languages stopped translating and the logs only said \"Bad Request\". Every word on InnerLight must be translated, so the real cause has to be visible and fixed fast, and money should not be spent on calls that cannot succeed."
   }
  ]
 }

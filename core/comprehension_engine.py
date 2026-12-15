@@ -18,8 +18,10 @@ and everything else are untouched by this module.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import threading
 import re
 import urllib.request
 import urllib.error
@@ -27,6 +29,62 @@ from typing import Any, Dict, List, Optional
 
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5")
+
+# ---- Clear error reasons + pause when the AI account is out of credit ----
+# Before Dec 15 2026 every failed call printed only "HTTP Error 400: Bad
+# Request", which hid the real reason. _api_error() reads the reply body the
+# AI service sends back (its error type and message; never the key) so the
+# founder can see exactly why a call failed. When the reason is the account
+# itself (credit used up, a spending limit, or a key that no longer works),
+# page translation pauses for 15 minutes instead of firing hundreds of calls
+# that cannot succeed. Chat replies always still try, and fall back to the
+# local engine as before.
+import time as _time
+_API_PAUSE_UNTIL = 0.0
+_API_LAST_ERROR = {"at": 0.0, "status": None, "type": "", "message": ""}
+_ACCOUNT_WORDS = ("credit balance", "billing", "usage limit", "spend limit",
+                  "spending limit", "api usage limits", "invalid x-api-key",
+                  "authentication", "permission")
+
+
+def _api_error(e):
+    """Short, readable reason for a failed call: HTTP status, the service's
+    error type and its message. Pauses page translation if the account
+    itself is the problem."""
+    global _API_PAUSE_UNTIL
+    status = getattr(e, "code", None)
+    etype, msg = "", ""
+    if isinstance(e, urllib.error.HTTPError):
+        try:
+            raw = e.read().decode("utf-8", "replace")
+        except Exception:
+            raw = ""
+        try:
+            err = (json.loads(raw) or {}).get("error") or {}
+            etype = str(err.get("type") or "")
+            msg = str(err.get("message") or "")
+        except Exception:
+            msg = raw[:300]
+    if not msg:
+        msg = str(e)
+    msg = " ".join(msg.split())[:300]
+    _API_LAST_ERROR.update({"at": _time.time(), "status": status, "type": etype, "message": msg})
+    low = (etype + " " + msg).lower()
+    if status in (401, 403) or any(w in low for w in _ACCOUNT_WORDS):
+        if _API_PAUSE_UNTIL < _time.time():
+            print("[comprehension] AI account problem; page translation paused 15 minutes")
+        _API_PAUSE_UNTIL = _time.time() + 15 * 60
+    return f"HTTP {status} {etype}: {msg}" if status else msg
+
+
+def api_paused():
+    """True while page translation is paused because of an account problem."""
+    return _time.time() < _API_PAUSE_UNTIL
+
+
+def api_last_error():
+    """The last error reason (for The Watch / logs). Never contains the key."""
+    return dict(_API_LAST_ERROR)
 
 # Words/phrases that would put us OVER the line if they slipped into a reply.
 # If the model ever returns diagnostic/prescriptive language, we soften it.
@@ -255,7 +313,7 @@ def respond(
                 return None
         return {"response": text, "question": ""}
     except Exception as e:
-        print(f"[comprehension] falling back (model call failed): {str(e)[:120]}")
+        print(f"[comprehension] falling back (model call failed): {_api_error(e)}")
         return None
 
 
@@ -301,7 +359,7 @@ def translate_texts(texts, ui_lang):
         if isinstance(out, list) and len(out) == len(items) and all(isinstance(s, str) for s in out):
             return out
     except Exception as e:
-        print(f"[comprehension] translate failed: {str(e)[:120]}")
+        print(f"[comprehension] translate failed: {_api_error(e)}")
     return None
 
 
@@ -347,7 +405,7 @@ def verify_texts(source_texts, translated_texts, ui_lang):
             if 0.0 <= score <= 1.0:
                 return score
     except Exception as e:
-        print(f"[comprehension] verify failed: {str(e)[:120]}")
+        print(f"[comprehension] verify failed: {_api_error(e)}")
     return None
 
 
@@ -415,7 +473,7 @@ def classify_signals(user_text):
             return {"minor": bool(out["minor"]), "substitution": bool(out["substitution"]),
                     "crisis": bool(out["crisis"])}
     except Exception as e:
-        print(f"[comprehension] classify failed: {str(e)[:120]}")
+        print(f"[comprehension] classify failed: {_api_error(e)}")
     return None
 
 
@@ -429,6 +487,8 @@ def translate_html_verified(html, ui_lang, threshold=0.8):
     lang_name = LANG_NAMES.get((ui_lang or "en").strip().lower())
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip('"').strip("'")
     if not lang_name or not key or not html or not html.strip():
+        return None
+    if api_paused():
         return None
     body = json.dumps({
         "model": MODEL,
@@ -477,7 +537,7 @@ def translate_html_verified(html, ui_lang, threshold=0.8):
             return None
         return out
     except Exception as e:
-        print(f"[comprehension] page translation failed ({ui_lang}): {str(e)[:120]}")
+        print(f"[comprehension] page translation failed ({ui_lang}): {_api_error(e)}")
     return None
 
 
@@ -540,12 +600,28 @@ def translate_html_chunked_verified(html, ui_lang, threshold=0.8):
     or truncated translation can never be shown to anyone."""
     if not html or not html.strip():
         return None
+    if api_paused():
+        return None
     chunks = _split_html_chunks(html)
     out_parts = []
     for i, ch in enumerate(chunks):
-        out = translate_html_verified(ch, ui_lang, threshold=threshold)
+        # A chunk that already translated and passed the judge is kept, so a
+        # page that stopped partway never pays again for the parts it finished.
+        ck = (ui_lang, hashlib.sha256(ch.encode("utf-8")).hexdigest())
+        out = _CHUNK_DONE.get(ck)
+        if not out:
+            out = translate_html_verified(ch, ui_lang, threshold=threshold)
+            if out:
+                with _CHUNK_LOCK:
+                    if len(_CHUNK_DONE) > 20000:
+                        _CHUNK_DONE.clear()
+                    _CHUNK_DONE[ck] = out
         if not out:
             print(f"[comprehension] chunk {i+1}/{len(chunks)} failed ({ui_lang}); page deferred")
             return None
         out_parts.append(out)
     return "".join(out_parts)
+
+
+_CHUNK_DONE = {}
+_CHUNK_LOCK = threading.Lock()
