@@ -65,6 +65,36 @@ LANGS = {"en": "en", "es": "es", "zh": "zh", "hi": "hi", "pa": "pa", "bn": "bn",
 ENGLISH_TWO_EACH = ("african-american", "american", "british", "latino", "hispanic",
                     "mexican", "spanish", "chinese", "indian", "nigerian", "filipino")
 OTHER_LANG_EACH = 4
+# The list is rebuilt when this changes, so a better way of choosing reaches
+# the live site at once instead of a week later.
+CATALOG_VERSION = 2
+
+# A language with few or no native voices in the library borrows the nearest
+# voices: the same language under another name, or English voices from the
+# places where the language is spoken. The voice still speaks the person's
+# own language; only the sound of the speaker comes from the neighbor.
+NEIGHBORS = {
+    "bs": [("hr", None), ("sr", None)],
+    "pa": [("en", "punjabi"), ("hi", None)],
+    "bn": [("en", "bangladeshi"), ("en", "bengali")],
+    "am": [("en", "ethiopian"), ("en", "eritrean")],
+    "ha": [("en", "nigerian"), ("en", "hausa")],
+    "sw": [("en", "kenyan"), ("en", "tanzanian"), ("en", "east-african")],
+}
+LANG_LABEL = {"en": "English", "es": "Spanish", "zh": "Chinese", "hi": "Hindi", "pa": "Punjabi",
+              "bn": "Bengali", "fil": "Filipino", "tl": "Filipino", "sw": "Swahili",
+              "am": "Amharic", "ha": "Hausa", "ru": "Russian", "uk": "Ukrainian",
+              "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian", "ur": "Urdu"}
+# Group names that say nothing about where a voice is from.
+EMPTY_GROUPS = {"", "voice", "voices", "other", "standard", "neutral", "general", "none"}
+# Titles are taken off names: "Dr" or "Nurse" on a crisis site could make a
+# person think a professional is speaking.
+NAME_TITLES = ("doctor", "dr", "mr", "mrs", "ms", "miss", "sir", "lady", "madam", "gentle",
+               "the", "prof", "professor", "coach", "pastor", "rev", "nurse", "uncle", "auntie")
+# Names that describe looks or are nicknames are not shown; the label then
+# names only the kind of voice.
+NAME_BLOCK = ("blond", "babe", "cobra", "sexy", "hot", "queen", "king", "daddy", "mama",
+              "papi", "honey", "sugar", "baby", "voice", "narrator", "soul")
 
 # Used only if the service's own accent list cannot be read.
 FALLBACK_ENGLISH_ACCENTS = (
@@ -182,10 +212,14 @@ def _get(path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         return json.loads(resp.read().decode())
 
 
-def _shared(lang: str, gender: str, accent: Optional[str], category: Optional[str]) -> List[Dict[str, Any]]:
+def _shared(lang: str, gender: str, accent: Optional[str], category: Optional[str],
+            strict: bool = True) -> List[Dict[str, Any]]:
+    # strict: only voices whose owners promise at least 30 days' notice before
+    # taking them away. A voice that does vanish is set aside and the default
+    # voice speaks, so a looser search is a safe second try.
     params = {"language": lang, "gender": gender, "accent": accent, "category": category,
               "include_custom_rates": "false", "include_live_moderated": "false",
-              "min_notice_period_days": 30, "sort": "usage_character_count_1y",
+              "min_notice_period_days": 30 if strict else None, "sort": "usage_character_count_1y",
               "page_size": 60 if accent else 100}
     return list(_get("/v1/shared-voices", params).get("voices") or [])
 
@@ -246,14 +280,26 @@ def score(v: Dict[str, Any], lang: str) -> float:
 
 
 def _clean_name(raw: str) -> str:
-    n = (raw or "Voice")
-    for sep in (" - ", " | ", "|", "(", ",", " – ", " — ", ":"):
-        n = n.split(sep)[0]
+    """First name only (a stranger's full name is not shown), titles taken
+    off, and "" when the name describes looks or is a nickname."""
+    n = (raw or "")
+    for sep in (" - ", " | ", "|", "(", ",", " – ", " — ", ":", "."):
+        n = n.split(sep)[0] if sep != "." else n.replace(".", " ")
     n = "".join(ch for ch in n if ch.isalpha() or ch in " '-").strip()
     words = n.split()
+    while words and words[0].lower().strip("'-") in NAME_TITLES and len(words) > 1:
+        words.pop(0)
     if not words:
-        return "Voice"
-    return (words[0] if len(words) > 2 or len(n) > 18 else n).strip()[:18].title()
+        return ""
+    first = words[0].strip("'-")
+    low = first.lower()
+    for t in ("lady", "mister", "miss"):
+        if low.startswith(t) and len(low) > len(t) + 2:
+            first, low = first[len(t):], low[len(t):]
+            break
+    if low in NAME_TITLES or any(b in low for b in NAME_BLOCK) or len(first) < 2:
+        return ""
+    return first[:16][:1].upper() + first[1:16]
 
 
 def _accent_name(slug: str, given: str) -> str:
@@ -269,6 +315,9 @@ def entry(v: Dict[str, Any], lang: str, accent_slug: str, accent_name: str) -> D
     kind = next((w for w in KIND_WORDS if w in t and w not in ("conversational", "natural", "deep",
                                                                   "confident", "clear")), "")
     name = _clean_name(v.get("name") or "")
+    group = accent_name or _accent_name(v.get("accent") or "", "")
+    if group.strip().lower() in EMPTY_GROUPS:
+        group = LANG_LABEL.get(lang, "Voice")
     preview = v.get("preview_url") or ""
     for vl in v.get("verified_languages") or []:
         if (vl.get("language") or "") == lang and vl.get("preview_url"):
@@ -277,8 +326,9 @@ def entry(v: Dict[str, Any], lang: str, accent_slug: str, accent_name: str) -> D
     return {"id": v["voice_id"], "owner": v["public_owner_id"], "name": name,
             "gender": gender if gender in ("female", "male") else "",
             "accent": accent_slug or (v.get("accent") or ""),
-            "group": accent_name or _accent_name(v.get("accent") or "", ""),
-            "label": f"{name} - {(kind + ' ') if kind else ''}{who}",
+            "group": group,
+            "label": (f"{name} - {(kind + ' ') if kind else ''}{who}" if name
+                      else f"{(kind + ' ') if kind else ''}{who}".capitalize()),
             "preview": preview, "category": v.get("category") or "",
             "use": v.get("use_case") or ""}
 
@@ -295,21 +345,36 @@ def _build_english() -> List[Dict[str, Any]]:
     for a in _accents("en"):
         slug, nm = a["slug"], _accent_name(a["slug"], a["name"])
         n = 2 if slug in ENGLISH_TWO_EACH else 1
+        both: Dict[str, List[Dict[str, Any]]] = {}
         for g in ("female", "male"):
-            got: List[Dict[str, Any]] = []
-            for cat in ("professional", "high_quality"):
-                try:
-                    got = _pick(_shared("en", g, slug, cat), "en", n, taken)
-                except Exception as e:
-                    print(f"[Voice] library read failed (en/{slug}/{g}): {e}")
-                    got = []
-                time.sleep(PAUSE)
-                if got:
-                    break
-            for v in got:
+            both[g] = _gather("en", g, slug, n, taken)
+        # women and men in equal number in every group: a group that has
+        # only one of them is left out rather than tipping the balance
+        k = min(len(both["female"]), len(both["male"]))
+        for g in ("female", "male"):
+            for v in both[g][:k]:
                 taken.add(v["voice_id"])
                 out.append(entry(v, "en", slug, nm))
     return out
+
+
+def _gather(lang: str, g: str, accent: Optional[str], n: int, taken: set) -> List[Dict[str, Any]]:
+    """Up to n voices: real people's voices with a long notice period first,
+    then, only if short, any real person's voice that passes every check."""
+    got: List[Dict[str, Any]] = []
+    for strict in (True, False):
+        for cat in ("professional", "high_quality"):
+            if len(got) >= n:
+                return got
+            try:
+                more = _pick(_shared(lang, g, accent, cat, strict), lang, n - len(got),
+                             taken | {v["voice_id"] for v in got})
+            except Exception as e:
+                print(f"[Voice] library read failed ({lang}/{accent or '-'}/{g}): {e}")
+                more = []
+            got += more
+            time.sleep(PAUSE)
+    return got
 
 
 def _build_other(lang: str) -> List[Dict[str, Any]]:
@@ -319,15 +384,21 @@ def _build_other(lang: str) -> List[Dict[str, Any]]:
     taken: set = set()
     for g in ("female", "male"):
         pool: List[Dict[str, Any]] = []
-        for cat in ("professional", "high_quality"):
-            try:
-                pool = [v for v in _shared(lang, g, None, cat) if acceptable(v)]
-            except Exception as e:
-                print(f"[Voice] library read failed ({lang}/{g}): {e}")
-                pool = []
-            time.sleep(PAUSE)
-            if len(pool) >= OTHER_LANG_EACH:
-                break
+        seen: set = set()
+        for strict in (True, False):
+            for cat in ("professional", "high_quality"):
+                if len(pool) >= OTHER_LANG_EACH:
+                    break
+                try:
+                    more = [v for v in _shared(lang, g, None, cat, strict) if acceptable(v)]
+                except Exception as e:
+                    print(f"[Voice] library read failed ({lang}/{g}): {e}")
+                    more = []
+                for v in more:
+                    if v["voice_id"] not in seen:
+                        seen.add(v["voice_id"])
+                        pool.append(v)
+                time.sleep(PAUSE)
         pool.sort(key=lambda v: score(v, lang), reverse=True)
         # spread across the language's own regional accents: best of each
         # accent first, then the next best, until there are enough
@@ -345,7 +416,36 @@ def _build_other(lang: str) -> List[Dict[str, Any]]:
         for v in picked:
             slug = (v.get("accent") or "").lower()
             out.append(entry(v, lang, slug, names.get(slug, "") or _accent_name(slug, "")))
+    return _balance(out)
+
+
+def _balance(vs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    k = min(sum(1 for v in vs if v["gender"] == "female"), sum(1 for v in vs if v["gender"] == "male"))
+    out, c = [], {"female": 0, "male": 0}
+    for v in vs:
+        if v["gender"] in c and c[v["gender"]] < k:
+            c[v["gender"]] += 1
+            out.append(v)
     return out
+
+
+def _build_neighbors(site: str) -> List[Dict[str, Any]]:
+    """Voices for a language that has too few of its own: from the nearest
+    languages or places, still speaking the person's own language."""
+    out: List[Dict[str, Any]] = []
+    taken: set = set()
+    for g in ("female", "male"):
+        got: List[Dict[str, Any]] = []
+        for nlang, acc in NEIGHBORS.get(site, []):
+            if len(got) >= OTHER_LANG_EACH:
+                break
+            more = _gather(nlang, g, acc, OTHER_LANG_EACH - len(got), taken)
+            for v in more:
+                taken.add(v["voice_id"])
+                grp = _accent_name(acc, "") if acc else LANG_LABEL.get(nlang, nlang)
+                got.append(entry(v, LANGS.get(site, site), acc or (v.get("accent") or ""), grp))
+        out += got
+    return _balance(out)
 
 
 def build() -> bool:
@@ -364,6 +464,9 @@ def build() -> bool:
                 got = _build_english() if site == "en" else _build_other(code)
                 if site != "en" and not got and code == "fil":
                     got = _build_other("tl")
+                if site != "en" and len(got) < 4 and site in NEIGHBORS:
+                    have = {v["id"] for v in got}
+                    got = _balance(got + [v for v in _build_neighbors(site) if v["id"] not in have])
             except Exception as e:
                 print(f"[Voice] building {site} voices failed: {e}")
                 got = []
@@ -373,7 +476,7 @@ def build() -> bool:
             _last_fail = time.time()
             print("[Voice] the shared voice list came back empty; keeping the old list")
             return False
-        new = {"built": time.time(), "langs": langs}
+        new = {"built": time.time(), "v": CATALOG_VERSION, "langs": langs}
         with _lock:
             _catalog = new
             _write(CATALOG_FILE, new)
@@ -398,7 +501,8 @@ def refresh_if_due() -> None:
         return
     if time.time() - _last_fail < RETRY_AFTER_FAIL:
         return
-    if time.time() - float(catalog().get("built") or 0) < REFRESH_EVERY:
+    c = catalog()
+    if c.get("v") == CATALOG_VERSION and time.time() - float(c.get("built") or 0) < REFRESH_EVERY:
         return
     threading.Thread(target=build, name="voice-library", daemon=True).start()
 

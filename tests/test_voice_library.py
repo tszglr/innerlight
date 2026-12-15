@@ -4,6 +4,7 @@ Run from the repo folder:  python -m unittest tests/test_voice_library.py -v"""
 import json
 import os
 import sys
+import time
 import unittest
 import urllib.parse
 from pathlib import Path
@@ -29,16 +30,23 @@ def V(vid, gender, accent="american", name=None, **kw):
 
 ACCENTS = {"en": [{"accent": "african-american", "name": "African American"},
                   {"accent": "british", "name": "British"},
-                  {"accent": "jamaican", "name": "Jamaican"}],
+                  {"accent": "jamaican", "name": "Jamaican"},
+                  {"accent": "tamil", "name": "Tamil"}],
            "es": [{"accent": "mexican", "name": "Mexican"}, {"accent": "castilian", "name": "Castilian"}]}
 
 
 def shared_pool(q):
     lang, g, acc = q.get("language", [""])[0], q.get("gender", [""])[0], q.get("accent", [None])[0]
+    strict = "min_notice_period_days" in q
     out = []
     if lang == "en":
+        if acc == "tamil" and g == "female":       # only a woman: group left out
+            out.append(V("tamil-female-0", g, "tamil"))
         for a in ("african-american", "british", "jamaican"):
             if acc and acc != a:
+                continue
+            # the Jamaican man is found only by the looser second search
+            if a == "jamaican" and g == "male" and strict:
                 continue
             for i in range(3):
                 out.append(V(f"{a}-{g}-{i}", g, a, name=f"N{i}"))
@@ -50,6 +58,11 @@ def shared_pool(q):
         for a in ("mexican", "castilian"):
             for i in range(4):
                 out.append(V(f"es-{a}-{g}-{i}", g, a))
+    elif lang == "hr":                               # Bosnian borrows from Croatian
+        for i in range(5):
+            out.append(V(f"hr-{g}-{i}", g, "", name=f"Dr. Ivan{i} Horvat"))
+    elif lang == "fil" and g == "female":           # only women: balance trims to none
+        out.append(V("fil-female-0", g, ""))
     return out
 
 
@@ -67,7 +80,7 @@ class TestLibrary(Base):
             if u.path == "/v1/shared-voices":
                 self.assertEqual(q["include_custom_rates"], ["false"])
                 self.assertEqual(q["include_live_moderated"], ["false"])
-                self.assertEqual(q["min_notice_period_days"], ["30"])
+                self.assertIn(q.get("min_notice_period_days", ["30"]), (["30"],))
                 return _Resp(json.dumps({"voices": shared_pool(q)}).encode())
             if u.path == "/v1/voices":
                 return _Resp(json.dumps(VOICES).encode())
@@ -213,8 +226,46 @@ class TestLibrary(Base):
 
     def test_clean_names(self):
         self.assertEqual(vl._clean_name("Dan - African American calm & friendly"), "Dan")
-        self.assertEqual(vl._clean_name("Maria Elena"), "Maria Elena")
-        self.assertEqual(vl._clean_name("Warm Southern Storyteller Grandpa"), "Warm")
+        self.assertEqual(vl._clean_name("Maria Elena"), "Maria")          # first name only
+        self.assertEqual(vl._clean_name("Dr Kendall"), "Kendall")         # no titles
+        self.assertEqual(vl._clean_name("Dr. Tosin"), "Tosin")
+        self.assertEqual(vl._clean_name("Mr Reyes"), "Reyes")
+        self.assertEqual(vl._clean_name("Ladypatty"), "Patty")
+        self.assertEqual(vl._clean_name("Blondie"), "")                   # looks, not a name
+        self.assertEqual(vl._clean_name("Cobracal"), "")
+        e = vl.entry(V("x", "female", "", name="Blondie", descriptive="warm"), "en", "", "Voice")
+        self.assertEqual(e["label"], "Warm woman")
+        self.assertEqual(e["group"], "English")                           # empty group named
+
+    def test_every_group_balanced_and_lone_groups_left_out(self):
+        en = self.build()["en"]
+        self.assertNotIn("tamil", {v["accent"] for v in en})
+        jm = [v for v in en if v["accent"] == "jamaican"]                # found by the 2nd search
+        self.assertEqual(sorted(v["gender"] for v in jm), ["female", "male"])
+        women = sum(v["gender"] == "female" for v in en)
+        self.assertEqual(women, sum(v["gender"] == "male" for v in en))
+
+    def test_language_with_no_voices_borrows_nearest(self):
+        langs = self.build()
+        bs = langs["bs"]
+        self.assertEqual(sum(v["gender"] == "female" for v in bs), 4)
+        self.assertEqual(sum(v["gender"] == "male" for v in bs), 4)
+        self.assertEqual({v["group"] for v in bs}, {"Croatian"})
+        self.assertTrue(all(not v["label"].startswith("Dr") for v in bs))
+        self.assertEqual(langs.get("tl"), [])                             # no lone women
+
+    def test_old_list_rebuilt_when_the_way_of_choosing_changes(self):
+        vl._catalog = {"built": time.time(), "langs": {"en": []}}
+        started = []
+        with mock.patch.dict(os.environ, {"ELEVENLABS_API_KEY": "k"}), \
+                mock.patch.object(vl, "AUTOSTART", True), \
+                mock.patch.object(vl.threading, "Thread",
+                                  lambda **kw: type("T", (), {"start": lambda s: started.append(1)})()):
+            vl.refresh_if_due()
+            self.assertEqual(started, [1])
+            vl._catalog["v"] = vl.CATALOG_VERSION
+            vl.refresh_if_due()
+            self.assertEqual(started, [1])
 
     def test_preview_only_from_known_hosts(self):
         self.build()
