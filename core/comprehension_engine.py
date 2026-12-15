@@ -584,44 +584,104 @@ def _split_html_chunks(html, max_chars=4500):
         if u:
             guaranteed.append(u)
     expanded = guaranteed
-    # group small units together up to max_chars
+    # Group small units into chunks of up to max_chars, with CONTENT-DEFINED
+    # boundaries (the method file-backup systems use to find unchanged data):
+    # a unit whose own fingerprint ends a certain way always starts a new
+    # chunk, whatever came before it. So when a page grows (a new update at
+    # the top of the Updates page), only the chunk or two around the change
+    # are new; every other chunk is the same text as before and is reused
+    # from the saved translations instead of being paid for again.
     for u in expanded:
-        if parts and len(parts[-1]) + len(u) <= max_chars:
+        cut_here = int(hashlib.sha1(u.encode("utf-8")).hexdigest()[:8], 16) % 4 == 0
+        if parts and not cut_here and len(parts[-1]) + len(u) <= max_chars:
             parts[-1] += u
         else:
             parts.append(u)
     return parts
 
 
+# ---- Saved chunk translations (a translation memory) ----
+# Every chunk that translated and passed the quality judge is saved on the
+# server's lasting disk, by language and by the exact English text it came
+# from. Restarts and new pushes never erase it, so the same English is never
+# paid for twice. A chunk the judge turned down waits 30 minutes before it is
+# tried again, instead of on every visit.
+_CHUNK_DIR = "/var/data" if os.path.isdir("/var/data") else "/tmp/il_i18n"
+_CHUNK_MEM = {}            # lang -> {sha256(english chunk): translated chunk}
+_CHUNK_FAIL = {}           # (lang, sha) -> time it was last turned down
+_CHUNK_RETRY_AFTER = 30 * 60
+_CHUNK_LOCK = threading.Lock()
+
+
+def _chunk_path(lang):
+    return os.path.join(_CHUNK_DIR, "i18n_chunks_%s.json" % lang)
+
+
+def _chunk_mem(lang):
+    """The saved chunk translations for one language (loaded once)."""
+    with _CHUNK_LOCK:
+        mem = _CHUNK_MEM.get(lang)
+        if mem is None:
+            mem = {}
+            try:
+                with open(_chunk_path(lang), encoding="utf-8") as f:
+                    got = json.load(f)
+                if isinstance(got, dict):
+                    mem = got
+            except Exception:
+                pass
+            _CHUNK_MEM[lang] = mem
+        return mem
+
+
+def _chunk_save(lang, sha, out):
+    with _CHUNK_LOCK:
+        mem = _CHUNK_MEM.setdefault(lang, {})
+        mem[sha] = out
+        try:
+            os.makedirs(_CHUNK_DIR, exist_ok=True)
+            tmp = _chunk_path(lang) + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(mem, f, ensure_ascii=False)
+            os.replace(tmp, _chunk_path(lang))
+        except Exception as e:
+            print(f"[comprehension] chunk save failed ({lang}): {str(e)[:100]}")
+
+
 def translate_html_chunked_verified(html, ui_lang, threshold=0.8):
     """Translate a page of ANY size into ui_lang: section-boundary chunking,
     per-chunk translation and QE judging, strict all-or-nothing assembly —
     a page is cached translated ONLY when every chunk succeeded, so a partial
-    or truncated translation can never be shown to anyone."""
+    or truncated translation can never be shown to anyone. Chunks already
+    translated (on any earlier day) come from the saved translations."""
     if not html or not html.strip():
         return None
     if api_paused():
         return None
     chunks = _split_html_chunks(html)
+    mem = _chunk_mem(ui_lang)
     out_parts = []
+    failed = 0
     for i, ch in enumerate(chunks):
-        # A chunk that already translated and passed the judge is kept, so a
-        # page that stopped partway never pays again for the parts it finished.
-        ck = (ui_lang, hashlib.sha256(ch.encode("utf-8")).hexdigest())
-        out = _CHUNK_DONE.get(ck)
+        sha = hashlib.sha256(ch.encode("utf-8")).hexdigest()
+        out = mem.get(sha)
         if not out:
+            if api_paused():
+                return None
+            last = _CHUNK_FAIL.get((ui_lang, sha), 0)
+            if _time.time() - last < _CHUNK_RETRY_AFTER:
+                failed += 1
+                continue
             out = translate_html_verified(ch, ui_lang, threshold=threshold)
             if out:
-                with _CHUNK_LOCK:
-                    if len(_CHUNK_DONE) > 20000:
-                        _CHUNK_DONE.clear()
-                    _CHUNK_DONE[ck] = out
-        if not out:
-            print(f"[comprehension] chunk {i+1}/{len(chunks)} failed ({ui_lang}); page deferred")
-            return None
+                _chunk_save(ui_lang, sha, out)
+                _CHUNK_FAIL.pop((ui_lang, sha), None)
+            else:
+                _CHUNK_FAIL[(ui_lang, sha)] = _time.time()
+                print(f"[comprehension] chunk {i+1}/{len(chunks)} failed ({ui_lang}); page deferred, retry in 30 min")
+                failed += 1
+                continue   # keep going: the other chunks still get saved
         out_parts.append(out)
+    if failed:
+        return None
     return "".join(out_parts)
-
-
-_CHUNK_DONE = {}
-_CHUNK_LOCK = threading.Lock()

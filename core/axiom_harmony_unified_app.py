@@ -11872,9 +11872,9 @@ _load_page_i18n()
 # Hausa FIRST, then the remaining languages. Serialized (one page at a time)
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
-_WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
+_WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v17", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v18", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11888,30 +11888,52 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
         return
     def _work():
         time.sleep(15)  # let the app finish waking up first
-        # Single-runner lock: with multiple workers, exactly one warms the
-        # cache (stale locks over 2h are reclaimed).
+        # Single-runner lock: with several workers in one server, exactly one
+        # warms the cache. The lock names the server and process that holds
+        # it. A lock left behind by a server that was replaced (every deploy
+        # replaces it, and the lasting disk keeps the old lock) no longer
+        # blocks the new server, so every restart finishes the pages.
+        import socket as _socket
         lock = os.path.join(_PAGE_CACHE_DIR, "warm.lock")
+        me = "%s %d" % (_socket.gethostname(), os.getpid())
         try:
             os.makedirs(_PAGE_CACHE_DIR, exist_ok=True)
-            if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 7200:
-                return
+            if os.path.exists(lock):
+                try:
+                    host, pid = open(lock).read().split()[:2]
+                    if host == _socket.gethostname() and int(pid) != os.getpid():
+                        os.kill(int(pid), 0)   # raises if that process is gone
+                        return                 # a live worker here is warming
+                except (ValueError, OSError):
+                    pass
             with open(lock, "w") as f:
-                f.write(str(os.getpid()))
+                f.write(me)
         except Exception:
             pass
         client = app.test_client()
+
+        def _wait_out_pause():
+            # If the AI account had a problem (for example credit used up),
+            # wait for the pause to end and carry on, for up to 6 hours, so
+            # pages fill in by themselves once the account works again.
+            waited = 0
+            while comprehension_engine.api_paused() and waited < 6 * 3600:
+                time.sleep(60)
+                waited += 60
+
         for lg in _WARM_ORDER:
             for key in _WARM_PAGES:
                 try:
                     if key in _PAGE_I18N.get(lg, {}):
                         continue
+                    _wait_out_pause()
                     client.get(_WARM_PATHS[key] + "?lang=" + lg)  # triggers the kick
                     # serialize: wait for this page to land before the next
                     deadline = time.time() + 240
@@ -11932,6 +11954,7 @@ def _warm_boot_translations():
                 if key in _PAGE_I18N.get(lg, {}):
                     continue
                 try:
+                    _wait_out_pause()
                     client.get(_WARM_PATHS[key] + "?lang=" + lg)
                     deadline = time.time() + 240
                     while time.time() < deadline:
@@ -13586,7 +13609,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v17")
+    return _info_page("Building in the open", inner, "updates-v18")
 
 
 @app.route("/console")
