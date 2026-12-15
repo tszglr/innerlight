@@ -32,6 +32,7 @@ from handoff_queue import (
 )
 from human_voice import synthesize as voice_synthesize, voice_provider, list_voices as voice_list, provider_report as voice_report
 from zenisys_lab import ZENISYS_LAB_PAGE
+import watch_shell
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
     get_resolution_tracker
@@ -17774,7 +17775,7 @@ def _update_log_html():
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "update_log.json"), encoding="utf-8") as fh:
             items = json.load(fh).get("updates", [])
     except Exception:
-        return '<i style="color:rgba(242,231,210,.5);">The update log could not be read.</i>', 0
+        return '<i style="color:#475569;">The update log could not be read.</i>', 0
     out, month = [], None
     for e in reversed(items):
         try:
@@ -17785,17 +17786,23 @@ def _update_log_html():
             m, day = "Undated", ""
         if m != month:
             month = m
-            out.append('<h3 style="color:#f4c977;margin:18px 0 6px;font-size:16px;">' + _h.escape(m) + '</h3>')
+            out.append('<h3 style="color:#0E7490;margin:18px 0 6px;font-size:16px;">' + _h.escape(m) + '</h3>')
         why = e.get("why") or ""
-        why_html = _h.escape(why) if why else '<i style="color:rgba(242,231,210,.45);">Reason not recorded.</i>'
+        why_html = _h.escape(why) if why else '<i style="color:#475569;">Reason not recorded.</i>'
         out.append(
-            '<div style="border-left:3px solid rgba(232,163,76,.45);padding:6px 0 6px 12px;margin:8px 0;">'
-            '<div style="font-size:11.5px;color:rgba(242,231,210,.55);">' + _h.escape(day)
+            '<div style="border-left:3px solid #0E7490;padding:6px 0 6px 12px;margin:8px 0;">'
+            '<div style="font-size:13px;color:#475569;">' + _h.escape(day)
             + ' &middot; ' + _h.escape(e.get("kind", "")) + '</div>'
-            '<div style="font-weight:700;color:#f2e7d2;margin:2px 0;">' + _h.escape(e.get("title", "")) + '</div>'
-            '<div style="font-size:13.5px;color:rgba(242,231,210,.82);"><b>What changed:</b> ' + _h.escape(e.get("what", "")) + '</div>'
-            '<div style="font-size:13.5px;color:rgba(242,231,210,.82);"><b>Why:</b> ' + why_html + '</div></div>')
+            '<div style="font-weight:700;color:#14213D;margin:2px 0;">' + _h.escape(e.get("title", "")) + '</div>'
+            '<div style="font-size:15px;color:#14213D;"><b>What changed:</b> ' + _h.escape(e.get("what", "")) + '</div>'
+            '<div style="font-size:15px;color:#14213D;"><b>Why:</b> ' + why_html + '</div></div>')
     return "".join(out), len(items)
+
+
+@app.route("/watch")
+def watch_home():
+    """The Watch's own address: it opens the founder page (Dec 15 2026)."""
+    return redirect("/admin")
 
 
 @app.route("/admin")
@@ -18026,6 +18033,11 @@ def admin_dashboard():
         f'<div class="band"><div class="band-fill" style="width:{(max(6, int(100 * v / _max_mv)) if v else 0)}%;animation-delay:-{i * 1.7}s"></div></div></div>'
         for i, (lbl, v) in enumerate(_today_moves))
     update_log_html, update_log_count = _update_log_html()
+    # The Watch's frame (rebuilt Dec 15 2026): see core/watch_shell.py
+    _wc = dict(css=watch_shell.CSS, top=watch_shell.top_bar(), today=watch_shell.today_page(kpi_cards),
+               tools=watch_shell.tools_page(), find=watch_shell.find_page(), bar=watch_shell.bottom_bar(),
+               js=watch_shell.script(), close=watch_shell.TOOL_CLOSE)
+    _wh = {t["id"]: watch_shell.tool_head(t["id"]) for t in watch_shell.TOOLS if not t.get("href")}
     return _sim_banner + render_template_string("""
 <!doctype html><html lang="en"><head><title>The Watch — InnerLight</title>
 <meta charset="utf-8">
@@ -18273,23 +18285,13 @@ def admin_dashboard():
  body.lh-viewing .lh, body.lh-viewing .vow, body.lh-viewing header{display:none !important;}
  body.lh-on:not(.lh-viewing) .vow{padding-top:28px;font-size:12px;opacity:.75;}
  @media (max-width:700px){ body.lh-on .page{padding:0 18px 34px;} }
-</style></head><body>
+</style>{{ wc.css|safe }}</head><body>
 <div class="page">
-
-  <header>
-    <div class="wordmark"><span class="flame"></span>THE WATCH</div>
-    <div class="header-right">
-      <div class="clock" id="clock">—</div>
-      <div class="status"><span class="quiet-dot"></span><span id="statusText">all quiet · the room is warm</span></div>
-    </div>
-  </header>
-
-  <nav class="quiet-nav" aria-label="Ledger sections">
-    <a href="#overview">ledger</a><a href="#live">live</a><a href="#music">music</a><a href="#people">people</a><a href="#vetting">vetting</a><a href="#partners">partners</a><a href="#demo">demo</a><a href="#security">security</a><a href="#research">research</a><a href="/admin/study">the study</a><a href="/admin/logout">sign out</a>
-  </nav>
-
-
-  <section class="field-wrap" aria-label="People being held right now">
+  {{ wc.top|safe }}
+  {{ wc.today|safe }}
+  {{ wc.tools|safe }}
+  {{ wc.find|safe }}
+  {{ wh["sec-field"]|safe }}<section class="field-wrap" aria-label="People being held right now">
     <div class="field-frame">
       <div class="field-caption">each light is a person, held anonymously</div>
       <div class="field-empty" id="fieldEmpty" style="opacity:0;">no one needs carrying this minute. the room stays lit anyway.</div>
@@ -18299,34 +18301,8 @@ def admin_dashboard():
       <div class="counter-main"><b id="nowCount">0</b> <span id="nowWord">people are being carried right now.</span></div>
       <div class="counter-sub"><b id="weekHandoffLine" data-n="{{ w_handoffs }}">0</b> times someone was carried toward human help, these fourteen days.</div>
     </div>
-  </section>
-
-  <section class="moments" aria-label="The last fourteen days">
-    <div class="moment">
-      <div class="num" id="hero-held" data-n="{{ w_sessions }}">0</div>
-      <div class="cap">held — fourteen days</div>
-      <div class="sub">every one of them anonymous,<br>every one of them met.</div>
-    </div>
-    <div class="moment">
-      <div class="num"><span id="hero-first" data-n="{{ w_first|safe }}">{{ w_first|safe }}</span><small>s</small></div>
-      <div class="cap">from door to first sound</div>
-      <div class="sub">the silence before company arrives,<br>measured so it can shrink.</div>
-    </div>
-    <div class="moment">
-      <div class="num" id="hero-hand" data-n="{{ w_handoffs }}">0</div>
-      <div class="cap">handoffs toward human help</div>
-      <div class="sub">carried all the way<br>to a human hand.</div>
-    </div>
-    <div class="moment">
-      <div class="num" id="hero-msgs" data-n="{{ w_messages }}">0</div>
-      <div class="cap">messages received</div>
-      <div class="sub">each one answered.<br>none of them kept.</div>
-    </div>
-  </section>
-
-  <div class="rule"></div>
-
-  <section class="room">
+  </section>{{ wc.close|safe }}
+  {{ wh["sec-room"]|safe }}<section class="room">
     <h2 class="sect">What the room is doing now</h2>
     <div class="sect-sub">the sounds waiting for people, and the movement of the day so far</div>
     <div class="lanes">
@@ -18339,46 +18315,17 @@ def admin_dashboard():
         {{ room_rows|safe }}
       </div>
     </div>
-  </section>
-
-  <div class="rule"></div>
-
-  <section class="log">
+  </section>{{ wc.close|safe }}
+  {{ wh["sec-nightlog"]|safe }}<section class="log">
     <h2 class="sect">The night log</h2>
     <div class="sect-sub">recent moments, told without names — from the live event feed</div>
     <div class="log-lines" id="logLines"><div class="sect-sub" id="logEmpty" style="margin-top:26px;">the log is quiet. moments appear here as the night moves.</div></div>
-  </section>
-
-  <div class="vow">
-    Every light is a person. Nothing on this page can identify them.<br>
-    The Watch never scores distress — it only keeps company.
-  </div>
+  </section>{{ wc.close|safe }}
 
   <!-- ==================== THE LEDGERS — the full operations room ==================== -->
   <section class="ledgers" id="ledgers">
-    <div class="rule" style="margin-bottom:64px;"></div>
-    <div class="ledgers-title">The ledgers</div>
-    <div class="ledgers-sub">every count and control the operations room keeps — anonymous counts and clock-times only.<br>no words, names, faces, or voices are ever stored.</div>
 
-    <div class="hero">{{ kpi_cards|safe }}</div>
-
-    <h2 class="ledger" id="zenisyslab" data-sec="sec-zenlab">Zenisys Lab</h2>
-    <div class="card" style="background:linear-gradient(135deg,#5b3df0,#2f6bff 60%,#00a9c9);border:1px solid #8fb0ff;">
-      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">The sound studio is its own room now &mdash; a night studio with the Creator&rsquo;s plans, a live console, and the Calm DNA of every track.</p>
-      <a href="/watch/studio" style="display:inline-block;background:linear-gradient(90deg,#ff5f8f,#ffb800);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 24px rgba(255,95,143,.35);margin:0 8px 8px 0;">Open the Soundboard &rarr;</a>
-      <a href="/watch/lab" style="display:inline-block;background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 24px rgba(109,93,240,.35);">Enter the Lab &rarr;</a>
-      <p style="margin:10px 0 0;color:#ffffff;font-size:12.5px;">The Soundboard shapes the music made live for each person and keeps every piece made.</p>
-    </div>
-    <h2 class="ledger" id="crisistestlab" data-sec="sec-testlab">Crisis Test Lab</h2>
-    <div class="card" style="background:linear-gradient(135deg,#ff3d8b,#7a4dff 55%,#1fb6ff);border:1px solid #c9b8ff;">
-      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">Test people go through the real InnerLight, live: the real conversation, the real check-ins, the real provider page and the real request for a person. They light up on this Watch marked TEST. No real provider, 988, 911 or dispatch is ever contacted.</p>
-      <a href="/watch/testlab" style="display:inline-block;background:#ffffff;color:#5b2fd6;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Open the Test Lab &rarr;</a>
-    </div>
-    <h2 class="ledger" id="voicesroom" data-sec="sec-voices">Voices</h2>
-    <div class="card" style="background:linear-gradient(135deg,#00b8d9,#6a3df0 55%,#e0338f);border:1px solid #b8c6ff;">
-      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">Every natural voice the site offers, in each language: women and men from many backgrounds and accents. Hear each one and hide any that does not feel right. A hidden voice is never offered to anyone.</p>
-      <a href="/watch/voices" style="display:inline-block;background:#ffffff;color:#5b2fd6;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Open the voices &rarr;</a>
-    </div>
+    {{ wh["sec-proving"]|safe }}
     <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
     <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">
       <p style="margin-top:0;color:#ffffff;font-size:13.5px;">A fully simulated InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
@@ -18396,7 +18343,9 @@ def admin_dashboard():
         });
       })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-exigent"]|safe }}
     <h2 class="ledger" id="exigent" data-sec="sec-exigent">Exigent circumstances &mdash; emergency dispatch readiness</h2>
     <div class="card" id="exigent-card">
       <p style="margin-top:0;"><b>Status:</b> <span id="exigent-status" style="font-weight:700;">loading&hellip;</span>
@@ -18455,7 +18404,9 @@ def admin_dashboard():
       }
       exigentLoad();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-dispatch"]|safe }}
     <h2 class="ledger" id="dispatch" data-sec="sec-dispatch">Dispatch — the monetary engine (Principle 7)</h2>
     <div class="card" id="dispatch-card">
       <p style="margin-top:0;"><b>Status:</b> <span id="dispatch-status" style="font-weight:700;">loading&hellip;</span>
@@ -18499,7 +18450,9 @@ def admin_dashboard():
       }
       dispatchLoad();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-ledger"]|safe }}
     <h2 class="ledger" id="overview" data-sec="sec-ledger">The daily ledger — the last fourteen days</h2>
     <div class="tablewrap">
     <table>
@@ -18511,7 +18464,9 @@ def admin_dashboard():
     {{ body|safe }}
     </table>
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-humanreq"]|safe }}
     <h2 class="ledger" data-sec="sec-humanreq">People who asked for a human</h2>
     <div class="panel" id="humanreq" style="font-size:13.5px;">Loading&hellip;</div>
     <script>
@@ -18562,7 +18517,9 @@ def admin_dashboard():
       }).catch(function(){ var el=document.getElementById('humanreq'); if(el) el.textContent='Could not load.'; });
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-oncall"]|safe }}
     <h2 class="ledger" id="oncall" data-sec="sec-oncall">On call right now</h2>
     <div class="panel">
     <div class="hint">The founder rule, kept: <b style="color:#6a3df0;">for anyone to click on a provider, they must be there and available.</b>
@@ -18672,7 +18629,9 @@ def admin_dashboard():
       loadOncall();
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-vetting"]|safe }}
     <h2 class="ledger" id="vetting" data-sec="sec-vetting">Vetting — scrutinize a provider before anyone reaches them</h2>
     <div class="panel">
     <div class="hint">Principle 4, kept: we do not toss a person to just any provider. Enter a provider here, check their credential and record, and categorize them &mdash; nothing is exposed to anyone by this. A new provider starts <b style="color:#6a3df0;">pending</b>. Review, then mark <b style="color:#6a3df0;">Vetted</b> or <b>Rejected</b>. Only after that can you (separately, by choice) promote a vetted provider into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
@@ -18858,7 +18817,9 @@ def admin_dashboard():
       loadVetting();
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-team"]|safe }}
     <h2 class="ledger" id="teamaccess" data-sec="sec-team">Team access &mdash; add people to the Watch &amp; Study</h2>
     <div class="card" data-founder-only="1">
       <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Give a researcher or trusted person time-limited access without sharing your password. Two kinds: a <b>view</b> link (they can see everything, change nothing) or a <b>temporary admin</b> link (they can fix and adjust the operations room &mdash; but never create or revoke links, arm the emergency engine, touch the money engine, or undo). Admin links default to 10 days. Every change an admin makes is recorded below in <b>Admin activity</b>, where your master key can undo it. You can revoke any link any second. No permanent access (90-day maximum).</p>
@@ -18913,13 +18874,17 @@ def admin_dashboard():
         load();
       })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-updates"]|safe }}
     <h2 class="ledger" id="updatelog" data-sec="sec-updates">Site update log &mdash; every change and why</h2>
     <div class="card">
       <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Every update made to the InnerLight site since June 29, 2026, newest first: what changed and why. {{ update_log_count }} updates so far.</p>
       <div style="font-size:13.5px;">{{ update_log_html|safe }}</div>
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-adminlog"]|safe }}
     <h2 class="ledger" id="adminactivity" data-sec="sec-adminlog">Admin activity &amp; undo &mdash; your master key</h2>
     <div class="card" data-founder-only="1">
       <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Every change a temporary admin makes shows here. Settings changes &mdash; the on-call board, how people reach the pool, songs on/off &mdash; can be erased in one click. Other changes are listed so you can see them and reverse them in their own panel. Your own changes are never listed; the master key is above the log.</p>
@@ -18962,7 +18927,9 @@ def admin_dashboard():
         load(); setInterval(load, 15000);
       })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-demo"]|safe }}
     <h2 class="ledger" id="demo" data-sec="sec-demo">Demonstration mode — show the whole flow, safely</h2>
     <div class="panel">
     <div class="hint">Turn on a <b style="color:#6a3df0;">sample</b> network so you can show how InnerLight works start to finish &mdash; even when nobody real is on call. <b>This only affects your own session (or a visitor who opens your demo link).</b> Real people are never touched: while demo is on for you, anyone else opening a handoff page still sees the honest empty state. Every demo page carries a fixed <b style="color:#2f6bff;">SAMPLE &mdash; DEMONSTRATION MODE</b> banner, and a demo send opens no room and pages no one. Turn it off and your session returns to the real, honest product.</div>
@@ -19020,7 +18987,9 @@ def admin_dashboard():
       loadDemo();
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-said"]|safe }}
     <h2 class="ledger" data-sec="sec-said">What people said — voices from real sessions</h2>
     <div class="panel">
     <div class="hint">Anonymous feedback from people who used InnerLight. Identifying details are automatically removed. This is the human evidence alongside the numbers.</div>
@@ -19055,7 +19024,9 @@ def admin_dashboard():
       load();
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-referrals"]|safe }}
     <h2 class="ledger" data-sec="sec-referrals">Crisis referrals — the count for the state report</h2>
     <div class="panel">
     <div class="hint">Each time the crisis protocol activates and 988 is put in front of a person, it is counted here — counts only, never content. This is the number for the state Office of Suicide Prevention report (due each July starting 2027).</div>
@@ -19077,7 +19048,9 @@ def admin_dashboard():
       }catch(e){}
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-security"]|safe }}
     <h2 class="ledger" id="security" data-sec="sec-security">Security — the watch on the walls</h2>
     <div class="panel">
     <div class="hint">Lawful active defense only &mdash; <b style="color:#6a3df0;">deter, deceive, withstand, deliver-to-justice</b>.
@@ -19254,7 +19227,9 @@ def admin_dashboard():
       load(); setInterval(load, 30000);
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-music"]|safe }}
     <h2 class="ledger" id="music" data-sec="sec-music">Music control — listen to any track, switch any track off</h2>
     <div class="panel">
     <div class="hint">Press <b style="color:#6a3df0;">Listen</b> to hear any track right here. Press <b style="color:#6a3df0;">Turn off</b> and that exact song stops being offered — no redeploy needed, and you can turn it back on any time. Honest note: someone already listening may still hear their current list until their music next shifts; every new playlist skips it.</div>
@@ -19326,7 +19301,9 @@ def admin_dashboard():
       loadTracks();
     })();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-playlog"]|safe }}
     <h2 class="ledger" data-sec="sec-playlog">Song play log — every track, every timestamp</h2>
     <div class="panel">
     <div class="hint">Exactly what played and when. Every play is stamped to the second, so you can see if a track repeats within an hour. Use this to spot any song that plays too often. <button onclick="loadPlays()" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:8px;">Refresh</button></div>
@@ -19356,34 +19333,46 @@ def admin_dashboard():
     }
     loadPlays();
     </script>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-live"]|safe }}
     <h2 class="ledger" id="live" data-sec="sec-live">Live sessions — real-time biometric monitor</h2>
     <div class="panel">
     <div class="hint">Anonymous, live. Each person currently using InnerLight appears here — heart rate, calm state, and a moving trend line, updating every few seconds. No names, no words, just the signal. The small line at the right is that person&rsquo;s heart over the last minutes &mdash; a line drifting downward means a body settling. <span id="bio-clock" style="float:right;"></span></div>
     <div id="bio-live-list"><i style="color:rgba(27,37,89,.45);">Waiting for a live session…</i></div>
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-heart"]|safe }}
     <h2 class="ledger" data-sec="sec-heart">Heart signal coverage — research integrity</h2>
     <div class="panel" style="font-size:13.5px;">
     <div class="hint">Every camera session records a heart value — never blank. Each reading is tagged by how it was obtained, so the data is complete AND honest. Measured = high-confidence true reading; Estimated = best inference from a weaker signal; Baseline-held = last good value briefly held. This is what lets you claim full coverage without overclaiming precision.</div>
     {{ heart_rows|safe }}
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-lenses"]|safe }}
     <h2 class="ledger" data-sec="sec-lenses">The three-lens calm reading — body, face, self-report</h2>
     <div class="panel" style="font-size:13.5px;">
     <div class="hint">Each lens is read against that person&rsquo;s OWN calm, never against other people, and counts only when its reading is clean. Settling = calmer than their own start; rising = more stirred. When lenses disagree, that is recorded rather than averaged away, because the published research finds the body and what people say often move differently. Self-report (lens three) is the quiet calm slider in the music controls: it counts only when the person moves it themselves, and only for 5 minutes after. It never pops up. Anonymous directions only.</div>
     {{ lens_rows|safe }}
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-subzones"]|safe }}
     <h2 class="ledger" data-sec="sec-subzones">Experimental biometric sub-zones — the frontier map</h2>
     <div class="panel" id="subzones" style="font-size:13.5px;">
     <div class="hint">How often each experimental skin zone (near eyes/mouth) agreed with the trusted forehead+cheek reading. Higher % = more trustworthy. This is your own data revealing which frontier zones can be read accurately.</div>
     {{ subzone_rows|safe }}
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-sessperday"]|safe }}
     <h2 class="ledger" data-sec="sec-sessperday">Sessions per day</h2>
     <div class="graph">{{ bars|safe }}</div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-personby"]|safe }}
     <h2 class="ledger" id="people" data-sec="sec-personby">Today, person by person — anonymous session breakdown</h2>
     <div class="tablewrap">
     <table>
@@ -19392,7 +19381,9 @@ def admin_dashboard():
     {{ sess_rows|safe }}
     </table>
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-trackreact"]|safe }}
     <h2 class="ledger" data-sec="sec-trackreact">Track reactions — the research core (all days shown)</h2>
     <div class="tablewrap">
     <table>
@@ -19400,7 +19391,9 @@ def admin_dashboard():
     {{ t_rows|safe }}
     </table>
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-scimethod"]|safe }}
     <h2 class="ledger" id="research" data-sec="sec-scimethod">The scientific method — where this study stands</h2>
     <div class="sci-grid">
      <div class="sci"><b>1. Observation (complete)</b><br>Across ~2,500 rideshare trips, agitated passengers reliably settled when calm instrumental music was already playing on entry. Repeated, real-world, years-long observation.</div>
@@ -19412,7 +19405,9 @@ def admin_dashboard():
      <div class="sci"><b>8. Retest / replication (planned)</b><br>Pilot results, positive or negative, will be re-run before any claim is made. One result is an anecdote; a repeated result is evidence.</div>
      <div class="sci"><b>9. Peer review (sought)</b><br>University research partnership in progress — independent eyes on the method, the data, and the conclusions.</div>
     </div>
+    {{ wc.close|safe }}
 
+    {{ wh["sec-research-basis"]|safe }}
     <h2 class="ledger" data-sec="sec-research-basis">The research basis for every number</h2>
     <div class="sci-grid">
      <div class="sci"><b>Sessions &amp; uptake</b><br>
@@ -19470,8 +19465,10 @@ def admin_dashboard():
     silent face reading. Hesitations = typed a real thought, erased it unsent. Distractions = an engaged face
     turned away for a couple of seconds. Track verdicts come from each song&rsquo;s opening minute judged against that
     person&rsquo;s own baseline. All counts are anonymous — no words, names, faces, or voices are ever stored.</div>
+    {{ wc.close|safe }}
 
-    <h2 class="ledger" id="partners">Partners — the providers and attorneys who receive people</h2>
+    {{ wh["sec-partners"]|safe }}
+    <h2 class="ledger" id="partners" data-sec="sec-partners">Partners — the providers and attorneys who receive people</h2>
     <div class="panel">
     <div class="hint">The back-of-house program for real providers and attorneys. They sign in at <b style="color:#6a3df0;">/partner</b> &mdash; a separate, warm portal with <b>zero access</b> to The Watch or the Study. They can never see or submit any person&rsquo;s identity, words, or clinical records. Here you create them, pause them, and read what they send back. When you create a partner, a one-time access code shows once &mdash; copy it and give it to them privately; only its hash is stored.</div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 14px;">
@@ -19577,8 +19574,10 @@ def admin_dashboard():
       loadPartners();
     })();
     </script>
+    {{ wc.close|safe }}
 
-    <h2 class="ledger">Partner voices — suggestions from the field</h2>
+    {{ wh["sec-pvoices"]|safe }}
+    <h2 class="ledger" id="partnervoices" data-sec="sec-pvoices">Partner voices — suggestions from the field</h2>
     <div class="panel">
     <div class="hint">What partners send back about the handoff process &mdash; never anything about a person. The founder reads each one. Mark it read once you have taken it in.</div>
     <div id="pt-suggestions"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
@@ -19615,273 +19614,11 @@ def admin_dashboard():
       load();
     })();
     </script>
-  <script>
-  (function(){
-    // FOUNDER HOME: every section lives in a box; tap a box to open just that
-    // section. Nothing is deleted - whole section nodes (heading + content) are
-    // moved into panels, so every existing script keeps working.
-    var root = document.getElementById('ledgers');
-    if(!root) return;
-    var page = document.querySelector('.page') || document.body;
-    function tag(el, id){ if(el && !el.getAttribute('data-sec')) el.setAttribute('data-sec', id); }
-    // headings that had no id of their own
-    Array.prototype.forEach.call(root.querySelectorAll('h2.ledger:not([data-sec])'), function(h){
-      var t = (h.textContent||'').toLowerCase();
-      if(t.indexOf('partner voices')===0) tag(h,'sec-pvoices');
-      else if(t.indexOf('partners')===0) tag(h,'sec-partners');
-    });
-    var groups = {}, titles = {};
-    Array.prototype.forEach.call(root.querySelectorAll('h2.ledger[data-sec]'), function(h){
-      var id = h.getAttribute('data-sec'), nodes = [h], el = h.nextElementSibling;
-      while(el && !(el.tagName==='H2' && el.classList.contains('ledger'))){ var nx = el.nextElementSibling; nodes.push(el); el = nx; }
-      groups[id] = nodes; titles[id] = (h.textContent||'').trim();
-    });
-    // the top-of-page pieces become sections too
-    function topSec(sel, id, title){
-      var el = page.querySelector(sel); if(!el) return;
-      groups[id] = [el]; titles[id] = title;
-    }
-    topSec('section.field-wrap', 'sec-field', 'Lights in the room right now');
-    topSec('section.room', 'sec-room', 'What the room is doing now');
-    topSec('section.log', 'sec-nightlog', 'The night log');
+    {{ wc.close|safe }}
 
-    // short names for the boxes (the full title still shows inside each one)
-    var SHORT = {
-      'sec-humanreq':'Asked for a person',
-      'sec-field':'Lights in the room',
-      'sec-room':'The room now',
-      'sec-nightlog':'Night log',
-      'sec-live':'Live sessions',
-      'sec-personby':'Today, person by person',
-      'sec-subzones':'Biometric sub-zones',
-      'sec-lenses':'Three-lens calm reading',
-      'sec-research-basis':'Research basis',
-      'sec-scimethod':'Scientific method',
-      'sec-ledger':'Daily ledger',
-      'sec-updates':'Site update log',
-      'sec-adminlog':'Admin activity & undo',
-      'sec-proving':'Proving Ground',
-      'sec-demo':'Demonstration mode'
-    };
-    var FOLDERS = [
-      {name:'People', color:'#e0338f', c2:'#ff4d6d', ids:['sec-vetting','sec-humanreq','sec-oncall','sec-partners','sec-pvoices']},
-      {name:'Live', color:'#2f6bff', c2:'#6a3df0', ids:['numbers','sec-field','sec-live','sec-room','sec-nightlog','sec-personby']},
-      {name:'Safety', color:'#ff4d6d', c2:'#ff8a3d', ids:['sec-exigent','sec-referrals','sec-security']},
-      {name:'Research', color:'#6a3df0', c2:'#b04dff', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-lenses','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
-      {name:'Sound', color:'#00a99d', c2:'#12b76a', more:1, ids:['sec-zenlab','sec-voices','sec-music','sec-playlog']},
-      {name:'Money', color:'#12b76a', c2:'#00a99d', more:1, ids:['sec-dispatch']},
-      {name:'Site & team', color:'#00b8d9', c2:'#2f6bff', more:1, ids:['sec-updates','sec-adminlog','sec-team','sec-demo','sec-proving']}
-    ];
-    var listed = {}; FOLDERS.forEach(function(f){ f.ids.forEach(function(i){ listed[i]=1; }); });
-    var extra = Object.keys(groups).filter(function(i){ return !listed[i]; });
-    if(extra.length) FOLDERS.push({name:'Other', color:'#2f6bff', c2:'#6a3df0', more:1, ids:extra});
-    var KEYS = ['people','live','safety','research','sound','money','site','other'];
-    FOLDERS.forEach(function(f, i){ f.key = KEYS[i] || ('f' + i); });
+    </section>
 
-    function head(v, label, target, title){
-      var h = document.createElement('div'); h.className = 'lh-head';
-      var bk = document.createElement('a'); bk.className = 'lh-back'; bk.href = '#' + target; bk.setAttribute('data-back', target);
-      bk.textContent = '‹ ' + label; h.appendChild(bk);
-      if(title){ var t = document.createElement('div'); t.className = 'lh-vtitle'; t.textContent = title; h.appendChild(t); }
-      v.appendChild(h);
-    }
-    function view(id, cls, color){
-      var v = document.createElement('div'); v.className = cls; v.id = id;
-      if(color) v.style.setProperty('--fc', color); return v;
-    }
-    function row(href, attr, val, label, color){
-      var r = document.createElement('a'); r.href = href; r.className = 'lh-row'; r.setAttribute(attr, val);
-      if(color) r.style.setProperty('--fc', color);
-      var d = document.createElement('span'); d.className = 'dot'; r.appendChild(d);
-      var b = document.createElement('span'); b.textContent = label; r.appendChild(b);
-      var g = document.createElement('span'); g.className = 'go'; g.textContent = '›'; r.appendChild(g);
-      return r;
-    }
-
-    // HOME: a hello, the sign-ups, four big boxes, and one More box.
-    var home = document.createElement('div'); home.className = 'lh'; home.id = 'lh-home';
-    var hello = document.createElement('div'); hello.className = 'lh-hello';
-    var hr = new Date().getHours();
-    hello.textContent = (hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening')) + ', Toshay';
-    home.appendChild(hello);
-    // the Crisis Test Lab and Zenisys: big, first, one tap each
-    var star = document.createElement('div'); star.className = 'lh-star';
-    [{href:'/watch/testlab', id:'lh-star-testlab', name:'Crisis Test Lab', c1:'#e0338f', c2:'#9b3df0',
-      line:'Run test people through the real InnerLight.',
-      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg>'},
-     {href:'/watch/studio', id:'lh-star-zenisys', name:'Zenisys', c1:'#5b3df0', c2:'#2f6bff',
-      line:'Your sound studio and the Soundboard.',
-      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>'}
-    ].forEach(function(t){
-      var a = document.createElement('a'); a.className = 'lh-stile'; a.href = t.href; a.id = t.id;
-      a.style.setProperty('--fc', t.c1); a.style.setProperty('--fc2', t.c2);
-      var ic = document.createElement('span'); ic.className = 'ic'; ic.innerHTML = t.icon; a.appendChild(ic);
-      var tx = document.createElement('span'); tx.className = 'tx';
-      var b = document.createElement('b'); b.textContent = t.name; tx.appendChild(b);
-      var sm = document.createElement('small'); sm.textContent = t.line; tx.appendChild(sm);
-      a.appendChild(tx);
-      var g = document.createElement('span'); g.className = 'go'; g.textContent = '\u203a'; a.appendChild(g);
-      star.appendChild(a);
-    });
-    home.appendChild(star);
-    var need = document.createElement('a'); need.href = '#open=sec-vetting'; need.className = 'lh-need calm';
-    need.id = 'lh-need-signups'; need.setAttribute('data-open', 'sec-vetting');
-    need.innerHTML = '<span class="n" id="lh-signups-n">&hellip;</span><span>New sign-ups<small>Checking&hellip;</small></span><span class="go">›</span>';
-    home.appendChild(need);
-    var tiles = document.createElement('div'); tiles.className = 'lh-tiles';
-    home.appendChild(tiles);
-
-    var views = document.createElement('div'); views.id = 'lh-views';
-    var cardById = {}, tileByKey = {}, folderOf = {};
-
-    // the six key numbers get their own screen, inside Live
-    var kpis = root.querySelector(':scope > .hero');
-    if(kpis){
-      kpis.classList.add('lh-kpis');
-      var kv = view('lh-f-numbers', 'lh-fview', '#2f6bff');
-      head(kv, 'Live', 'f=live', 'Key numbers');
-      kv.appendChild(kpis); views.appendChild(kv);
-    }
-
-    var moreV = view('lh-f-more', 'lh-fview', '#6a3df0');
-    head(moreV, 'Home', '', 'More');
-    var moreRows = document.createElement('div'); moreRows.className = 'lh-rows'; moreV.appendChild(moreRows);
-    var moreNames = [];
-
-    FOLDERS.forEach(function(f){
-      var ids = f.ids.filter(function(i){ return i === 'numbers' ? !!kpis : groups[i]; });
-      if(!ids.length) return;
-      if(f.more){
-        moreRows.appendChild(row('#f=' + f.key, 'data-go', 'f=' + f.key, f.name, f.color));
-        moreNames.push(f.name);
-      } else {
-        var t = document.createElement('a'); t.href = '#f=' + f.key; t.className = 'lh-tile'; t.setAttribute('data-go', 'f=' + f.key);
-        t.style.setProperty('--fc', f.color); t.style.setProperty('--fc2', f.c2 || f.color);
-        var tb = document.createElement('b'); tb.textContent = f.name; t.appendChild(tb);
-        tiles.appendChild(t); tileByKey[f.key] = t;
-      }
-      var fv = view('lh-f-' + f.key, 'lh-fview', f.color);
-      head(fv, f.more ? 'More' : 'Home', f.more ? 'f=more' : '', f.name);
-      var list = document.createElement('div'); list.className = 'lh-rows';
-      ids.forEach(function(id){
-        if(id === 'numbers'){ list.appendChild(row('#f=numbers', 'data-go', 'f=numbers', 'Key numbers')); return; }
-        folderOf[id] = f;
-        var label = SHORT[id] || (titles[id]||id).replace(/ +[—–-] +.*$/, '');
-        var c = row('#open=' + id, 'data-open', id, label);
-        list.appendChild(c); cardById[id] = c;
-        var pn = view('lh-p-' + id, 'lh-panel', f.color);
-        head(pn, f.name, 'f=' + f.key, '');
-        var body = document.createElement('div'); body.className = 'lh-body';
-        groups[id].forEach(function(nd){ body.appendChild(nd); });
-        pn.appendChild(body); views.appendChild(pn);
-      });
-      fv.appendChild(list); views.appendChild(fv);
-    });
-    if(moreNames.length){
-      var mb = document.createElement('a'); mb.href = '#f=more'; mb.className = 'lh-morebtn'; mb.setAttribute('data-go', 'f=more');
-      var mt = document.createElement('span'); mt.textContent = 'More';
-      var ms = document.createElement('small'); ms.textContent = moreNames.join(' · '); mt.appendChild(ms);
-      mb.appendChild(mt);
-      var mg = document.createElement('span'); mg.className = 'go'; mg.textContent = '›'; mb.appendChild(mg);
-      home.appendChild(mb);
-      views.appendChild(moreV);
-    }
-    root.appendChild(home); root.appendChild(views);
-    // long explanations fold under one line, so the working part of each section shows first
-    Array.prototype.forEach.call(views.querySelectorAll('.lh-body .hint'), function(h){
-      if((h.textContent||'').trim().length < 40) return;
-      var det = document.createElement('details'); det.className = 'lh-about';
-      var sm = document.createElement('summary'); sm.textContent = 'About this section'; det.appendChild(sm);
-      h.parentNode.insertBefore(det, h); det.appendChild(h);
-    });
-    // Vetting: the sign-up list comes first; the add-a-provider form folds away under it
-    (function(){
-      var list = document.getElementById('vt-list'), make = document.getElementById('vt-create');
-      if(!list || !make) return;
-      var form = make.parentElement, code = document.getElementById('vt-code');
-      if(!form || form.parentElement !== list.parentElement) return;
-      var det = document.createElement('details'); det.className = 'lh-add';
-      var sm = document.createElement('summary'); sm.textContent = '+ Add a provider yourself'; det.appendChild(sm);
-      list.parentElement.insertBefore(list, form);
-      list.parentElement.insertBefore(det, form);
-      det.appendChild(form); if(code) det.appendChild(code);
-    })();
-    // the closing note is said once
-    function oneVow(){
-      var vows = Array.prototype.filter.call(page.children, function(c){ return c.classList.contains('vow'); });
-      if(vows.length > 1){ vows[1].classList.add('lh-hide'); page.appendChild(vows[0]); }
-    }
-    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', oneVow); else oneVow();
-    document.body.classList.add('lh-on');
-
-    var OLD = {overview:'sec-ledger', live:'sec-live', music:'sec-music', people:'sec-personby', vetting:'sec-vetting',
-      partners:'sec-partners', demo:'sec-demo', security:'sec-security', research:'sec-scimethod', exigent:'sec-exigent',
-      dispatch:'sec-dispatch', oncall:'sec-oncall', updatelog:'sec-updates', adminactivity:'sec-adminlog', teamaccess:'sec-team',
-      zenisyslab:'sec-zenlab', provingground:'sec-proving'};
-    var trail = [];   // the screens visited, so Back can step one level up
-    function show(h){
-      Array.prototype.forEach.call(document.querySelectorAll('.lh-fview.open,.lh-panel.open'), function(p){ p.classList.remove('open'); });
-      var m, el = null;
-      if((m = /^open=(.+)$/.exec(h))) el = document.getElementById('lh-p-' + m[1]);
-      else if((m = /^f=(.+)$/.exec(h))) el = document.getElementById('lh-f-' + m[1]);
-      if(el){
-        el.classList.add('open'); document.body.classList.add('lh-viewing');
-        window.scrollTo(0, 0);
-        try{ window.dispatchEvent(new Event('resize')); }catch(e){}
-      } else {
-        document.body.classList.remove('lh-viewing'); window.scrollTo(0, 0);
-      }
-    }
-    function route(){
-      var h = (location.hash||'').replace(/^#/, '');
-      if(OLD[h]) h = 'open=' + OLD[h];
-      if(trail[trail.length-2] === h) trail.pop(); else trail.push(h);
-      show(h);
-    }
-    document.addEventListener('click', function(ev){
-      var t = ev.target && ev.target.closest ? ev.target.closest('[data-open],[data-go],[data-back]') : null;
-      if(!t) return;
-      ev.preventDefault();
-      if(t.hasAttribute('data-back')){
-        var up = t.getAttribute('data-back');
-        if(trail.length > 1 && trail[trail.length-2] === up){ history.back(); return; }
-        location.hash = up; if(!up) route();
-        return;
-      }
-      location.hash = t.getAttribute('data-go') || ('open=' + t.getAttribute('data-open'));
-    });
-    window.addEventListener('hashchange', route);
-    route();
-
-    // sign-ups waiting: Join page entries still pending, sample rows left out
-    function countSignups(){
-      fetch('/api/admin/vetting/list', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
-        var list = (d && d.providers) || [];
-        var n = list.filter(function(p){ return p && p.status === 'pending' && !p.is_sample; }).length;
-        var nEl = document.getElementById('lh-signups-n'), btn = document.getElementById('lh-need-signups');
-        if(nEl) nEl.textContent = n;
-        if(btn){
-          btn.classList.toggle('calm', n === 0);
-          var sm = btn.querySelector('small');
-          if(sm) sm.textContent = n ? (n === 1 ? '1 waiting for you' : n + ' waiting for you') : 'None waiting';
-        }
-        [cardById['sec-vetting'], tileByKey['people']].forEach(function(c){
-          if(!c) return; var old = c.querySelector('.badge'); if(old) old.remove();
-          if(n){ var bg = document.createElement('em'); bg.className = 'badge'; bg.textContent = n; var gg = c.querySelector('.go'); if(gg) c.insertBefore(bg, gg); else c.appendChild(bg); } });
-      }).catch(function(){
-        var nEl = document.getElementById('lh-signups-n'); if(nEl) nEl.textContent = '?';
-      });
-    }
-    countSignups(); setInterval(countSignups, 60000);
-  })();
-  </script>
-
-  </section>
-
-  <div class="vow">
-    The Watch — InnerLight&rsquo;s founder room.<br>
-    Anonymous counts and clock-times only. Nothing a person said is ever kept.
-  </div>
+  
 
 </div>
 
@@ -20319,7 +20056,9 @@ def admin_dashboard():
   tickClock();
 })();
 </script>
-</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, lens_rows=lens_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count)
+{{ wc.bar|safe }}
+{{ wc.js|safe }}
+</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, lens_rows=lens_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count, wc=_wc, wh=_wh)
 
 
 # ===========================================================================

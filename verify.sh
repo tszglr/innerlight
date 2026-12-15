@@ -10,6 +10,7 @@ python -W error::SyntaxWarning -m py_compile core/*.py
 echo "== frontend script blocks =="
 if command -v node >/dev/null 2>&1; then
   python check_frontend.py core/axiom_harmony_unified_app.py
+  python check_frontend.py core/watch_shell.py
 else
   echo "SKIPPED: node not present in this environment (frontend blocks are verified in development, where node exists)"
 fi

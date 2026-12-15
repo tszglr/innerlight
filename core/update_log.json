@@ -2268,6 +2268,13 @@
    "kind": "fix",
    "what": "Each part of a page that has been translated and passed the quality check is now saved on the server's lasting disk, by language, so restarts and new updates never erase it and the same words are never paid for twice. Pages are now split at points set by their own words, so when a new update is added to the Updates page, about 2 of its 51 parts need translating instead of nearly all of them. A part that fails the quality check waits 30 minutes before it is tried again, instead of being tried on every visit. After a restart, the site now always finishes translating every page in all 13 languages, Spanish and Chinese included; before, a note left by the previous server could stop it. If the translation account has a problem, it waits and then carries on by itself.",
    "why": "Pages in the 13 other languages stopped translating on Dec 14 because the translation account ran out of credit. Much of that credit went to translating the whole, long Updates page again in every language after each new update. Every word on InnerLight must be translated, without wasting money."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch rebuilt from the ground up",
+   "kind": "improvement",
+   "what": "The Watch has a new layout, built from scratch. A bar at the bottom is always there with five buttons: Today, Test Lab, Zenisys, Find and All tools, so the Crisis Test Lab and Zenisys are one tap away from any screen. Today opens with what needs the founder first (new sign-ups, partner suggestions, people who asked for a human), then two big cards for the Crisis Test Lab and Zenisys, a few key numbers and the founder's pinned tools. All tools lists every part of The Watch on one page in nine plain groups, each tool under its usual name with one line saying what it does. Find lets the founder type any word, and close spelling still works. Every tool has a Back button and a Pin to Today button. Help is in the same spot on every screen. The text is bigger and darker, and there is no brown anywhere. The address getinnerlight.com/watch now opens The Watch too. Every tool keeps working exactly as before; only the layout around it changed.",
+   "why": "The founder found the old layout confusing: the Crisis Test Lab and Zenisys were buried behind several taps, and he asked for The Watch to be rebuilt from the ground up and made easy to use. Research on phone apps and on easy-to-use design found that a bar that never goes away, fewer levels, plain words, a search box that forgives spelling, and big buttons make tools faster to find, so the layout was replaced rather than patched. The tools inside already worked, so they were kept."
   }
  ]
 }
