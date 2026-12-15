@@ -6,6 +6,7 @@ import io
 import json
 import os
 import sys
+import time
 import unittest
 import urllib.error
 from pathlib import Path
@@ -56,8 +57,21 @@ class Base(unittest.TestCase):
         hv._last_reason.clear()
         hv._eleven_voice_cache = None
         self.calls = []
+        self.waits = mock.patch.object(hv, "_FORGET_WAITS", (0, 0, 0))
+        self.waits.start()
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.forget = [mock.patch.object(hv, "_FORGET_FILE", os.path.join(self.tmp.name, "erase.json")),
+                       mock.patch.object(hv, "_FORGET_AUTOSTART", False),
+                       mock.patch.object(hv, "_forget_pending", None)]
+        for m in self.forget:
+            m.start()
 
     def tearDown(self):
+        for m in self.forget:
+            m.stop()
+        self.tmp.cleanup()
+        self.waits.stop()
         self.env.stop()
 
 
@@ -75,7 +89,9 @@ class TestVoices(Base):
                     raise _http_error(url, tts_status, '{"detail":"quota_exceeded"}')
                 return _Resp(b"MP3", {"history-item-id": "h1"})
             if "/v1/history/" in url:
-                return _Resp(b"{}")
+                if req.get_method() == "GET":
+                    raise _http_error(url, 400, '{"detail":{"status":"invalid_id"}}')
+                return _Resp(b'{"status":"ok"}')
             raise AssertionError(url)
         return urlopen
 
@@ -139,12 +155,45 @@ class TestVoices(Base):
     def test_history_is_cleared_for_privacy(self):
         with mock.patch.object(hv.urllib.request, "urlopen", self.fake()):
             hv.synthesize("private words", "warmF", "en")
-            import time
-            for _ in range(50):
-                if any(c[0] == "DELETE" for c in self.calls):
-                    break
-                time.sleep(0.01)
+            # the id waits on the lasting list, never the words
+            with open(hv._FORGET_FILE) as f:
+                saved = f.read()
+            self.assertIn("h1", saved)
+            self.assertNotIn("private", saved)
+            hv._forget_run_due(now=time.time() + 5)
         self.assertTrue(any(c[0] == "DELETE" and c[1].endswith("/v1/history/h1") for c in self.calls))
+        self.assertEqual(hv._forget_load(), {})
+
+    def test_not_found_means_not_saved_yet_so_it_tries_again(self):
+        n = {"delete": 0}
+
+        def urlopen(req, timeout=0):
+            if req.get_method() == "DELETE":
+                n["delete"] += 1
+                if n["delete"] == 1:
+                    raise _http_error(req.full_url, 404, '{"detail":{"status":"history_item_not_found"}}')
+                return _Resp(b'{"status":"ok"}')
+            raise _http_error(req.full_url, 400, '{"detail":{"status":"invalid_id"}}')
+        hv._forget_queue("late1")
+        with mock.patch.object(hv.urllib.request, "urlopen", urlopen):
+            hv._forget_run_due(now=time.time() + 5)
+            self.assertIn("late1", hv._forget_load())      # 404: kept on the list
+            hv._forget_run_due(now=time.time() + 600)
+        self.assertNotIn("late1", hv._forget_load())       # erased and checked
+        self.assertEqual(n["delete"], 2)
+
+    def test_still_there_after_delete_is_tried_again(self):
+        def urlopen(req, timeout=0):
+            return _Resp(b"{}")   # delete accepted but the line is still there
+        hv._forget_queue("sticky1")
+        with mock.patch.object(hv.urllib.request, "urlopen", urlopen):
+            hv._forget_run_due(now=time.time() + 5)
+        self.assertIn("sticky1", hv._forget_load())
+
+    def test_waiting_list_survives_a_restart(self):
+        hv._forget_queue("keep1")
+        hv._forget_pending = None          # as after a restart
+        self.assertIn("keep1", hv._forget_load())
 
     def test_bad_model_tries_next(self):
         seen = []
@@ -162,6 +211,52 @@ class TestVoices(Base):
             out = hv.synthesize("hi", "warmF", "en")
         self.assertEqual(out.get("provider"), "elevenlabs")
         self.assertEqual(seen[-1], hv.ELEVEN_FALLBACK_MODEL)
+
+    def test_key_id_saved_instead_of_key_is_set_aside_at_once(self):
+        tries = []
+
+        def urlopen(req, timeout=0):
+            tries.append(req.full_url)
+            raise _http_error(req.full_url, 400, '{"detail":{"type":"authentication_error","code":"invalid_api_key","status":"api_key_id_used_as_api_key"}}')
+        with mock.patch.object(hv.urllib.request, "urlopen", urlopen):
+            out = hv.synthesize("hi", "warmF", "en")
+            self.assertTrue(out.get("use_browser"))
+            self.assertIn("key_refused", out["reason"])
+            hv.synthesize("again", "warmF", "en")
+        self.assertEqual(len(tries), 1)   # one try, then set aside
+
+    def test_history_delete_waits_until_the_line_is_saved(self):
+        tries = []
+
+        def urlopen(req, timeout=0):
+            if not req.full_url.endswith("/v1/history/wait1"):
+                raise _http_error(req.full_url, 500)
+            if req.get_method() == "GET":   # the check after an accepted delete
+                raise _http_error(req.full_url, 400, '{"detail":{"status":"invalid_id"}}')
+            tries.append(req.get_method())
+            if len(tries) < 3:   # not saved yet the first two times
+                raise _http_error(req.full_url, 404)
+            return _Resp(b'{"status":"ok"}', {})
+        with mock.patch.object(hv.urllib.request, "urlopen", urlopen):
+            self.assertTrue(hv._eleven_forget("wait1", waits=(0, 0, 0, 0)))
+        self.assertEqual(tries, ["DELETE", "DELETE", "DELETE"])
+
+    def test_history_delete_stops_when_waiting_cannot_help(self):
+        tries = []
+
+        def urlopen(req, timeout=0):
+            if req.full_url.endswith("/v1/history/stop1"):
+                tries.append(1)
+            raise _http_error(req.full_url, 401)
+        with mock.patch.object(hv.urllib.request, "urlopen", urlopen):
+            self.assertFalse(hv._eleven_forget("stop1", waits=(0, 0, 0)))
+        self.assertEqual(len(tries), 1)
+
+    def test_playful_labels_left_off(self):
+        v = {"voice_id": "x", "name": "Laura", "labels": {"gender": "female", "description": "sassy"}}
+        self.assertEqual(hv._label(v), "Laura - woman")
+        v = {"voice_id": "y", "name": "River", "labels": {"gender": "", "description": "calm"}}
+        self.assertEqual(hv._label(v), "River - calm voice")
 
     def test_no_key_uses_device(self):
         os.environ.pop("ELEVENLABS_API_KEY", None)

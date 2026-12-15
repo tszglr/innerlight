@@ -2198,6 +2198,13 @@
    "kind": "New",
    "what": "From the first tap anywhere, each welcome photo plays a soft, real nature recording that matches it: garden birds and light wind for the garden photos, the Pacific Ocean for the wave photo, birds and wind with the far-off Pacific for the peaches photo, wind in the treetops, evening birds, night crickets, soft rain and still morning air. The sound changes gently with the photo and steps back under the music. A leaf button turns it off, and it mutes with the music. On iPhone, sound can only begin after the first touch, which is Apple's rule for every website. Recordings are free to use; credits are kept with the files.",
    "why": "The founder asked for natural sound matching each photo from the first tap, with no voices."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Spoken lines are now really erased from the voice service",
+   "kind": "Fixed",
+   "what": "The natural-voice service saves each spoken line a moment after it sends the sound back, so the erase the site sent right away arrived too early and the line stayed. Now the site keeps a short waiting list of each line's number only, never its words, on its lasting disk, and keeps trying: after 3 seconds, 10 seconds, 30 seconds, 90 seconds and 5 minutes, then every 15 minutes for up to a day. A line is crossed off only after the service confirms it is gone, and the list survives a restart of the site. A voice key the service refuses is now set aside at once, so no one hears a pause before the device voice. Voice names now show only calm, plain describing words.",
+   "why": "The founder's site promises that each spoken line is erased. Checking the live site showed the service was still keeping them."
   }
  ]
 }

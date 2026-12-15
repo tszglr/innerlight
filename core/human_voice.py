@@ -124,7 +124,13 @@ _WARM_WORDS = ("warm", "calm", "soft", "sooth", "gentle", "reassur", "comfort", 
                "kind", "smooth", "relax", "mellow", "caring", "natural", "conversational")
 _HARSH_WORDS = ("intense", "aggressive", "shout", "excited", "energetic", "hyped", "raspy",
                 "gravel", "authoritative", "villain", "dramatic", "spooky", "announcer", "news",
-                "seductive", "sultry", "flirt")
+                "seductive", "sultry", "flirt", "sassy")
+
+# Words worth showing next to a voice's name on a crisis site. Others the
+# service uses ("sassy", "cute", "crisp", "classy"...) are left off the label.
+_KIND_WORDS = ("warm", "calm", "soft", "soothing", "gentle", "reassuring", "comforting",
+               "friendly", "kind", "smooth", "relaxed", "mellow", "caring", "natural",
+               "conversational", "deep", "clear", "professional", "mature", "casual")
 
 _eleven_voice_cache: Optional[List[Dict[str, Any]]] = None
 _eleven_voice_cache_at = 0.0
@@ -151,6 +157,8 @@ def _label(v: Dict[str, Any]) -> str:
     gender = (labels.get("gender") or "").lower()
     who = {"female": "woman", "male": "man"}.get(gender, "voice")
     desc = (labels.get("description") or labels.get("descriptive") or "").strip().lower()
+    if desc not in _KIND_WORDS:
+        desc = ""
     accent = (labels.get("accent") or "").strip()
     name = (v.get("name") or "Voice").split(" - ")[0].strip()
     bits = name + " - " + ((desc + " ") if desc and desc not in ("young", "old", "middle aged") else "") + who
@@ -200,21 +208,152 @@ def _eleven_tts(text: str, voice_id: str, model: str, lang_code: Optional[str]) 
     with urllib.request.urlopen(req, timeout=25) as resp:
         audio = resp.read()
         hist = resp.headers.get("history-item-id") or ""
-    if ELEVEN_DELETE_HISTORY and hist:
-        threading.Thread(target=_eleven_forget, args=(hist,), daemon=True).start()
+    if ELEVEN_DELETE_HISTORY:
+        if hist:
+            _forget_queue(hist)
+        else:
+            print("[Voice] the voice service sent no history id, so this line cannot be erased")
     return {"audio_b64": base64.b64encode(audio).decode(), "mime": "audio/mpeg",
             "provider": "elevenlabs", "model": model}
 
 
-def _eleven_forget(history_item_id: str) -> None:
-    """Delete the spoken line from the ElevenLabs history (privacy)."""
+# Erasing each spoken line (privacy).
+# The service sends the audio back BEFORE it has saved the line to the
+# account's history, so a delete sent at once is answered "not found" (404)
+# even though the line is about to be kept. A 404 therefore means "not there
+# yet", never "erased". So each line's history id goes into a small waiting
+# list kept on the server's lasting disk (only the id and times, never the
+# words), and a quiet helper keeps trying: after 3 s, 10 s, 30 s, 90 s, 5 min,
+# then every 15 min for up to a day. After a delete is accepted it asks for
+# the line again, and only when the service no longer has it is the id
+# crossed off. Because the list is on disk, a restart of the site does not
+# lose a line that still has to be erased.
+_FORGET_WAITS = (3, 10, 30, 90, 300, 900)
+_FORGET_GIVE_UP = 24 * 3600
+_FORGET_AUTOSTART = True
+_FORGET_FILE = os.path.join(
+    os.environ.get("VOICE_DATA_DIR") or ("/var/data" if os.path.isdir("/var/data") else "/tmp"),
+    "voice_erase_pending.json")
+_forget_lock = threading.Lock()
+_forget_pending: Optional[Dict[str, Dict[str, float]]] = None
+_forget_thread: Optional[threading.Thread] = None
+
+
+def _forget_load() -> Dict[str, Dict[str, float]]:
+    global _forget_pending
+    if _forget_pending is None:
+        try:
+            with open(_FORGET_FILE) as f:
+                data = json.load(f)
+            _forget_pending = {str(k): dict(v) for k, v in data.items()} if isinstance(data, dict) else {}
+        except Exception:
+            _forget_pending = {}
+    return _forget_pending
+
+
+def _forget_save() -> None:
     try:
-        req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/history/{history_item_id}", method="DELETE",
-            headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]})
-        urllib.request.urlopen(req, timeout=15).read()
-    except Exception as e:  # best effort; never affects the person
-        print(f"[Voice] could not clear ElevenLabs history item: {e}")
+        tmp = _FORGET_FILE + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(_forget_pending or {}, f)
+        os.replace(tmp, _FORGET_FILE)
+    except Exception as e:
+        print(f"[Voice] could not save the erase list ({type(e).__name__})")
+
+
+def _forget_queue(history_item_id: str) -> None:
+    now = time.time()
+    with _forget_lock:
+        _forget_load()[history_item_id] = {"since": now, "tries": 0, "next": now + _FORGET_WAITS[0]}
+        _forget_save()
+    if _FORGET_AUTOSTART:
+        _forget_start()
+
+
+def _forget_try(history_item_id: str) -> str:
+    """One try. Returns 'gone', 'wait' (try again later) or 'stop'."""
+    key = os.environ.get("ELEVENLABS_API_KEY", "")
+    if not key:
+        return "wait"
+    url = f"https://api.elevenlabs.io/v1/history/{history_item_id}"
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            url, method="DELETE", headers={"xi-api-key": key}), timeout=15).read()
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 409, 425, 429) or e.code >= 500:
+            return "wait"  # not saved yet, busy, or a passing problem
+        print(f"[Voice] erasing a spoken line was refused (HTTP {e.code}); "
+              "the voice key may not be allowed to change history")
+        return "stop"
+    except Exception:
+        return "wait"
+    # Accepted. Make sure it is really gone before crossing it off.
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            url, method="GET", headers={"xi-api-key": key}), timeout=15).read()
+        return "wait"  # still there: delete again later
+    except urllib.error.HTTPError as e:
+        return "wait" if e.code >= 500 or e.code == 429 else "gone"
+    except Exception:
+        return "gone"  # the delete was accepted; a network hiccup on the check
+
+
+def _forget_run_due(now: Optional[float] = None) -> None:
+    """Try every line whose turn has come. Safe to call at any time."""
+    now = time.time() if now is None else now
+    with _forget_lock:
+        due = [k for k, v in _forget_load().items() if v.get("next", 0) <= now]
+    for hid in due:
+        result = _forget_try(hid)
+        with _forget_lock:
+            item = _forget_load().get(hid)
+            if item is None:
+                continue
+            if result == "gone":
+                del _forget_pending[hid]
+            elif result == "stop" or now - item.get("since", now) > _FORGET_GIVE_UP:
+                print("[Voice] a spoken line could not be erased from the voice history")
+                del _forget_pending[hid]
+            else:
+                item["tries"] = item.get("tries", 0) + 1
+                step = _FORGET_WAITS[min(int(item["tries"]), len(_FORGET_WAITS) - 1)]
+                item["next"] = now + step
+            _forget_save()
+
+
+def _forget_loop() -> None:
+    while True:
+        time.sleep(1)
+        try:
+            _forget_run_due()
+        except Exception as e:  # never let the helper die
+            print(f"[Voice] erase helper problem ({type(e).__name__})")
+
+
+def _forget_start() -> None:
+    global _forget_thread
+    with _forget_lock:
+        if _forget_thread is not None and _forget_thread.is_alive():
+            return
+        _forget_thread = threading.Thread(target=_forget_loop, daemon=True, name="voice-erase")
+        _forget_thread.start()
+
+
+def _eleven_forget(history_item_id: str, waits=None) -> bool:
+    """Erase one line now, waiting between tries (used by tests and tools)."""
+    for wait in (_FORGET_WAITS if waits is None else waits):
+        time.sleep(wait)
+        result = _forget_try(history_item_id)
+        if result == "gone":
+            return True
+        if result == "stop":
+            return False
+    return False
+
+
+# After a restart, pick up any lines still waiting to be erased.
+if os.environ.get("ELEVENLABS_API_KEY") and _forget_load():
+    _forget_start()
 
 
 def _elevenlabs(text: str, voice_id: str = "", lang: str = "en") -> Dict[str, Any]:
@@ -237,10 +376,20 @@ def _elevenlabs(text: str, voice_id: str = "", lang: str = "en") -> Dict[str, An
             return _eleven_tts(text, v, model, lc)
         except urllib.error.HTTPError as e:
             if e.code in (400, 404, 422):
-                last = e
+                body = _detail(e)
+                # A refused key can come back as 400 (for example, the key's ID
+                # saved in place of the key itself). Retrying cannot help.
+                if "authentication" in body or "api_key" in body:
+                    raise _KeyRefused(body)
+                last = urllib.error.HTTPError(e.url, e.code, e.msg, e.hdrs, None)
+                last.read = lambda b=body.encode(): b  # keep the reason readable
                 continue
             raise
     raise last  # type: ignore[misc]
+
+
+class _KeyRefused(Exception):
+    """The voice service refused the key itself."""
 
 
 # ---------------------------------------------------------------------------
@@ -345,6 +494,10 @@ def synthesize(text: str, voice_id: str = "", lang: str = "en") -> Dict[str, Any
                 continue
             print(f"[Voice] {reason}")
             return {"use_browser": True, "reason": reason}
+        except _KeyRefused as e:
+            reason = f"{provider}_key_refused: {e}"
+            _mark_down(provider, reason)
+            continue
         except Exception as e:
             reason = f"{provider}_error: {e}"
             _mark_down(provider, reason)
