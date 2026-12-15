@@ -36,6 +36,11 @@ import urllib.request
 import urllib.error
 from typing import Optional, Dict, Any, List
 
+try:
+    import voice_library as _library
+except ImportError:  # imported as core.human_voice
+    from core import voice_library as _library  # type: ignore
+
 
 # ---------------------------------------------------------------------------
 # Service health: a service that refuses (bad key, no credits, retired, too
@@ -371,9 +376,15 @@ def _elevenlabs(text: str, voice_id: str = "", lang: str = "en") -> Dict[str, An
     if code in _FLASH_LANGS:
         tries.append((ELEVEN_FALLBACK_MODEL, code, vid))
     last = None
+    lib = _library.find(vid) if vid != ELEVEN_VOICE else None
+    saved = False
     for model, lc, v in tries:
         try:
-            return _eleven_tts(text, v, model, lc)
+            out = _eleven_tts(text, v, model, lc)
+            if lib and v != vid:
+                # the chosen library voice could not speak; the default spoke
+                _library.mark_broken(vid, "the service would not speak with this voice")
+            return out
         except urllib.error.HTTPError as e:
             if e.code in (400, 404, 422):
                 body = _detail(e)
@@ -381,6 +392,15 @@ def _elevenlabs(text: str, voice_id: str = "", lang: str = "en") -> Dict[str, An
                 # saved in place of the key itself). Retrying cannot help.
                 if "authentication" in body or "api_key" in body:
                     raise _KeyRefused(body)
+                # A library voice the service will not use directly: save it
+                # to the account once (no custom voice slot used), try again.
+                if lib and v == vid and not saved and "voice" in body.lower():
+                    saved = True
+                    if _library.add_to_account(vid):
+                        try:
+                            return _eleven_tts(text, v, model, lc)
+                        except urllib.error.HTTPError:
+                            pass
                 last = urllib.error.HTTPError(e.url, e.code, e.msg, e.hdrs, None)
                 last.read = lambda b=body.encode(): b  # keep the reason readable
                 continue
@@ -426,30 +446,68 @@ _SPEAKERS = {"elevenlabs": _elevenlabs, "openai": _openai}
 # ---------------------------------------------------------------------------
 # Public functions used by the app
 # ---------------------------------------------------------------------------
+def _with_groups(voices: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The account's own voices, each placed in its accent's group."""
+    out = []
+    for v in voices:
+        label = v.get("label", "")
+        group = "British" if "(British)" in label else (
+            label[label.rfind("(") + 1:-1] if label.endswith(")") and "(" in label else "American")
+        out.append({**v, "label": label.split(" (")[0] if label.endswith(")") else label,
+                    "group": group})
+    return out
+
+
+def _merge(own: List[Dict[str, Any]], lib: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    seen, out = set(), []
+    for v in lib + own:
+        if v["id"] in seen:
+            continue
+        seen.add(v["id"])
+        out.append(v)
+    out.sort(key=lambda v: ((v.get("group") or "").lower(),
+                            {"female": 0, "male": 1}.get(v.get("gender", ""), 2)))
+    return out
+
+
 def list_voices(lang: str = "en") -> Dict[str, Any]:
     """Voices the person can choose from, ONLY from a service that is working
-    right now, so every choice shown really changes the voice heard. Both
-    services speak every supported language with the same voices."""
+    right now, so every choice shown really changes the voice heard.
+
+    December 15, 2026: each site language now has its own voices from many
+    backgrounds and accents, women and men in equal number (voice_library).
+    Tongan has none, because no voice service speaks it yet: the device voice
+    is used there."""
+    site = (lang or "en")[:2].lower()
     for provider in _configured():
         if _is_down(provider):
             continue
         if provider == "elevenlabs":
+            if site not in _ELEVEN_LANG:
+                return {"provider": "elevenlabs", "voices": []}
             try:
-                live = _fetch_eleven_voices()
-                _mark_up("elevenlabs")
-                if live:
-                    return {"provider": "elevenlabs", "voices": live}
-            except urllib.error.HTTPError as e:
-                detail = _detail(e)
-                # A key made only for speaking (no permission to read the voice
-                # list) still speaks: offer the standard warm voices instead.
-                if e.code == 401 and "permission" in detail.lower():
-                    return {"provider": "elevenlabs", "voices": CURATED_ELEVEN_VOICES}
-                _mark_down("elevenlabs", f"http_{e.code}: {detail}")
-                continue
+                _library.refresh_if_due()
+                lib = _library.offered(site)
             except Exception as e:
-                print(f"[Voice] could not list ElevenLabs voices: {e}")
-            return {"provider": "elevenlabs", "voices": CURATED_ELEVEN_VOICES}
+                print(f"[Voice] could not read the voice list: {e}")
+                lib = []
+            own: List[Dict[str, Any]] = []
+            if site == "en" or not lib:
+                try:
+                    own = _with_groups(_fetch_eleven_voices())
+                    _mark_up("elevenlabs")
+                except urllib.error.HTTPError as e:
+                    detail = _detail(e)
+                    # A key made only for speaking (no permission to read the
+                    # voice list) still speaks: offer the standard warm voices.
+                    if not (e.code == 401 and "permission" in detail.lower()):
+                        _mark_down("elevenlabs", f"http_{e.code}: {detail}")
+                        continue
+                    own = _with_groups(CURATED_ELEVEN_VOICES)
+                except Exception as e:
+                    print(f"[Voice] could not list ElevenLabs voices: {e}")
+                    own = _with_groups(CURATED_ELEVEN_VOICES)
+            return {"provider": "elevenlabs", "voices": _merge(own, lib) if lib else own}
         if provider == "openai":
             return {"provider": "openai", "voices": OPENAI_VOICES}
     return {"provider": None, "voices": []}

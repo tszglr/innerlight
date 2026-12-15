@@ -63,7 +63,14 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.forget = [mock.patch.object(hv, "_FORGET_FILE", os.path.join(self.tmp.name, "erase.json")),
                        mock.patch.object(hv, "_FORGET_AUTOSTART", False),
-                       mock.patch.object(hv, "_forget_pending", None)]
+                       mock.patch.object(hv, "_forget_pending", None),
+                       mock.patch.object(hv._library, "AUTOSTART", False),
+                       mock.patch.object(hv._library, "PAUSE", 0),
+                       mock.patch.object(hv._library, "CATALOG_FILE", os.path.join(self.tmp.name, "cat.json")),
+                       mock.patch.object(hv._library, "CHOICES_FILE", os.path.join(self.tmp.name, "choices.json")),
+                       mock.patch.object(hv._library, "_catalog", {"built": 0, "langs": {}}),
+                       mock.patch.object(hv._library, "_choices", None),
+                       mock.patch.object(hv._library, "_last_fail", 0.0)]
         for m in self.forget:
             m.start()
 

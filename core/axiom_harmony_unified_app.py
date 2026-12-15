@@ -9673,8 +9673,18 @@ async function populateVoicePicker(){
   try{
     var d = await _voiceServiceList(pageLang);
     if (d && d.voices && d.voices.length){
-      opts += '<optgroup label="'+_optEsc(_ilux('vp.human'))+'">';
-      d.voices.forEach(function(v){ any=true; serviceIds[v.id]=1; opts += '<option value="'+_optEsc(v.id)+'">'+_optEsc(v.label||v.id)+'</option>'; });
+      // one group per accent (women and men side by side), so a person can
+      // find a voice that sounds like home; groups come in alphabetical order
+      var grp = null;
+      d.voices.forEach(function(v){
+        var g = v.group || '';
+        if (grp === null || g !== grp){
+          if (grp !== null) opts += '</optgroup>';
+          grp = g;
+          opts += '<optgroup label="'+_optEsc(_ilux('vp.human') + (g ? ' \u00b7 ' + g : ''))+'">';
+        }
+        any=true; serviceIds[v.id]=1; opts += '<option value="'+_optEsc(v.id)+'">'+_optEsc(v.label||v.id)+'</option>';
+      });
       opts += '</optgroup>';
     }
   }catch(e){}
@@ -11844,7 +11854,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v13", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v14", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11858,7 +11868,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -13348,7 +13358,7 @@ def page_updates():
     </div>
     <div class="card">
       <h3 style="margin-top:0;">Choosing a voice now changes the voice, and the voices sound human again</h3>
-      <p style="margin-bottom:0;">Picking a different voice kept the same voice, and the voices sounded flat. The outside natural-voice service InnerLight first used had shut down, so every choice fell back to one voice on your device. InnerLight now uses a newer natural-voice service that speaks 13 of the site&rsquo;s 14 languages, offers its warm voices only while it is really working, and erases each spoken line from that service once the service has saved it, checking that it is gone. If you pick a voice on your own device, that exact voice is used, and robotic novelty voices are no longer offered.</p>
+      <p style="margin-bottom:0;">Picking a different voice kept the same voice, and the voices sounded flat. The outside natural-voice service InnerLight first used had shut down, so every choice fell back to one voice on your device. InnerLight now uses a newer natural-voice service that speaks 13 of the site&rsquo;s 14 languages, offers its warm voices only while it is really working, and erases each spoken line from that service once the service has saved it, checking that it is gone. You can now choose from women and men in equal number from many backgrounds and accents, including African American voices and English spoken with Spanish, Chinese and many other accents, plus native voices in 13 of the site's 14 languages. Voices are real people's recorded voices, never caricatures, and you always choose. If you pick a voice on your own device, that exact voice is used, and robotic novelty voices are no longer offered.</p>
     </div>
     <div class="card">
       <h3 style="margin-top:0;">A quiet calm slider, only if you want it</h3>
@@ -13556,7 +13566,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v13")
+    return _info_page("Building in the open", inner, "updates-v14")
 
 
 @app.route("/console")
@@ -18321,6 +18331,11 @@ def admin_dashboard():
       <p style="margin-top:0;color:#ffffff;font-size:13.5px;">Test people go through the real InnerLight, live: the real conversation, the real check-ins, the real provider page and the real request for a person. They light up on this Watch marked TEST. No real provider, 988, 911 or dispatch is ever contacted.</p>
       <a href="/watch/testlab" style="display:inline-block;background:#ffffff;color:#5b2fd6;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Open the Test Lab &rarr;</a>
     </div>
+    <h2 class="ledger" id="voicesroom" data-sec="sec-voices">Voices</h2>
+    <div class="card" style="background:linear-gradient(135deg,#00b8d9,#6a3df0 55%,#e0338f);border:1px solid #b8c6ff;">
+      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">Every natural voice the site offers, in each language: women and men from many backgrounds and accents. Hear each one and hide any that does not feel right. A hidden voice is never offered to anyone.</p>
+      <a href="/watch/voices" style="display:inline-block;background:#ffffff;color:#5b2fd6;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Open the voices &rarr;</a>
+    </div>
     <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
     <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">
       <p style="margin-top:0;color:#ffffff;font-size:13.5px;">A fully simulated InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
@@ -19610,7 +19625,7 @@ def admin_dashboard():
       {name:'Live', color:'#2f6bff', c2:'#6a3df0', ids:['numbers','sec-field','sec-live','sec-room','sec-nightlog','sec-personby']},
       {name:'Safety', color:'#ff4d6d', c2:'#ff8a3d', ids:['sec-exigent','sec-referrals','sec-security']},
       {name:'Research', color:'#6a3df0', c2:'#b04dff', ids:['sec-ledger','sec-sessperday','sec-trackreact','sec-heart','sec-lenses','sec-subzones','sec-scimethod','sec-research-basis','sec-said']},
-      {name:'Sound', color:'#00a99d', c2:'#12b76a', more:1, ids:['sec-zenlab','sec-music','sec-playlog']},
+      {name:'Sound', color:'#00a99d', c2:'#12b76a', more:1, ids:['sec-zenlab','sec-voices','sec-music','sec-playlog']},
       {name:'Money', color:'#12b76a', c2:'#00a99d', more:1, ids:['sec-dispatch']},
       {name:'Site & team', color:'#00b8d9', c2:'#2f6bff', more:1, ids:['sec-updates','sec-adminlog','sec-team','sec-demo','sec-proving']}
     ];
@@ -24872,3 +24887,16 @@ try:
     _register_test_lab(app, globals())
 except Exception as _tle:
     print("[test-lab] not loaded:", str(_tle)[:200])
+
+# ===========================================================================
+# VOICES ROOM (founder only): hear every voice offered in every language and
+# hide any that does not feel right. The voice list is built in the
+# background from the voice service's library and refreshed weekly.
+# ===========================================================================
+try:
+    from voice_gallery import register_voice_gallery as _register_voice_gallery
+    _register_voice_gallery(app, globals())
+    import voice_library as _voice_library
+    threading.Timer(30, _voice_library.refresh_if_due).start()
+except Exception as _vge:
+    print("[voices] not loaded:", str(_vge)[:200])
