@@ -1016,6 +1016,10 @@ PUBLIC_PAGE = """
       border-radius:999px; font-family:var(--il-sans); font-weight:700; text-decoration:none; cursor:pointer; }
     #il-look-btn { width:40px; padding:0; font-size:18px; line-height:1; background:var(--il-panel); color:var(--il-ink);
       border:1px solid var(--il-line); }
+    #il-nature-btn { width:40px; padding:0; font-size:18px; line-height:1; background:var(--il-panel); color:var(--il-ink);
+      border:1px solid var(--il-line); position:relative; }
+    #il-nature-btn.off { opacity:.55; }
+    #il-nature-btn.off::after { content:""; position:absolute; left:9px; right:9px; top:50%; height:2px; background:var(--il-ink); transform:rotate(-45deg); border-radius:2px; }
     #il-988 { padding:0 15px; font-size:16px; background:var(--il-danger); color:var(--il-on-danger) !important; border:0;
       box-shadow:0 4px 14px rgba(0,0,0,.18); }
 
@@ -1138,6 +1142,7 @@ PUBLIC_PAGE = """
 <body>
   <div id="il-topband" aria-hidden="true"></div>
   <div id="il-quick">
+    <button type="button" id="il-nature-btn" onclick="try{ZN.press()}catch(e){}" aria-label="Nature sounds" data-i18n-aria="gate.nature" title="Nature sounds" aria-pressed="true">&#127807;</button>
     <button type="button" id="il-look-btn" onclick="ilToggleLook()" aria-label="Switch look">&#9790;</button>
     <a id="il-988" href="tel:988" aria-label="Call 988, the Suicide and Crisis Lifeline">&#9742;&nbsp;988</a>
   </div>
@@ -1149,6 +1154,7 @@ PUBLIC_PAGE = """
     </nav>
   </header>
   <main>
+    <script src="/zenisys/nature.js"></script>
     <!-- TAP TO BEGIN -->
     <div id="welcome-gate">
       <div class="gate-stage" aria-hidden="true">
@@ -1237,6 +1243,7 @@ PUBLIC_PAGE = """
       es: {
         "gate.tagline": "Un lugar tranquilo y privado para contar tu historia.<br>Nada de lo que compartas se muestra a nadie sin tu permiso &mdash; est&aacute; cifrado.",
         "gate.begin": "Toca para comenzar",
+        "gate.nature": "Sonidos de la naturaleza",
         "gate.startnote": "La m&uacute;sica suave y tu c&aacute;mara comienzan con calma cuando tocas.",
         "gate.camera": "<b style='color:#99673e;'>Sobre tu c&aacute;mara:</b> tu video se analiza <b>en tu propio dispositivo</b> &mdash; solo para leer con suavidad tu expresi&oacute;n y tu ritmo card&iacute;aco. El video en s&iacute; <b>nunca se nos env&iacute;a ni se guarda en ning&uacute;n lugar</b>. Nada sale de tu dispositivo. Puedes rechazar la c&aacute;mara y usar todo lo dem&aacute;s.",
         "gate.ainotice": "<b style='color:#99673e;'>Ten en cuenta:</b> InnerLight es un <b>programa de inteligencia artificial</b> &mdash; una computadora, no una persona. No es un terapeuta, m&eacute;dico ni abogado, y puede no ser apropiado para algunos menores. En una emergencia, llama o env&iacute;a un mensaje al <b>988</b>, o llama al <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>C&oacute;mo respondemos en una crisis</a>",
@@ -1286,6 +1293,7 @@ PUBLIC_PAGE = """
       zh: {
         "gate.tagline": "一个安静、私密的地方，倾诉你的心事。<br>未经你的允许，你分享的一切都不会展示给任何人——它是加密的。",
         "gate.begin": "轻触开始",
+        "gate.nature": "大自然的声音",
         "gate.startnote": "轻触后，柔和的音乐和你的摄像头会缓缓开启。",
         "gate.camera": "<b style='color:#99673e;'>关于你的摄像头：</b>你的视频只在<b>你自己的设备上</b>分析——只用来轻轻读取你的表情和心率。视频本身<b>绝不会发送给我们，也不会保存在任何地方</b>。没有任何内容离开你的设备。你可以拒绝使用摄像头，并继续使用其他所有功能。",
         "gate.ainotice": "<b style='color:#99673e;'>请注意：</b>InnerLight 是一个<b>人工智能程序</b>——一台计算机，不是真人。它不是心理治疗师、医生或律师，可能不适合部分未成年人。如遇紧急情况，请拨打或发短信至 <b>988</b>，或拨打 <b>911</b>。<a href='/safety' style='color:#2e6e8e;'>我们如何应对危机</a>",
@@ -1335,6 +1343,7 @@ PUBLIC_PAGE = """
       hi: {
         "gate.tagline": "अपनी बात कहने के लिए एक शांत, निजी जगह।<br>आपकी अनुमति के बिना, आप जो भी साझा करते हैं वह किसी को नहीं दिखाया जाता &mdash; वह एन्क्रिप्टेड (सुरक्षित रूप से कूटबद्ध) है।",
         "gate.begin": "शुरू करने के लिए टैप करें",
+        "gate.nature": "प्रकृति की आवाज़ें",
         "gate.startnote": "टैप करते ही हल्का संगीत और आपका कैमरा धीरे-धीरे शुरू होते हैं।",
         "gate.camera": "<b style='color:#99673e;'>आपके कैमरे के बारे में:</b> आपका वीडियो <b>आपके अपने डिवाइस पर ही</b> विश्लेषित होता है &mdash; केवल आपके हाव-भाव और हृदय-गति के संकेत धीरे से पढ़ने के लिए। वीडियो स्वयं <b>कभी हमें नहीं भेजा जाता और कहीं भी सहेजा नहीं जाता</b>। कुछ भी आपके डिवाइस से बाहर नहीं जाता। आप कैमरा मना कर सकते हैं और बाकी सब कुछ फिर भी इस्तेमाल कर सकते हैं।",
         "gate.ainotice": "<b style='color:#99673e;'>कृपया जान लें:</b> InnerLight एक <b>आर्टिफ़िशियल इंटेलिजेंस प्रोग्राम</b> है &mdash; एक कंप्यूटर, कोई इंसान नहीं। यह कोई थेरेपिस्ट, डॉक्टर या वकील नहीं है, और कुछ नाबालिगों के लिए उपयुक्त नहीं हो सकता। आपात स्थिति में <b>988</b> पर कॉल या संदेश करें, या <b>911</b> पर कॉल करें। <a href='/safety' style='color:#2e6e8e;'>संकट में हम कैसे जवाब देते हैं</a>",
@@ -1384,6 +1393,7 @@ PUBLIC_PAGE = """
       pa: {
         "gate.tagline": "ਆਪਣੀ ਗੱਲ ਕਹਿਣ ਲਈ ਇੱਕ ਸ਼ਾਂਤ, ਨਿੱਜੀ ਥਾਂ।<br>ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਤੋਂ ਬਿਨਾਂ, ਜੋ ਵੀ ਤੁਸੀਂ ਸਾਂਝਾ ਕਰਦੇ ਹੋ ਉਹ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾਂਦਾ &mdash; ਉਹ ਐਨਕ੍ਰਿਪਟਡ (ਸੁਰੱਖਿਅਤ ਕੋਡ ਵਿੱਚ) ਹੈ।",
         "gate.begin": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ",
+        "gate.nature": "ਕੁਦਰਤ ਦੀਆਂ ਆਵਾਜ਼ਾਂ",
         "gate.startnote": "ਟੈਪ ਕਰਦਿਆਂ ਹੀ ਹੌਲੀ ਸੰਗੀਤ ਅਤੇ ਤੁਹਾਡਾ ਕੈਮਰਾ ਹੌਲੀ-ਹੌਲੀ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।",
         "gate.camera": "<b style='color:#99673e;'>ਤੁਹਾਡੇ ਕੈਮਰੇ ਬਾਰੇ:</b> ਤੁਹਾਡੀ ਵੀਡੀਓ <b>ਤੁਹਾਡੀ ਆਪਣੀ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ</b> ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ &mdash; ਸਿਰਫ਼ ਤੁਹਾਡੇ ਹਾਵ-ਭਾਵ ਅਤੇ ਦਿਲ ਦੀ ਧੜਕਣ ਦੇ ਸੰਕੇਤ ਹੌਲੀ ਜਿਹੇ ਪੜ੍ਹਨ ਲਈ। ਵੀਡੀਓ ਆਪ <b>ਕਦੇ ਵੀ ਸਾਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ ਅਤੇ ਕਿਤੇ ਵੀ ਸਾਂਭੀ ਨਹੀਂ ਜਾਂਦੀ</b>। ਕੁਝ ਵੀ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ। ਤੁਸੀਂ ਕੈਮਰੇ ਤੋਂ ਇਨਕਾਰ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਬਾਕੀ ਸਭ ਕੁਝ ਫਿਰ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ।",
         "gate.ainotice": "<b style='color:#99673e;'>ਕਿਰਪਾ ਕਰਕੇ ਜਾਣ ਲਵੋ:</b> InnerLight ਇੱਕ <b>ਆਰਟੀਫ਼ੀਸ਼ੀਅਲ ਇੰਟੈਲੀਜੈਂਸ ਪ੍ਰੋਗਰਾਮ</b> ਹੈ &mdash; ਇੱਕ ਕੰਪਿਊਟਰ, ਕੋਈ ਇਨਸਾਨ ਨਹੀਂ। ਇਹ ਕੋਈ ਥੈਰੇਪਿਸਟ, ਡਾਕਟਰ ਜਾਂ ਵਕੀਲ ਨਹੀਂ ਹੈ, ਅਤੇ ਕੁਝ ਨਾਬਾਲਗਾਂ ਲਈ ਢੁਕਵਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਐਮਰਜੈਂਸੀ ਵਿੱਚ <b>988</b> ਉੱਤੇ ਕਾਲ ਜਾਂ ਸੁਨੇਹਾ ਭੇਜੋ, ਜਾਂ <b>911</b> ਉੱਤੇ ਕਾਲ ਕਰੋ। <a href='/safety' style='color:#2e6e8e;'>ਸੰਕਟ ਵਿੱਚ ਅਸੀਂ ਕਿਵੇਂ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ</a>",
@@ -1433,6 +1443,7 @@ PUBLIC_PAGE = """
       bn: {
         "gate.tagline": "নিজের কথা বলার জন্য একটি শান্ত, ব্যক্তিগত জায়গা।<br>আপনার অনুমতি ছাড়া, আপনি যা ভাগ করেন তা কাউকে দেখানো হয় না &mdash; তা এনক্রিপ্ট করা (সুরক্ষিতভাবে কোডবদ্ধ)।",
         "gate.begin": "শুরু করতে ট্যাপ করুন",
+        "gate.nature": "প্রকৃতির শব্দ",
         "gate.startnote": "ট্যাপ করলেই মৃদু সংগীত আর আপনার ক্যামেরা ধীরে ধীরে চালু হয়।",
         "gate.camera": "<b style='color:#99673e;'>আপনার ক্যামেরা সম্পর্কে:</b> আপনার ভিডিও <b>আপনার নিজের ডিভাইসেই</b> বিশ্লেষণ করা হয় &mdash; শুধু আপনার মুখের ভাব ও হৃদস্পন্দনের সংকেত আলতোভাবে পড়ার জন্য। ভিডিওটি নিজে <b>কখনো আমাদের কাছে পাঠানো হয় না, কোথাও সংরক্ষণও করা হয় না</b>। কিছুই আপনার ডিভাইসের বাইরে যায় না। আপনি ক্যামেরা প্রত্যাখ্যান করেও বাকি সবকিছু ব্যবহার করতে পারেন।",
         "gate.ainotice": "<b style='color:#99673e;'>দয়া করে জেনে রাখুন:</b> InnerLight একটি <b>কৃত্রিম বুদ্ধিমত্তা প্রোগ্রাম</b> &mdash; একটি কম্পিউটার, কোনো মানুষ নয়। এটি কোনো থেরাপিস্ট, ডাক্তার বা আইনজীবী নয়, এবং কিছু অপ্রাপ্তবয়স্কের জন্য উপযুক্ত না-ও হতে পারে। জরুরি অবস্থায় <b>988</b> নম্বরে কল বা টেক্সট করুন, অথবা <b>911</b> নম্বরে কল করুন। <a href='/safety' style='color:#2e6e8e;'>সংকটে আমরা কীভাবে সাড়া দিই</a>",
@@ -1482,6 +1493,7 @@ PUBLIC_PAGE = """
       tl: {
         "gate.tagline": "Isang tahimik at pribadong lugar para ikuwento ang iyong kalagayan.<br>Walang ipinapakita kaninuman ang anumang ibinahagi mo nang wala ang iyong pahintulot &mdash; naka-encrypt ito.",
         "gate.begin": "I-tap para magsimula",
+        "gate.nature": "Mga tunog ng kalikasan",
         "gate.startnote": "Marahang magsisimula ang mahinang musika at ang iyong camera kapag nag-tap ka.",
         "gate.camera": "<b style='color:#99673e;'>Tungkol sa iyong camera:</b> sinusuri ang iyong video <b>sa sarili mong device</b> &mdash; para lamang mahinahong mabasa ang iyong ekspresyon at senyales ng tibok ng puso. Ang video mismo ay <b>hindi kailanman ipinapadala sa amin o iniimbak saanman</b>. Walang umaalis sa iyong device. Maaari mong tanggihan ang camera at magagamit mo pa rin ang lahat ng iba pa.",
         "gate.ainotice": "<b style='color:#99673e;'>Pakitandaan:</b> ang InnerLight ay isang <b>artificial intelligence program</b> &mdash; isang computer, hindi tao. Hindi ito therapist, doktor, o abogado, at maaaring hindi angkop para sa ilang menor de edad. Sa emergency, tumawag o mag-text sa <b>988</b>, o tumawag sa <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Paano kami tumutugon sa krisis</a>",
@@ -1531,6 +1543,7 @@ PUBLIC_PAGE = """
       to: {
         "gate.tagline": "Ko ha feituʻu nonga mo fakapulipuli ke fai ai hoʻo talanoa.<br>ʻOku ʻikai fakahā ki ha taha ha meʻa ʻokú ke vahevahe ʻo taʻe ha ngofua meiate koe &mdash; ʻoku maluʻi fakakomipiuta (encrypted).",
         "gate.begin": "Lomiʻi ke kamata",
+        "gate.nature": "Ngaahi longoaʻa ʻo e natula",
         "gate.startnote": "ʻE kamata māmālie ʻa e hiva vaivai mo hoʻo mea faitā (camera) ʻi hoʻo lomiʻi.",
         "gate.camera": "<b style='color:#99673e;'>Fekauʻaki mo hoʻo mea faitā:</b> ʻoku sivisiviʻi hoʻo vitiō <b>ʻi hoʻo meʻangāue pē ʻaʻau</b> &mdash; ke lau māmālie pē ʻa e ngaahi fakaʻilonga ʻo ho fofonga mo e tā ʻo ho mafu. Ko e vitiō tonu <b>ʻoku ʻikai ʻaupito ʻoatu kiate kimautolu pe tauhi ʻi ha feituʻu</b>. ʻOku ʻikai mavahe ha meʻa mei hoʻo meʻangāue. ʻE lava ke ke fakafisi ʻa e mea faitā kae kei ngāueʻaki ʻa e meʻa kotoa pē.",
         "gate.ainotice": "<b style='color:#99673e;'>Kātaki ʻo ʻilo:</b> ko e InnerLight ko ha <b>polokalama ʻatamai fakaʻilekitulōnika (AI)</b> &mdash; ko ha komipiuta, ʻoku ʻikai ko ha tangata. ʻOku ʻikai ko ha toketā fakaʻatamai, toketā, pe loea, pea ʻe ʻikai ngalingali feʻunga ia ki he kau taʻu siʻi ʻe niʻihi. ʻI ha faingataʻa fakavavevave, telefoni pe fai ha pōpoaki ki he <b>988</b>, pe telefoni ki he <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Ko e founga ʻemau tali ʻi ha faingataʻa</a>",
@@ -1580,6 +1593,7 @@ PUBLIC_PAGE = """
       sw: {
         "gate.tagline": "Mahali pa utulivu na faragha pa kusimulia hadithi yako.<br>Hakuna unachoshiriki kinachoonyeshwa kwa yeyote bila ruhusa yako &mdash; kimefichwa kwa usimbaji.",
         "gate.begin": "Gusa kuanza",
+        "gate.nature": "Sauti za asili",
         "gate.startnote": "Muziki mpole na kamera yako huanza taratibu unapogusa.",
         "gate.camera": "<b>Kuhusu kamera yako:</b> video yako inachambuliwa <b>kwenye kifaa chako mwenyewe</b> &mdash; kwa ishara za sura na moyo pekee. Video yenyewe <b>haitumwi kwetu wala kuhifadhiwa popote</b>. Hakuna kinachoondoka kwenye kifaa chako. Unaweza kukataa kamera na bado utumie kila kitu kingine.",
         "gate.ainotice": "<b>Tafadhali fahamu:</b> InnerLight ni <b>programu ya akili bandia</b> &mdash; kompyuta, si binadamu. Si mtaalamu wa tiba, daktari, wala wakili, na huenda isifae baadhi ya watoto. Katika dharura, piga simu au tuma ujumbe <b>988</b> au piga <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Jinsi tunavyoitikia wakati wa dharura</a>",
@@ -1629,6 +1643,7 @@ PUBLIC_PAGE = """
       am: {
         "gate.tagline": "ታሪክዎን የሚነግሩበት ጸጥ ያለ የግል ቦታ።<br>ያለእርስዎ ፈቃድ የሚያካፍሉት ምንም ነገር ለማንም አይታይም &mdash; በምስጠራ የተጠበቀ ነው።",
         "gate.begin": "ለመጀመር ይንኩ",
+        "gate.nature": "የተፈጥሮ ድምፆች",
         "gate.startnote": "ሲነኩ ለስላሳ ሙዚቃና ካሜራዎ ቀስ ብለው ይጀምራሉ።",
         "gate.camera": "<b>ስለ ካሜራዎ:</b> ቪዲዮዎ <b>በራስዎ መሣሪያ ላይ</b> ብቻ ይተነተናል &mdash; ለስሜት መግለጫና የልብ ምልክቶች ብቻ። ቪዲዮው ራሱ <b>ወደ እኛ አይላክም፣ የትም አይቀመጥም</b>። ከመሣሪያዎ ምንም አይወጣም። ካሜራውን አልቀበልም ማለት ይችላሉ፤ ሌላውን ሁሉ አሁንም መጠቀም ይችላሉ።",
         "gate.ainotice": "<b>እባክዎ ይወቁ:</b> InnerLight <b>የአርቴፊሻል ኢንተለጀንስ ፕሮግራም</b> ነው &mdash; ኮምፒውተር እንጂ ሰው አይደለም። ቴራፒስት፣ ሐኪም ወይም ጠበቃ አይደለም፤ ለአንዳንድ ታዳጊዎች ላይስማማ ይችላል። በአስቸኳይ ሁኔታ <b>988</b> ይደውሉ ወይም መልእክት ይላኩ፣ ወይም <b>911</b> ይደውሉ። <a href='/safety' style='color:#2e6e8e;'>በችግር ጊዜ እንዴት እንደምንመልስ</a>",
@@ -1678,6 +1693,7 @@ PUBLIC_PAGE = """
       ha: {
         "gate.tagline": "Wuri mai natsuwa da sirri don ba da labarinka.<br>Babu abin da ka raba da za a nuna wa kowa ba tare da izininka ba &mdash; an ɓoye shi da rufa-rufa.",
         "gate.begin": "Taɓa don farawa",
+        "gate.nature": "Sautin yanayi",
         "gate.startnote": "Kiɗa mai laushi da kyamararka za su fara a hankali idan ka taɓa.",
         "gate.camera": "<b>Game da kyamararka:</b> ana nazarin bidiyonka <b>a kan na&#39;urarka kaɗai</b> &mdash; don alamun fuska da na zuciya kawai. Bidiyon kansa <b>ba a aiko mana ba, ba a adana shi ko'ina ba</b>. Babu abin da ke barin na&#39;urarka. Kana iya ƙin kyamarar kuma har yanzu ka yi amfani da sauran komai.",
         "gate.ainotice": "<b>Ka sani:</b> InnerLight <b>shirin basirar wucin gadi ne</b> &mdash; kwamfuta ce, ba mutum ba. Ba likita ba ne, ba mai ilimin halin ɗan adam ba, ba lauya ba, kuma wataƙila bai dace da wasu yara ba. A gaggawa, kira ko aika saƙo zuwa <b>988</b> ko kira <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Yadda muke amsawa a lokacin gaggawa</a>",
@@ -1727,6 +1743,7 @@ PUBLIC_PAGE = """
       ru: {
         "gate.tagline": "Тихое, приватное место, где можно рассказать свою историю.<br>Ничто из того, чем вы делитесь, никому не показывается без вашего разрешения — всё зашифровано.",
         "gate.begin": "Коснитесь, чтобы начать",
+        "gate.nature": "Звуки природы",
         "gate.startnote": "Мягкая музыка и ваша камера спокойно включатся после касания.",
         "gate.camera": "<b style='color:#99673e;'>О вашей камере:</b> видео анализируется <b>на вашем собственном устройстве</b> — только чтобы мягко читать выражение лица и сердечный ритм. Само видео <b>никогда не отправляется нам и нигде не сохраняется</b>. Ничто не покидает ваше устройство. Вы можете отказаться от камеры и пользоваться всем остальным.",
         "gate.ainotice": "<b style='color:#99673e;'>Обратите внимание:</b> InnerLight — это <b>программа искусственного интеллекта</b>, компьютер, а не человек. Это не психотерапевт, не врач и не юрист, и программа может не подходить некоторым несовершеннолетним. В экстренной ситуации позвоните или напишите на <b>988</b> или позвоните <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Как мы действуем в кризис</a>",
@@ -1776,6 +1793,7 @@ PUBLIC_PAGE = """
       uk: {
         "gate.tagline": "Тихе, приватне місце, щоб розповісти свою історію.<br>Ніщо з того, чим ви ділитеся, нікому не показується без вашого дозволу — усе зашифровано.",
         "gate.begin": "Торкніться, щоб почати",
+        "gate.nature": "Звуки природи",
         "gate.startnote": "Ніжна музика і ваша камера спокійно ввімкнуться після дотику.",
         "gate.camera": "<b style='color:#99673e;'>Про вашу камеру:</b> відео аналізується <b>на вашому власному пристрої</b> — лише щоб лагідно читати вираз обличчя і серцевий ритм. Саме відео <b>ніколи не надсилається нам і ніде не зберігається</b>. Ніщо не залишає ваш пристрій. Ви можете відмовитися від камери й користуватися всім іншим.",
         "gate.ainotice": "<b style='color:#99673e;'>Зверніть увагу:</b> InnerLight — це <b>програма штучного інтелекту</b>, комп'ютер, а не людина. Це не психотерапевт, не лікар і не юрист, і програма може не підходити деяким неповнолітнім. У надзвичайній ситуації зателефонуйте або напишіть на <b>988</b> чи зателефонуйте <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Як ми діємо під час кризи</a>",
@@ -1825,6 +1843,7 @@ PUBLIC_PAGE = """
       bs: {
         "gate.tagline": "Tiho, privatno mjesto da ispričate svoju priču.<br>Ništa što podijelite ne pokazuje se nikome bez vaše dozvole — sve je šifrovano.",
         "gate.begin": "Dodirnite da počnete",
+        "gate.nature": "Zvuci prirode",
         "gate.startnote": "Nježna muzika i vaša kamera mirno će se uključiti nakon dodira.",
         "gate.camera": "<b style='color:#99673e;'>O vašoj kameri:</b> video se analizira <b>na vašem vlastitom uređaju</b> — samo da bi se nježno čitali izraz lica i otkucaji srca. Sam video <b>nikada nam se ne šalje i nigdje se ne čuva</b>. Ništa ne napušta vaš uređaj. Možete odbiti kameru i koristiti sve ostalo.",
         "gate.ainotice": "<b style='color:#99673e;'>Imajte na umu:</b> InnerLight je <b>program vještačke inteligencije</b>, računar, a ne osoba. Nije psihoterapeut, ljekar ni advokat, i možda nije prikladan za neke maloljetnike. U hitnom slučaju nazovite ili pošaljite poruku na <b>988</b> ili nazovite <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Kako postupamo u krizi</a>",
@@ -3730,6 +3749,7 @@ PUBLIC_PAGE = """
         var ph = document.getElementById('gate-photo');
         if (ph) ph.src = sc.src;
         window._gatePickedSrc = sc.src;   // carry the exact photo into the story
+        try { if (window.ZN) ZN.setPhoto(sc.src); } catch(e){}   // the sound of the place in the photo
         // a few slow motes of light, drifting upward
         var motes = document.getElementById('gate-motes');
         if (motes) {
@@ -4370,6 +4390,7 @@ function setScene(scene, byUser=true) {
   const frameA = document.getElementById('calm-photo-a');
   const frameB = document.getElementById('calm-photo-b');
   const src = SCENE_PHOTOS[scene];
+  try { if (src && window.ZN) ZN.setPhoto(src); } catch(e){}
   if (!frameA || !frameB || !src) return;
   // Crossfade: load into the hidden frame, then trade opacities slowly.
   // Full-bleed: one continuous photograph fills the entire screen, edge to
@@ -7910,6 +7931,7 @@ function toggleMute(){
   if (b){ b.setAttribute('aria-pressed', userMuted ? 'true' : 'false');
     b.setAttribute('aria-label', userMuted ? 'Unmute music' : 'Mute music'); }
   try { ZM.setMute(userMuted); } catch(e){}
+  try { if (window.ZN) ZN.follow(userMuted); } catch(e){}
 }
 // ================= READINESS CHECK — tests the device, installs nothing =================
 // Runs quietly at start; if something could hurt the experience, it offers a
@@ -8023,6 +8045,7 @@ async function startExperience() {
   // inside this same tap, before the camera or face models load, so the
   // music is heard right away on every device (iPhone needs the tap).
   try { initDecks(); ZM.unlock(); ZM.start(); } catch(e){}
+  try { if (window.ZN) { ZN.start(); ZN.toStory(); } } catch(e){}
   /* SAM arrival popup disabled — removed per founder */
   /* SAM later popup disabled — removed per founder */
   // STEP 1: Show the conversation screen IMMEDIATELY (before anything else).
@@ -13276,6 +13299,20 @@ def zenisys_gen_js():
     return resp
 
 
+@app.route("/zenisys/nature.js")
+def zenisys_nature_js():
+    """The sound of the place in each welcome photo: real field recordings
+    (birds, wind, the Pacific, rain, night crickets), credits in
+    audio/nature/CREDITS.txt."""
+    from flask import send_file
+    js = Path(__file__).resolve().parent / "zenisys_nature.js"
+    if not js.exists():
+        return ("not found", 404)
+    resp = send_file(str(js), mimetype="text/javascript", conditional=True)
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
 @app.route("/zenisys/lab")
 def zenisys_lab_page():
     return ZENISYS_LAB_PAGE
@@ -13467,7 +13504,7 @@ def serve_audio(filename):
         # them to stream and seek audio reliably.
         mt = "application/json" if file_path.suffix.lower() == ".json" else "audio/mpeg"
         resp = send_file(str(file_path), mimetype=mt, conditional=True)
-        if "inst/" in str(filename).replace("\\", "/"):
+        if "inst/" in str(filename).replace("\\", "/") or "nature/" in str(filename).replace("\\", "/"):
             resp.headers["Cache-Control"] = "public, max-age=86400"   # instrument samples rarely change
         return resp
     return ("audio not found", 404)
