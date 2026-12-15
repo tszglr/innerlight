@@ -11844,7 +11844,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v12", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v13", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11858,7 +11858,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -13556,7 +13556,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v12")
+    return _info_page("Building in the open", inner, "updates-v13")
 
 
 @app.route("/console")
@@ -18158,6 +18158,19 @@ def admin_dashboard():
  .lh-need.calm .n{background:linear-gradient(135deg,#2f6bff,#6a3df0);}
  .lh-need small{display:block;font-weight:600;font-size:13px;color:#6a7299;margin-top:2px;}
  .lh-need .go{margin-left:auto;font-size:24px;color:#b4bbd8;font-weight:400;}
+ /* the two rooms Toshay opens most, first on the screen, one tap each (Dec 15) */
+ .lh-star{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px;}
+ @media (min-width:640px){ .lh-star{grid-template-columns:1fr 1fr;} }
+ .lh-stile{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;min-height:104px;padding:18px 18px 18px 20px;border-radius:26px;
+   text-decoration:none;color:#fff;font-family:var(--sans);background:linear-gradient(135deg,var(--fc),var(--fc2));
+   box-shadow:0 12px 26px -14px var(--fc);}
+ .lh-stile::before{content:"";position:absolute;right:-30px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);}
+ .lh-stile .ic{position:relative;width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex:none;}
+ .lh-stile .ic svg{width:30px;height:30px;}
+ .lh-stile .tx{position:relative;min-width:0;}
+ .lh-stile b{display:block;font-size:21px;font-weight:800;line-height:1.15;text-shadow:0 1px 2px rgba(20,10,60,.25);}
+ .lh-stile small{display:block;font-size:14.5px;font-weight:600;line-height:1.35;margin-top:4px;text-shadow:0 1px 2px rgba(20,10,60,.25);}
+ .lh-stile .go{position:relative;margin-left:auto;font-size:30px;font-weight:400;opacity:.95;}
  .lh-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
  .lh-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:128px;padding:16px 18px;border-radius:26px;
    text-decoration:none;color:#fff;font-family:var(--sans);background:linear-gradient(140deg,var(--fc),var(--fc2,var(--fc)));
@@ -19633,6 +19646,26 @@ def admin_dashboard():
     var hr = new Date().getHours();
     hello.textContent = (hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening')) + ', Toshay';
     home.appendChild(hello);
+    // the Crisis Test Lab and Zenisys: big, first, one tap each
+    var star = document.createElement('div'); star.className = 'lh-star';
+    [{href:'/watch/testlab', id:'lh-star-testlab', name:'Crisis Test Lab', c1:'#e0338f', c2:'#9b3df0',
+      line:'Run test people through the real InnerLight.',
+      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg>'},
+     {href:'/watch/studio', id:'lh-star-zenisys', name:'Zenisys', c1:'#5b3df0', c2:'#2f6bff',
+      line:'Your sound studio and the Soundboard.',
+      icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>'}
+    ].forEach(function(t){
+      var a = document.createElement('a'); a.className = 'lh-stile'; a.href = t.href; a.id = t.id;
+      a.style.setProperty('--fc', t.c1); a.style.setProperty('--fc2', t.c2);
+      var ic = document.createElement('span'); ic.className = 'ic'; ic.innerHTML = t.icon; a.appendChild(ic);
+      var tx = document.createElement('span'); tx.className = 'tx';
+      var b = document.createElement('b'); b.textContent = t.name; tx.appendChild(b);
+      var sm = document.createElement('small'); sm.textContent = t.line; tx.appendChild(sm);
+      a.appendChild(tx);
+      var g = document.createElement('span'); g.className = 'go'; g.textContent = '\u203a'; a.appendChild(g);
+      star.appendChild(a);
+    });
+    home.appendChild(star);
     var need = document.createElement('a'); need.href = '#open=sec-vetting'; need.className = 'lh-need calm';
     need.id = 'lh-need-signups'; need.setAttribute('data-open', 'sec-vetting');
     need.innerHTML = '<span class="n" id="lh-signups-n">&hellip;</span><span>New sign-ups<small>Checking&hellip;</small></span><span class="go">›</span>';

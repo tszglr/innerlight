@@ -2226,6 +2226,13 @@
    "kind": "Improved",
    "what": "Every study in the Founder's Study (legal, legislative and medical, and the Policy Research Workbench) now gathers real sources before it is written: the official current federal regulations (eCFR), new and proposed federal rules (Federal Register), plain-language health topics from MedlinePlus.gov (National Library of Medicine), the abstracts of published medical research reviews and guidelines (PubMed), and official drug labels (FDA) when a medicine is named, with brand names matched to their generic names through RxNorm. Each sentence that uses a source is tied to the exact words of that source, and those words are shown under each source on the page, so every claim can be checked against what the source really says. Each federal law and regulation links to Cornell's Legal Information Institute to read it. A source check then lists any law, case or bill the study named that was not in the pulled sources. Medical studies are also checked for diagnosing words; InnerLight never diagnoses, and medical sources only inform. Searches use general topics only, never names or personal details. Case law (CourtListener), with a check of every case citation against real court records, federal bills and the U.S. Code (GovInfo), and bills in all 50 states (Open States) are built in and switch on when their free keys are added. A new Research library card shows which sources are on. The Study page colors are now bright violet, teal, magenta and blue.",
    "why": "The founder asked for top-of-the-line legal and medical research in The Watch: case law, medical law and legislation pulled from trusted sources, so studies give the right information and train InnerLight without ever diagnosing."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch: Crisis Test Lab and Zenisys up front",
+   "kind": "improvement",
+   "what": "The first screen of The Watch now opens with two big tiles at the top: Crisis Test Lab and Zenisys. Each one opens with a single tap and has one plain line saying what it is. Everything else on The Watch stays where it was.",
+   "why": "Both were buried several taps deep. The Crisis Test Lab and Zenisys are two of the most important parts of InnerLight, so they belong first, where the founder sees them right away."
   }
  ]
 }
