@@ -2296,6 +2296,13 @@
    "kind": "fix",
    "what": "Every chat reply had been coming from the backup system, because the main conversation service used up its space for each reply before it wrote a word. Short replies now leave that space for the words, and if a reply ever comes back empty, the server log now says why. The Crisis Test Lab page was rebuilt as one plain screen: a ready check that tests a real reply before a test starts, one Start button, and plain results. The Stop button now stops every test person within a second, sends nothing more, and turns solid pink to show it was pressed. Opened conversations stay open until you close them.",
    "why": "A crisis test of 25 pretend people showed that InnerLight's replies were coming from the weaker backup system, and the founder found that the Test Lab's conversations closed by themselves and its Stop button did nothing he could see. People in crisis must get InnerLight's real replies, and a test must stop the moment it is told to."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: no hidden extra work, and room to finish every part",
+   "kind": "fix",
+   "what": "Page translations now ask for the translation alone, with no hidden thinking first, and leave enough room for the longest part of a page to finish. Short translations of buttons and labels work the same way and get more time to answer.",
+   "why": "The translation requests were quietly paying for thinking that nobody reads, and that thinking used up room meant for the words. In languages whose letters take more space, such as Punjabi, Bengali and Amharic, a part of a page could stop half-written, be thrown away, and be paid for again on the next try. Now each part is paid for once and finishes."
   }
  ]
 }

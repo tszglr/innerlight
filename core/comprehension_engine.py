@@ -355,7 +355,11 @@ def translate_texts(texts, ui_lang):
         return None
     body = json.dumps({
         "model": MODEL,
-        "max_tokens": 1500,
+        # Thinking OFF for translation (Dec 15 2026): on the current model,
+        # thinking is on unless turned off and is billed inside max_tokens, so
+        # a plain translation paid for hidden thinking and could run out of
+        # room before the words. The cap only limits; it costs nothing unused.
+        **_fast_fields(4000),
         "system": (
             "You are a precise translator. Translate each string in the JSON array the user sends "
             f"into natural, native {lang_name}. Keep numbers, phone numbers (988, 911, 741741), "
@@ -370,7 +374,7 @@ def translate_texts(texts, ui_lang):
                  "content-type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.urlopen(req, timeout=60) as r:
             data = json.loads(r.read().decode("utf-8"))
         text = ""
         for p in data.get("content", []):
@@ -518,7 +522,12 @@ def translate_html_verified(html, ui_lang, threshold=0.8):
         return None
     body = json.dumps({
         "model": MODEL,
-        "max_tokens": 8192,
+        # Thinking OFF and room for the longest chunk (Dec 15 2026). With
+        # thinking on, hidden thinking was billed and counted inside the old
+        # 8192 cap, so a chunk in a script that needs many tokens (Gurmukhi,
+        # Ge'ez, Bengali) could stop half-written, be thrown away, and be
+        # paid for again on every retry.
+        **_fast_fields(16000),
         "system": (
             f"You are a professional translator producing natural, native {lang_name}. The user sends an "
             "HTML fragment. Translate every piece of human-visible text into "
