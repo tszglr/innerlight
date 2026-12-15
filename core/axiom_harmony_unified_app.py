@@ -14156,7 +14156,7 @@ def zenisys_gen_js():
 # "listener" is a random code the browser makes for itself so a person can
 # hear their own pieces again; it is not linked to anything else.
 # ---------------------------------------------------------------------------
-_MADE_DB_PATH = os.path.join(_DATA_DIR, "innerlight_made_music.db")
+_MADE_DB_PATH = os.path.join("/var/data" if os.path.isdir("/var/data") else "/tmp", "innerlight_made_music.db")
 _MADE_DB_LOCK = threading.Lock()
 _STUDIO_KEY = "zenisys_studio_settings"
 _LISTENER_RE = re.compile(r"^[a-z0-9]{12,32}$")
