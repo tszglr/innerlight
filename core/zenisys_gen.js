@@ -768,6 +768,30 @@
 
   // ---------- the player ----------
   var PARTS = ['melody', 'counter', 'pad', 'arp', 'bass', 'pulse', 'shaker', 'color', 'fx'];
+  // a channel strip of the soundboard, top to bottom, like a studio console
+  var ZG_readLevel = null;
+  var STRIP = { trim: 0, hpOn: 0, hpHz: 80, low: 0, mid: 0, midHz: 1000, high: 0, send: 1, pan: 0, mute: 0, solo: 0 };
+  var STRIP_LIMITS = { trim: [-12, 12], hpHz: [20, 400], low: [-12, 12], mid: [-12, 12], midHz: [200, 5000], high: [-12, 12], send: [0, 1.5], pan: [-1, 1] };
+  function cleanStrip(o) {
+    var out = {}; o = o || {};
+    Object.keys(STRIP).forEach(function (k) {
+      var v = o[k] == null ? STRIP[k] : +o[k];
+      if (!isFinite(v)) v = STRIP[k];
+      if (k === 'hpOn' || k === 'mute' || k === 'solo') v = v ? 1 : 0;
+      else if (STRIP_LIMITS[k]) v = clamp(v, STRIP_LIMITS[k][0], STRIP_LIMITS[k][1]);
+      out[k] = v;
+    });
+    return out;
+  }
+  // move a dial smoothly (no clicks), and never with a value a browser would refuse
+  function glide(param, v, ctx, tc) {
+    if (!isFinite(v)) return;
+    try { var t = ctx.currentTime; param.cancelScheduledValues(t); param.setTargetAtTime(v, t, tc || 0.03); } catch (e) { try { param.value = v; } catch (e2) {} }
+  }
+  function fadeOut(list, now, sec, keep) {
+    list.forEach(function (g) { try { g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.linearRampToValueAtTime(0.0001, now + sec); } catch (e) {} });
+    if (!keep) setTimeout(function () { list.forEach(function (g) { try { g.disconnect(); } catch (e) {} }); }, sec * 1000 + 500);
+  }
   function Player(ctx, dest, base, more) {
     this.ctx = ctx; this.dest = dest;
     this.base = (base || '/audio/inst/').replace(/\/?$/, '/');
@@ -846,7 +870,7 @@
         var p = fetch(self.base + row.file).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
           return new Promise(function (res, rej) { var q = self.ctx.decodeAudioData(ab, res, rej); if (q && q.then) q.then(res, rej); });
         }).then(function (buf) { self.buffers[row.file] = buf; delete self.loading[row.file]; })
-          .catch(function () { delete self.loading[row.file]; });
+          .catch(function () { delete self.loading[row.file]; self.failed = (self.failed || 0) + 1; });
         self.loading[row.file] = p; jobs.push(p);
       });
     });
@@ -907,18 +931,15 @@
   Player.prototype.instsOf = function (piece) { var s = {}; piece.events.forEach(function (e) { s[e.inst] = 1; }); return Object.keys(s); };
   Player.prototype.begin = function (piece, fadeIn) {
     var ctx = this.ctx, self = this;
-    var bus = ctx.createGain(); bus.gain.value = 0;
-    bus.connect(this.dry); bus.connect(this.wet);
-    var roles = {};
-    PARTS.forEach(function (p) { var g = ctx.createGain(); g.gain.value = Math.pow(10, (self.roleDb[p] || 0) / 20); g.connect(bus); roles[p] = g; });
+    // each piece has its own fade on every part, in front of the shared channel strips (the soundboard)
+    var roles = {}, fades = [];
     var now = ctx.currentTime + 0.12, lvl = Math.pow(10, (piece.levelDb || 0) / 20);
-    bus.gain.setValueAtTime(0, now); bus.gain.linearRampToValueAtTime(lvl, now + Math.max(2, fadeIn || 2));   // every entry fades in over at least 2 s
-    if (this.pieceGain) {
-      var old = this.pieceGain;
-      try { old.gain.cancelScheduledValues(now); old.gain.setValueAtTime(old.gain.value, now); old.gain.linearRampToValueAtTime(0.0001, now + 3); } catch (e) {}
-      setTimeout(function () { try { old.disconnect(); } catch (e) {} }, 3500);
-    }
-    this.piece = piece; this.pieceGain = bus; this.roleGains = roles; this.t0 = now; this.cursor = 0;
+    PARTS.forEach(function (p) {
+      var g = ctx.createGain(); g.gain.value = 0; g.connect(self.strip(p).inp); roles[p] = g; fades.push(g);
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(lvl, now + Math.max(2, fadeIn || 2));   // every entry fades in over at least 2 s
+    });
+    if (this.pieceGain) fadeOut(this.pieceGain, now, 3);
+    this.piece = piece; this.pieceGain = fades; this.roleGains = roles; this.t0 = now; this.cursor = 0;
     this.session.index++; this.session.bpm = piece.endBpm; this.session.key = piece.key;
     this.history.push(piece.recipe); if (this.history.length > 50) this.history.shift();
     if (this.onpiece) try { this.onpiece(piece); } catch (e) {}
@@ -1021,15 +1042,15 @@
   };
   Player.prototype.stop = function (fade) {
     this.playing = false; this.single = null;
-    var now = this.ctx.currentTime, g = this.pieceGain;
-    if (g) { try { g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.linearRampToValueAtTime(0.0001, now + Math.max(2, fade || 2)); } catch (e) {} }
+    var now = this.ctx.currentTime;
+    if (this.pieceGain) { fadeOut(this.pieceGain, now, Math.max(2, fade || 2), true); }
     if (this.timer) { clearInterval(this.timer); this.timer = null; }
   };
   Player.prototype.resetSession = function () { this.session = { started: null, index: 0, bpm: null, key: null }; };
   // the studio and visitor controls
   Player.prototype.setRoleDb = function (part, db) {
     db = clamp(+db || 0, -40, 6); this.roleDb[part] = db;
-    if (this.roleGains && this.roleGains[part]) { var g = this.roleGains[part].gain, now = this.ctx.currentTime; try { g.setTargetAtTime(Math.pow(10, db / 20), now, 0.4); } catch (e) { g.value = Math.pow(10, db / 20); } }
+    if (PARTS.indexOf(part) >= 0) glide(this.strip(part).fader.gain, Math.pow(10, db / 20), this.ctx, 0.05);
   };
   Player.prototype.setOptions = function (o) {
     var self = this;
@@ -1040,9 +1061,82 @@
     if (this.lp) { try { this.lp.frequency.setTargetAtTime(10000 + 1500 * this.opts.brightness, this.ctx.currentTime, 0.5); } catch (e) {} }
     if (this.opts.style) this.opts.style = styleKey(this.opts.style);
   };
-  Player.prototype.setRoom = function (wet) { wet = clamp(+wet, 0, 0.7); try { this.wet.gain.setTargetAtTime(wet, this.ctx.currentTime, 0.4); } catch (e) { this.wet.gain.value = wet; } };
+  Player.prototype.setRoom = function (wet) { wet = clamp(+wet, 0, 0.7); if (!isFinite(wet)) return; try { this.wet.gain.setTargetAtTime(wet, this.ctx.currentTime, 0.4); } catch (e) { try { this.wet.gain.value = wet; } catch (e2) {} } };
+  // the soundboard: one strip per part. Starting level, low cut, three tone dials, room send, left/right, silence, only-this, loudness
+  Player.prototype.strip = function (part) {
+    this.strips = this.strips || {};
+    if (this.strips[part]) return this.strips[part];
+    var ctx = this.ctx, s = { set: cleanStrip(null) };
+    s.inp = ctx.createGain(); var tail = s.inp;
+    if (ctx.createBiquadFilter) {
+      s.hp = ctx.createBiquadFilter(); s.hp.type = 'highpass'; s.hp.frequency.value = 10; s.hp.Q.value = 0.7;
+      s.lo = ctx.createBiquadFilter(); s.lo.type = 'lowshelf'; s.lo.frequency.value = 150; s.lo.gain.value = 0;
+      s.mid = ctx.createBiquadFilter(); s.mid.type = 'peaking'; s.mid.frequency.value = 1000; s.mid.Q.value = 0.9; s.mid.gain.value = 0;
+      s.hi = ctx.createBiquadFilter(); s.hi.type = 'highshelf'; s.hi.frequency.value = 6000; s.hi.gain.value = 0;
+      tail.connect(s.hp); s.hp.connect(s.lo); s.lo.connect(s.mid); s.mid.connect(s.hi); tail = s.hi;
+    }
+    if (ctx.createStereoPanner) { s.pan = ctx.createStereoPanner(); tail.connect(s.pan); tail = s.pan; }
+    s.mute = ctx.createGain(); tail.connect(s.mute);
+    s.fader = ctx.createGain(); s.fader.gain.value = Math.pow(10, (this.roleDb[part] || 0) / 20); s.mute.connect(s.fader);
+    s.send = ctx.createGain(); s.send.gain.value = 1;
+    s.fader.connect(this.dry); s.fader.connect(s.send); s.send.connect(this.wet);
+    this.strips[part] = s;
+    if (this.meters) this.meterOn(part);
+    return s;
+  };
+  Player.prototype.setStrip = function (part, o) {
+    if (PARTS.indexOf(part) < 0) return null;
+    var s = this.strip(part), ctx = this.ctx, v = cleanStrip(Object.assign({}, s.set, o || {}));
+    s.set = v;
+    glide(s.inp.gain, Math.pow(10, v.trim / 20), ctx);
+    if (s.hp) {
+      glide(s.hp.frequency, v.hpOn ? v.hpHz : 10, ctx);
+      glide(s.lo.gain, v.low, ctx); glide(s.mid.gain, v.mid, ctx); glide(s.mid.frequency, v.midHz, ctx); glide(s.hi.gain, v.high, ctx);
+    }
+    if (s.pan) glide(s.pan.pan, v.pan, ctx);
+    glide(s.send.gain, v.send, ctx);
+    this.applySolo();
+    return v;
+  };
+  Player.prototype.setStrips = function (all) { var self = this; Object.keys(all || {}).forEach(function (p) { self.setStrip(p, all[p]); }); };
+  Player.prototype.applySolo = function () {
+    var self = this, any = PARTS.some(function (p) { return self.strips && self.strips[p] && self.strips[p].set.solo; });
+    PARTS.forEach(function (p) {
+      var s = self.strip(p), on = !s.set.mute && (!any || s.set.solo);
+      glide(s.mute.gain, on ? 1 : 0, self.ctx, 0.02);
+    });
+  };
+  // level meters (only the studio turns these on)
+  Player.prototype.meterOn = function (part) {
+    var s = this.strips[part];
+    if (!s || s.an || !this.ctx.createAnalyser) return;
+    s.an = this.ctx.createAnalyser(); s.an.fftSize = 1024; s.buf = new Float32Array(s.an.fftSize); s.fader.connect(s.an);
+  };
+  Player.prototype.enableMeters = function () {
+    var self = this; this.meters = true;
+    PARTS.forEach(function (p) { self.strip(p); self.meterOn(p); });
+    return this;
+  };
+  function readLevel(an, buf) {
+    if (!an) return { rms: -120, peak: -120 };
+    an.getFloatTimeDomainData(buf);
+    var pk = 0, sq = 0;
+    for (var i = 0; i < buf.length; i++) { var x = buf[i]; if (!isFinite(x)) return { rms: -120, peak: -120, bad: true }; var a = x < 0 ? -x : x; if (a > pk) pk = a; sq += x * x; }
+    var rms = Math.sqrt(sq / buf.length);
+    return { rms: rms > 1e-6 ? 20 * Math.log10(rms) : -120, peak: pk > 1e-6 ? 20 * Math.log10(pk) : -120 };
+  }
+  ZG_readLevel = readLevel;
+  Player.prototype.levels = function () {
+    var self = this, out = {};
+    PARTS.forEach(function (p) { var s = self.strips && self.strips[p]; out[p] = s && s.an ? readLevel(s.an, s.buf) : { rms: -120, peak: -120 }; });
+    return out;
+  };
+  Player.prototype.health = function () {
+    return { loaded: Object.keys(this.buffers).length, loading: Object.keys(this.loading).length, failed: this.failed || 0,
+      state: this.ctx.state, time: this.ctx.currentTime, playing: this.playing };
+  };
 
-  var ZG = { compose: compose, audit: audit, Player: Player, STYLES: STYLES, LANES: STYLES, INST: INST, RULES: RULES, ENGINE: ENGINE, ROTATE: ROTATE,
+  var ZG = { compose: compose, audit: audit, Player: Player, PARTS: PARTS, STRIP: STRIP, cleanStrip: cleanStrip, readLevel: function (an, buf) { return ZG_readLevel(an, buf); }, STYLES: STYLES, LANES: STYLES, INST: INST, RULES: RULES, ENGINE: ENGINE, ROTATE: ROTATE,
     parseChord: parseChord, makeIR: makeIR, rng: rng, styleKey: styleKey,
     laneFor: function (k) { return styleKey(k); },
     styles: function () { return Object.keys(STYLES).map(function (k) { return { key: k, name: STYLES[k].name, bpm: STYLES[k].bpm.slice() }; }); } };

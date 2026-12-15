@@ -2275,6 +2275,20 @@
    "kind": "improvement",
    "what": "The Watch has a new layout, built from scratch. A bar at the bottom is always there with five buttons: Today, Test Lab, Zenisys, Find and All tools, so the Crisis Test Lab and Zenisys are one tap away from any screen. Today opens with what needs the founder first (new sign-ups, partner suggestions, people who asked for a human), then two big cards for the Crisis Test Lab and Zenisys, a few key numbers and the founder's pinned tools. All tools lists every part of The Watch on one page in nine plain groups, each tool under its usual name with one line saying what it does. Find lets the founder type any word, and close spelling still works. Every tool has a Back button and a Pin to Today button. Help is in the same spot on every screen. The text is bigger and darker, and there is no brown anywhere. The address getinnerlight.com/watch now opens The Watch too. Every tool keeps working exactly as before; only the layout around it changed.",
    "why": "The founder found the old layout confusing: the Crisis Test Lab and Zenisys were buried behind several taps, and he asked for The Watch to be rebuilt from the ground up and made easy to use. Research on phone apps and on easy-to-use design found that a bar that never goes away, fewer levels, plain words, a search box that forgives spelling, and big buttons make tools faster to find, so the layout was replaced rather than patched. The tools inside already worked, so they were kept."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "\"Make it mine\" music panel rebuilt from the ground up",
+   "kind": "improvement",
+   "what": "The visitor music panel now asks three plain questions (what should play, what kind of new music, how fast), with a one-line explanation on each choice. Choices wait until you tap one big Play my music button, which saves them on your device and starts a new piece right away with your speed and sounds. A message says what happened, with Undo. Start over puts the music back to normal, also with Undo. Extra choices (turning off a sound, playing again a piece made for you) sit behind More choices. The music menu and the panel now share one setting, choices stay after a reload, buttons are larger, the music bar's brown colors were replaced, and the new words are in all 13 other languages.",
+   "why": "The founder found that the old panel had no clear way to save or play the choices, and research showed that mixing silent saving with a save button confuses people, so it was rebuilt rather than patched."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Founder sound studio rebuilt: sound check, song lesson with stars, 9-channel soundboard",
+   "kind": "improvement",
+   "what": "The founder's Zenisys studio was rebuilt from the ground up. A light at the top shows in plain words whether sound is really playing, read from a real meter, with a test chime and an always-visible Restart sound button; a helper checks every second and rebuilds the sound if it stalls. A 7-step lesson walks through making a calm song and gives up to 5 stars, with a Try this fix button for each part. The soundboard now has 9 channels plus a master, each with plain-named dials, Silence and Only this buttons, a fader and a meter, with Undo and Redo. Every button has a plain sentence under it. Sending the sound to all visitors asks twice, says what changes, and keeps the last 5 sounds so the founder can go back.",
+   "why": "The founder pressed play in the studio and heard nothing, found no tutorial, and felt afraid to open the other buttons. Research found that a browser can pause or silence sound without any error a page can see, so the studio now shows the real state and gives a one-tap restart."
   }
  ]
 }
