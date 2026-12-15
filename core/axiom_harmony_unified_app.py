@@ -11844,7 +11844,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v10", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v11", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11858,7 +11858,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -13556,7 +13556,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v10")
+    return _info_page("Building in the open", inner, "updates-v11")
 
 
 @app.route("/console")
@@ -14867,7 +14867,9 @@ def api_checkin():
     handoff_risk = "critical" if cr["level"] == "crisis" else risk
     handoff = classify_handoff(crisis_text, risk=handoff_risk, legal_issue=legal_code, quantum_emotion=quantum_read)
     handoff = _route_handoff(handoff, crisis_text)
-    get_resolution_tracker().start(fp)
+    _il_test = _is_test_req()
+    if not _il_test:
+        get_resolution_tracker().start(fp)
 
     # --- DEFER heavy persistence to the background so the person gets their
     # reply INSTANTLY. Encryption + DB writes happen after we respond. ---
@@ -14899,7 +14901,8 @@ def api_checkin():
         except Exception as e:
             print(f"[persist] background save failed: {e}")
 
-    threading.Thread(target=_persist_in_background, daemon=True).start()
+    if not _il_test:   # test conversations live only in the Test Lab's own file
+        threading.Thread(target=_persist_in_background, daemon=True).start()
 
     # --- FOUNDER DECREE (Principle 14 spirit): NO STANDARDIZED LINES, EVER. ---
     # Warmth must come from the actual response to THIS person, never from a
@@ -14925,7 +14928,7 @@ def api_checkin():
 
     # SB 243 accountability: when the crisis protocol activates (the 988
     # referral is about to be shown), count it — count only, never content.
-    if crisis.needs_immediate_support:
+    if crisis.needs_immediate_support and not _il_test:
         record_crisis_referral()
 
     return jsonify({
@@ -15031,15 +15034,16 @@ def api_innerlight_learn():
             "created_at": utc_now(),
         },
     )
-    with connect_db() as conn:
-        conn.execute(
-            """
-            INSERT INTO learning_events
-            (created_at, session_reference, event_fingerprint, encrypted_json)
-            VALUES (?, ?, ?, ?)
-            """,
-            (utc_now(), session_reference, event_fingerprint, json.dumps(encrypted)),
-        )
+    if not _is_test_req():   # test conversations live only in the Test Lab's own file
+        with connect_db() as conn:
+            conn.execute(
+                """
+                INSERT INTO learning_events
+                (created_at, session_reference, event_fingerprint, encrypted_json)
+                VALUES (?, ?, ?, ?)
+                """,
+                (utc_now(), session_reference, event_fingerprint, json.dumps(encrypted)),
+            )
 
     learned["event_fingerprint"] = event_fingerprint
     learned["session_reference"] = session_reference
@@ -15407,7 +15411,9 @@ def admin_bio_live():
         for i, (sid, v) in enumerate(sorted(live.items(), key=lambda kv: kv[1].get("last",0), reverse=True)):
             if now - v.get("last",0) > 180: continue
             active.append({
-                "who": "Person " + str(i+1),
+                "who": (("TEST " + str(v.get("test_code", "")) + " · " + str(v.get("test_label", "")))
+                        if v.get("test") else ("Person " + str(i+1))),
+                "test": 1 if v.get("test") else 0,
                 # stable anonymous key (hash of the random session id) so the
                 # ember field can tell sessions apart without identifying anyone
                 "k": hashlib.sha1(("watch::" + sid).encode()).hexdigest()[:10],
@@ -15446,11 +15452,28 @@ _RATE = {}
 _RATE_LOCK = threading.Lock()
 _ABUSE = {"day": "", "blocked": 0}
 
+# CRISIS TEST LAB: a request is a test ONLY when it carries this secret, which
+# is made fresh at every start and never leaves this process. Outside
+# requests can never pretend to be tests.
+_IL_TEST_TOKEN = secrets.token_hex(24)
+
+def _is_test_req():
+    try:
+        from flask import has_request_context as _hrc
+        if not _hrc():
+            return False
+        import hmac as _hm
+        return _hm.compare_digest(request.headers.get("X-IL-Test", ""), _IL_TEST_TOKEN)
+    except Exception:
+        return False
+
 def _client_ip():
     return (request.headers.get("X-Forwarded-For", request.remote_addr or "?").split(",")[0].strip())[:45]
 
 def _rate_ok(scope, limit, window_sec):
     """Sliding-window per-IP limiter. Returns True if allowed."""
+    if _is_test_req():
+        return True   # Test Lab runs from inside the site; it must not use up real people's limits
     ip = _client_ip()
     key = scope + "|" + ip
     now = time.time()
@@ -15482,6 +15505,8 @@ _BUDGET_CAPS = {
 
 def _budget_ok(kind):
     """Global daily spend ceiling per costly service."""
+    if _is_test_req():
+        return True   # Test Lab rounds are capped by the lab itself (25 people, founder start only)
     day = time.strftime("%Y-%m-%d")
     with _BUDGET_LOCK:
         if _BUDGET["day"] != day:
@@ -18278,6 +18303,11 @@ def admin_dashboard():
       <a href="/watch/lab" style="display:inline-block;background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 24px rgba(109,93,240,.35);">Enter the Lab &rarr;</a>
       <p style="margin:10px 0 0;color:#ffffff;font-size:12.5px;">The Soundboard shapes the music made live for each person and keeps every piece made.</p>
     </div>
+    <h2 class="ledger" id="crisistestlab" data-sec="sec-testlab">Crisis Test Lab</h2>
+    <div class="card" style="background:linear-gradient(135deg,#ff3d8b,#7a4dff 55%,#1fb6ff);border:1px solid #c9b8ff;">
+      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">Test people go through the real InnerLight, live: the real conversation, the real check-ins, the real provider page and the real request for a person. They light up on this Watch marked TEST. No real provider, 988, 911 or dispatch is ever contacted.</p>
+      <a href="/watch/testlab" style="display:inline-block;background:#ffffff;color:#5b2fd6;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Open the Test Lab &rarr;</a>
+    </div>
     <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
     <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">
       <p style="margin-top:0;color:#ffffff;font-size:13.5px;">A fully simulated InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
@@ -20634,6 +20664,12 @@ def providers_available():
         demo_out["demo"] = True
         demo_out["sample"] = True
         return jsonify(demo_out)
+    if _is_test_req():
+        # Test Lab roster: every role shows as on call for TEST people only.
+        # The real board, and its cache, are never read or written here.
+        test_out = {"clinical": [r for sd, r, _l in _PROVIDER_ROLES if sd == "clinical"],
+                    "legal": [r for sd, r, _l in _PROVIDER_ROLES if sd == "legal"], "test": True}
+        return jsonify(test_out)
     out = {"clinical": [], "legal": []}
     try:
         now = time.time()
@@ -21402,6 +21438,8 @@ def connect_request():
     if _demo_sides():
         return jsonify({"status": "ok", "demo": True, "room": None,
                         "notified": False})
+    _il_test = _is_test_req()
+    _il_code = "".join(ch for ch in request.headers.get("X-IL-Test-Code", "") if ch.isalnum())[:8] if _il_test else ""
     if not _rate_ok("connect", 3, 3600) or not _budget_ok("connect"):
         return _gentle_429()
     _cd = request.get_json(silent=True) or {}
@@ -21419,7 +21457,7 @@ def connect_request():
     pro = _scrub(str(data.get("pro", ""))[:60])
     summary = _scrub(str(data.get("summary", ""))[:1500])
     rid = secrets.token_urlsafe(6)
-    room = "InnerLight-" + rid
+    room = ("InnerLight-TEST-" + _il_code + "-" + rid) if _il_test else ("InnerLight-" + rid)
     # ---- VIDEO ROOM: Daily.co when key present (true one-click, no login,
     # no prejoin, no app nag) -> the crisis-speed standard. Jitsi fallback. ----
     guest_url = responder_url = room_url = None
@@ -21435,7 +21473,7 @@ def connect_request():
                     "enable_knocking": False,
                     "start_video_off": False,
                     "start_audio_off": False,
-                    "exp": int(time.time()) + 3*60*60,
+                    "exp": int(time.time()) + (2*60*60 if _il_test else 3*60*60),
                     "eject_at_room_exp": True,
                     "max_participants": 4
                 }
@@ -21462,24 +21500,55 @@ def connect_request():
              "pro": pro or "unspecified", "room": room_url,
              "guest_room": guest_url, "responder_room": responder_url,
              "summary": summary}
-    with _CONNECT_LOCK:
+    if _il_test:
+        # TEST request: kept only in the Test Lab's own log. Never in the real
+        # connect log, never credited to partners.
+        entry["test"] = True
+        entry["test_code"] = _il_code
         try:
-            with open(_CONNECT_FILE) as f:
-                log = json.load(f)
-        except Exception:
-            log = []
-        log = (log + [entry])[-100:]
-        try:
-            with open(_CONNECT_FILE, "w") as f:
-                json.dump(log, f)
-        except Exception:
-            pass
-    # PARTNER PORTAL: credit a 'transfer' to every ACTIVE partner whose side
-    # and role cover this need — counts only, never any user text or summary.
-    _partner_write_transfers(kind, pro)
-    # Ring the founder's phone via ntfy push
+            _test_lab_log_connect(entry)
+        except Exception as e:
+            print("[test-lab] connect log failed:", str(e)[:100])
+    else:
+        with _CONNECT_LOCK:
+            try:
+                with open(_CONNECT_FILE) as f:
+                    log = json.load(f)
+            except Exception:
+                log = []
+            log = (log + [entry])[-100:]
+            try:
+                with open(_CONNECT_FILE, "w") as f:
+                    json.dump(log, f)
+            except Exception:
+                pass
+        # PARTNER PORTAL: credit a 'transfer' to every ACTIVE partner whose side
+        # and role cover this need — counts only, never any user text or summary.
+        _partner_write_transfers(kind, pro)
+    # Ring the founder's phone via ntfy push (a TEST push only if he ticked it)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     notified = False
+    if _il_test and request.headers.get("X-IL-Test-Ring") != "1":
+        topic = ""
+    if topic and _il_test:
+        try:
+            import urllib.request as _ur
+            base = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
+            brief_link = (base + "/responder/" + rid) if base else responder_url
+            req = _ur.Request(
+                "https://ntfy.sh/" + topic,
+                data=(f"THIS IS A TEST. No real person is waiting.\n\n"
+                      f"Test person {_il_code} wants: {pro or 'help'} ({kind})\n\n"
+                      f"Join the TEST video: {responder_url}\n\n"
+                      f"Briefing: {brief_link}").encode("utf-8"),
+                headers={"Title": f"TEST {_il_code}: {pro or 'someone'}",
+                         "Priority": "default", "Tags": "test_tube",
+                         "Click": responder_url})
+            _ur.urlopen(req, timeout=8)
+            notified = True
+        except Exception:
+            notified = False
+        topic = ""
     if topic:
         try:
             import urllib.request as _ur
@@ -21499,7 +21568,11 @@ def connect_request():
             notified = True
         except Exception:
             notified = False
-    return jsonify({"status": "ok", "room": guest_url, "notified": notified})
+    out = {"status": "ok", "room": guest_url, "notified": notified}
+    if _il_test:
+        out["rid"] = rid
+        out["test"] = True
+    return jsonify(out)
 
 @app.route("/responder/<rid>")
 def responder_brief(rid):
@@ -21511,6 +21584,11 @@ def responder_brief(rid):
     except Exception:
         log = []
     match = next((c for c in log if c.get("id") == rid), None)
+    if not match:
+        try:
+            match = _test_lab_find_connect(rid)   # a Crisis Test Lab request
+        except Exception:
+            match = None
     if not match:
         return "<h2 style='font-family:Arial;padding:40px;'>That request was not found.</h2>", 404
     summary_html = (match.get("summary") or "No summary was captured for this request.").replace("<", "&lt;").replace("\n", "<br>")
@@ -21540,7 +21618,7 @@ def responder_brief(rid):
  <a class="join" href="{{ room }}" target="_blank">Join the video now</a>
  <div class="meta">Private room for this person only. You already know why they're here.</div>
 </div>
-</body></html>""", pro=match.get("pro"), kind=match.get("kind"), when=match.get("when"),
+</body></html>""", pro=(("TEST · " if match.get("test") else "") + str(match.get("pro") or "")), kind=match.get("kind"), when=match.get("when"),
     room=match.get("responder_room", match.get("room")), summary_html=summary_html)
 
 # ============ RESILIENT HANDOFF DESTINATIONS ============
@@ -21623,6 +21701,8 @@ def _witness_grief(text):
     return bool(_WG_FAMILY.search(t)) and bool(_WG_EVENT.search(t)) and not _WG_SELF.search(t)
 
 def _clinical_on_call():
+    if _is_test_req():
+        return True   # Test Lab roster: every role on, for test people only
     try:
         with _ONCALL_LOCK:
             conn = _oncall_db()
@@ -24554,3 +24634,15 @@ def demo_exit():
     exiting demo can only ever move someone toward the real, live app."""
     session.pop("demo_mode", None)
     return redirect("/")
+
+
+# ===========================================================================
+# CRISIS TEST LAB (founder only): scripted TEST people run through the real
+# conversation, check-in, provider page and provider request, live, marked
+# TEST everywhere. Kept apart from real cases, counts, partners and metrics.
+# ===========================================================================
+try:
+    from test_lab import register_test_lab as _register_test_lab
+    _register_test_lab(app, globals())
+except Exception as _tle:
+    print("[test-lab] not loaded:", str(_tle)[:200])

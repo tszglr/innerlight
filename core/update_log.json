@@ -2205,6 +2205,13 @@
    "kind": "Fixed",
    "what": "The natural-voice service saves each spoken line a moment after it sends the sound back, so the erase the site sent right away arrived too early and the line stayed. Now the site keeps a short waiting list of each line's number only, never its words, on its lasting disk, and keeps trying: after 3 seconds, 10 seconds, 30 seconds, 90 seconds and 5 minutes, then every 15 minutes for up to a day. A line is crossed off only after the service confirms it is gone, and the list survives a restart of the site. A voice key the service refuses is now set aside at once, so no one hears a pause before the device voice. Voice names now show only calm, plain describing words.",
    "why": "The founder's site promises that each spoken line is erased. Checking the live site showed the service was still keeping them."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Crisis Test Lab: test people go through the real InnerLight, live, marked TEST",
+   "kind": "New",
+   "what": "A new Crisis Test Lab on the founder's Watch sends scripted test people through the real InnerLight, the way a real person would use it: the real conversation, the real check-ins, the real page for choosing a professional and the real request for a person, which makes a real private video room. The first round has 25 test people in hard situations, covering every kind of professional on the site: crisis counselor, therapist, psychiatrist, nurse practitioner, housing, family, criminal and civil attorneys, and legal aid. While they run, each one shows as a light on The Watch marked TEST, and every conversation, reading and provider step is kept in the Test Lab for review. Test people are kept apart from everything real: they never reach a real provider, 988, 911 or emergency dispatch, never change the real on-call board that real visitors see, and are never counted in the real case files, crisis counts, partner counts or visit numbers. A test request reaches the founder's phone only if he chooses that, and then it is marked TEST.",
+   "why": "The founder asked to see, live, exactly how a person in crisis gets from the first words to a real professional, and whether that path holds, before real people depend on it."
   }
  ]
 }
