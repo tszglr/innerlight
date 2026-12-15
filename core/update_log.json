@@ -2289,6 +2289,13 @@
    "kind": "improvement",
    "what": "The founder's Zenisys studio was rebuilt from the ground up. A light at the top shows in plain words whether sound is really playing, read from a real meter, with a test chime and an always-visible Restart sound button; a helper checks every second and rebuilds the sound if it stalls. A 7-step lesson walks through making a calm song and gives up to 5 stars, with a Try this fix button for each part. The soundboard now has 9 channels plus a master, each with plain-named dials, Silence and Only this buttons, a fader and a meter, with Undo and Redo. Every button has a plain sentence under it. Sending the sound to all visitors asks twice, says what changes, and keeps the last 5 sounds so the founder can go back.",
    "why": "The founder pressed play in the studio and heard nothing, found no tutorial, and felt afraid to open the other buttons. Research found that a browser can pause or silence sound without any error a page can see, so the studio now shows the real state and gives a one-tap restart."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Conversations: replies come from the main conversation service again, and the Test Lab is easier and stops when you say stop",
+   "kind": "fix",
+   "what": "Every chat reply had been coming from the backup system, because the main conversation service used up its space for each reply before it wrote a word. Short replies now leave that space for the words, and if a reply ever comes back empty, the server log now says why. The Crisis Test Lab page was rebuilt as one plain screen: a ready check that tests a real reply before a test starts, one Start button, and plain results. The Stop button now stops every test person within a second, sends nothing more, and turns solid pink to show it was pressed. Opened conversations stay open until you close them.",
+   "why": "A crisis test of 25 pretend people showed that InnerLight's replies were coming from the weaker backup system, and the founder found that the Test Lab's conversations closed by themselves and its Stop button did nothing he could see. People in crisis must get InnerLight's real replies, and a test must stop the moment it is told to."
   }
  ]
 }

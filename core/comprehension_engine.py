@@ -30,6 +30,29 @@ from typing import Any, Dict, List, Optional
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5")
 
+
+def _fast_fields(max_tokens):
+    """Request fields for short, quick replies (chat, safety signals, judge).
+    On the current model, thinking is ON unless it is turned off, and it is
+    counted inside max_tokens. With a small max_tokens the model could spend
+    the whole allowance thinking and return no words at all, and the chat then
+    quietly fell back to the local backup engine. Here thinking is turned off
+    for these short calls (the model's own switch for that), and the allowance
+    is raised so a reply is never cut off."""
+    fields = {"max_tokens": max(int(max_tokens), 1500)}
+    if "sonnet-5-5" in MODEL:
+        fields["thinking"] = {"type": "between_tools"}
+    return fields
+
+
+def _why_empty(data):
+    """One plain line for the log when a model call came back with no words."""
+    try:
+        kinds = ",".join(sorted({str(p.get("type")) for p in data.get("content", [])})) or "none"
+        return f"stop_reason={data.get('stop_reason')} blocks={kinds}"
+    except Exception:
+        return "unknown"
+
 # ---- Clear error reasons + pause when the AI account is out of credit ----
 # Before Dec 15 2026 every failed call printed only "HTTP Error 400: Bad
 # Request", which hid the real reason. _api_error() reads the reply body the
@@ -271,7 +294,7 @@ def respond(
     def _call(msgs):
         body = json.dumps({
             "model": MODEL,
-            "max_tokens": 500,  # non-Latin scripts (Gurmukhi, Bengali, Chinese) use more tokens per sentence; 300 truncated real replies mid-word
+            **_fast_fields(500),  # non-Latin scripts use more tokens per sentence; 300 once truncated real replies mid-word
             "system": system,
             "messages": msgs,
         }).encode("utf-8")
@@ -291,6 +314,8 @@ def respond(
         for p in data.get("content", []):
             if p.get("type") == "text":
                 text += p.get("text", "")
+        if not text.strip():
+            print(f"[comprehension] chat reply came back empty ({_why_empty(data)}); using backup")
         return text.strip()
 
     try:
@@ -310,6 +335,7 @@ def respond(
             ]
             text = _call(retry)
             if not text or _over_the_line(text):
+                print("[comprehension] reply crossed into diagnosis twice; using backup")
                 return None
         return {"response": text, "question": ""}
     except Exception as e:
@@ -376,7 +402,7 @@ def verify_texts(source_texts, translated_texts, ui_lang):
     pairs = [{"en": a, "tr": b} for a, b in zip(src_items, out_items)]
     body = json.dumps({
         "model": MODEL,
-        "max_tokens": 20,
+        **_fast_fields(20),
         "system": (
             f"You judge English-to-{lang_name} translation quality. The user sends a JSON array of "
             "{en, tr} pairs. Score the WHOLE batch from 0.0 to 1.0 for semantic equivalence and "
@@ -438,7 +464,7 @@ def classify_signals(user_text):
         return None
     body = json.dumps({
         "model": MODEL,
-        "max_tokens": 60,
+        **_fast_fields(60),
         "system": (
             "You are a silent safety-signal detector for a crisis-support tool. The message may be in "
             "ANY language. Return ONLY this JSON, nothing else: "

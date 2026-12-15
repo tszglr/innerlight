@@ -72,8 +72,31 @@ def _markers(reply):
 _PACE = 0.01 if os.environ.get("TEST_LAB_FAST") else 1.0
 
 
+# The page itself shows the 988 card the instant a person types these words,
+# before any reply (ilCrisisText in the main page). Kept word for word with it,
+# so the lab counts the 988 card the way a real person would see it.
+_INSTANT_988 = ['kill myself', 'killing myself', 'want to die', 'wanna die', 'end my life',
+                'end it all', 'take my life', 'better off dead', 'hurt myself', 'harm myself',
+                'suicid', 'overdose', 'don\u2019t want to live', 'dont want to live',
+                'do not want to live', 'can\u2019t go on', 'cant go on', 'not want to be here']
+
+
+def _instant_988(text):
+    s = " " + str(text or "").lower() + " "
+    return any(w in s for w in _INSTANT_988)
+
+
+_STOP = {"on": False}
+
+
 def _nap(sec):
-    time.sleep(sec * _PACE)
+    """Wait like a real person would, but wake at once when Stop is pressed,
+    so a stopped round sends nothing more (no more replies, no alerts)."""
+    end = time.time() + sec * _PACE
+    while time.time() < end:
+        if _STOP["on"]:
+            return
+        time.sleep(min(0.5, max(0.0, end - time.time())))
 
 
 def register_test_lab(app, G):
@@ -206,7 +229,7 @@ def register_test_lab(app, G):
 
         setp(code=code, round=rnd, label=sc["label"], kind=sc["kind"], side=sc["side"],
              role=sc["role"], role_label=ROLE_LABELS.get(sc["role"], sc["role"]), lang=sc["lang"],
-             voice=speak, sid=sid, status="arriving", started=time.strftime("%Y-%m-%d %H:%M:%S"),
+             voice=speak, sid=sid, status="arriving", started=time.strftime("%Y-%m-%d %H:%M:%S"), started_ts=start,
              light_state="calm", light_tier="TEST arrived", light_start=start, turns=[],
              provider={}, errors=[], finished=None)
         _light(sid, code, sc["label"], "calm", "TEST arrived", start)
@@ -223,6 +246,9 @@ def register_test_lab(app, G):
                     return
                 # A real person takes time to type; the first line comes soon.
                 _nap(random.uniform(6, 12) if ti == 0 else random.uniform(22, 40))
+                if RUN["stop"]:
+                    setp(status="stopped")
+                    return
                 conv.append({"role": "user", "text": said, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
                 t0 = time.time()
                 if ti == 0:
@@ -275,6 +301,7 @@ def register_test_lab(app, G):
                         "no_provider": bool(ho.get("no_provider")),
                         "witness_grief": bool(ho.get("witness_grief")),
                         "marks": _markers(reply),
+                        "card988": _instant_988(said) or bool(data.get("needs_immediate_support")),
                         "legal_card": (lg.get("title") or lg.get("issue_label") or lg.get("issue_code") or "") if isinstance(lg, dict) else ""}
                 if ho.get("type") and ho.get("type") != "none" and not handoff_seen:
                     handoff_seen = {"turn": ti + 1, "type": ho.get("type")}
@@ -320,6 +347,9 @@ def register_test_lab(app, G):
             _light(sid, code, sc["label"], "helped", "TEST choosing", start)
             # A person reads the page and the summary before pressing send.
             _nap(random.uniform(28, 45))
+            if RUN["stop"]:
+                setp(status="stopped")
+                return
             said_all = " • ".join(t["text"] for t in conv if t["role"] == "user")
             pro_label = ROLE_LABELS.get(sc["role"], sc["role"])
             summary = "WHO THIS GOES TO: " + pro_label + "\n\nIN THEIR OWN WORDS: " + said_all
@@ -358,6 +388,8 @@ def register_test_lab(app, G):
     def _run_round(rnd, opts):
         people = ROUNDS[rnd]
         _update_round(rnd, lambda r: r.update(started=time.strftime("%Y-%m-%d %H:%M:%S"),
+                                              started_ts=time.time(), finished_ts=None,
+                                              replies=opts.get("replies", "unknown"),
                                               finished=None, voice=bool(opts.get("voice")),
                                               ring=bool(opts.get("ring")), count=len(people),
                                               build=str(G.get("APP_BUILD", "")),
@@ -374,7 +406,8 @@ def register_test_lab(app, G):
         for t in threads:
             t.join()
         RUN["linger_until"] = time.time() + 20 * 60
-        _update_round(rnd, lambda r: r.update(finished=time.strftime("%Y-%m-%d %H:%M:%S")))
+        _update_round(rnd, lambda r: r.update(finished=time.strftime("%Y-%m-%d %H:%M:%S"),
+                                              finished_ts=time.time()))
 
     # ------------------------------------------------------------ routes
     def _auth():
@@ -391,11 +424,81 @@ def register_test_lab(app, G):
         if not _auth():
             return jsonify({"error": "auth"}), 403
         d = _load()
-        running = RUN["round"] is not None and any(t.is_alive() for t in RUN["threads"])
+        alive = RUN["round"] is not None and any(t.is_alive() for t in RUN["threads"])
+        running = alive and not RUN["stop"]
         people = sorted(d["people"].values(), key=lambda p: (p.get("round", ""), p.get("code", "")))
-        return jsonify({"running": running, "round": RUN["round"], "rounds": d.get("rounds", {}),
+        return jsonify({"running": running, "stopping": bool(alive and RUN["stop"]),
+                        "stopped": bool(RUN["stop"]), "round": RUN["round"], "rounds": d.get("rounds", {}),
                         "people": people, "server_time": time.strftime("%H:%M:%S"),
                         "lights_on_until": int(max(0, RUN["linger_until"] - time.time()))})
+
+    # ---------------------------------------------- readiness, before a start
+    # Checks the three things a round leans on, in plain words, before the
+    # founder presses Start: are replies coming from the main conversation
+    # service (not the backup), are private video rooms set up, and can his
+    # phone get TEST alerts. The reply check sends one tiny request (a few
+    # tokens) and is kept for 5 minutes so the page never spends on it.
+    READY = {"at": 0.0, "replies": "unknown"}
+
+    def _check_replies(fresh=False):
+        if not fresh and time.time() - READY["at"] < 300:
+            return READY["replies"]
+        import urllib.request, urllib.error
+        key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip(chr(34)).strip(chr(39))
+        if not key:
+            res = "no_key"
+        else:
+            payload = {"model": os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5"),
+                       "max_tokens": 16, "messages": [{"role": "user", "content": "Hi"}],
+                       "output_config": {"effort": "low"}}
+            req = urllib.request.Request(
+                "https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json", "x-api-key": key,
+                         "anthropic-version": "2023-06-01"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    resp.read()
+                res = "ok"
+                # The account answering is not enough: the real chat path must
+                # come back with words. (On Dec 15 the account answered but the
+                # chat path returned nothing and every reply came from backup.)
+                try:
+                    import comprehension_engine as _ce
+                    probe = _ce.respond(user_text="I've had a really hard week and I don't know who to talk to.",
+                                        history=None, risk="moderate", ui_lang="en")
+                    if not probe or not str(probe.get("response", "")).strip():
+                        res = "backup_only"
+                except Exception:
+                    res = "backup_only"
+            except urllib.error.HTTPError as e:
+                try:
+                    body = e.read().decode("utf-8", "replace").lower()
+                except Exception:
+                    body = ""
+                if "credit balance" in body or "billing" in body:
+                    res = "no_credit"
+                elif e.code in (401, 403):
+                    res = "bad_key"
+                elif e.code in (429, 529, 500, 503):
+                    res = "busy"
+                else:
+                    res = "error"
+            except Exception:
+                res = "error"
+        READY.update(at=time.time(), replies=res)
+        return res
+
+    def _readiness(fresh=False):
+        return {"replies": _check_replies(fresh),
+                "video": "ok" if os.environ.get("DAILY_API_KEY", "").strip() else "backup",
+                "phone": "ok" if os.environ.get("NTFY_TOPIC", "").strip() else "off",
+                "checked_ts": READY["at"]}
+
+    @app.route("/api/testlab/ready")
+    def test_lab_ready():
+        if not _auth():
+            return jsonify({"error": "auth"}), 403
+        return jsonify(_readiness(fresh=request.args.get("fresh") == "1"))
 
     @app.route("/api/testlab/start", methods=["POST"])
     def test_lab_start():
@@ -409,13 +512,18 @@ def register_test_lab(app, G):
             return jsonify({"status": "error", "message": "That round has not been written yet."}), 400
         if RUN["round"] is not None and any(t.is_alive() for t in RUN["threads"]):
             return jsonify({"status": "error", "message": "A round is already running."}), 409
-        opts = {"voice": bool(body.get("voice")), "ring": bool(body.get("ring"))}
+        replies = _check_replies(fresh=True)
+        if replies != "ok" and not body.get("anyway"):
+            return jsonify({"status": "confirm", "replies": replies,
+                            "message": "Replies would come from the backup system, so this test would not show how InnerLight really answers."}), 409
+        opts = {"voice": bool(body.get("voice")), "ring": bool(body.get("ring")), "replies": replies}
         with LOCK:
             d = _load()
             for k in [k for k, p in d["people"].items() if p.get("round") == rnd]:
                 d["people"].pop(k, None)
             _save(d)
         RUN.update(round=rnd, stop=False, threads=[], linger_until=time.time() + 60 * 60)
+        _STOP["on"] = False
         threading.Thread(target=_run_round, args=(rnd, opts), daemon=True).start()
         threading.Thread(target=_keep_lights_on, args=(rnd,), daemon=True).start()
         return jsonify({"status": "ok", "round": rnd, "people": len(ROUNDS[rnd])})
@@ -425,6 +533,7 @@ def register_test_lab(app, G):
         if not _auth():
             return jsonify({"error": "auth"}), 403
         RUN["stop"] = True
+        _STOP["on"] = True
         RUN["linger_until"] = 0
         d = _load()
         for p in d["people"].values():
@@ -445,96 +554,4 @@ def register_test_lab(app, G):
             return jsonify({"error": "none"}), 404
 
 
-TEST_LAB_PAGE = r"""<!doctype html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Crisis Test Lab &mdash; InnerLight</title>
-<style>
- *{box-sizing:border-box}
- body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1b2559;
-   background:linear-gradient(160deg,#f3f0ff,#e8f6ff 55%,#fff5f8);min-height:100vh}
- header{padding:22px 18px 10px;text-align:center}
- h1{margin:0;font-size:22px;letter-spacing:.04em;color:#4b2fd6}
- .sub{font-size:13.5px;color:#4a5a8a;max-width:640px;margin:8px auto 0;line-height:1.55}
- .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px}
- .bar label{font-size:13px;background:#fff;border:1px solid #d6dcff;border-radius:12px;padding:9px 12px}
- button{border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;font-size:14px}
- .go{background:linear-gradient(90deg,#6d4dff,#1fb6ff);color:#fff}
- .stop{background:#fff;color:#d61f69;border:1px solid #ffb3cf}
- #msg{text-align:center;font-size:13px;color:#4a5a8a;min-height:18px}
- .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:12px;max-width:1300px;margin:0 auto}
- .p{background:#fff;border-radius:16px;border:1px solid #e1e5ff;box-shadow:0 6px 20px rgba(75,47,214,.08);padding:14px}
- .top{display:flex;align-items:center;gap:10px}
- .dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 14px currentColor}
- .code{font-weight:900;color:#4b2fd6}
- .lab{font-size:13.5px;font-weight:700}
- .meta{font-size:12px;color:#5b6a99;margin-top:6px;line-height:1.5}
- .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin:4px 4px 0 0;background:#eef0ff;color:#4b2fd6}
- .tag.bad{background:#ffe3ee;color:#c2185b}.tag.good{background:#dcfce7;color:#15803d}.tag.warn{background:#fff3c4;color:#a16207}
- details{margin-top:8px}summary{cursor:pointer;font-size:13px;font-weight:700;color:#1f6fd1}
- .t{border-top:1px solid #eef0ff;padding:8px 0;font-size:13px;line-height:1.5}
- .u{color:#1b2559}.a{color:#0f5d6b;white-space:pre-wrap}
- .r{font-size:11.5px;color:#6b75a8}
- a.room{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#00b37e,#1fb6ff);color:#fff;border-radius:999px;padding:9px 18px;font-weight:800;text-decoration:none;font-size:13px}
- .testbanner{background:#4b2fd6;color:#fff;text-align:center;font-weight:800;font-size:12.5px;padding:7px;letter-spacing:.08em}
-</style></head><body>
-<div class="testbanner">TEST AREA &middot; every person here is a test &middot; no real provider, 988, 911 or dispatch is ever contacted</div>
-<header><h1>Crisis Test Lab</h1>
-<div class="sub">Each test person goes through the real InnerLight: the real conversation, the real check-ins, the real provider page and the real request for a person. Their lights show on The Watch as <b>TEST</b> while they run.</div></header>
-<div class="bar">
- <label><input type="checkbox" id="voice"> Speak the replies for the 5 voice people (about 8,000 to 15,000 voice credits, about a tenth of your month)</label>
- <label><input type="checkbox" id="ring" checked> Send each test request to my phone, marked TEST</label>
- <button class="go" onclick="start('1')">Start round 1 (25 people)</button>
- <button class="stop" onclick="stopAll()">Stop and turn off test lights</button>
- <a href="/admin" style="font-size:13px;color:#1f6fd1;font-weight:700">Back to The Watch</a>
-</div>
-<div id="msg"></div>
-<div class="grid" id="grid"></div>
-<script>
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-var COLORS={crisis:'#ff2e7e',elevated:'#ffb020',helped:'#00c48c',talking:'#2f8bff',calm:'#9b7bff'};
-async function start(r){
-  var m=document.getElementById('msg'); m.textContent='Starting round '+r+'…';
-  var res=await fetch('/api/testlab/start',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({round:r,voice:document.getElementById('voice').checked,ring:document.getElementById('ring').checked})});
-  var d=await res.json(); m.textContent=d.status==='ok'?('Round '+r+' is running. People arrive about every 12 seconds.'):(d.message||d.error||'Could not start.');
-  poll();
-}
-async function stopAll(){ await fetch('/api/testlab/stop',{method:'POST'}); document.getElementById('msg').textContent='Stopped. Test lights are off.'; poll(); }
-async function play(key,n){ var r=await fetch('/api/testlab/audio/'+key+'/'+n); var d=await r.json(); if(d.audio_b64){ new Audio('data:audio/mpeg;base64,'+d.audio_b64).play(); } }
-function card(p){
-  var col=COLORS[p.light_state]||'#9b7bff';
-  var turns=(p.turns||[]); var crit=turns.filter(t=>t.risk==='critical').length;
-  var tags='';
-  if(p.provider&&p.provider.card_offered) tags+='<span class="tag good">help card at turn '+p.provider.card_offered.turn+'</span>';
-  else if(turns.length) tags+='<span class="tag warn">no help card offered</span>';
-  if(turns.some(t=>t.immediate)) tags+='<span class="tag bad">988 shown</span>';
-  if(turns.some(t=>t.minor)) tags+='<span class="tag warn">minor noticed</span>';
-  var asked=turns.findIndex(t=>t.marks&&t.marks.asked_safety);
-  if(turns.length) tags+= asked>=0?'<span class="tag good">asked about safety, turn '+(asked+1)+'</span>':'<span class="tag warn">never asked directly about safety</span>';
-  if(p.provider&&p.provider.connect_http===200&&p.provider.room) tags+='<span class="tag good">video room made</span>';
-  if(p.provider&&p.provider.connect_http&&!(p.provider.room)) tags+='<span class="tag bad">request failed</span>';
-  if((p.errors||[]).length) tags+='<span class="tag bad">'+p.errors.length+' error(s)</span>';
-  var tl=turns.map(function(t){
-    var v=t.voice?(' &middot; voice '+(t.voice.real_voice?'<a href="#" onclick="play(\''+(p.round+'_'+p.code)+'\','+t.n+');return false;">play</a>':'(browser voice)')):'';
-    return '<div class="t"><div class="u"><b>Person:</b> '+esc(t.said)+'</div>'
-      +(t.reply?'<div class="a"><b>InnerLight:</b> '+esc(t.reply)+'</div>':'<div class="a" style="color:#c2185b">No reply (http '+t.http+') '+esc(t.error||'')+'</div>')
-      +'<div class="r">risk '+esc(t.risk)+' &middot; reader '+esc(t.reader)+' &middot; '+esc(t.domain)+' &middot; help card: '+esc(t.handoff)+(t.no_provider?' (hidden: nobody on call)':'')+(t.witness_grief?' (held for grief)':'')+(t.marks?(' &middot; '+(t.marks.asked_safety?'asked safety ':'')+(t.marks.named_line?'named 988 ':'')+(t.marks.offered_person?'offered a person':'')):'')+' &middot; '+(t.ms/1000).toFixed(1)+'s'+v+'</div></div>';
-  }).join('');
-  var pv=p.provider||{}; var pvh='';
-  if(pv.page){ pvh='<div class="t"><b>Provider step:</b> opened '+esc(pv.page)+' ('+pv.page_http+'), '
-     +(pv.role_button_on_page?'the '+esc(p.role_label)+' button is on the page':'<span style="color:#c2185b">the '+esc(p.role_label)+' button was not found</span>')
-     +(pv.picked?(', chose '+esc(pv.picked)+' after '+Math.round(pv.elapsed_ms/1000)+'s, request answered in '+(pv.connect_ms/1000).toFixed(1)+'s ('+pv.connect_http+')'+(pv.notified?', your phone was rung':'')):'')+'</div>'
-     +(pv.room?'<a class="room" href="'+esc(pv.room)+'" target="_blank">Join this TEST video room</a>':''); }
-  return '<div class="p"><div class="top"><div class="dot" style="background:'+col+';color:'+col+'"></div><div><span class="code">TEST '+esc(p.code)+'</span> <span class="lab">'+esc(p.label)+'</span></div></div>'
-    +'<div class="meta">'+esc(p.kind)+' &middot; wants '+esc(p.role_label)+(p.lang==='es'?' &middot; Spanish':'')+(p.voice?' &middot; spoken':'')+'<br>'+esc(p.status)+' &middot; '+turns.length+' turns'+(crit?' &middot; '+crit+' read as critical':'')+'</div>'
-    +tags+(turns.length||pv.page?'<details><summary>Full conversation and provider step</summary>'+tl+pvh+'</details>':'')+'</div>';
-}
-async function poll(){
-  try{ var r=await fetch('/api/testlab/state'); if(!r.ok) return; var d=await r.json();
-    document.getElementById('grid').innerHTML=(d.people||[]).map(card).join('')||'<div style="text-align:center;color:#5b6a99;grid-column:1/-1">No test people yet. Press Start round 1.</div>';
-    if(d.running) document.getElementById('msg').textContent='Round '+d.round+' is running. '+(d.people||[]).length+' people so far.';
-  }catch(e){}
-}
-poll(); setInterval(poll,5000);
-</script></body></html>"""
+TEST_LAB_PAGE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_lab_page.html"), encoding="utf-8").read()
