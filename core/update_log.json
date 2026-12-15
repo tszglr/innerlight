@@ -2219,6 +2219,13 @@
    "kind": "fix",
    "what": "When a page cannot be translated, the site now records the exact reason the translation service gave, instead of a bare \"Bad Request\". If the reason is the service account itself (credit used up, a spending limit, or a key that stopped working), page translation pauses for 15 minutes instead of retrying hundreds of times. Parts of a page that already translated and passed the quality check are kept, so a long page that stopped partway never pays again for the parts it finished. Chat replies still always try first.",
    "why": "Since the evening of Dec 14, pages in the 13 other languages stopped translating and the logs only said \"Bad Request\". Every word on InnerLight must be translated, so the real cause has to be visible and fixed fast, and money should not be spent on calls that cannot succeed."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch's legal, legislative and medical studies now pull real, current sources",
+   "kind": "Improved",
+   "what": "Every study in the Founder's Study (legal, legislative and medical, and the Policy Research Workbench) now gathers real sources before it is written: the official current federal regulations (eCFR), new and proposed federal rules (Federal Register), plain-language health topics from MedlinePlus.gov (National Library of Medicine), the abstracts of published medical research reviews and guidelines (PubMed), and official drug labels (FDA) when a medicine is named, with brand names matched to their generic names through RxNorm. Each sentence that uses a source is tied to the exact words of that source, and those words are shown under each source on the page, so every claim can be checked against what the source really says. Each federal law and regulation links to Cornell's Legal Information Institute to read it. A source check then lists any law, case or bill the study named that was not in the pulled sources. Medical studies are also checked for diagnosing words; InnerLight never diagnoses, and medical sources only inform. Searches use general topics only, never names or personal details. Case law (CourtListener), with a check of every case citation against real court records, federal bills and the U.S. Code (GovInfo), and bills in all 50 states (Open States) are built in and switch on when their free keys are added. A new Research library card shows which sources are on. The Study page colors are now bright violet, teal, magenta and blue.",
+   "why": "The founder asked for top-of-the-line legal and medical research in The Watch: case law, medical law and legislation pulled from trusted sources, so studies give the right information and train InnerLight without ever diagnosing."
   }
  ]
 }

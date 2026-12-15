@@ -20336,11 +20336,89 @@ _STUDY_LENSES = {
     ),
 }
 
+# ---- THE WATCH SOURCE LIBRARY (Dec 15, 2026) ----
+# Every study now pulls REAL, CURRENT sources first (official federal
+# regulations, the Federal Register, MedlinePlus, PubMed, FDA drug labels,
+# Cornell LII reading links, and — once their free keys are added — case law,
+# federal bills and state bills), writes from those numbered sources, and runs
+# a source check on the result. See core/watch_sources.py.
+import watch_sources as _ws
+
+_WS_PLAN_CACHE = {}
+_WS_PLAN_LOCK = threading.Lock()
+
+def _study_key():
+    return os.environ.get("ANTHROPIC_API_KEY", "").strip().strip(chr(34)).strip(chr(39))
+
+def _study_model_call(key, system, user_text, max_tokens, timeout, effort=None):
+    """One raw-HTTP model call. Returns (text, stop_reason)."""
+    import urllib.request
+    payload = {
+        "model": os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5"),
+        "max_tokens": max_tokens,
+        "system": system,
+        "messages": [{"role": "user", "content": user_text}],
+    }
+    if effort:
+        payload["output_config"] = {"effort": effort}
+    req = urllib.request.Request(
+        "https://api.anthropic.com/v1/messages", data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-api-key": key,
+                 "anthropic-version": "2023-06-01"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        out = json.loads(resp.read().decode("utf-8"))
+    text = "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
+    return text, out.get("stop_reason")
+
+def _study_plan(key, scenario):
+    """Generic search topics for a scenario, cached so 'study all three'
+    plans once. Falls back to plain keywords if the planning call fails."""
+    h = hashlib.sha256(scenario.encode("utf-8")).hexdigest()
+    with _WS_PLAN_LOCK:
+        hit = _WS_PLAN_CACHE.get(h)
+        if hit and time.time() - hit[0] < 3600:
+            return hit[1]
+    def caller(system, user_text):
+        return _study_model_call(key, system, user_text, 700, 20, effort="low")[0]
+    plan = _ws.plan_topics(scenario, caller if key else None)
+    with _WS_PLAN_LOCK:
+        if len(_WS_PLAN_CACHE) > 100:
+            _WS_PLAN_CACHE.clear()
+        _WS_PLAN_CACHE[h] = (time.time(), plan)
+    return plan
+
+def _study_with_sources(key, lens, system_prompt, user_text, scenario, max_tokens, timeout):
+    """Plan -> pull sources -> write from them -> check. Returns a dict."""
+    plan = _study_plan(key, scenario)
+    pulled = _ws.gather(lens, plan)
+    sources = pulled["sources"]
+    rules = _ws.CITE_RULES + (_ws.MEDICAL_RULES if lens == "medical" else "")
+    system = system_prompt + rules
+    text, stop = _study_model_call(
+        key, system, user_text + "\n\n" + _ws.sources_prompt_block(sources), max_tokens, timeout)
+    if stop == "refusal" or not text.strip():
+        return {"status": "error", "text": "The study could not be written for this scenario. "
+                "Try describing it in more general terms.", "sources": sources}
+    if stop == "max_tokens":
+        text += "\n\n*(The study reached its length limit here.)*"
+    check = _ws.check_study(text, sources, lens, diag_scan=scan_for_diagnostic_language)
+    return {"status": "ok", "text": text, "sources": sources, "check": check,
+            "cornell": _ws.lii_links_for(text, sources),
+            "searched_for": {k: plan.get(k) for k in ("legal_terms", "regulation_terms",
+                             "health_terms", "research_terms", "drug_names", "state")},
+            "source_problems": pulled["errors"]}
+
+@app.route("/api/admin/study/library")
+def admin_study_library():
+    if not (_has_admin_access() or session.get("founder_ok")):
+        return jsonify({"status": "locked"}), 403
+    return jsonify({"status": "ok", "library": _ws.library_status()})
+
 @app.route("/api/admin/study", methods=["POST"])
 def admin_study_api():
     if not _has_admin_access():
         return jsonify({"status": "locked"}), 403
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip('"').strip("'")
+    key = _study_key()
     if not key:
         return jsonify({"status": "error",
                         "text": "The comprehension key is not set on the server."}), 200
@@ -20356,25 +20434,14 @@ def admin_study_api():
     prompt = (f"Examine ONLY the {focus} dimension of this scenario, as its own independent "
               f"study with its own conclusion. Scenario (hypothetical, for founder education "
               f"only): {scenario}")
-    body = json.dumps({
-        "model": os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5"),
-        "max_tokens": 950,
-        "system": system_prompt,
-        "messages": [{"role": "user", "content": prompt}],
-    }).encode("utf-8")
-    import urllib.request
-    req = urllib.request.Request(
-        "https://api.anthropic.com/v1/messages", data=body,
-        headers={"Content-Type": "application/json", "x-api-key": key,
-                 "anthropic-version": "2023-06-01"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            out = json.loads(resp.read().decode("utf-8"))
-        text = "".join(b.get("text", "") for b in out.get("content", [])
-                       if b.get("type") == "text")
-        _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"),
-                           "focus": focus, "scenario": scenario, "walkthrough": text})
-        return jsonify({"status": "ok", "text": text})
+        result = _study_with_sources(key, focus, system_prompt, prompt, scenario, 1200, 75)
+        if result.get("status") == "ok":
+            _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"), "focus": focus,
+                               "scenario": scenario, "walkthrough": result["text"],
+                               "sources": result["sources"], "check": result["check"],
+                               "cornell": result["cornell"]})
+        return jsonify(result)
     except Exception as exc:
         return jsonify({"status": "error", "text": f"Study call failed: {exc}"}), 200
 
@@ -20951,29 +21018,24 @@ _POLICY_SYSTEM = (
 def admin_policy_study():
     if not _has_admin_access():
         return jsonify({"status": "locked"}), 403
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip(chr(34)).strip(chr(39))
+    key = _study_key()
     if not key:
         return jsonify({"status": "error", "text": "The comprehension key is not set on the server."}), 200
     data = request.get_json(silent=True) or {}
     pattern = str(data.get("pattern", ""))[:2000].strip()
     if not pattern:
         return jsonify({"status": "error", "text": "Describe the recurring problem pattern to study."}), 200
-    body = json.dumps({
-        "model": os.environ.get("INNERLIGHT_MODEL", "claude-sonnet-5-5"),
-        "max_tokens": 1400,
-        "system": _POLICY_SYSTEM,
-        "messages": [{"role": "user", "content": "Recurring problem pattern to study for possible legislation: " + pattern}],
-    }).encode("utf-8")
-    import urllib.request
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body,
-        headers={"Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"})
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            out = json.loads(resp.read().decode("utf-8"))
-        text = "".join(b.get("text","") for b in out.get("content", []) if b.get("type")=="text")
-        _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"), "focus": "legislative-policy",
-                           "scenario": pattern, "walkthrough": text})
-        return jsonify({"status": "ok", "text": text})
+        result = _study_with_sources(
+            key, "legislative-policy", _POLICY_SYSTEM,
+            "Recurring problem pattern to study for possible legislation: " + pattern,
+            pattern, 1400, 80)
+        if result.get("status") == "ok":
+            _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"), "focus": "legislative-policy",
+                               "scenario": pattern, "walkthrough": result["text"],
+                               "sources": result["sources"], "check": result["check"],
+                               "cornell": result["cornell"]})
+        return jsonify(result)
     except Exception as exc:
         return jsonify({"status": "error", "text": "Policy study call failed: " + str(exc)}), 200
 
@@ -20993,36 +21055,48 @@ def admin_study_page():
 <!doctype html><html><head><title>Founder's Study — InnerLight</title>
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- body{font-family:Georgia,serif;margin:0;padding:28px;color:#3a2e33;
-      background:linear-gradient(160deg,#7a4a5c 0%,#a86b6b 22%,#f5e9e2 22.5%,#fbf5ee 60%,#eef3e6 100%);}
+ body{font-family:Georgia,serif;margin:0;padding:28px;color:#1f1a3a;
+      background:linear-gradient(160deg,#4b2bbf 0%,#6a3df0 22%,#f1ecff 22.5%,#f8f6ff 60%,#e6fbf7 100%);}
  .top{display:flex;justify-content:space-between;align-items:flex-start;color:#fff;margin-bottom:22px;}
- h1{color:#fff;font-size:23px;margin:0;text-shadow:0 2px 8px rgba(122,74,92,0.4);letter-spacing:.02em;}
- .sub{color:#f3e2e2;font-size:13px;margin-top:5px;max-width:760px;line-height:1.5;}
- .nav a{color:#f3e2e2;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,0.4);
+ h1{color:#fff;font-size:23px;margin:0;text-shadow:0 2px 8px rgba(75,43,191,0.4);letter-spacing:.02em;}
+ .sub{color:#ece6ff;font-size:13px;margin-top:5px;max-width:760px;line-height:1.5;}
+ .nav a{color:#ece6ff;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,0.4);
         padding:7px 14px;border-radius:999px;margin-left:8px;} .nav a:hover{background:rgba(255,255,255,0.12);}
- .card{background:#fffdfb;border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(122,74,92,0.16);border:1px solid #f0e0e0;margin-bottom:18px;}
+ .card{background:#ffffff;border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(75,43,191,0.16);border:1px solid #e6defc;margin-bottom:18px;}
  label{font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:6px;}
  textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1px solid #cbd5e1;
-          border-radius:9px;font-size:15px;font-family:Arial;} textarea:focus{outline:2px solid #c56a2c;}
+          border-radius:9px;font-size:15px;font-family:Arial;} textarea:focus{outline:2px solid #0fa3a3;}
  select{padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;margin-right:10px;}
  button{padding:11px 26px;border:0;border-radius:9px;font-size:15px;font-weight:700;color:#fff;
-        background:linear-gradient(90deg,#c0687f,#d98a6a);cursor:pointer;margin-top:12px;}
+        background:linear-gradient(90deg,#6a3df0,#e0338f);cursor:pointer;margin-top:12px;}
  #out{font-size:14.5px;line-height:1.7;color:#1e293b;display:none;}
- .stamp{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:11px;
+ .stamp{display:inline-block;background:#e8f4ff;color:#1e4f8a;border:1px solid #9cc8f5;font-size:11px;
         font-weight:700;border-radius:6px;padding:4px 10px;margin-bottom:12px;letter-spacing:0.4px;}
- .wait{display:none;color:#c56a2c;font-weight:700;font-size:13px;margin-top:12px;}
+ .wait{display:none;color:#0fa3a3;font-weight:700;font-size:13px;margin-top:12px;}
  /* Rendered study text: real headings, bold, lists — never raw asterisks. */
  .md-body{font-size:14.5px;line-height:1.7;color:#1e293b;}
  .md-body p{margin:0 0 11px;}
- .md-body strong{font-weight:700;color:#3a2a1c;}
+ .md-body strong{font-weight:700;color:#1f1a3a;}
  .md-body em{font-style:italic;}
- .md-body code{background:#f4ede3;padding:1px 6px;border-radius:5px;font-size:13px;}
+ .md-body code{background:#efeafd;padding:1px 6px;border-radius:5px;font-size:13px;}
  .md-body ul,.md-body ol{margin:8px 0 14px 22px;padding:0;}
  .md-body li{margin:5px 0;}
- .md-body hr{border:0;border-top:1px solid #e7dccc;margin:16px 0;}
- .md-h{font-weight:800;color:#7a3e1e;margin:18px 0 9px;line-height:1.3;}
- .md-h1{font-size:19px;} .md-h2{font-size:17px;} .md-h3{font-size:15.5px;color:#8a4a24;}
- .md-h4{font-size:14px;color:#8a4a24;text-transform:none;}
+ .md-body hr{border:0;border-top:1px solid #e2dcf7;margin:16px 0;}
+ .md-h{font-weight:800;color:#4b2bbf;margin:18px 0 9px;line-height:1.3;}
+ .md-h1{font-size:19px;} .md-h2{font-size:17px;} .md-h3{font-size:15.5px;color:#6a3df0;}
+ .md-h4{font-size:14px;color:#6a3df0;text-transform:none;}
+ .src-box{margin-top:16px;border-top:2px solid #e2dcf7;padding-top:12px;font-family:Arial,sans-serif;}
+ .src-title{font-weight:800;color:#4b2bbf;font-size:14px;margin-bottom:8px;}
+ .src-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #eee9fc;font-size:13px;line-height:1.45;}
+ .src-n{flex:0 0 26px;height:26px;border-radius:50%;background:#6a3df0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;}
+ .src-kind{font-size:11px;font-weight:700;color:#0b7f7f;text-transform:uppercase;letter-spacing:.04em;}
+ .src-item a{color:#2f6da8;font-weight:700;text-decoration:none;} .src-item a:hover{text-decoration:underline;}
+ .src-meta{color:#64748b;font-size:12px;}
+ .chk{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:12.5px;line-height:1.5;font-family:Arial,sans-serif;}
+ .chk-ok{background:#e6fbf3;border:1px solid #7fd9b4;color:#0b6b48;}
+ .chk-warn{background:#fff0f7;border:1px solid #f3a3cb;color:#a3105e;}
+ .lib-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eee9fc;font-size:13px;font-family:Arial,sans-serif;}
+ .lib-on{color:#0b7f5a;font-weight:800;} .lib-off{color:#c2187a;font-weight:800;}
  .md-body:first-child .md-h,.md-body>.md-h:first-child{margin-top:2px;}
 </style></head><body>
 <script>
@@ -21071,7 +21145,7 @@ window.mdToHtml = mdToHtml;
 <h1>Founder's Study</h1>
 <div class="sub">Your private learning wing. Describe any hypothetical scenario and receive an educational
 walk-through: the area of law or care, who handles it, the process, the paperwork by government level,
-the language used (translated), two mock outcomes, and the routing lesson for InnerLight.
+the language used (translated), two mock outcomes, and the routing lesson for InnerLight. Every study now pulls real, current sources first (official regulations, federal rules, court cases and bills once their keys are on, MedlinePlus health topics, medical research and drug labels), cites them by number, and checks itself for anything it named that it did not pull.
 Nothing here is ever shown to users. Nothing here is legal or medical advice.</div>
 </div><div class="nav"><a href="/admin">Operations Room</a><a href="/admin/logout">Sign out</a></div></div>
 <div class="card">
@@ -21085,36 +21159,93 @@ Nothing here is ever shown to users. Nothing here is legal or medical advice.</d
     <option value="legislative">Legislative — how a bill/policy change would work</option>
   </select>
   <button onclick="runStudy()">Study this one lens</button>
-  <button onclick="runAllLenses()" style="margin-left:6px;background:linear-gradient(90deg,#c0687f,#8aa06a);">Study all three: legal &bull; legislative &bull; medical</button>
+  <button onclick="runAllLenses()" style="margin-left:6px;background:linear-gradient(90deg,#6a3df0,#0fa3a3);">Study all three: legal &bull; legislative &bull; medical</button>
  </div>
  <div style="font-size:12px;color:#64748b;margin-top:8px;">Each lens is a separate, independent study with its own conclusion. A scenario may reach one, two, or all three levels &mdash; and if it doesn't truly reach a level, that study says so plainly.</div>
- <div class="wait" id="wait">Preparing your study material&hellip; (this uses your comprehension credit, so it only runs when you press the button)</div>
+ <div class="wait" id="wait">Pulling sources and preparing your study&hellip; (this uses your comprehension credit, so it only runs when you press the button)</div>
+</div>
+<div class="card">
+ <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Research library &mdash; where every study pulls from</h2>
+ <div style="font-size:12px;color:#64748b;margin-bottom:10px;">Law text comes from official government sources. Cornell&rsquo;s Legal Information Institute is linked for reading each law. Medical sources inform only &mdash; InnerLight never diagnoses.</div>
+ <div id="library" style="font-size:13px;">Loading&hellip;</div>
 </div>
 <div class="card"><div class="stamp">FOUNDER STUDY &mdash; EDUCATIONAL SIMULATION &mdash; NOT LEGAL OR MEDICAL ADVICE</div>
 <div id="out"></div></div>
 <div class="card">
- <h2 style="margin-top:0;color:#7a3e1e;font-size:16px;">Cases from real sessions — de-identified</h2>
+ <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Cases from real sessions — de-identified</h2>
  <div style="font-size:12px;color:#64748b;margin-bottom:10px;">Every session is recorded here with names, numbers, and contact details removed before saving. Tap "Study this case" to send one into the study engine.</div>
  <div id="cases" style="font-size:13.5px;color:#334155;">Loading&hellip;</div>
 </div>
-<div class="card" style="border:2px solid #b24a2a;">
- <h2 style="margin-top:0;color:#b24a2a;font-size:16px;">Policy Research Workbench</h2>
+<div class="card" style="border:2px solid #e0338f;">
+ <h2 style="margin-top:0;color:#e0338f;font-size:16px;">Policy Research Workbench</h2>
  <div style="font-size:12.5px;color:#64748b;margin-bottom:12px;line-height:1.5;">Your vision: turn the patterns in real cases into the study of how laws could be crafted to genuinely help people &mdash; and help businesses and organizations act fairly. A private learning tool for your pre-law and policy work. Educational only; verify every specific against primary sources.</div>
- <button onclick="loadPolicyPatterns()" style="background:linear-gradient(90deg,#b24a2a,#c56a2c);">Show recurring problem patterns</button>
+ <button onclick="loadPolicyPatterns()" style="background:linear-gradient(90deg,#e0338f,#0fa3a3);">Show recurring problem patterns</button>
  <div id="policy-patterns" style="margin-top:14px;font-size:13.5px;color:#334155;"></div>
  <div style="margin-top:16px;">
    <label>Study how legislation could address a recurring pattern</label>
    <textarea id="policy-pattern" placeholder="Example: People are repeatedly locked out by landlords who put belongings on the street without a court order, and have nowhere to turn in the first 24 hours..."></textarea>
-   <button onclick="runPolicyStudy()" style="background:linear-gradient(90deg,#b24a2a,#c56a2c);">Study possible legislation</button>
+   <button onclick="runPolicyStudy()" style="background:linear-gradient(90deg,#e0338f,#0fa3a3);">Study possible legislation</button>
    <div class="wait" id="policy-wait">Researching how legislation could be crafted&hellip; (uses your comprehension credit)</div>
  </div>
  <div class="stamp" style="margin-top:14px;">POLICY STUDY &mdash; EDUCATIONAL LEARNING EXERCISE &mdash; NOT LEGAL ADVICE</div>
  <div id="policy-out" style="white-space:pre-wrap;font-size:14.5px;line-height:1.7;color:#1e293b;display:none;"></div>
 </div>
 <div class="card">
- <h2 style="margin-top:0;color:#7a3e1e;font-size:16px;">Saved studies — your growing casebook</h2>
+ <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Saved studies — your growing casebook</h2>
  <div id="shelf" style="font-size:13.5px;color:#334155;">Loading&hellip;</div>
 </div>
+<script>
+function srcEsc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+function safeUrl(u){ u = String(u||''); return (u.indexOf('https://')===0) ? srcEsc(u) : ''; }
+function renderSources(d){
+  if (!d) return '';
+  var srcs = d.sources || [];
+  var html = '<div class="src-box"><div class="src-title">Sources pulled for this study (' + srcs.length + ')</div>';
+  if (!srcs.length){ html += '<div class="src-meta">No sources came back this time, so every law or medical point above is marked to verify.</div>'; }
+  srcs.forEach(function(s){
+    var u = safeUrl(s.url), lii = safeUrl(s.lii);
+    html += '<div class="src-item"><div class="src-n">' + srcEsc(s.n) + '</div><div>'
+      + '<div class="src-kind">' + srcEsc(s.kind) + '</div>'
+      + (u ? '<a href="' + u + '" target="_blank" rel="noopener">' + srcEsc(s.title) + '</a>' : srcEsc(s.title))
+      + '<div class="src-meta">' + srcEsc(s.publisher) + (s.date ? ' &middot; ' + srcEsc(s.date) : '') + '</div>'
+      + (lii ? '<div class="src-meta"><a href="' + lii + '" target="_blank" rel="noopener">Read it at Cornell LII</a></div>' : '')
+      + '</div></div>';
+  });
+  var corn = d.cornell || [];
+  if (corn.length){
+    html += '<div class="src-meta" style="margin-top:8px;"><b>Cornell LII reading links:</b> ' + corn.map(function(c){
+      var u = safeUrl(c.url); return u ? '<a href="' + u + '" target="_blank" rel="noopener">' + srcEsc(c.cite) + '</a>' : srcEsc(c.cite);
+    }).join(' &middot; ') + '</div>';
+  }
+  var c = d.check;
+  if (c){
+    var warn = (c.unverified_names && c.unverified_names.length) || (c.missing_numbers && c.missing_numbers.length) || (c.diagnosis_words && c.diagnosis_words.length);
+    var lines = [];
+    lines.push('Cited ' + (c.sources_cited||[]).length + ' of ' + srcs.length + ' sources.');
+    if (c.unverified_names && c.unverified_names.length) lines.push('Named but NOT in the pulled sources, verify before relying on: ' + c.unverified_names.map(srcEsc).join('; ') + '.');
+    if (c.marked_for_checking && c.marked_for_checking.length) lines.push('The study itself marked these to verify: ' + c.marked_for_checking.map(srcEsc).join('; ') + '.');
+    if (c.missing_numbers && c.missing_numbers.length) lines.push('Cited source numbers that do not exist: ' + c.missing_numbers.join(', ') + '.');
+    if (c.diagnosis_words && c.diagnosis_words.length) lines.push('Diagnosing words found (InnerLight never diagnoses): ' + c.diagnosis_words.map(srcEsc).join(', ') + '.');
+    if (!warn) lines.push('Every law, case and bill it named is in the pulled sources.');
+    html += '<div class="chk ' + (warn ? 'chk-warn' : 'chk-ok') + '"><b>Source check:</b> ' + lines.join(' ') + '</div>';
+  }
+  if (d.source_problems && d.source_problems.length){
+    html += '<div class="src-meta" style="margin-top:6px;">Sources that did not answer this time: ' + d.source_problems.map(srcEsc).join(', ') + '.</div>';
+  }
+  return html + '</div>';
+}
+async function loadLibrary(){
+  var el = document.getElementById('library');
+  try{
+    var r = await fetch('/api/admin/study/library'); var d = await r.json();
+    el.innerHTML = (d.library||[]).map(function(x){
+      return '<div class="lib-row"><span>' + srcEsc(x.name) + (x.on ? '' : '<div class="src-meta">Turns on with ' + srcEsc(x.needs) + '</div>') + '</span>'
+        + '<span class="' + (x.on ? 'lib-on' : 'lib-off') + '">' + (x.on ? 'ON' : 'OFF') + '</span></div>';
+    }).join('');
+  }catch(e){ el.textContent = 'Could not load the library list.'; }
+}
+loadLibrary();
+</script>
 <script>
 async function loadShelf(){
   try{
@@ -21123,9 +21254,10 @@ async function loadShelf(){
     if (!d.studies || !d.studies.length){ shelf.textContent = 'No studies saved yet. Every study you run is kept here.'; return; }
     shelf.innerHTML = d.studies.map(function(st, i){
       return '<details style="margin-bottom:10px;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;">'
-        + '<summary style="cursor:pointer;font-weight:700;color:#c56a2c;">' + st.when + ' &mdash; ' + st.focus
+        + '<summary style="cursor:pointer;font-weight:700;color:#0fa3a3;">' + st.when + ' &mdash; ' + st.focus
         + ' &mdash; ' + (st.scenario||'').slice(0,90).replace(/</g,'&lt;') + '&hellip;</summary>'
-        + '<div class="md-body" style="margin-top:10px;">' + mdToHtml(st.walkthrough||'') + '</div></details>';
+        + '<div class="md-body" style="margin-top:10px;">' + mdToHtml(st.walkthrough||'') + '</div>'
+        + (st.sources ? renderSources(st) : '') + '</details>';
     }).join('');
   }catch(e){ document.getElementById('shelf').textContent = 'Could not load saved studies.'; }
 }
@@ -21138,8 +21270,8 @@ async function loadCases(){
     el.innerHTML = d.cases.map(function(c){
       const convo = c.turns.map(function(t){ return (t.r==='user'?'PERSON: ':'INNERLIGHT: ') + t.t; }).join(String.fromCharCode(10));
       return '<details style="margin-bottom:10px;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;">'
-        + '<summary style="cursor:pointer;font-weight:700;color:#c56a2c;">' + c.label + ' &mdash; ' + c.when
-        + (c.tags.length ? ' &mdash; <span style="color:#b45309;">' + c.tags.join(', ') + '</span>' : '') + '</summary>'
+        + '<summary style="cursor:pointer;font-weight:700;color:#0fa3a3;">' + c.label + ' &mdash; ' + c.when
+        + (c.tags.length ? ' &mdash; <span style="color:#c2187a;">' + c.tags.join(', ') + '</span>' : '') + '</summary>'
         + '<div style="white-space:pre-wrap;margin-top:10px;line-height:1.6;">' + convo.replace(/</g,'&lt;') + '</div>'
         + '<button style="margin-top:10px;padding:8px 18px;" onclick="studyCase(this)" data-convo="' + convo.replace(/"/g,'&quot;').replace(/</g,'&lt;') + '">Study this case</button>'
         + '</details>';
@@ -21165,9 +21297,9 @@ async function loadPolicyPatterns(){
       return;
     }
     html += '<div style="display:flex;gap:16px;flex-wrap:wrap;">';
-    function rows(arr, color){ return arr.length ? arr.map(function(p){ return '<div class="pat-row" data-issue="' + p.issue + '" style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f3eade;cursor:pointer;"><span>' + p.issue + '</span><b style="color:' + color + ';">' + p.count + '</b></div>'; }).join('') : '<div style="color:#94a3b8;">None yet.</div>'; }
-    html += '<div style="flex:1;min-width:220px;"><div style="font-weight:700;color:#b24a2a;margin-bottom:4px;">Legal patterns</div>' + rows(legal, '#b24a2a') + '</div>';
-    html += '<div style="flex:1;min-width:220px;"><div style="font-weight:700;color:#c56a2c;margin-bottom:4px;">Clinical / support patterns</div>' + rows(clin, '#c56a2c') + '</div>';
+    function rows(arr, color){ return arr.length ? arr.map(function(p){ return '<div class="pat-row" data-issue="' + p.issue + '" style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ece6fb;cursor:pointer;"><span>' + p.issue + '</span><b style="color:' + color + ';">' + p.count + '</b></div>'; }).join('') : '<div style="color:#94a3b8;">None yet.</div>'; }
+    html += '<div style="flex:1;min-width:220px;"><div style="font-weight:700;color:#e0338f;margin-bottom:4px;">Legal patterns</div>' + rows(legal, '#e0338f') + '</div>';
+    html += '<div style="flex:1;min-width:220px;"><div style="font-weight:700;color:#0fa3a3;margin-bottom:4px;">Clinical / support patterns</div>' + rows(clin, '#0fa3a3') + '</div>';
     html += '</div><div style="font-size:12px;color:#64748b;margin-top:8px;">Each recurring pattern is a place the system may be failing people. Click any pattern to study how legislation could address it.</div>';
     box.innerHTML = html;
     box.querySelectorAll('.pat-row').forEach(function(row){
@@ -21190,7 +21322,7 @@ async function runPolicyStudy(){
     var r = await fetch('/api/admin/policy/study', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pattern: pattern})});
     var d = await r.json();
     if (wait) wait.style.display='none';
-    if (out){ out.style.display='block'; out.className='md-body'; out.style.whiteSpace='normal'; out.innerHTML = mdToHtml(d.text || 'No result.'); }
+    if (out){ out.style.display='block'; out.className='md-body'; out.style.whiteSpace='normal'; out.innerHTML = mdToHtml(d.text || 'No result.') + renderSources(d); }
     if (typeof loadShelf==='function') loadShelf();
   }catch(e){ if(wait) wait.style.display='none'; if(out){ out.style.display='block'; out.className=''; out.textContent='Study call failed. Try again.'; } }
 }
@@ -21212,7 +21344,7 @@ async function runStudy(){
         + 'Press "Study it" once more — a retry usually lands. If this keeps happening, the server patience setting needs raising (Render > Settings > Start Command).';
       wait.style.display='none'; out.style.display='block'; return;
     }
-    out.className = 'md-body'; out.innerHTML = mdToHtml((d && d.text) ? d.text : 'No response.');
+    out.className = 'md-body'; out.innerHTML = mdToHtml((d && d.text) ? d.text : 'No response.') + ((d && d.status==='ok') ? renderSources(d) : '');
   }catch(e){ out.className=''; out.textContent = 'Could not reach the study engine. Check the connection and press "Study it" again.'; }
   wait.style.display='none'; out.style.display='block';
   if (typeof loadShelf==='function') loadShelf();
@@ -21227,25 +21359,25 @@ async function runAllLenses(){
   const origWait = wait.textContent;
   out.style.display='none'; wait.style.display='block';
   const lenses = [
-    ['legal', 'LEGAL — this person’s own rights and remedies', '#c56a2c'],
-    ['legislative', 'LEGISLATIVE — the systemic policy angle', '#b24a2a'],
+    ['legal', 'LEGAL — this person’s own rights and remedies', '#0fa3a3'],
+    ['legislative', 'LEGISLATIVE — the systemic policy angle', '#e0338f'],
     ['medical', 'MEDICAL — underlying health considerations', '#2f6da8']
   ];
   let html = '';
   for (let i=0;i<lenses.length;i++){
     const L = lenses[i];
     wait.textContent = 'Studying the ' + L[0] + ' lens… (' + (i+1) + ' of 3)';
-    let text = '';
+    let text = '', extra = '';
     try{
       const r = await fetch('/api/admin/study',{method:'POST',headers:{'Content-Type':'application/json'},
         body: JSON.stringify({scenario: scenario, focus: L[0]})});
       const raw = await r.text();
-      try { const d = JSON.parse(raw); text = (d && d.text) ? d.text : 'No response.'; }
+      try { const d = JSON.parse(raw); text = (d && d.text) ? d.text : 'No response.'; if (d && d.status==='ok') extra = renderSources(d); }
       catch(pe){ text = 'This lens took longer than the server allowed and was cut off. Run it alone with the dropdown to retry.'; }
     }catch(e){ text = 'Could not reach the study engine for the ' + L[0] + ' lens.'; }
     html += '<div style="margin:0 0 22px;border-left:5px solid ' + L[2] + ';padding:6px 0 6px 16px;">'
       + '<div style="font-weight:800;color:' + L[2] + ';font-size:15px;margin-bottom:8px;">' + L[1] + '</div>'
-      + '<div class="md-body">' + mdToHtml(text) + '</div></div>';
+      + '<div class="md-body">' + mdToHtml(text) + '</div>' + extra + '</div>';
   }
   wait.style.display='none'; wait.textContent = origWait;
   out.className=''; out.innerHTML = html; out.style.display='block';
