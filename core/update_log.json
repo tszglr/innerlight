@@ -2254,6 +2254,13 @@
    "kind": "fix",
    "what": "Every accent group in the voice choice now has women and men in equal number; a group that had only a woman or only a man is left out until a match is found. Bosnian, Amharic and other languages with few or no native voices in the voice library now borrow the nearest voices (for Bosnian, voices from Croatia; for Hausa, voices from Nigeria), and those voices still speak the person's own language. Voice names now show a first name only, never a title like \"Dr\" or \"Mr\", so no one thinks a doctor or professional is speaking, and names that describe looks are not shown. The voice list was rebuilt at once with these rules.",
    "why": "The first live check of the new voices found 4 languages with no native voices of their own, a few accents with only a woman or only a man, and some voice names that began with \"Dr\". The founder asked for balance between women and men and for voices in every site language, and a crisis site must never suggest that a professional is speaking when one is not."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Voice choices: only native speakers listed under a language's name",
+   "kind": "fix",
+   "what": "A voice listed under a language or place, such as Croatian for Bosnian, is now always a person whose own language that is. Before this, a few voices of speakers from elsewhere who can also speak that language were listed under its name. The voice list was rebuilt at once.",
+   "why": "A live check found an American and an Indian voice listed under Croatian in the Bosnian voices. A person choosing a voice must be able to trust what the label says."
   }
  ]
 }

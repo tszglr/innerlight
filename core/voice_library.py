@@ -36,6 +36,7 @@ credits; speaking costs the same per word with any of these voices.
 
 from __future__ import annotations
 
+import builtins
 import json
 import math
 import os
@@ -47,6 +48,11 @@ import urllib.error
 from typing import Any, Dict, List, Optional
 
 API = "https://api.elevenlabs.io"
+
+
+def print(*args, **kw):  # noqa: A001  log lines reach the server log at once
+    kw.setdefault("flush", True)
+    builtins.print(*args, **kw)
 DATA_DIR = os.environ.get("VOICE_DATA_DIR") or ("/var/data" if os.path.isdir("/var/data") else "/tmp")
 CATALOG_FILE = os.path.join(DATA_DIR, "voice_catalog.json")
 CHOICES_FILE = os.path.join(DATA_DIR, "voice_founder_choices.json")
@@ -67,7 +73,7 @@ ENGLISH_TWO_EACH = ("african-american", "american", "british", "latino", "hispan
 OTHER_LANG_EACH = 4
 # The list is rebuilt when this changes, so a better way of choosing reaches
 # the live site at once instead of a week later.
-CATALOG_VERSION = 2
+CATALOG_VERSION = 3
 
 # A language with few or no native voices in the library borrows the nearest
 # voices: the same language under another name, or English voices from the
@@ -334,7 +340,7 @@ def entry(v: Dict[str, Any], lang: str, accent_slug: str, accent_name: str) -> D
 
 
 def _pick(cands: List[Dict[str, Any]], lang: str, n: int, taken: set) -> List[Dict[str, Any]]:
-    ok = [v for v in cands if acceptable(v) and v["voice_id"] not in taken]
+    ok = [v for v in cands if acceptable(v) and v["voice_id"] not in taken and _native(v, lang)]
     ok.sort(key=lambda v: score(v, lang), reverse=True)
     return ok[:n]
 
@@ -390,7 +396,8 @@ def _build_other(lang: str) -> List[Dict[str, Any]]:
                 if len(pool) >= OTHER_LANG_EACH:
                     break
                 try:
-                    more = [v for v in _shared(lang, g, None, cat, strict) if acceptable(v)]
+                    more = [v for v in _shared(lang, g, None, cat, strict)
+                            if acceptable(v) and _native(v, lang)]
                 except Exception as e:
                     print(f"[Voice] library read failed ({lang}/{g}): {e}")
                     more = []
@@ -417,6 +424,15 @@ def _build_other(lang: str) -> List[Dict[str, Any]]:
             slug = (v.get("accent") or "").lower()
             out.append(entry(v, lang, slug, names.get(slug, "") or _accent_name(slug, "")))
     return _balance(out)
+
+
+def _native(v: Dict[str, Any], lang: str) -> bool:
+    """The speaker's own language is this one. The library also returns
+    voices of other speakers that can speak it; those are not native and
+    would make a group name like "Croatian" untrue."""
+    own = (v.get("language") or lang).lower().split("-")[0]
+    want = lang.lower().split("-")[0]
+    return own == want or {own, want} <= {"fil", "tl"}
 
 
 def _balance(vs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

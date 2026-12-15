@@ -60,7 +60,9 @@ def shared_pool(q):
                 out.append(V(f"es-{a}-{g}-{i}", g, a))
     elif lang == "hr":                               # Bosnian borrows from Croatian
         for i in range(5):
-            out.append(V(f"hr-{g}-{i}", g, "", name=f"Dr. Ivan{i} Horvat"))
+            out.append(V(f"hr-{g}-{i}", g, "", name=f"Dr. Ivan{i} Horvat", language="hr"))
+        # an American speaker who can also speak Croatian is not Croatian
+        out.append(V(f"us-speaks-hr-{g}", g, "american", language="en", usage_character_count_1y=10**9))
     elif lang == "fil" and g == "female":           # only women: balance trims to none
         out.append(V("fil-female-0", g, ""))
     return out
@@ -252,6 +254,7 @@ class TestLibrary(Base):
         self.assertEqual(sum(v["gender"] == "male" for v in bs), 4)
         self.assertEqual({v["group"] for v in bs}, {"Croatian"})
         self.assertTrue(all(not v["label"].startswith("Dr") for v in bs))
+        self.assertFalse([v for v in bs if v["id"].startswith("us-speaks")])
         self.assertEqual(langs.get("tl"), [])                             # no lone women
 
     def test_old_list_rebuilt_when_the_way_of_choosing_changes(self):
