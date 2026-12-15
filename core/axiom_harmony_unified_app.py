@@ -671,6 +671,13 @@ PUBLIC_PAGE = """
     #lang-toggle { font-size:12.5px; letter-spacing:.05em; font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
     #lang-toggle a { color:rgba(250,241,224,.96) !important; text-shadow:0 1px 10px var(--g-ink); }
     #lang-toggle span { color:rgba(250,241,224,.4) !important; }
+    /* Language names on the welcome photo: white names on a soft, see-through
+       shade with feathered edges, so every name is easy to read over bright
+       leaves while the trees still show through (founder's choice, Dec 15 2026). */
+    .gate-top #lang-toggle { padding:6px 12px; border-radius:16px; line-height:1.9;
+      background:rgba(12,18,32,.46); box-shadow:0 0 22px 12px rgba(12,18,32,.34); }
+    .gate-top #lang-toggle a { color:#ffffff !important; text-shadow:0 1px 3px rgba(0,0,0,.55); }
+    .gate-top #lang-toggle span { color:rgba(255,255,255,.62) !important; }
     .gate-greeting { margin:auto; text-align:center; width:min(92vw,680px); position:relative; padding:20px 0; }
     .gate-greeting::before { content:""; position:absolute; left:50%; top:50%; width:150%; height:170%;
       transform:translate(-50%,-50%); pointer-events:none;
@@ -1009,7 +1016,7 @@ PUBLIC_PAGE = """
       --il-primary:#1F5F57; --il-on-primary:#FFFFFF; --il-accent:#7A4B21; --il-soft:#E4ECE7;
       --il-cta:#E9DCC4; --il-on-cta:#14231F; --il-glass:rgba(14,34,30,.78); --il-glass-line:rgba(241,245,242,.22);
       --il-glass-text:#F1F5F2; --il-glass-muted:#D2E0DA; --il-danger:#A3372F; --il-on-danger:#FFFFFF;
-      --il-veil:linear-gradient(180deg, rgba(243,246,242,.85) 0%, rgba(243,246,242,.85) 26%, rgba(243,246,242,.38) 46%, rgba(243,246,242,.38) 100%);
+      --il-veil:linear-gradient(180deg, rgba(243,246,242,.62) 0%, rgba(243,246,242,.34) 13%, rgba(243,246,242,0) 26%, rgba(243,246,242,0) 100%);
       --il-halo:0 1px 2px rgba(255,255,255,.95), 0 2px 12px rgba(255,255,255,.7);
       --il-serif:"IL Serif", Georgia, "Times New Roman", serif;
       --il-sans:"IL Atkinson", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -1020,7 +1027,7 @@ PUBLIC_PAGE = """
       --il-primary:#F2B65A; --il-on-primary:#1A1405; --il-accent:#B9B4E8; --il-soft:#1E2944;
       --il-cta:#F2B65A; --il-on-cta:#1A1405; --il-glass:rgba(12,18,34,.80); --il-glass-line:rgba(243,238,228,.20);
       --il-glass-text:#F3EEE4; --il-glass-muted:#D2D4E4; --il-danger:#F09A8F; --il-on-danger:#1A0B08;
-      --il-veil:linear-gradient(180deg, rgba(15,22,38,.85) 0%, rgba(15,22,38,.85) 26%, rgba(15,22,38,.55) 46%, rgba(15,22,38,.55) 100%);
+      --il-veil:linear-gradient(180deg, rgba(15,22,38,.66) 0%, rgba(15,22,38,.36) 13%, rgba(15,22,38,0) 26%, rgba(15,22,38,0) 100%);
       --il-halo:0 1px 2px rgba(8,12,24,.9), 0 2px 12px rgba(8,12,24,.7);
       --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
       --il-sans:"IL Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -4314,21 +4321,12 @@ PUBLIC_PAGE = """
         if (!gate) return;
         var slot = gateSlot();
         window._gateSlot = slot;
-        // RANDOM intro: a curated set of the founder's brightest, most colorful
-        // photographs, shuffled each visit so the opening image changes — no
-        // more the same photo every time.
-        var INTRO_POOL = {
-          morning:   ['/scenes/photo_5_sunflower.jpg','/scenes/photo_9_wave.jpg','/scenes/photo_6_golden_horizon.jpg','/scenes/photo_1_rosemary.jpg','/scenes/photo_21_peaches.jpg','/scenes/photo_12_sunflowers.jpg'],
-          afternoon: ['/scenes/photo_5_sunflower.jpg','/scenes/photo_9_wave.jpg','/scenes/photo_19_bougainvillea.jpg','/scenes/photo_22_chilis.jpg','/scenes/photo_10_pepper.jpg','/scenes/photo_12_sunflowers.jpg','/scenes/photo_16_canopy_sky.jpg'],
-          evening:   ['/scenes/photo_2_sunset_trees.jpg','/scenes/photo_6_golden_horizon.jpg','/scenes/photo_24_lavender_drops.jpg','/scenes/photo_23_rosemary_mist.jpg'],
-          night:     ['/scenes/photo_3_moon_night.jpg','/scenes/photo_13_pine_stars.jpg','/scenes/photo_14_moon_haze.jpg','/scenes/photo_7_moon_leaves.jpg']
-        };
+        // The founder's trees (photo_16_canopy_sky) are the permanent welcome
+        // photo at every hour (his choice, Dec 15 2026): the same framing and
+        // glow he saw and loved, and the story screen opens on the same trees.
         var sc = GATE_SCENES[slot];
-        try {
-          var pool = INTRO_POOL[slot] || INTRO_POOL.afternoon;
-          var pickedSrc = pool[Math.floor(Math.random()*pool.length)];
-          sc = {key: sc.key, src: pickedSrc, pos: sc.pos, p: sc.p};
-        } catch(e){}
+        sc = {key: 'canopy', src: '/scenes/photo_16_canopy_sky.jpg', pos: '50% 55%',
+              p: { x: '38%', y: '74%', s: '76vmin', a: .5 }};
         window._gateSceneKey = sc.key;
         gate.setAttribute('data-time', slot);
         gate.style.setProperty('--g-pos', sc.pos);
@@ -4396,28 +4394,29 @@ PUBLIC_PAGE = """
       // Each entry: [sway px, seconds per sway, flutter px, flow px per loop,
       // seconds per flow loop, 1 if it also has a light map].
       var MOTION = {
-        photo_1_rosemary: [5.43, 3.3, 9.77, 0.01, 8.0, 1],
+        photo_1_rosemary: [4.6, 3.3, 0.9, 0.01, 8.0, 0],
         photo_2_sunset_trees: [2.62, 4.4, 6.46, 39.81, 10, 1],
         photo_3_moon_night: [1.33, 6.0, 3.76, 0.01, 8.0, 1],
         photo_4_moon_day: [2.49, 5.0, 4.33, 39.78, 12, 1],
-        photo_5_sunflower: [2.52, 3.4, 13.88, 27.54, 8.0, 1],
+        photo_5_sunflower: [4.6, 3.4, 0.9, 27.54, 8.0, 0],
         photo_6_golden_horizon: [2.01, 5.0, 6.72, 52.02, 12, 1],
         photo_7_moon_leaves: [2.52, 4.6, 8.61, 24.48, 12, 1],
-        photo_8_lettuce: [3.81, 3.6, 10.56, 0.01, 8.0, 1],
+        photo_8_lettuce: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
         photo_9_wave: [4.65, 4.0, 4.9, 54.97, 4.5, 1],
-        photo_10_pepper: [3.36, 3.6, 11.31, 0.01, 8.0, 1],
-        photo_11_red_pepper: [3.14, 3.6, 9.56, 0.01, 8.0, 1],
-        photo_12_sunflowers: [3.15, 3.6, 12.83, 0.01, 8.0, 1],
+        photo_10_pepper: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
+        photo_11_red_pepper: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
+        photo_12_sunflowers: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
         photo_13_pine_stars: [2.01, 4.8, 6.01, 18.36, 14, 1],
         photo_14_moon_haze: [1.32, 5.5, 3.08, 21.42, 12, 1],
         photo_16_canopy_sky: [2.52, 4.2, 6.79, 27.54, 11, 1],
-        photo_17_pumpkin_garden: [2.69, 3.6, 8.38, 0.01, 8.0, 1],
-        photo_19_bougainvillea: [1.68, 4.2, 6.08, 0.01, 8.0, 1],
+        photo_17_pumpkin_garden: [4.6, 3.6, 0.9, 0.01, 8.0, 0],
+        photo_19_bougainvillea: [4.6, 4.2, 0.9, 0.01, 8.0, 0],
         photo_20_trunks_fronds: [2.7, 4.0, 9.22, 21.18, 10, 1],
-        photo_21_peaches: [2.52, 4.0, 9.78, 0.01, 8.0, 1],
-        photo_22_chilis: [2.52, 3.7, 11.98, 0.01, 8.0, 1],
-        photo_23_rosemary_mist: [2.18, 3.8, 7.85, 39.78, 3.0, 1],
-        photo_24_lavender_drops: [2.18, 3.6, 6.13, 0.01, 8.0, 1]
+        photo_21_peaches: [4.6, 4.0, 0.9, 0.01, 8.0, 0],
+        photo_22_chilis: [4.6, 3.7, 0.9, 0.01, 8.0, 0],
+        photo_23_rosemary_mist: [4.6, 3.8, 0.9, 39.78, 3.0, 0],
+        photo_24_lavender_drops: [4.6, 3.6, 0.9, 0.01, 8.0, 0],
+        photo_25_meadow_grasses: [4.6, 3.6, 0.9, 0.01, 8.0, 0]
       };
       function profileFor(src) {
         src = String(src || '');
@@ -4671,13 +4670,14 @@ PUBLIC_PAGE = """
       };
 
       // The story screen: each of the two photo frames gets its own living
-      // photo, shown whole (never cropped), exactly as the still photo is.
+      // photo, filling the screen around the photo's focal point, exactly as
+      // the still photo is.
       window.ILLiving.story = function(frame, img){
         try {
           if (!frame || !img) return;
           var life = frame._ilLife;
           if (!life || life.dead) {
-            life = makeLife(frame, img, true, 'scene-living', function(){
+            life = makeLife(frame, img, false, 'scene-living', function(){
               var sc = document.getElementById('story-screen');
               if (sc && sc.style.display === 'none') return 'off';
               return frame.style.opacity === '0' ? 'off' : 'on';
@@ -4714,10 +4714,10 @@ PUBLIC_PAGE = """
       </div>
       <!-- REALISM LEADS: real video background plays first. Animated canvas is fallback only. -->
       <div id="calm-photo-a" aria-hidden="true" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease;overflow:hidden;">
-        <img class="scene-full" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#eef2f4;">
+        <img class="scene-full" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#eef2f4;">
       </div>
       <div id="calm-photo-b" aria-hidden="true" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease;overflow:hidden;">
-        <img class="scene-full" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#eef2f4;">
+        <img class="scene-full" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#eef2f4;">
       </div>
       <div id="scene-veil" aria-hidden="true"></div>
       <div id="il-presence" aria-hidden="true"><div class="il-bloom"></div><div class="il-vignette"></div></div>
@@ -4941,6 +4941,7 @@ const SCENE_PHOTOS = {
   chilis:    '/scenes/photo_22_chilis.jpg',
   rosemarymist:'/scenes/photo_23_rosemary_mist.jpg',
   lavender:  '/scenes/photo_24_lavender_drops.jpg',
+  grasses:   '/scenes/photo_25_meadow_grasses.jpg',
   // GENERATED SCENES — the founder's own photographs, re-lit by our scene
   // generator as different times of day (dawn, golden hour, dusk, moonlight,
   // soft-dream). Same real places, new light. They join the rotation so the
@@ -4965,10 +4966,28 @@ const SCENE_PHOTOS = {
   g_sunflowers_golden:'/scenes/gen_photo_12_sunflowers_golden.jpg',
   g_sunflowers_dusk:  '/scenes/gen_photo_12_sunflowers_dusk.jpg'
 };
-const SCENE_ORDER = ['garden','lettuce','pepper','redpepper','sunflower','sunflowers','sunset','horizon','wave','moon','daymoon','moonleaf','pinestars','moonhaze','canopy','pumpkinbed','bougainvillea','trunks','peaches','chilis','rosemarymist','lavender'];
+const SCENE_ORDER = ['garden','lettuce','pepper','redpepper','sunflower','sunflowers','sunset','horizon','wave','moon','daymoon','moonleaf','pinestars','moonhaze','canopy','pumpkinbed','bougainvillea','trunks','peaches','chilis','rosemarymist','lavender','grasses'];
 // Everything eligible for the random start + slow rotation: originals AND
 // the generated re-lit variants. The picker buttons stay the 12 originals.
 const SCENE_POOL = SCENE_ORDER.concat(Object.keys(SCENE_PHOTOS).filter(function(k){ return k.indexOf('g_') === 0; }));
+// Where each photograph's heart is, so a phone screen (taller and narrower
+// than the photo) fills edge to edge and still shows the part people need to
+// see: the peppers, the moon, the flower. Re-lit variants use their original's.
+const SCENE_FOCUS = {
+  garden:'45% 40%', sunflower:'40% 62%', sunset:'50% 40%', horizon:'50% 50%',
+  moon:'50% 32%', daymoon:'70% 45%', moonleaf:'50% 42%', lettuce:'50% 38%',
+  wave:'50% 50%', pepper:'45% 42%', redpepper:'55% 45%', sunflowers:'45% 30%',
+  pinestars:'50% 60%', moonhaze:'15% 35%', canopy:'50% 55%', pumpkinbed:'30% 42%',
+  bougainvillea:'50% 50%', trunks:'45% 50%', peaches:'40% 50%', chilis:'50% 30%',
+  rosemarymist:'40% 40%', lavender:'45% 40%', grasses:'50% 50%',
+  g_rosemary:'45% 40%', g_sunflower:'40% 62%', g_horizon:'50% 50%', g_moonleaf:'50% 42%',
+  g_daymoon:'70% 45%', g_wave:'50% 50%', g_pepper:'45% 42%', g_sunflowers:'45% 30%'
+};
+function sceneFocus(key) {
+  if (SCENE_FOCUS[key]) return SCENE_FOCUS[key];
+  var base = String(key).replace(/_(golden|dawn|dusk|dream|night)$/, '');
+  return SCENE_FOCUS[base] || '50% 50%';
+}
 let sceneAutoTimer = null, sceneUserChose = false;
 let currentScene = 'garden';
 let canvasAnim = null;
@@ -4996,6 +5015,7 @@ function setScene(scene, byUser=true) {
     try { if (window.ILLiving) window.ILLiving.story(hidden, img); } catch(e){}
     hidden.style.opacity = '1'; showing.style.opacity = '0';
   };
+  img.style.objectPosition = sceneFocus(scene);
   img.src = src;
 }
 
@@ -11854,7 +11874,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v14", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v15", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11868,7 +11888,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -13566,7 +13586,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v14")
+    return _info_page("Building in the open", inner, "updates-v15")
 
 
 @app.route("/console")
