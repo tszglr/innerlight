@@ -1,0 +1,205 @@
+{
+ "_about": "Measured Dec 15 2026 from the sound of each song (key by chroma and Krumhansl profiles; beat by onset autocorrelation, folded to 45-100). key is 0-11 from C. Used only to start a made-live piece in a close key and never faster than the song. key or beat left out when the measurement was not clear.",
+ "calm_10.mp3": {
+  "key": 7,
+  "minor": false,
+  "beat": 60.1
+ },
+ "calm_11.mp3": {
+  "key": 7,
+  "minor": false,
+  "beat": 99.4
+ },
+ "calm_12.mp3": {
+  "key": 2,
+  "minor": false,
+  "beat": 95.7
+ },
+ "calm_13.mp3": {
+  "key": 5,
+  "minor": false,
+  "beat": 60.1
+ },
+ "calm_14.mp3": {
+  "key": 7,
+  "minor": false
+ },
+ "calm_15.mp3": {
+  "key": 9,
+  "minor": false,
+  "beat": 95.7
+ },
+ "calm_16.mp3": {
+  "key": 4,
+  "minor": true
+ },
+ "calm_17.mp3": {
+  "key": 10,
+  "minor": true
+ },
+ "calm_2.mp3": {
+  "key": 0,
+  "minor": true
+ },
+ "calm_20.mp3": {
+  "beat": 83.4
+ },
+ "calm_3.mp3": {
+  "key": 0,
+  "minor": false,
+  "beat": 60.1
+ },
+ "calm_4.mp3": {
+  "key": 9,
+  "minor": true,
+  "beat": 53.8
+ },
+ "calm_5.mp3": {
+  "key": 0,
+  "minor": false,
+  "beat": 55.0
+ },
+ "calm_6.mp3": {
+  "key": 2,
+  "minor": false
+ },
+ "calm_7.mp3": {
+  "key": 8,
+  "minor": false,
+  "beat": 86.1
+ },
+ "calm_8.mp3": {
+  "beat": 53.8
+ },
+ "calm_9.mp3": {
+  "key": 6,
+  "minor": true,
+  "beat": 71.8
+ },
+ "deepcalm_1.mp3": {
+  "key": 7,
+  "minor": false,
+  "beat": 55.0
+ },
+ "deepcalm_10.mp3": {
+  "key": 9,
+  "minor": false
+ },
+ "deepcalm_11.mp3": {
+  "key": 7,
+  "minor": true
+ },
+ "deepcalm_12.mp3": {
+  "key": 9,
+  "minor": false,
+  "beat": 73.8
+ },
+ "deepcalm_13.mp3": {
+  "key": 11,
+  "minor": false
+ },
+ "deepcalm_2.mp3": {
+  "key": 11,
+  "minor": false,
+  "beat": 55.0
+ },
+ "deepcalm_3.mp3": {
+  "key": 0,
+  "minor": false,
+  "beat": 55.0
+ },
+ "deepcalm_4.mp3": {
+  "key": 2,
+  "minor": false,
+  "beat": 95.7
+ },
+ "deepcalm_5.mp3": {
+  "key": 10,
+  "minor": true,
+  "beat": 56.2
+ },
+ "deepcalm_6.mp3": {
+  "key": 7,
+  "minor": false,
+  "beat": 99.4
+ },
+ "deepcalm_7.mp3": {
+  "key": 1,
+  "minor": false
+ },
+ "deepcalm_8.mp3": {
+  "key": 11,
+  "minor": true,
+  "beat": 89.1
+ },
+ "deepcalm_9.mp3": {
+  "key": 9,
+  "minor": true
+ },
+ "lifting_1.mp3": {
+  "beat": 64.6
+ },
+ "lifting_10.mp3": {
+  "key": 10,
+  "minor": false,
+  "beat": 53.8
+ },
+ "lifting_11.mp3": {
+  "key": 5,
+  "minor": false,
+  "beat": 89.1
+ },
+ "lifting_13.mp3": {
+  "key": 8,
+  "minor": false,
+  "beat": 89.1
+ },
+ "lifting_14.mp3": {
+  "key": 11,
+  "minor": true,
+  "beat": 64.6
+ },
+ "lifting_15.mp3": {
+  "key": 10,
+  "minor": false
+ },
+ "lifting_16.mp3": {
+  "key": 9,
+  "minor": true,
+  "beat": 76.0
+ },
+ "lifting_2.mp3": {
+  "key": 0,
+  "minor": true,
+  "beat": 64.6
+ },
+ "lifting_3.mp3": {
+  "key": 5,
+  "minor": false,
+  "beat": 99.4
+ },
+ "lifting_4.mp3": {
+  "beat": 83.4
+ },
+ "lifting_5.mp3": {
+  "beat": 61.5
+ },
+ "lifting_6.mp3": {
+  "beat": 76.0
+ },
+ "lifting_7.mp3": {
+  "key": 5,
+  "minor": false,
+  "beat": 80.7
+ },
+ "lifting_8.mp3": {
+  "key": 1,
+  "minor": false,
+  "beat": 99.4
+ },
+ "lifting_9.mp3": {
+  "key": 7,
+  "minor": false,
+  "beat": 47.9
+ }
+}

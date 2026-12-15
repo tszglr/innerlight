@@ -1,6 +1,24 @@
-Instrument samples in this folder come from the Versilian Community Sample
-Library (VCSL) by Versilian Studios, released under Creative Commons Zero
-(CC0 1.0 Universal, public domain dedication).
-https://github.com/sgossner/VCSL
-Zenisys trims, re-encodes and level-matches them; the notes are written live
-by Zenisys (core/zenisys_gen.js).
+Instrument recordings in this folder. Zenisys trims, re-encodes and level-matches
+them; every note is written live by Zenisys (core/zenisys_gen.js).
+
+First set (manifest.json): piano, harp, vibraphone, chimes, organ, bowed psaltery,
+wine glass, kalimba, ocean drum, mark tree.
+  Versilian Community Sample Library (VCSL) by Versilian Studios, CC0 1.0 (public domain).
+  https://github.com/sgossner/VCSL
+
+Orchestra and band (manifest2.json):
+  Flute, clarinet, oboe, bassoon, French horn, trumpet, muted trumpet, trombone,
+  violin, violins, violas, cellos, double basses (bowed and plucked):
+    VS Chamber Orchestra: Community Edition, Versilian Studios / Sam Gossner, CC0 1.0.
+  Glockenspiel, tenor saxophone, soft bass drum, shaker: VCSL, CC0 1.0.
+  Solo cello: Karoryfer Bigcat Cello, CC0 1.0.
+  Electric bass: Karoryfer Growlybass, CC0 1.0.
+  Alto saxophone: Karoryfer Weresax, CC0 1.0.
+  Electric guitar: Karoryfer Emilyguitar, CC0 1.0.
+  Nylon-string guitar: FreePats Spanish Classical Guitar, CC0 1.0.
+  Steel-string guitar: Martin HD28 by Jeff Learman (Discord SFZ GM Bank), CC0 1.0.
+  Electric piano: jRhodes by Jeff Learman (Discord SFZ GM Bank), CC0 1.0.
+  Soprano saxophone: "MTG Solo Saxophones" by the Music Technology Group,
+    Universitat Pompeu Fabra (SFZ by kinwie), licensed CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Changes: trimmed, pitch-checked,
+    level-matched and re-encoded to MP3.

@@ -926,6 +926,24 @@ PUBLIC_PAGE = """
     .story-mic { background:#fff; color:#99673e; border:1px solid #ddd1c8; border-radius:999px; padding:13px 22px;
       font-size:14px; cursor:pointer; }
     .music-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; color:#736049; font-size:13px; }
+    .music-mine { max-width:600px; margin:12px auto 4px; background:#ffffff; border:1.5px solid #c7d2fe; border-radius:18px; padding:16px 16px 12px; text-align:left;
+      box-shadow:0 8px 26px rgba(79,70,229,.14); color:#1e1b4b; font-size:14px; }
+    .music-mine[hidden] { display:none; }
+    .music-mine .mine-top { display:flex; align-items:center; justify-content:space-between; }
+    .music-mine .mine-title { font-size:17px; font-weight:800; color:#3730a3; }
+    .music-mine .mine-x { background:none; border:0; font-size:24px; line-height:1; color:#6366f1; cursor:pointer; padding:2px 8px; }
+    .music-mine .mine-note { font-size:12.5px; color:#475569; margin:4px 0 6px; }
+    .music-mine .mine-sec { margin-top:12px; }
+    .music-mine .mine-h { font-size:12.5px; font-weight:800; letter-spacing:.02em; color:#0f766e; margin-bottom:6px; }
+    .music-mine .mine-row { display:flex; flex-wrap:wrap; gap:7px; margin-top:6px; }
+    .music-mine .mine-chip { background:#f0f9ff; border:1.5px solid #bae6fd; color:#0c4a6e; border-radius:999px; padding:7px 13px; font-size:13px; cursor:pointer; min-height:36px; }
+    .music-mine .mine-chip.on { background:linear-gradient(135deg,#14b8a6,#6366f1); border-color:transparent; color:#fff; font-weight:700; }
+    .music-mine .mine-chip.off { background:#fff1f2; border-color:#fda4af; color:#9f1239; text-decoration:line-through; }
+    .music-mine .mine-chip.quiet { background:#fff; border-color:#c7d2fe; color:#4338ca; }
+    .music-mine .mine-msg { font-size:12.5px; color:#be123c; margin-top:6px; }
+    .music-mine .mine-piece { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:4px 0; border-bottom:1px solid #e0e7ff; }
+    .music-mine .mine-pname { font-size:13px; color:#1e293b; }
+    .music-change.mine-open { background:linear-gradient(135deg,#fdf2f8,#ecfeff); border-color:#f9a8d4; color:#9d174d; font-weight:700; }
     .music-change { background:#fff; border:1px solid #ddd1c8; color:#99673e; border-radius:999px; padding:6px 16px;
       font-size:12px; cursor:pointer; }
     .emotion-badge { display:inline-block; background:#f3ede9; color:#6c412c; font-size:12px; padding:4px 12px;
@@ -1272,6 +1290,50 @@ PUBLIC_PAGE = """
         "music.made": "Creada en vivo",
         "music.piece": "pieza",
         "music.tap": "toca en cualquier lugar para la música",
+        "music.mine": "&#9835; Hazla tuya",
+        "mine.title": "Haz tuya la música",
+        "mine.note": "Cada opción sigue siendo tranquila. Tus opciones se quedan en este dispositivo.",
+        "mine.kind": "Tipo de música nueva",
+        "mine.kind.default": "Mezcla clásica (sinfonía, spa, pops)",
+        "mine.pace": "Velocidad",
+        "mine.pace.slower": "Más lenta",
+        "mine.pace.asis": "Como venga",
+        "mine.pace.quicker": "Un poco más rápida",
+        "mine.blend": "Canciones y música nueva",
+        "mine.blend.default": "Como lo ajusta InnerLight",
+        "mine.blend.songs": "Solo nuestras canciones",
+        "mine.blend.mostly": "Sobre todo nuestras canciones",
+        "mine.blend.even": "Canciones y música nueva por turnos",
+        "mine.blend.new": "Solo música nueva",
+        "mine.out": "Toca un instrumento para quitarlo",
+        "mine.outmax": "Siempre suenan al menos tres tipos de instrumento.",
+        "mine.saved": "Tus piezas guardadas",
+        "mine.again": "Escuchar otra vez",
+        "mine.none": "Aún no hay piezas. Tu música nueva se guarda aquí mientras suena.",
+        "mine.reset": "Volver al inicio",
+        "mine.close": "Cerrar",
+        "mine.s.symphony": "Sinfonía",
+        "mine.s.pops": "Pops",
+        "mine.s.spa": "Spa",
+        "mine.s.gospel": "Góspel en calma",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Neo-soul",
+        "mine.s.lofi": "Lo-fi",
+        "mine.s.kballad": "Balada coreana",
+        "mine.s.bossa": "Bossa y bolero",
+        "mine.s.afrosoul": "Afro-soul en calma",
+        "mine.s.country": "Country acústico",
+        "mine.s.ambient": "Ambiental",
+        "mine.s.game": "Zona de descanso",
+        "mine.g.piano": "Piano y órgano",
+        "mine.g.strings": "Cuerdas",
+        "mine.g.winds": "Flauta y clarinete",
+        "mine.g.brass": "Trompa y metales",
+        "mine.g.sax": "Saxofones",
+        "mine.g.guitar": "Guitarras",
+        "mine.g.harp": "Arpa",
+        "mine.g.bells": "Campanas y carillones",
+        "mine.g.drums": "Tambores suaves",
         "rail.provider": "Proveedor",
         "rail.legal": "Ayuda legal",
         "rail.nearby": "Ayuda cercana",
@@ -1322,6 +1384,50 @@ PUBLIC_PAGE = """
         "music.made": "现场创作",
         "music.piece": "乐曲",
         "music.tap": "轻触任意处播放音乐",
+        "music.mine": "&#9835; 按我的喜好",
+        "mine.title": "让音乐属于你",
+        "mine.note": "每个选择都保持平静。你的选择只保存在这台设备上。",
+        "mine.kind": "新音乐的类型",
+        "mine.kind.default": "古典组合（交响、水疗、流行管弦）",
+        "mine.pace": "速度",
+        "mine.pace.slower": "更慢",
+        "mine.pace.asis": "保持原样",
+        "mine.pace.quicker": "稍快一点",
+        "mine.blend": "歌曲与新音乐",
+        "mine.blend.default": "按 InnerLight 的设置",
+        "mine.blend.songs": "只听我们的歌曲",
+        "mine.blend.mostly": "以我们的歌曲为主",
+        "mine.blend.even": "歌曲与新音乐轮流",
+        "mine.blend.new": "只听新音乐",
+        "mine.out": "轻触乐器即可去掉它",
+        "mine.outmax": "至少总有三类乐器在演奏。",
+        "mine.saved": "你保存的乐曲",
+        "mine.again": "再听一次",
+        "mine.none": "还没有乐曲。你的新音乐会在播放时保存在这里。",
+        "mine.reset": "恢复初始设置",
+        "mine.close": "关闭",
+        "mine.s.symphony": "交响乐",
+        "mine.s.pops": "流行管弦",
+        "mine.s.spa": "水疗",
+        "mine.s.gospel": "宁静福音",
+        "mine.s.quietstorm": "安静风暴 R&amp;B",
+        "mine.s.neosoul": "新灵魂乐",
+        "mine.s.lofi": "低保真",
+        "mine.s.kballad": "韩式抒情",
+        "mine.s.bossa": "波萨诺瓦与波莱罗",
+        "mine.s.afrosoul": "宁静非洲灵魂乐",
+        "mine.s.country": "原声乡村",
+        "mine.s.ambient": "氛围音乐",
+        "mine.s.game": "休息区",
+        "mine.g.piano": "钢琴与风琴",
+        "mine.g.strings": "弦乐",
+        "mine.g.winds": "长笛与单簧管",
+        "mine.g.brass": "圆号与铜管",
+        "mine.g.sax": "萨克斯",
+        "mine.g.guitar": "吉他",
+        "mine.g.harp": "竖琴",
+        "mine.g.bells": "钟与风铃",
+        "mine.g.drums": "轻柔鼓声",
         "rail.provider": "医疗资源",
         "rail.legal": "法律帮助",
         "rail.nearby": "附近的帮助",
@@ -1372,6 +1478,50 @@ PUBLIC_PAGE = """
         "music.made": "अभी रचा गया",
         "music.piece": "रचना",
         "music.tap": "संगीत के लिए कहीं भी छुएँ",
+        "music.mine": "&#9835; इसे अपना बनाएँ",
+        "mine.title": "संगीत को अपना बनाएँ",
+        "mine.note": "हर विकल्प शांत ही रहता है। आपके विकल्प इसी डिवाइस पर रहते हैं।",
+        "mine.kind": "नए संगीत का प्रकार",
+        "mine.kind.default": "शास्त्रीय मिश्रण (सिम्फनी, स्पा, पॉप्स)",
+        "mine.pace": "गति",
+        "mine.pace.slower": "धीमा",
+        "mine.pace.asis": "जैसा है",
+        "mine.pace.quicker": "थोड़ा तेज़",
+        "mine.blend": "गीत और नया संगीत",
+        "mine.blend.default": "जैसा InnerLight तय करे",
+        "mine.blend.songs": "सिर्फ़ हमारे गीत",
+        "mine.blend.mostly": "ज़्यादातर हमारे गीत",
+        "mine.blend.even": "गीत और नया संगीत बारी-बारी से",
+        "mine.blend.new": "सिर्फ़ नया संगीत",
+        "mine.out": "किसी वाद्य को हटाने के लिए उसे छुएँ",
+        "mine.outmax": "कम से कम तीन तरह के वाद्य हमेशा बजते हैं।",
+        "mine.saved": "आपकी सहेजी गई रचनाएँ",
+        "mine.again": "फिर से सुनें",
+        "mine.none": "अभी कोई रचना नहीं। आपका नया संगीत बजते समय यहाँ सहेजा जाता है।",
+        "mine.reset": "शुरुआत पर लौटें",
+        "mine.close": "बंद करें",
+        "mine.s.symphony": "सिम्फनी",
+        "mine.s.pops": "पॉप्स",
+        "mine.s.spa": "स्पा",
+        "mine.s.gospel": "शांत गॉस्पेल",
+        "mine.s.quietstorm": "क्वाइट स्टॉर्म R&amp;B",
+        "mine.s.neosoul": "नियो-सोल",
+        "mine.s.lofi": "लो-फ़ाई",
+        "mine.s.kballad": "कोरियाई बैलेड",
+        "mine.s.bossa": "बोसा और बोलेरो",
+        "mine.s.afrosoul": "शांत एफ़्रो-सोल",
+        "mine.s.country": "अकूस्टिक कंट्री",
+        "mine.s.ambient": "एंबिएंट",
+        "mine.s.game": "विश्राम स्थल",
+        "mine.g.piano": "पियानो और ऑर्गन",
+        "mine.g.strings": "तार वाद्य",
+        "mine.g.winds": "बाँसुरी और क्लैरिनेट",
+        "mine.g.brass": "हॉर्न और पीतल वाद्य",
+        "mine.g.sax": "सैक्सोफ़ोन",
+        "mine.g.guitar": "गिटार",
+        "mine.g.harp": "हार्प",
+        "mine.g.bells": "घंटियाँ और झंकार",
+        "mine.g.drums": "हल्के ढोल",
         "rail.provider": "देखभाल सेवा",
         "rail.legal": "कानूनी मदद",
         "rail.nearby": "आस-पास मदद",
@@ -1422,6 +1572,50 @@ PUBLIC_PAGE = """
         "music.made": "ਹੁਣੇ ਰਚਿਆ",
         "music.piece": "ਰਚਨਾ",
         "music.tap": "ਸੰਗੀਤ ਲਈ ਕਿਤੇ ਵੀ ਛੂਹੋ",
+        "music.mine": "&#9835; ਇਸਨੂੰ ਆਪਣਾ ਬਣਾਓ",
+        "mine.title": "ਸੰਗੀਤ ਨੂੰ ਆਪਣਾ ਬਣਾਓ",
+        "mine.note": "ਹਰ ਚੋਣ ਸ਼ਾਂਤ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ ਇਸੇ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।",
+        "mine.kind": "ਨਵੇਂ ਸੰਗੀਤ ਦੀ ਕਿਸਮ",
+        "mine.kind.default": "ਕਲਾਸੀਕਲ ਮਿਸ਼ਰਣ (ਸਿੰਫਨੀ, ਸਪਾ, ਪੌਪਸ)",
+        "mine.pace": "ਰਫ਼ਤਾਰ",
+        "mine.pace.slower": "ਹੌਲੀ",
+        "mine.pace.asis": "ਜਿਵੇਂ ਹੈ",
+        "mine.pace.quicker": "ਥੋੜ੍ਹਾ ਤੇਜ਼",
+        "mine.blend": "ਗੀਤ ਅਤੇ ਨਵਾਂ ਸੰਗੀਤ",
+        "mine.blend.default": "ਜਿਵੇਂ InnerLight ਤੈਅ ਕਰੇ",
+        "mine.blend.songs": "ਸਿਰਫ਼ ਸਾਡੇ ਗੀਤ",
+        "mine.blend.mostly": "ਜ਼ਿਆਦਾਤਰ ਸਾਡੇ ਗੀਤ",
+        "mine.blend.even": "ਗੀਤ ਅਤੇ ਨਵਾਂ ਸੰਗੀਤ ਵਾਰੀ-ਵਾਰੀ",
+        "mine.blend.new": "ਸਿਰਫ਼ ਨਵਾਂ ਸੰਗੀਤ",
+        "mine.out": "ਕਿਸੇ ਸਾਜ਼ ਨੂੰ ਹਟਾਉਣ ਲਈ ਉਸਨੂੰ ਛੂਹੋ",
+        "mine.outmax": "ਘੱਟੋ-ਘੱਟ ਤਿੰਨ ਕਿਸਮਾਂ ਦੇ ਸਾਜ਼ ਹਮੇਸ਼ਾ ਵੱਜਦੇ ਹਨ।",
+        "mine.saved": "ਤੁਹਾਡੀਆਂ ਸੰਭਾਲੀਆਂ ਰਚਨਾਵਾਂ",
+        "mine.again": "ਫਿਰ ਸੁਣੋ",
+        "mine.none": "ਹਾਲੇ ਕੋਈ ਰਚਨਾ ਨਹੀਂ। ਤੁਹਾਡਾ ਨਵਾਂ ਸੰਗੀਤ ਵੱਜਦੇ ਸਮੇਂ ਇੱਥੇ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ।",
+        "mine.reset": "ਸ਼ੁਰੂਆਤ 'ਤੇ ਵਾਪਸ",
+        "mine.close": "ਬੰਦ ਕਰੋ",
+        "mine.s.symphony": "ਸਿੰਫਨੀ",
+        "mine.s.pops": "ਪੌਪਸ",
+        "mine.s.spa": "ਸਪਾ",
+        "mine.s.gospel": "ਸ਼ਾਂਤ ਗੌਸਪਲ",
+        "mine.s.quietstorm": "ਕਵਾਇਟ ਸਟੌਰਮ R&amp;B",
+        "mine.s.neosoul": "ਨਿਓ-ਸੋਲ",
+        "mine.s.lofi": "ਲੋ-ਫ਼ਾਈ",
+        "mine.s.kballad": "ਕੋਰੀਆਈ ਬੈਲਡ",
+        "mine.s.bossa": "ਬੋਸਾ ਅਤੇ ਬੋਲੇਰੋ",
+        "mine.s.afrosoul": "ਸ਼ਾਂਤ ਐਫ਼ਰੋ-ਸੋਲ",
+        "mine.s.country": "ਅਕੂਸਟਿਕ ਕੰਟਰੀ",
+        "mine.s.ambient": "ਐਂਬੀਐਂਟ",
+        "mine.s.game": "ਆਰਾਮ ਦੀ ਥਾਂ",
+        "mine.g.piano": "ਪਿਆਨੋ ਅਤੇ ਆਰਗਨ",
+        "mine.g.strings": "ਤਾਰ ਵਾਲੇ ਸਾਜ਼",
+        "mine.g.winds": "ਬੰਸਰੀ ਅਤੇ ਕਲੈਰੀਨੈੱਟ",
+        "mine.g.brass": "ਹੌਰਨ ਅਤੇ ਪਿੱਤਲ ਦੇ ਸਾਜ਼",
+        "mine.g.sax": "ਸੈਕਸੋਫ਼ੋਨ",
+        "mine.g.guitar": "ਗਿਟਾਰ",
+        "mine.g.harp": "ਹਾਰਪ",
+        "mine.g.bells": "ਘੰਟੀਆਂ ਅਤੇ ਛਣਕਾਰ",
+        "mine.g.drums": "ਹੌਲੇ ਢੋਲ",
         "rail.provider": "ਦੇਖਭਾਲ ਸੇਵਾ",
         "rail.legal": "ਕਾਨੂੰਨੀ ਮਦਦ",
         "rail.nearby": "ਨੇੜੇ ਦੀ ਮਦਦ",
@@ -1472,6 +1666,50 @@ PUBLIC_PAGE = """
         "music.made": "এখনই তৈরি",
         "music.piece": "রচনা",
         "music.tap": "সংগীতের জন্য যেকোনো জায়গায় ছুঁয়ে দিন",
+        "music.mine": "&#9835; নিজের মতো করুন",
+        "mine.title": "সংগীতকে নিজের করে নিন",
+        "mine.note": "প্রতিটি পছন্দই শান্ত থাকে। আপনার পছন্দ এই ডিভাইসেই থাকে।",
+        "mine.kind": "নতুন সংগীতের ধরন",
+        "mine.kind.default": "ক্লাসিক্যাল মিশ্রণ (সিম্ফনি, স্পা, পপস)",
+        "mine.pace": "গতি",
+        "mine.pace.slower": "ধীরে",
+        "mine.pace.asis": "যেমন আছে",
+        "mine.pace.quicker": "একটু দ্রুত",
+        "mine.blend": "গান ও নতুন সংগীত",
+        "mine.blend.default": "InnerLight যেমন ঠিক করে",
+        "mine.blend.songs": "শুধু আমাদের গান",
+        "mine.blend.mostly": "বেশিরভাগ আমাদের গান",
+        "mine.blend.even": "গান ও নতুন সংগীত পালা করে",
+        "mine.blend.new": "শুধু নতুন সংগীত",
+        "mine.out": "কোনো বাদ্যযন্ত্র বাদ দিতে সেটি ছুঁয়ে দিন",
+        "mine.outmax": "অন্তত তিন ধরনের বাদ্যযন্ত্র সবসময় বাজে।",
+        "mine.saved": "আপনার সংরক্ষিত রচনা",
+        "mine.again": "আবার শুনুন",
+        "mine.none": "এখনো কোনো রচনা নেই। আপনার নতুন সংগীত বাজার সময় এখানে সংরক্ষিত হয়।",
+        "mine.reset": "শুরুতে ফিরে যান",
+        "mine.close": "বন্ধ করুন",
+        "mine.s.symphony": "সিম্ফনি",
+        "mine.s.pops": "পপস",
+        "mine.s.spa": "স্পা",
+        "mine.s.gospel": "শান্ত গসপেল",
+        "mine.s.quietstorm": "কোয়াইট স্টর্ম R&amp;B",
+        "mine.s.neosoul": "নিও-সোল",
+        "mine.s.lofi": "লো-ফাই",
+        "mine.s.kballad": "কোরিয়ান ব্যালাড",
+        "mine.s.bossa": "বোসা ও বোলেরো",
+        "mine.s.afrosoul": "শান্ত আফ্রো-সোল",
+        "mine.s.country": "অ্যাকুস্টিক কান্ট্রি",
+        "mine.s.ambient": "অ্যাম্বিয়েন্ট",
+        "mine.s.game": "বিশ্রামের জায়গা",
+        "mine.g.piano": "পিয়ানো ও অর্গান",
+        "mine.g.strings": "তারযন্ত্র",
+        "mine.g.winds": "বাঁশি ও ক্ল্যারিনেট",
+        "mine.g.brass": "হর্ন ও পিতলের বাদ্য",
+        "mine.g.sax": "স্যাক্সোফোন",
+        "mine.g.guitar": "গিটার",
+        "mine.g.harp": "হার্প",
+        "mine.g.bells": "ঘণ্টা ও ঝুনঝুনি",
+        "mine.g.drums": "মৃদু ঢোল",
         "rail.provider": "সেবা প্রদানকারী",
         "rail.legal": "আইনি সাহায্য",
         "rail.nearby": "কাছাকাছি সাহায্য",
@@ -1522,6 +1760,50 @@ PUBLIC_PAGE = """
         "music.made": "Ginagawa ngayon",
         "music.piece": "piyesa",
         "music.tap": "pindutin kahit saan para sa musika",
+        "music.mine": "&#9835; Gawin itong akin",
+        "mine.title": "Gawing iyo ang musika",
+        "mine.note": "Kalmado pa rin ang bawat pagpili. Nananatili sa device na ito ang mga pinili mo.",
+        "mine.kind": "Uri ng bagong musika",
+        "mine.kind.default": "Klasikong halo (symphony, spa, pops)",
+        "mine.pace": "Bilis",
+        "mine.pace.slower": "Mas mabagal",
+        "mine.pace.asis": "Kung ano ang dating",
+        "mine.pace.quicker": "Medyo mas mabilis",
+        "mine.blend": "Mga kanta at bagong musika",
+        "mine.blend.default": "Ayon sa itinakda ng InnerLight",
+        "mine.blend.songs": "Mga kanta lang namin",
+        "mine.blend.mostly": "Karamihan ay mga kanta namin",
+        "mine.blend.even": "Salitan ang mga kanta at bagong musika",
+        "mine.blend.new": "Bagong musika lang",
+        "mine.out": "Pindutin ang isang instrumento para alisin ito",
+        "mine.outmax": "Laging tumutugtog ang hindi bababa sa tatlong uri ng instrumento.",
+        "mine.saved": "Mga naka-save mong piyesa",
+        "mine.again": "Patugtugin muli",
+        "mine.none": "Wala pang piyesa. Naka-save dito ang bago mong musika habang tumutugtog ito.",
+        "mine.reset": "Bumalik sa simula",
+        "mine.close": "Isara",
+        "mine.s.symphony": "Symphony",
+        "mine.s.pops": "Pops",
+        "mine.s.spa": "Spa",
+        "mine.s.gospel": "Kalmadong gospel",
+        "mine.s.quietstorm": "Quiet storm R&amp;B",
+        "mine.s.neosoul": "Neo-soul",
+        "mine.s.lofi": "Lo-fi",
+        "mine.s.kballad": "Koreanong ballad",
+        "mine.s.bossa": "Bossa at bolero",
+        "mine.s.afrosoul": "Kalmadong Afro-soul",
+        "mine.s.country": "Acoustic country",
+        "mine.s.ambient": "Ambient",
+        "mine.s.game": "Pahingahan",
+        "mine.g.piano": "Piyano at organ",
+        "mine.g.strings": "Mga de-kuwerdas",
+        "mine.g.winds": "Plawta at klarinete",
+        "mine.g.brass": "Horn at brass",
+        "mine.g.sax": "Mga saxophone",
+        "mine.g.guitar": "Mga gitara",
+        "mine.g.harp": "Alpa",
+        "mine.g.bells": "Mga kampana at chime",
+        "mine.g.drums": "Mahinang tambol",
         "rail.provider": "Pangangalaga",
         "rail.legal": "Tulong legal",
         "rail.nearby": "Kalapit na tulong",
@@ -1572,6 +1854,50 @@ PUBLIC_PAGE = """
         "music.made": "Faʻu he taimi ni",
         "music.piece": "hiva",
         "music.tap": "lave ki ha feituʻu pē ke ongo ʻa e mūsika",
+        "music.mine": "&#9835; Fakaʻaku ia",
+        "mine.title": "Ngaohi ʻa e mūsika ke ʻaʻau",
+        "mine.note": "ʻOku nofo fiemālie pē ʻa e fili kotoa pē. ʻOku tauhi ʻa hoʻo ngaahi fili ʻi he meʻangāue ko ʻení.",
+        "mine.kind": "Faʻahinga mūsika foʻou",
+        "mine.kind.default": "Fefiōʻaki kalasiki (sīmifonī, sipā, pops)",
+        "mine.pace": "Vave",
+        "mine.pace.slower": "Māmālie ange",
+        "mine.pace.asis": "Hangē ko ia ʻoku haʻú",
+        "mine.pace.quicker": "Vave siʻi ange",
+        "mine.blend": "Ngaahi hiva mo e mūsika foʻou",
+        "mine.blend.default": "Hangē ko e fokotuʻu ʻa InnerLight",
+        "mine.blend.songs": "Ko ʻemau ngaahi hiva pē",
+        "mine.blend.mostly": "Lahi taha ko ʻemau ngaahi hiva",
+        "mine.blend.even": "Fetongitongi ʻa e ngaahi hiva mo e mūsika foʻou",
+        "mine.blend.new": "Mūsika foʻou pē",
+        "mine.out": "Lave ki ha meʻalea ke toʻo ia",
+        "mine.outmax": "ʻOku tā maʻu pē ha faʻahinga meʻalea ʻe tolu.",
+        "mine.saved": "Hoʻo ngaahi fasi kuo tauhi",
+        "mine.again": "Fanongo ki ai ʻo toe",
+        "mine.none": "ʻOku teʻeki ai ha fasi. ʻOku tauhi heni hoʻo mūsika foʻou ʻi he lolotonga ʻene tā.",
+        "mine.reset": "Foki ki he kamataʻanga",
+        "mine.close": "Tāpuni",
+        "mine.s.symphony": "Sīmifonī",
+        "mine.s.pops": "Pops",
+        "mine.s.spa": "Sipā",
+        "mine.s.gospel": "Kosipeli fiemālie",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Neo-soul",
+        "mine.s.lofi": "Lo-fi",
+        "mine.s.kballad": "Hiva Kōlea",
+        "mine.s.bossa": "Bossa mo e bolero",
+        "mine.s.afrosoul": "Afro-soul fiemālie",
+        "mine.s.country": "Country akusitika",
+        "mine.s.ambient": "Ambient",
+        "mine.s.game": "Feituʻu mālōlōʻanga",
+        "mine.g.piano": "Piano mo e ʻōkani",
+        "mine.g.strings": "Meʻalea afo",
+        "mine.g.winds": "Fangufangu mo e kalaneti",
+        "mine.g.brass": "Hoa mo e meʻalea palasa",
+        "mine.g.sax": "Sakisofoni",
+        "mine.g.guitar": "Kitā",
+        "mine.g.harp": "Hāpe",
+        "mine.g.bells": "Fafangu mo e tingilingi",
+        "mine.g.drums": "Lali vaivai",
         "rail.provider": "Tokoni fakafaitoʻo",
         "rail.legal": "Tokoni fakalao",
         "rail.nearby": "Tokoni ofi",
@@ -1622,6 +1948,50 @@ PUBLIC_PAGE = """
         "music.made": "Unatungwa sasa",
         "music.piece": "kipande",
         "music.tap": "gusa popote kupata muziki",
+        "music.mine": "&#9835; Ifanye iwe yangu",
+        "mine.title": "Fanya muziki uwe wako",
+        "mine.note": "Kila chaguo linabaki la utulivu. Machaguo yako yanabaki kwenye kifaa hiki.",
+        "mine.kind": "Aina ya muziki mpya",
+        "mine.kind.default": "Mchanganyiko wa klasiki (simfonia, spa, pops)",
+        "mine.pace": "Kasi",
+        "mine.pace.slower": "Polepole zaidi",
+        "mine.pace.asis": "Kama ulivyo",
+        "mine.pace.quicker": "Haraka kidogo",
+        "mine.blend": "Nyimbo na muziki mpya",
+        "mine.blend.default": "Kama InnerLight inavyoweka",
+        "mine.blend.songs": "Nyimbo zetu tu",
+        "mine.blend.mostly": "Hasa nyimbo zetu",
+        "mine.blend.even": "Nyimbo na muziki mpya kwa zamu",
+        "mine.blend.new": "Muziki mpya tu",
+        "mine.out": "Gusa ala ili uiondoe",
+        "mine.outmax": "Angalau aina tatu za ala hupiga kila wakati.",
+        "mine.saved": "Vipande vyako vilivyohifadhiwa",
+        "mine.again": "Cheza tena",
+        "mine.none": "Bado hakuna vipande. Muziki wako mpya huhifadhiwa hapa unapopigwa.",
+        "mine.reset": "Rudi mwanzo",
+        "mine.close": "Funga",
+        "mine.s.symphony": "Simfonia",
+        "mine.s.pops": "Pops",
+        "mine.s.spa": "Spa",
+        "mine.s.gospel": "Injili tulivu",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Neo-soul",
+        "mine.s.lofi": "Lo-fi",
+        "mine.s.kballad": "Balladi ya Kikorea",
+        "mine.s.bossa": "Bossa na bolero",
+        "mine.s.afrosoul": "Afro-soul tulivu",
+        "mine.s.country": "Country ya akustika",
+        "mine.s.ambient": "Muziki wa mandhari",
+        "mine.s.game": "Eneo la kupumzika",
+        "mine.g.piano": "Piano na kinanda",
+        "mine.g.strings": "Ala za nyuzi",
+        "mine.g.winds": "Filimbi na klarineti",
+        "mine.g.brass": "Honi na ala za shaba",
+        "mine.g.sax": "Saksafoni",
+        "mine.g.guitar": "Gitaa",
+        "mine.g.harp": "Kinubi",
+        "mine.g.bells": "Kengele na njuga",
+        "mine.g.drums": "Ngoma laini",
         "rail.provider": "Mtoa huduma",
         "rail.legal": "Kisheria",
         "rail.nearby": "Msaada wa karibu",
@@ -1672,6 +2042,50 @@ PUBLIC_PAGE = """
         "music.made": "አሁን የተቀናበረ",
         "music.piece": "ቅንብር",
         "music.tap": "ለሙዚቃ የትም ቦታ ይንኩ",
+        "music.mine": "&#9835; የራሴ አድርገው",
+        "mine.title": "ሙዚቃውን የራስዎ ያድርጉት",
+        "mine.note": "እያንዳንዱ ምርጫ የተረጋጋ ሆኖ ይቆያል። ምርጫዎችዎ በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።",
+        "mine.kind": "የአዲሱ ሙዚቃ ዓይነት",
+        "mine.kind.default": "ክላሲካል ቅልቅል (ሲምፎኒ፣ ስፓ፣ ፖፕስ)",
+        "mine.pace": "ፍጥነት",
+        "mine.pace.slower": "ቀስ ያለ",
+        "mine.pace.asis": "እንደመጣ",
+        "mine.pace.quicker": "ትንሽ ፈጠን ያለ",
+        "mine.blend": "ዘፈኖች እና አዲስ ሙዚቃ",
+        "mine.blend.default": "InnerLight እንዳዘጋጀው",
+        "mine.blend.songs": "የእኛ ዘፈኖች ብቻ",
+        "mine.blend.mostly": "በአብዛኛው የእኛ ዘፈኖች",
+        "mine.blend.even": "ዘፈኖች እና አዲስ ሙዚቃ በተራ",
+        "mine.blend.new": "አዲስ ሙዚቃ ብቻ",
+        "mine.out": "አንድን መሣሪያ ለማስወገድ ይንኩት",
+        "mine.outmax": "ቢያንስ ሦስት ዓይነት የሙዚቃ መሣሪያዎች ሁልጊዜ ይጫወታሉ።",
+        "mine.saved": "ያስቀመጧቸው ሥራዎች",
+        "mine.again": "እንደገና ያጫውቱ",
+        "mine.none": "እስካሁን ምንም ሥራ የለም። አዲሱ ሙዚቃዎ ሲጫወት እዚህ ይቀመጣል።",
+        "mine.reset": "ወደ መጀመሪያው ይመለሱ",
+        "mine.close": "ዝጋ",
+        "mine.s.symphony": "ሲምፎኒ",
+        "mine.s.pops": "ፖፕስ",
+        "mine.s.spa": "ስፓ",
+        "mine.s.gospel": "የተረጋጋ መንፈሳዊ ሙዚቃ",
+        "mine.s.quietstorm": "ኳየት ስቶርም R&amp;B",
+        "mine.s.neosoul": "ኒዮ-ሶል",
+        "mine.s.lofi": "ሎ-ፋይ",
+        "mine.s.kballad": "የኮሪያ ባላድ",
+        "mine.s.bossa": "ቦሳ እና ቦሌሮ",
+        "mine.s.afrosoul": "የተረጋጋ አፍሮ-ሶል",
+        "mine.s.country": "አኮስቲክ ካንትሪ",
+        "mine.s.ambient": "አምቢየንት",
+        "mine.s.game": "የዕረፍት ቦታ",
+        "mine.g.piano": "ፒያኖ እና ኦርጋን",
+        "mine.g.strings": "የክር መሣሪያዎች",
+        "mine.g.winds": "ዋሽንት እና ክላሪኔት",
+        "mine.g.brass": "ሆርን እና የነሐስ መሣሪያዎች",
+        "mine.g.sax": "ሳክሶፎን",
+        "mine.g.guitar": "ጊታሮች",
+        "mine.g.harp": "በገና",
+        "mine.g.bells": "ደወሎች እና ቃጭሎች",
+        "mine.g.drums": "ለስላሳ ከበሮዎች",
         "rail.provider": "አገልግሎት ሰጪ",
         "rail.legal": "ሕጋዊ",
         "rail.nearby": "በአቅራቢያ ያለ እርዳታ",
@@ -1722,6 +2136,50 @@ PUBLIC_PAGE = """
         "music.made": "Ana tsara ta yanzu",
         "music.piece": "waƙa",
         "music.tap": "taɓa ko'ina don kiɗa",
+        "music.mine": "&#9835; Mayar da shi nawa",
+        "mine.title": "Mayar da kiɗan naka",
+        "mine.note": "Kowane zaɓi yana nan cikin natsuwa. Zaɓuɓɓukanka suna zama a wannan na'urar.",
+        "mine.kind": "Irin sabon kiɗa",
+        "mine.kind.default": "Haɗin gargajiya (simfoni, spa, pops)",
+        "mine.pace": "Sauri",
+        "mine.pace.slower": "A hankali",
+        "mine.pace.asis": "Kamar yadda yake",
+        "mine.pace.quicker": "Da ɗan sauri",
+        "mine.blend": "Waƙoƙi da sabon kiɗa",
+        "mine.blend.default": "Kamar yadda InnerLight ta saita",
+        "mine.blend.songs": "Waƙoƙinmu kawai",
+        "mine.blend.mostly": "Galibi waƙoƙinmu",
+        "mine.blend.even": "Waƙoƙi da sabon kiɗa bi da bi",
+        "mine.blend.new": "Sabon kiɗa kawai",
+        "mine.out": "Taɓa wani kayan kiɗa don cire shi",
+        "mine.outmax": "Aƙalla nau'ikan kayan kiɗa uku suna kaɗawa koyaushe.",
+        "mine.saved": "Kiɗan da ka adana",
+        "mine.again": "Sake kunnawa",
+        "mine.none": "Babu kiɗa tukuna. Ana adana sabon kiɗanka a nan yayin da yake kaɗawa.",
+        "mine.reset": "Koma farko",
+        "mine.close": "Rufe",
+        "mine.s.symphony": "Simfoni",
+        "mine.s.pops": "Pops",
+        "mine.s.spa": "Spa",
+        "mine.s.gospel": "Bishara cikin natsuwa",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Neo-soul",
+        "mine.s.lofi": "Lo-fi",
+        "mine.s.kballad": "Waƙar Koriya",
+        "mine.s.bossa": "Bossa da bolero",
+        "mine.s.afrosoul": "Afro-soul cikin natsuwa",
+        "mine.s.country": "Country na akustik",
+        "mine.s.ambient": "Kiɗan yanayi",
+        "mine.s.game": "Wurin hutu",
+        "mine.g.piano": "Piano da ogan",
+        "mine.g.strings": "Kayan kiɗa masu zare",
+        "mine.g.winds": "Sarewa da kilarinet",
+        "mine.g.brass": "Kakaki da kayan tagulla",
+        "mine.g.sax": "Sakisofon",
+        "mine.g.guitar": "Gita",
+        "mine.g.harp": "Garaya",
+        "mine.g.bells": "Ƙararrawa da cakwaikwai",
+        "mine.g.drums": "Ganguna masu laushi",
         "rail.provider": "Mai ba da hidima",
         "rail.legal": "Shari&#39;a",
         "rail.nearby": "Taimako na kusa",
@@ -1772,6 +2230,50 @@ PUBLIC_PAGE = """
         "music.made": "Создаётся сейчас",
         "music.piece": "пьеса",
         "music.tap": "коснитесь где угодно, чтобы включить музыку",
+        "music.mine": "&#9835; Под себя",
+        "mine.title": "Сделайте музыку своей",
+        "mine.note": "Любой выбор остаётся спокойным. Ваш выбор хранится только на этом устройстве.",
+        "mine.kind": "Вид новой музыки",
+        "mine.kind.default": "Классическая смесь (симфония, спа, попс)",
+        "mine.pace": "Темп",
+        "mine.pace.slower": "Медленнее",
+        "mine.pace.asis": "Как есть",
+        "mine.pace.quicker": "Чуть быстрее",
+        "mine.blend": "Песни и новая музыка",
+        "mine.blend.default": "Как настроил InnerLight",
+        "mine.blend.songs": "Только наши песни",
+        "mine.blend.mostly": "В основном наши песни",
+        "mine.blend.even": "Песни и новая музыка по очереди",
+        "mine.blend.new": "Только новая музыка",
+        "mine.out": "Коснитесь инструмента, чтобы убрать его",
+        "mine.outmax": "Всегда звучат хотя бы три вида инструментов.",
+        "mine.saved": "Ваши сохранённые пьесы",
+        "mine.again": "Включить снова",
+        "mine.none": "Пьес пока нет. Ваша новая музыка сохраняется здесь, пока звучит.",
+        "mine.reset": "Вернуть как было",
+        "mine.close": "Закрыть",
+        "mine.s.symphony": "Симфония",
+        "mine.s.pops": "Попс",
+        "mine.s.spa": "Спа",
+        "mine.s.gospel": "Спокойный госпел",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Нео-соул",
+        "mine.s.lofi": "Лоу-фай",
+        "mine.s.kballad": "Корейская баллада",
+        "mine.s.bossa": "Босса и болеро",
+        "mine.s.afrosoul": "Спокойный афро-соул",
+        "mine.s.country": "Акустический кантри",
+        "mine.s.ambient": "Эмбиент",
+        "mine.s.game": "Зона отдыха",
+        "mine.g.piano": "Фортепиано и орган",
+        "mine.g.strings": "Струнные",
+        "mine.g.winds": "Флейта и кларнет",
+        "mine.g.brass": "Валторна и медные",
+        "mine.g.sax": "Саксофоны",
+        "mine.g.guitar": "Гитары",
+        "mine.g.harp": "Арфа",
+        "mine.g.bells": "Колокольчики",
+        "mine.g.drums": "Мягкие барабаны",
         "rail.provider": "Специалист",
         "rail.legal": "Юридическая помощь",
         "rail.nearby": "Помощь рядом",
@@ -1822,6 +2324,50 @@ PUBLIC_PAGE = """
         "music.made": "Твориться зараз",
         "music.piece": "п’єса",
         "music.tap": "торкніться будь-де, щоб увімкнути музику",
+        "music.mine": "&#9835; Під себе",
+        "mine.title": "Зробіть музику своєю",
+        "mine.note": "Будь-який вибір залишається спокійним. Ваш вибір зберігається лише на цьому пристрої.",
+        "mine.kind": "Вид нової музики",
+        "mine.kind.default": "Класична суміш (симфонія, спа, попс)",
+        "mine.pace": "Темп",
+        "mine.pace.slower": "Повільніше",
+        "mine.pace.asis": "Як є",
+        "mine.pace.quicker": "Трохи швидше",
+        "mine.blend": "Пісні й нова музика",
+        "mine.blend.default": "Як налаштував InnerLight",
+        "mine.blend.songs": "Лише наші пісні",
+        "mine.blend.mostly": "Здебільшого наші пісні",
+        "mine.blend.even": "Пісні й нова музика по черзі",
+        "mine.blend.new": "Лише нова музика",
+        "mine.out": "Торкніться інструмента, щоб прибрати його",
+        "mine.outmax": "Завжди звучать щонайменше три види інструментів.",
+        "mine.saved": "Ваші збережені п’єси",
+        "mine.again": "Увімкнути знову",
+        "mine.none": "П’єс поки немає. Ваша нова музика зберігається тут, поки звучить.",
+        "mine.reset": "Повернути як було",
+        "mine.close": "Закрити",
+        "mine.s.symphony": "Симфонія",
+        "mine.s.pops": "Попс",
+        "mine.s.spa": "Спа",
+        "mine.s.gospel": "Спокійний госпел",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Нео-соул",
+        "mine.s.lofi": "Лоу-фай",
+        "mine.s.kballad": "Корейська балада",
+        "mine.s.bossa": "Боса і болеро",
+        "mine.s.afrosoul": "Спокійний афро-соул",
+        "mine.s.country": "Акустичний кантрі",
+        "mine.s.ambient": "Ембієнт",
+        "mine.s.game": "Зона відпочинку",
+        "mine.g.piano": "Фортепіано й орган",
+        "mine.g.strings": "Струнні",
+        "mine.g.winds": "Флейта й кларнет",
+        "mine.g.brass": "Валторна й мідні",
+        "mine.g.sax": "Саксофони",
+        "mine.g.guitar": "Гітари",
+        "mine.g.harp": "Арфа",
+        "mine.g.bells": "Дзвоники",
+        "mine.g.drums": "М’які барабани",
         "rail.provider": "Фахівець",
         "rail.legal": "Юридична допомога",
         "rail.nearby": "Допомога поруч",
@@ -1872,6 +2418,50 @@ PUBLIC_PAGE = """
         "music.made": "Nastaje uživo",
         "music.piece": "komad",
         "music.tap": "dodirnite bilo gdje za muziku",
+        "music.mine": "&#9835; Po mom",
+        "mine.title": "Neka muzika bude vaša",
+        "mine.note": "Svaki izbor ostaje miran. Vaši izbori ostaju samo na ovom uređaju.",
+        "mine.kind": "Vrsta nove muzike",
+        "mine.kind.default": "Klasična mješavina (simfonija, spa, pops)",
+        "mine.pace": "Brzina",
+        "mine.pace.slower": "Sporije",
+        "mine.pace.asis": "Kako dođe",
+        "mine.pace.quicker": "Malo brže",
+        "mine.blend": "Pjesme i nova muzika",
+        "mine.blend.default": "Kako InnerLight podesi",
+        "mine.blend.songs": "Samo naše pjesme",
+        "mine.blend.mostly": "Uglavnom naše pjesme",
+        "mine.blend.even": "Pjesme i nova muzika naizmjenično",
+        "mine.blend.new": "Samo nova muzika",
+        "mine.out": "Dodirnite instrument da ga izostavite",
+        "mine.outmax": "Uvijek sviraju bar tri vrste instrumenata.",
+        "mine.saved": "Vaši sačuvani komadi",
+        "mine.again": "Pusti ponovo",
+        "mine.none": "Još nema komada. Vaša nova muzika se ovdje čuva dok svira.",
+        "mine.reset": "Nazad na početak",
+        "mine.close": "Zatvori",
+        "mine.s.symphony": "Simfonija",
+        "mine.s.pops": "Pops",
+        "mine.s.spa": "Spa",
+        "mine.s.gospel": "Mirni gospel",
+        "mine.s.quietstorm": "R&amp;B quiet storm",
+        "mine.s.neosoul": "Neo-soul",
+        "mine.s.lofi": "Lo-fi",
+        "mine.s.kballad": "Korejska balada",
+        "mine.s.bossa": "Bossa i bolero",
+        "mine.s.afrosoul": "Mirni afro-soul",
+        "mine.s.country": "Akustični country",
+        "mine.s.ambient": "Ambijentalna",
+        "mine.s.game": "Mjesto za odmor",
+        "mine.g.piano": "Klavir i orgulje",
+        "mine.g.strings": "Gudački",
+        "mine.g.winds": "Flauta i klarinet",
+        "mine.g.brass": "Rog i limeni",
+        "mine.g.sax": "Saksofoni",
+        "mine.g.guitar": "Gitare",
+        "mine.g.harp": "Harfa",
+        "mine.g.bells": "Zvona i zvončići",
+        "mine.g.drums": "Mekani bubnjevi",
         "rail.provider": "Stručnjak",
         "rail.legal": "Pravna pomoć",
         "rail.nearby": "Pomoć u blizini",
@@ -4197,7 +4787,9 @@ PUBLIC_PAGE = """
           <button class="music-change" type="button" id="entrain-toggle" onclick="toggleEntrainment()" data-i18n="music.pulseon">&#10041; Calm pulse: on</button>
           <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
           <select id="voice-picker" onchange="selectVoice(this.value)" aria-label="Spoken voice" style="display:none;"><option value="">Voice: default</option></select>
+          <button class="music-change mine-open" type="button" id="mine-btn" onclick="toggleMine()" aria-expanded="false" aria-controls="music-mine" data-i18n="music.mine">&#9835; Make it mine</button>
         </div>
+        <div id="music-mine" class="music-mine" hidden></div>
         <!-- CLEAR, ALWAYS-VISIBLE FEEDBACK DOOR (opens only on tap; never a popup) -->
         <div style="text-align:center;margin:10px 0 2px;">
           <button type="button" onclick="openFeedback()" aria-label="Share feedback" style="background:none;border:0;color:#a56a3a;font-size:13.5px;cursor:pointer;text-decoration:underline;">&#128172; Share feedback</button>
@@ -7103,7 +7695,9 @@ var ZM = (function(){
   var blend = { active:false, t0:0, dur:0, timer:null, out:null, inn:null, track:null };
   var user = 0.0631, riseOn = false, muted = false, voiceQuiet = false, soft = false, adapt = 1;
   var voiceTimer = null, fbTimer = null, health = { zeroRun:0, lastT:-1 }, pendingTap = false;
-  var gen = null, genCount = 0, GEN_LANE = { calm:'spa', deepcalm:'deepcalm', lifting:'lifting' };   // new music made live
+  var gen = null, genCount = 0, GEN_LANE = { calm:'rotate', deepcalm:'deepcalm', lifting:'lifting' };   // new music made live (calm: Symphony, Spa, Pops in turn)
+  // songs and made-live music woven together: after every `ratio` of his songs, one piece made live for this person (0 = songs only)
+  var weave = { ratio:1, since:0, on:false, prep:null, prepFor:null };
   var rise = { t0:0, dur:16000, from:0.25 };
 
   function tr(key, fallback){
@@ -7381,7 +7975,8 @@ var ZM = (function(){
     if (!routed || !graph || !window.ZG) return null;
     try {
       gen = new ZG.Player(ctx, graph.mix, '/audio/inst/');
-      gen.onpiece = function(p){ genCount++; labelGen(); try { metric('music_made', p.lane + ':' + p.seed); } catch(e){} };
+      gen.onpiece = function(p){ genCount++; labelGen(); try { metric('music_made', p.lane + ':' + p.seed); } catch(e){} keepPiece(p); };
+      applyStudio();
     } catch(e){ gen = null; }
     return gen;
   }
@@ -7410,8 +8005,139 @@ var ZM = (function(){
   }
   function stopMade(){ if (gen && gen.playing) gen.stop(3); }
 
+  // ---------- every made piece is kept (as its recipe) so it can be played again ----------
+  function listenerId(){
+    try {
+      var id = localStorage.getItem('il_listener');
+      if (!id || !/^[a-z0-9]{12,32}$/.test(id)) {
+        var a = new Uint8Array(10); (window.crypto || window.msCrypto).getRandomValues(a);
+        id = Array.prototype.map.call(a, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');   // 20 random letters and digits
+        localStorage.setItem('il_listener', id);
+      }
+      return id;
+    } catch(e){ return ''; }
+  }
+  function keepPiece(p){
+    var id = listenerId(); if (!id || !p || !p.recipe) return;
+    try {
+      fetch('/api/zenisys/made', { method:'POST', headers:{ 'Content-Type':'application/json' }, keepalive:true,
+        body: JSON.stringify({ listener:id, recipe:p.recipe, piece:{ key:p.key, bpm:p.bpm, endBpm:p.endBpm, length:p.length } }) }).catch(function(){});
+    } catch(e){}
+  }
+  // ---------- the founder's studio settings, read once per visit ----------
+  var studio = null, studioAsk = null;
+  function loadStudio(){
+    if (studioAsk) return studioAsk;
+    studioAsk = fetch('/api/zenisys/studio').then(function(r){ return r.json(); }).then(function(d){
+      studio = d || null;
+      if (studio && studio.weave != null) weave.ratio = Math.max(0, Math.min(6, Math.round(+studio.weave)));   // once per visit (the person's own blend, if any, wins in applyStudio)
+      applyStudio(); return studio; }, function(){ applyStudio(); return null; });
+    return studioAsk;
+  }
+  // ---------- each visitor's own choices (kept only on their device), on top of the founder's settings ----------
+  var MINE_GROUPS = { piano:['piano','epiano','organ'], strings:['violin','violins','violas','cellos','cello','basses','bowed','pizzbass'],
+    winds:['flute','clarinet','oboe','bassoon'], brass:['horn','mutedtpt','trombone'], sax:['altosax','tenorsax','sopsax'],
+    guitar:['nylon','steelgtr','egtr','ebass'], harp:['harp'], bells:['chimes','glass','glock','vibes','marktree','kalimba'], drums:['pulse','shaker'] };
+  var MINE_PACE = { slower:-6, asis:0, quicker:4 }, MINE_BLEND = { songs:0, mostly:2, even:1 };
+  function cleanMine(m){
+    m = m || {}; var out = {};
+    if (typeof m.style === 'string' && window.ZG && ZG.STYLES && ZG.STYLES[m.style]) out.style = m.style;
+    if (MINE_PACE.hasOwnProperty(m.pace)) out.pace = m.pace;
+    if (MINE_BLEND.hasOwnProperty(m.blend) || m.blend === 'new') out.blend = m.blend;
+    out.out = (Array.isArray(m.out) ? m.out : []).filter(function(g, i, a){ return MINE_GROUPS.hasOwnProperty(g) && a.indexOf(g) === i; });
+    if (out.out.length > 6) out.out = out.out.slice(0, 6);   // at least three kinds of instrument always play
+    return out;
+  }
+  var mine = (function(){ try { return cleanMine(JSON.parse(localStorage.getItem('il_music_mine') || '{}')); } catch(e){ return { out: [] }; } })();
+  function mineReady(){ mine = cleanMine(mine); }
+  function applyStudio(){
+    var st = studio || {};
+    if (window.ZG && ZG.STYLES) mineReady();
+    var own = mine.style || null;
+    GEN_LANE = own ? { calm: own, deepcalm: own, lifting: own } : { calm:'rotate', deepcalm:'deepcalm', lifting:'lifting' };   // a style the person picked wins over the feeling lanes
+    if (gen) {
+      try {
+        var ex = (st.exclude || []).slice();
+        (mine.out || []).forEach(function(g){ (MINE_GROUPS[g] || []).forEach(function(i){ if (ex.indexOf(i) < 0) ex.push(i); }); });
+        Object.keys(st.roleDb || {}).forEach(function(k){ gen.setRoleDb(k, st.roleDb[k]); });
+        gen.setOptions({ include: st.include || [], exclude: ex, tempoBias: Math.max(-8, Math.min(8, (st.tempoBias || 0) + (MINE_PACE[mine.pace] || 0))),
+                         density: st.density || 1, brightness: st.brightness || 0 });
+        if (st.room != null) gen.setRoom(st.room);
+        if (st.calmStyles && st.calmStyles.length && window.ZG && ZG.ROTATE) { ZG.ROTATE.length = 0; st.calmStyles.forEach(function(x){ ZG.ROTATE.push(x); }); }
+        if (gen.playing) gen.lane = genLane();
+      } catch(e){}
+    }
+    if (mine.blend && MINE_BLEND.hasOwnProperty(mine.blend)) weave.ratio = MINE_BLEND[mine.blend];
+    if (!studio) return;
+    try { if (window.ZN && studio.natureDb != null && ZN.setLevel) ZN.setLevel(studio.natureDb); if (window.ZN && studio.natureUnderDb != null && ZN.setUnder) ZN.setUnder(studio.natureUnderDb); } catch(e){}
+  }
+  function setMine(m){
+    var was = mine;
+    mine = cleanMine(m);
+    try { localStorage.setItem('il_music_mine', JSON.stringify(mine)); } catch(e){}
+    if (!mine.blend && was.blend && was.blend !== 'new' && studio && studio.weave != null) weave.ratio = Math.max(0, Math.min(6, Math.round(+studio.weave)));
+    applyStudio();
+    if (weave.ratio === 0) quitWeave();
+    if (mine.blend === 'new' && !made()) setStyle('made');
+    else if (mine.blend && mine.blend !== 'new' && made()) setStyle('auto');
+    else if (made() && gen && gen.playing && (mine.style || null) !== (was.style || null)) gen.next(genLane());   // hear the new style now
+    try { metric('music_mine', [mine.style || '-', mine.pace || '-', mine.blend || '-', (mine.out || []).join('+') || '-'].join(':')); } catch(e){}
+    return mine;
+  }
+  function playMine(recipe){
+    // play one of the person's own saved pieces again, note for note; new pieces follow on in their style
+    var g = ensureGen(); if (!g || !recipe) return false;
+    quitWeave();
+    if (!made()) { style = 'made'; var sel = document.getElementById('music-style'); if (sel) sel.value = 'made'; }
+    if (blend.active) { clearTimeout(blend.timer); blend.active = false; }
+    g.lane = genLane();
+    g.replay(recipe).then(function(){
+      if (!made()) return;
+      var a = active(); if (a) setFade(a, 0, 3, 'out');
+      var b = idle(); if (b) { zeroFade(b); b._zmNext = null; }
+      current = null;
+      setTimeout(function(){ if (made()) decks().forEach(function(el){ try { if (el) el.pause(); } catch(e){} }); }, 3200);
+    }, function(){});
+    return true;
+  }
+
+  // ---------- one made-live piece between two of his songs ----------
+  function nearOf(t){ var m = (t && t.mu) || {}; return { key: m.key, minor: !!m.minor, bpm: m.beat }; }
+  function weaveDue(){ return weave.ratio > 0 && !made() && current && (weave.since + 1) >= weave.ratio; }
+  function prepWeave(){
+    // about 40 s before a song ends: write the next piece and load its instruments while the song still plays
+    if (weave.prep || !weaveDue()) return;
+    var g = ensureGen(); if (!g) return;
+    var forUrl = current.url;
+    weave.prepFor = forUrl;
+    weave.prep = g.prepareOne(genLane(), nearOf(current)).then(function(p){ return p; }, function(){ return null; });
+  }
+  function startWeave(a, rem){
+    weave.since++;
+    if (!weave.prep || weave.prepFor !== (current && current.url) || weave.since < weave.ratio) { weave.prep = null; return false; }
+    var pr = weave.prep; weave.prep = null; weave.on = true; weave.since = 0;
+    pr.then(function(p){
+      if (!weave.on) return;
+      if (!p || !gen) { weave.on = false; next('auto'); return; }
+      gen.playPrepared(p, function(){ endWeave(); });
+      var fade = Math.max(3, rem || 0);
+      if (a) setFade(a, 0, fade, 'out');
+      setTimeout(function(){ if (weave.on && a) { try { a.pause(); } catch(e){} } }, (fade + 0.5) * 1000);
+    });
+    return true;
+  }
+  function endWeave(){
+    // 8 s before the piece ends: his next song fades in as the piece fades out
+    if (!weave.on) return;
+    weave.on = false;
+    if (gen) gen.stop(6);
+    next('auto');
+  }
+  function quitWeave(){ if (weave.on) { weave.on = false; if (gen) gen.stop(2); } weave.prep = null; }
+
   function next(reason){
     if (made()) { var g = ensureGen(); if (g) { g.next(genLane()); return; } }
+    if (weave.on) quitWeave();   // a change of music during a made piece goes straight to a song
     if (!loaded) { load().then(function(){ next(reason); }); return; }
     var el = idle(), t = null;
     if (el && el._zmNext && !blend.active) {
@@ -7443,6 +8169,7 @@ var ZM = (function(){
   // ---------- unlocking sound on the first tap ----------
   function unlock(){
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+    loadStudio();
     if (!buildGraph()) { routed = false; ensureFallbackTicker(); return; }
     try { if (ctx.state !== 'running') ctx.resume(); } catch(e){}
     if (!routed) {
@@ -7537,8 +8264,11 @@ var ZM = (function(){
     style = (s === 'calm' || s === 'deepcalm' || s === 'lifting' || s === 'all' || s === 'made') ? s : 'auto';
     window._lastManualMusic = Date.now();
     var el = idle(); if (el) el._zmNext = null;
+    var wasWeave = weave.on;
+    quitWeave();
     if (style === 'made') { if (was !== 'made') startMade(); }
     else if (was === 'made') { stopMade(); next('manual'); }
+    else if (wasWeave) next('manual');   // a made piece was playing between songs: go to a song of the chosen style now
     else if (style !== 'auto') next('manual');
     else if (current && laneOf(fileOf(current.url)) !== lane) next('manual');   // back to following the person: go where they are now
     try { localStorage.setItem('il_music_style', style); } catch(e){}
@@ -7549,6 +8279,7 @@ var ZM = (function(){
     if (!pools[toLane]) return false;
     lane = toLane;
     if (made()) { if (gen) gen.lane = genLane(); labelGen(); return true; }   // the next piece follows the person
+    if (weave.on) { labelGen(); return true; }   // the made piece finishes softly; the next song follows the person
     if (style !== 'auto') return false;          // the person chose a style: theirs wins
     if (current && laneOf(fileOf(current.url)) === toLane) return false;
     var el = idle(); if (el) el._zmNext = null;
@@ -7561,6 +8292,7 @@ var ZM = (function(){
     var f = fileOf(url), l = laneOf(f);
     lane = l;
     if (made()) { if (gen) gen.lane = genLane(); return; }
+    if (weave.on) return;
     if (style !== 'auto' && style !== 'all' && style !== l) return;
     var t = null;
     poolFor(l).forEach(function(x){ if (fileOf(x.url) === f) t = x; });
@@ -7570,13 +8302,14 @@ var ZM = (function(){
     playTrack(t, 'auto', 4);
   }
   function check(){
-    if (blend.active || made()) return;
+    if (blend.active || made() || weave.on) return;
     var a = active();
     if (!a || !a.duration || isNaN(a.duration)) return;
     var rem = a.duration - a.currentTime;
-    if (rem > 0 && rem <= 8) next('auto');
+    if (rem > 0 && rem <= 40) prepWeave();
+    if (rem > 0 && rem <= 8) { if (!startWeave(a, rem)) next('auto'); }
   }
-  function onEnded(el){ if (!blend.active && !made() && el === active()) next('auto'); }
+  function onEnded(el){ if (!blend.active && !made() && !weave.on && el === active()) next('auto'); }
   function onError(el){
     if (!el || !el.src) return;
     var bad = fileOf(el.currentSrc || el.src);
@@ -7653,8 +8386,10 @@ var ZM = (function(){
     next: next, check: check, onEnded: onEnded, onError: onError, start: start,
     preload: preload, unlock: unlock, load: load, wake: wake,
     state: function(){ return { routed: routed, ctx: ctx ? ctx.state : 'none', style: style, lane: lane, made: made(), pieces: genCount, genLane: genLane(),
-      current: current ? fileOf(current.url) : '', blending: blend.active, user: user, muted: muted,
+      current: weave.on ? 'made' : (current ? fileOf(current.url) : ''), blending: blend.active, weaving: weave.on, weaveRatio: weave.ratio, user: user, muted: muted,
       voiceQuiet: voiceQuiet, soft: soft, adapt: adapt, pools: { calm: pools.calm.length, deepcalm: pools.deepcalm.length, lifting: pools.lifting.length } }; },
+    setWeave: function(n){ weave.ratio = Math.max(0, Math.min(6, Math.round(+n || 0))); weave.since = 0; if (!weave.ratio) quitWeave(); },
+    mine: function(){ return JSON.parse(JSON.stringify(mine)); }, setMine: setMine, playMine: playMine, listener: listenerId,
     _graph: function(){ return graph; }, _ctx: function(){ return ctx; }, _fallBack: fallBack, _gen: function(){ return gen; }
   };
 })();
@@ -8214,6 +8949,103 @@ function changeMusic() {
 function setMusicStyle(v) {
   try { ZM.unlock(); ZM.setStyle(v); } catch(e){}
 }
+// "Make it mine": each visitor's own music choices, opened by a tap under the music bar.
+var ilMine = (function(){
+  var STYLE_EN = { symphony:'Symphony', pops:'Pops', spa:'Spa', gospel:'Gospel calm', quietstorm:'Quiet storm R&B', neosoul:'Neo-soul', lofi:'Lo-fi',
+    kballad:'K-ballad', bossa:'Bossa and bolero', afrosoul:'Afro-soul calm', country:'Acoustic country', ambient:'Ambient', game:'Rest area' };
+  var GROUP_EN = { piano:'Piano and organ', strings:'Strings', winds:'Flute and clarinet', brass:'Horn and brass', sax:'Saxophones', guitar:'Guitars',
+    harp:'Harp', bells:'Bells and chimes', drums:'Soft drums' };
+  var EN = {
+    'mine.title':'Make the music yours', 'mine.note':'Every choice stays calm. Your choices stay on this device.',
+    'mine.kind':'Kind of new music', 'mine.kind.default':'Classical mix (symphony, spa, pops)',
+    'mine.pace':'Speed', 'mine.pace.slower':'Slower', 'mine.pace.asis':'As it comes', 'mine.pace.quicker':'A little quicker',
+    'mine.blend':'Songs and new music', 'mine.blend.default':'As InnerLight sets it', 'mine.blend.songs':'Our songs only', 'mine.blend.mostly':'Mostly our songs',
+    'mine.blend.even':'Songs and new music in turn', 'mine.blend.new':'New music only',
+    'mine.out':'Tap an instrument to leave it out', 'mine.outmax':'At least three kinds of instrument always play.',
+    'mine.saved':'Your saved pieces', 'mine.again':'Play again', 'mine.none':'No pieces yet. Your new music is saved here as it plays.',
+    'mine.reset':'Back to the start', 'mine.close':'Close'
+  };
+  function t(key, fb){
+    try { var d = (typeof I18N !== 'undefined') ? I18N[window._ilLang || 'en'] : null;
+      if (d && d[key] != null) { var s = document.createElement('span'); s.innerHTML = d[key]; return s.textContent; } } catch(e){}
+    return fb != null ? fb : (EN[key] || key);
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function chip(text, on, fn, cls){
+    var b = el('button', 'mine-chip' + (on ? ' on' : '') + (cls ? ' ' + cls : ''), text); b.type = 'button';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.onclick = function(){ try { ZM.unlock(); } catch(e){} fn(); };
+    return b;
+  }
+  function choose(patch){
+    var m = ZM.mine(); Object.keys(patch).forEach(function(k){ if (patch[k] == null) delete m[k]; else m[k] = patch[k]; });
+    ZM.setMine(m); draw();
+  }
+  function box(){ return document.getElementById('music-mine'); }
+  function section(title){ var s = el('div', 'mine-sec'); s.appendChild(el('div', 'mine-h', title)); var row = el('div', 'mine-row'); s.appendChild(row); return { s: s, row: row }; }
+  var saved = null, savedFor = null, msg = '';
+  function draw(){
+    var b = box(); if (!b) return;
+    var m = ZM.mine(); b.textContent = '';
+    var head = el('div', 'mine-top'); head.appendChild(el('div', 'mine-title', t('mine.title')));
+    var x = el('button', 'mine-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t('mine.close')); x.onclick = toggle; head.appendChild(x);
+    b.appendChild(head); b.appendChild(el('div', 'mine-note', t('mine.note')));
+
+    var k = section(t('mine.kind'));
+    k.row.appendChild(chip(t('mine.kind.default'), !m.style, function(){ choose({ style: null }); }));
+    Object.keys(STYLE_EN).forEach(function(s){ k.row.appendChild(chip(t('mine.s.' + s, STYLE_EN[s]), m.style === s, function(){ choose({ style: s }); })); });
+    b.appendChild(k.s);
+
+    var p = section(t('mine.pace'));
+    ['slower', 'asis', 'quicker'].forEach(function(v){ p.row.appendChild(chip(t('mine.pace.' + v), (m.pace || 'asis') === v, function(){ choose({ pace: v === 'asis' ? null : v }); })); });
+    b.appendChild(p.s);
+
+    var bl = section(t('mine.blend'));
+    ['default', 'songs', 'mostly', 'even', 'new'].forEach(function(v){ bl.row.appendChild(chip(t('mine.blend.' + v), (m.blend || 'default') === v, function(){ choose({ blend: v === 'default' ? null : v }); })); });
+    b.appendChild(bl.s);
+
+    var o = section(t('mine.out'));
+    Object.keys(GROUP_EN).forEach(function(g){
+      var out = (m.out || []).indexOf(g) >= 0;
+      o.row.appendChild(chip(t('mine.g.' + g, GROUP_EN[g]), !out, function(){
+        var list = (m.out || []).slice(), i = list.indexOf(g);
+        if (i >= 0) list.splice(i, 1); else { if (list.length >= 6) { msg = t('mine.outmax'); draw(); return; } list.push(g); }
+        msg = ''; choose({ out: list });
+      }, out ? 'off' : ''));
+    });
+    if (msg) o.s.appendChild(el('div', 'mine-msg', msg));
+    b.appendChild(o.s);
+
+    var sv = section(t('mine.saved'));
+    if (!saved || !saved.length) sv.row.appendChild(el('div', 'mine-note', t('mine.none')));
+    else saved.slice(0, 8).forEach(function(pc){
+      var line = el('div', 'mine-piece');
+      var secs = Math.round(pc.seconds || 0);
+      var when = ''; try { when = new Date(pc.made * 1000).toLocaleDateString(window._ilLang || 'en', { month:'short', day:'numeric' }); } catch(e){}
+      line.appendChild(el('span', 'mine-pname', t('mine.s.' + pc.style, STYLE_EN[pc.style] || pc.style) + ' · ' + Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2) + (when ? ' · ' + when : '')));
+      line.appendChild(chip('▶ ' + t('mine.again'), false, function(){ ZM.playMine(pc.recipe); }));
+      sv.row.appendChild(line);
+    });
+    b.appendChild(sv.s);
+
+    var r = el('div', 'mine-row'); r.appendChild(chip(t('mine.reset'), false, function(){ msg = ''; ZM.setMine({}); draw(); }, 'quiet')); b.appendChild(r);
+  }
+  function loadSaved(){
+    var id = ''; try { id = ZM.listener(); } catch(e){}
+    if (!id) return;
+    savedFor = id;
+    fetch('/api/zenisys/made?listener=' + encodeURIComponent(id)).then(function(r){ return r.json(); })
+      .then(function(d){ saved = (d && d.pieces) || []; if (box() && !box().hidden) draw(); }, function(){});
+  }
+  function toggle(){
+    var b = box(); if (!b) return;
+    b.hidden = !b.hidden;
+    var btn = document.getElementById('mine-btn'); if (btn) btn.setAttribute('aria-expanded', b.hidden ? 'false' : 'true');
+    if (!b.hidden) { draw(); loadSaved(); }
+  }
+  return { toggle: toggle, draw: draw, _saved: function(){ return saved; } };
+})();
+function toggleMine(){ try { ZM.unlock(); } catch(e){} ilMine.toggle(); }
 
 // ISO EASE (researched): the dose-response literature finds the strongest
 // anxiety reduction around 24 minutes, with music shifting toward calm — the
@@ -11012,7 +11844,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v8", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v9", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -11026,7 +11858,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -12507,6 +13339,10 @@ def page_updates():
     <h2>The most important updates</h2>
     <h3 style="margin-top:6px;">December 2026</h3>
     <div class="card">
+      <h3 style="margin-top:0;">Zenisys writes new calm music in 13 styles, blends it with the songs, and lets you make it your own</h3>
+      <p style="margin-bottom:0;">Between the songs, Zenisys now writes a new piece of calm music in a key that fits the song before it, with 35 real recorded instruments, from a full string section, flute and French horn to saxophones, guitars and electric piano. There are 13 styles, from Symphony, Spa and Pops to Gospel calm, Quiet storm R&amp;B, K-ballad and Lo-fi. Every piece starts near your heart rate and slows, never speeds up, and never gets suddenly loud. A new Make it mine button lets you choose the style, the speed, how much new music plays, and which instruments to leave out, and every piece made for you can be played again. Each welcome photo now has the real sound of its place, such as garden birds and light wind or the Pacific Ocean, from your first tap.</p>
+    </div>
+    <div class="card">
       <h3 style="margin-top:0;">The music changes when you ask, and Zenisys can now make new music live</h3>
       <p style="margin-bottom:0;">Pressing Change music could replay the same song, and on computers the music stayed quiet. Now every press brings a different song, the song&rsquo;s number shows, and the volume slider runs from silence to full. A new choice in the music menu, New music, made live, has Zenisys write brand-new pieces while they play, with real recorded instruments such as piano, harp, vibraphone and organ. They follow you the way the songs do: slower and softer when you need settling, brighter when you are ready to rise.</p>
     </div>
@@ -12720,7 +13556,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v8")
+    return _info_page("Building in the open", inner, "updates-v9")
 
 
 @app.route("/console")
@@ -12920,6 +13756,18 @@ def zenisys_ambient():
                 _FINGERPRINTS = json.load(fpf)
         except Exception:
             _FINGERPRINTS = {}
+    # SONG KEY AND BEAT (Dec 2026): measured from the sound of each song,
+    # so a piece made live between two songs starts in a close key and never
+    # faster than the song before it. Missing values mean "not clear".
+    global _SONGMUSIC
+    try:
+        _SONGMUSIC
+    except NameError:
+        try:
+            with open(Path(__file__).resolve().parent / "track_music.json") as smf:
+                _SONGMUSIC = json.load(smf)
+        except Exception:
+            _SONGMUSIC = {}
 
     def lane(prefix, label, calmest_first=None):
         if not audio_dir.exists():
@@ -12979,6 +13827,7 @@ def zenisys_ambient():
             files = [files[0]] + [n for _, n in keyed]
         return [{"url": f"/audio/{n}", "name": label,
                  "fp": _FINGERPRINTS.get(n, {}),
+                 "mu": _SONGMUSIC.get(n, {}),
                  # LOUDNESS TRIM (Dec 2026): measured once per song with the
                  # EBU R128 / ITU BS.1770 method; the player applies it so
                  # every song lands at -16 LUFS without passing -1 dB peak.
@@ -13297,6 +14146,212 @@ def zenisys_gen_js():
     resp = send_file(str(gen), mimetype="text/javascript", conditional=True)
     resp.headers["Cache-Control"] = "no-cache"
     return resp
+
+
+# ---------------------------------------------------------------------------
+# MADE-LIVE MUSIC: every piece is kept so it can be played again (Dec 2026).
+# A piece is stored as its RECIPE: the few numbers the composer needs to write
+# the exact same piece again, note for note (style, seed, key, tempo, the
+# person's calm reading at the time). No sound file, no words, no name.
+# "listener" is a random code the browser makes for itself so a person can
+# hear their own pieces again; it is not linked to anything else.
+# ---------------------------------------------------------------------------
+_MADE_DB_PATH = os.path.join(_DATA_DIR, "innerlight_made_music.db")
+_MADE_DB_LOCK = threading.Lock()
+_STUDIO_KEY = "zenisys_studio_settings"
+_LISTENER_RE = re.compile(r"^[a-z0-9]{12,32}$")
+_RECIPE_FIELDS = {"v": (int,), "engine": (str,), "seed": (int,), "style": (str,), "tension": (int, float, type(None)),
+                  "hr": (int, float, type(None)), "startBpm": (int, float, type(None)), "prevKey": (int, type(None)),
+                  "key": (int, type(None)), "pieceIndex": (int,), "include": (list,), "exclude": (list,),
+                  "tempoBias": (int, float), "density": (int, float), "brightness": (int, float)}
+# the starting dials (Claude's proposals, for the founder to change in the studio)
+_STUDIO_DEFAULTS = {"weave": 1, "room": 0.32, "brightness": 0, "density": 1, "tempoBias": 0,
+                    "roleDb": {"melody": 0, "counter": 0, "pad": 0, "arp": 0, "bass": 0, "pulse": 0, "shaker": 0, "color": 0, "fx": 0},
+                    "include": [], "exclude": [], "natureDb": 0, "natureUnderDb": -9, "calmStyles": ["symphony", "spa", "pops"]}
+
+def _made_db():
+    conn = sqlite3.connect(_MADE_DB_PATH, timeout=5)
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=4000")
+    conn.execute("CREATE TABLE IF NOT EXISTS made ("
+                 "id INTEGER PRIMARY KEY AUTOINCREMENT, made REAL, listener TEXT, "
+                 "style TEXT, keypc INTEGER, bpm REAL, endbpm REAL, seconds REAL, "
+                 "recipe TEXT, kept INTEGER DEFAULT 0)")
+    conn.execute("CREATE INDEX IF NOT EXISTS made_listener ON made(listener, made)")
+    return conn
+
+def _clean_recipe(rc):
+    if not isinstance(rc, dict):
+        return None
+    out = {}
+    for k, kinds in _RECIPE_FIELDS.items():
+        v = rc.get(k)
+        if v is None and type(None) in kinds:
+            out[k] = None
+            continue
+        if isinstance(v, bool) or not isinstance(v, kinds):
+            if k in ("include", "exclude"):
+                out[k] = []
+                continue
+            if k in ("tempoBias", "brightness"):
+                out[k] = 0
+                continue
+            if k == "density":
+                out[k] = 1
+                continue
+            return None
+        if isinstance(v, str):
+            v = v[:24]
+            if not re.match(r"^[a-z0-9.]+$", v):
+                return None
+        if isinstance(v, list):
+            v = [x[:16] for x in v if isinstance(x, str) and re.match(r"^[a-z0-9]{1,16}$", x)][:30]
+        out[k] = v
+    if not (0 < out["seed"] < 2 ** 31):
+        return None
+    return out
+
+@app.route("/api/zenisys/made", methods=["POST"])
+def zenisys_made_save():
+    data = request.get_json(silent=True) or {}
+    listener = str(data.get("listener", ""))[:40]
+    rc = _clean_recipe(data.get("recipe"))
+    info = data.get("piece") or {}
+    if not _LISTENER_RE.match(listener) or rc is None:
+        return jsonify({"error": "bad"}), 400
+    def num(x, lo, hi):
+        try:
+            x = float(x)
+            return x if lo <= x <= hi else None
+        except (TypeError, ValueError):
+            return None
+    try:
+        with _MADE_DB_LOCK:
+            conn = _made_db()
+            try:
+                # a gentle limit: one person cannot fill the disk (a piece lasts about 3 minutes)
+                n = conn.execute("SELECT COUNT(*) FROM made WHERE listener=? AND made>?",
+                                 (listener, time.time() - 3600)).fetchone()[0]
+                if n >= 60:
+                    return jsonify({"error": "slow down"}), 429
+                cur = conn.execute("INSERT INTO made(made,listener,style,keypc,bpm,endbpm,seconds,recipe) VALUES(?,?,?,?,?,?,?,?)",
+                                   (time.time(), listener, rc["style"], int(num(info.get("key"), 0, 11) or 0),
+                                    num(info.get("bpm"), 30, 120), num(info.get("endBpm"), 30, 120),
+                                    num(info.get("length"), 10, 900), json.dumps(rc)))
+                conn.commit()
+                pid = cur.lastrowid
+            finally:
+                conn.close()
+        return jsonify({"status": "ok", "id": pid})
+    except Exception as e:
+        print("[InnerLight] made-music save failed:", e)
+        return jsonify({"error": "not saved"}), 500
+
+@app.route("/api/zenisys/made")
+def zenisys_made_mine():
+    """A person's own pieces (by their browser's random code), newest first."""
+    listener = str(request.args.get("listener", ""))[:40]
+    if not _LISTENER_RE.match(listener):
+        return jsonify({"pieces": []})
+    try:
+        with _MADE_DB_LOCK:
+            conn = _made_db()
+            try:
+                rows = conn.execute("SELECT id,made,style,keypc,bpm,endbpm,seconds,recipe FROM made WHERE listener=? "
+                                    "ORDER BY id DESC LIMIT 50", (listener,)).fetchall()
+            finally:
+                conn.close()
+    except Exception:
+        rows = []
+    return jsonify({"pieces": [{"id": r[0], "made": r[1], "style": r[2], "key": r[3], "bpm": r[4], "endBpm": r[5],
+                                "seconds": r[6], "recipe": json.loads(r[7])} for r in rows]})
+
+@app.route("/api/admin/zenisys/made")
+def admin_zenisys_made():
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    kept = request.args.get("kept") == "1"
+    try:
+        with _MADE_DB_LOCK:
+            conn = _made_db()
+            try:
+                q = "SELECT id,made,listener,style,keypc,bpm,endbpm,seconds,recipe,kept FROM made"
+                rows = conn.execute(q + (" WHERE kept=1" if kept else "") + " ORDER BY id DESC LIMIT 200").fetchall()
+                total = conn.execute("SELECT COUNT(*) FROM made").fetchone()[0]
+                listeners = conn.execute("SELECT COUNT(DISTINCT listener) FROM made").fetchone()[0]
+                by_style = dict(conn.execute("SELECT style, COUNT(*) FROM made GROUP BY style").fetchall())
+            finally:
+                conn.close()
+    except Exception:
+        rows, total, listeners, by_style = [], 0, 0, {}
+    return jsonify({"total": total, "listeners": listeners, "byStyle": by_style, "persistent": _DATA_DIR == "/var/data",
+                    "pieces": [{"id": r[0], "made": r[1], "listener": r[2][:6], "style": r[3], "key": r[4], "bpm": r[5],
+                                "endBpm": r[6], "seconds": r[7], "recipe": json.loads(r[8]), "kept": bool(r[9])} for r in rows]})
+
+@app.route("/api/admin/zenisys/made/keep", methods=["POST"])
+def admin_zenisys_made_keep():
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    try:
+        pid = int(data.get("id"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "bad"}), 400
+    with _MADE_DB_LOCK:
+        conn = _made_db()
+        try:
+            conn.execute("UPDATE made SET kept=? WHERE id=?", (1 if data.get("kept") else 0, pid))
+            conn.commit()
+        finally:
+            conn.close()
+    return jsonify({"status": "ok"})
+
+def _studio_clean(d):
+    base = json.loads(json.dumps(_STUDIO_DEFAULTS))
+    if not isinstance(d, dict):
+        return base
+    def fnum(k, lo, hi):
+        try:
+            v = float(d.get(k, base[k]))
+            base[k] = max(lo, min(hi, v))
+        except (TypeError, ValueError):
+            pass
+    fnum("room", 0, 0.7); fnum("brightness", -1, 1); fnum("density", 0.5, 1.3); fnum("tempoBias", -8, 8)
+    fnum("natureDb", -24, 6); fnum("natureUnderDb", -24, 0)
+    try:
+        base["weave"] = max(0, min(6, int(d.get("weave", base["weave"]))))
+    except (TypeError, ValueError):
+        pass
+    rd = d.get("roleDb") or {}
+    if isinstance(rd, dict):
+        for k in base["roleDb"]:
+            try:
+                base["roleDb"][k] = max(-40.0, min(6.0, float(rd.get(k, 0))))
+            except (TypeError, ValueError):
+                pass
+    for k in ("include", "exclude", "calmStyles"):
+        v = d.get(k, base[k])
+        if isinstance(v, list):
+            base[k] = [x for x in v if isinstance(x, str) and re.match(r"^[a-z0-9]{1,16}$", x)][:30]
+    if not base["calmStyles"]:
+        base["calmStyles"] = list(_STUDIO_DEFAULTS["calmStyles"])
+    return base
+
+@app.route("/api/zenisys/studio")
+def zenisys_studio_public():
+    """The founder's studio settings, read by every visitor's player."""
+    resp = jsonify(_studio_clean(_live_get(_STUDIO_KEY, {})))
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+@app.route("/api/admin/zenisys/studio", methods=["POST"])
+def admin_zenisys_studio():
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    clean = _studio_clean(data.get("settings") if data.get("settings") is not None else {})
+    _live_set(_STUDIO_KEY, clean)
+    return jsonify({"status": "ok", "settings": clean})
 
 
 @app.route("/zenisys/nature.js")
@@ -15524,6 +16579,8 @@ _JOURNAL_PATH_LABELS = {
     "/api/admin/legal/investigation": "Ran a legal investigation",
     "/api/sim/mode": "Toggled simulation mode",
     "/api/sim/config": "Changed simulation settings",
+    "/api/admin/zenisys/studio": "Changed the sound studio settings for every visitor",
+    "/api/admin/zenisys/made/keep": "Marked a made-live piece to keep",
 }
 
 @app.after_request
@@ -15843,6 +16900,7 @@ ZENISYS_LAB_ROOM = r"""<!doctype html>
  </div>
 
  <div class="panel doorways"><h2>Doorways</h2>
+   <a href="/watch/studio">The Soundboard (music made live)</a>
    <a href="/zenisys/lab" target="_blank" rel="noopener">The Lab instrument</a>
    <a href="/zenisys" target="_blank" rel="noopener">Standalone Zenisys</a>
  </div>
@@ -16307,6 +17365,271 @@ def watch_sim_room():
     if not _has_admin_access():
         return redirect("/admin")
     return SIM_ROOM
+
+# THE SOUNDBOARD (Dec 2026): the founder shapes the music made live for each
+# person (every part's level, the room, the blend with his songs, which
+# instruments, his three calm channels) and replays any saved piece.
+ZENISYS_STUDIO_ROOM = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenisys Soundboard - The Watch</title>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#eef4ff 0%,#f4efff 45%,#e9fbf8 100%);color:#1b2559;min-height:100vh;}
+ .wrap{max-width:960px;margin:0 auto;padding:18px 14px 90px;}
+ .back{color:#2f6bff;text-decoration:none;font-size:13px;font-weight:700;}
+ h1{font-size:25px;margin:8px 0 2px;background:linear-gradient(90deg,#6a3df0,#2f6bff,#00b3a4);-webkit-background-clip:text;background-clip:text;color:transparent;}
+ .sub{color:#4a5694;font-size:13.5px;margin-bottom:12px;line-height:1.5;}
+ details.box{background:#fff;border:1px solid #d6dcff;border-radius:16px;margin:12px 0;box-shadow:0 4px 18px rgba(47,107,255,.08);}
+ details.box>summary{cursor:pointer;list-style:none;padding:15px 16px;font-weight:800;font-size:15px;color:#3b2bb8;display:flex;align-items:center;gap:10px;}
+ details.box>summary::-webkit-details-marker{display:none}
+ details.box>summary:before{content:'+';display:inline-flex;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6a3df0,#00b3a4);color:#fff;align-items:center;justify-content:center;font-size:16px;}
+ details.box[open]>summary:before{content:'-';}
+ .in{padding:0 16px 16px;}
+ .hint{font-size:12.5px;color:#4a5694;line-height:1.55;margin:4px 0 10px;}
+ .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+ .chip{background:#f1f0ff;border:1px solid #c9c2ff;color:#2a1f8f;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600;}
+ .chip.on{background:linear-gradient(90deg,#6a3df0,#2f6bff);color:#fff;border-color:#6a3df0;}
+ .chip.out{background:#ffe9f0;border-color:#ff8fb1;color:#b3134c;text-decoration:line-through;}
+ .btn{border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#6a3df0,#2f6bff);}
+ .btn.alt{background:linear-gradient(90deg,#00b3a4,#2fc4c9);} .btn.warm{background:linear-gradient(90deg,#ff5f8f,#ff7ac2);} .btn.quiet{background:#e9edff;color:#2a1f8f;}
+ .readout{background:linear-gradient(135deg,#f3f0ff,#e8fbff);border:1px solid #d6dcff;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.7;margin-top:10px;}
+ .readout b{color:#3b2bb8;}
+ .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+ .fader{background:#f7f8ff;border:1px solid #e0e4ff;border-radius:12px;padding:10px;}
+ .fader label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#2a1f8f;margin-bottom:6px;}
+ .fader small{display:block;color:#5a669f;font-size:11.5px;margin-top:4px;line-height:1.4;}
+ input[type=range]{width:100%;accent-color:#6a3df0;}
+ .status{font-size:13px;color:#00806f;font-weight:700;min-height:18px;margin-top:8px;}
+ table{width:100%;border-collapse:collapse;font-size:12.5px;}
+ th{text-align:left;color:#3b2bb8;padding:6px 4px;border-bottom:2px solid #d6dcff;}
+ td{padding:6px 4px;border-bottom:1px solid #eef0ff;}
+ .star{cursor:pointer;font-size:18px;color:#c9c2ff;} .star.on{color:#ffb800;}
+ .ok{color:#00806f;font-weight:700;} .no{color:#d0124f;font-weight:700;}
+ #gate{position:fixed;inset:0;background:rgba(238,244,255,.97);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;}
+ #gate h2{font-size:24px;color:#3b2bb8;margin:0 0 8px;} #gate p{color:#4a5694;max-width:420px;font-size:15px;}
+</style></head><body>
+<div id="gate"><h2>Zenisys Soundboard</h2><p>Tap anywhere to turn on sound. Phones only allow sound after a tap.</p><button class="btn">Turn on sound</button></div>
+<div class="wrap">
+ <a class="back" href="/admin#zenisyslab">&larr; back to The Watch</a>
+ <h1>Zenisys Soundboard</h1>
+ <div class="sub">This is where you shape the music that is made live for each person: listen, move the dials, then press <b>Use these for every visitor</b>. Nothing changes for visitors until you press it. Every piece made for anyone is saved below, so any of them can be played again.</div>
+
+ <details class="box" open><summary>Listen</summary><div class="in">
+  <div class="hint">Pick a style and press Play. Each piece is new. Press Next for another. The dials below change what you hear at once (the instrument choices apply from the next piece).</div>
+  <div class="row" id="styles"></div>
+  <div class="row" style="margin-top:10px;"><button class="btn" id="play">Play</button><button class="btn alt" id="next">Next piece</button><button class="btn quiet" id="stop">Stop</button>
+   <label style="font-size:12.5px;font-weight:700;color:#2a1f8f;">Your listening volume <input type="range" id="vol" min="0" max="100" value="70" style="width:140px;vertical-align:middle;"></label></div>
+  <div class="readout" id="now">Nothing playing yet.</div>
+ </div></details>
+
+ <details class="box" open><summary>The soundboard: each part of the music</summary><div class="in">
+  <div class="hint">Each slider raises or lowers one part of the band, in decibels (dB). 0 is the starting level. Minus 6 is about half as loud; plus 6 is about twice as loud. All the way down mutes that part.</div>
+  <div class="board" id="parts"></div>
+ </div></details>
+
+ <details class="box"><summary>The room, the feel, and the blend with your songs</summary><div class="in">
+  <div class="board" id="feel"></div>
+ </div></details>
+
+ <details class="box"><summary>Instruments: leave any out</summary><div class="in">
+  <div class="hint">Tap an instrument to leave it out of every piece (it turns pink and crossed). Tap again to bring it back. The open trumpet is never used: it is too bright for calm music. Leaving out everything a style needs is not possible; the style keeps its main voice.</div>
+  <div class="row" id="insts"></div>
+ </div></details>
+
+ <details class="box"><summary>Your three calm channels</summary><div class="in">
+  <div class="hint">When a person is in the Calm lane, the made pieces take turns through the styles you pick here. They start as Symphony, Spa and Pops, your three SiriusXM channels.</div>
+  <div class="row" id="calmpick"></div>
+ </div></details>
+
+ <div class="row" style="margin:14px 0;"><button class="btn" id="save">Use these for every visitor</button><button class="btn quiet" id="reset">Back to the starting settings</button><button class="btn quiet" id="reload">Undo my changes since the last save</button></div>
+ <div class="status" id="status"></div>
+
+ <details class="box"><summary>Saved pieces: every piece made for anyone</summary><div class="in">
+  <div class="hint">Each piece is saved as its recipe: the few numbers that let the music maker write the same piece again, note for note. No words, no names. The six letters are a random code each browser makes for itself, so the same listener's pieces can be grouped. Tap the star to keep a piece you love.</div>
+  <div class="readout" id="madestats">Loading&hellip;</div>
+  <div class="row" style="margin:10px 0;"><button class="chip on" id="fall">All</button><button class="chip" id="fkept">Kept only</button></div>
+  <div style="overflow-x:auto;"><table><thead><tr><th>When</th><th>Style</th><th>Key</th><th>Beat</th><th>Length</th><th>Listener</th><th></th><th>Keep</th></tr></thead><tbody id="madelist"></tbody></table></div>
+ </div></details>
+</div>
+<script src="/zenisys/gen.js"></script>
+<script>
+(function(){
+  "use strict";
+  var NAMES = 'C C# D D# E F F# G G# A A# B'.split(' ');
+  var PARTS = [
+    ['melody','The tune','the main melody voice'], ['counter','Second voice','a softer answer under the tune'],
+    ['pad','Chords','the held chords (strings, organ or electric piano)'], ['arp','Rolling notes','harp, guitar or piano patterns'],
+    ['bass','Bass','the low notes'], ['pulse','Soft pulse','plucked or soft beat, the heartbeat of the piece'],
+    ['shaker','Shaker','a light brush of rhythm'], ['color','Sparkle','chimes, bells and glass touches'], ['fx','Ocean','a far wash of waves in some styles']
+  ];
+  var INST_NAMES = { piano:'Piano', harp:'Harp', vibes:'Vibraphone', chimes:'Chimes', organ:'Organ', bowed:'Bowed glass', glass:'Glass bells', kalimba:'Kalimba',
+    flute:'Flute', clarinet:'Clarinet', oboe:'Oboe', bassoon:'Bassoon', horn:'French horn', mutedtpt:'Muted trumpet', trombone:'Trombone', violin:'Violin (solo)',
+    violins:'Violins', violas:'Violas', cellos:'Cellos', cello:'Cello (solo)', basses:'Double basses', pizzbass:'Plucked bass', ebass:'Electric bass',
+    altosax:'Alto sax', tenorsax:'Tenor sax', sopsax:'Soprano sax', nylon:'Nylon guitar', steelgtr:'Steel guitar', egtr:'Electric guitar', epiano:'Electric piano',
+    glock:'Glockenspiel', pulse:'Soft drum', shaker:'Shaker', ocean:'Ocean', marktree:'Mark tree' };
+  var DEFAULTS = null, S = null, ctx = null, master = null, gen = null, style = 'rotate', saving = false;
+  function $(id){ return document.getElementById(id); }
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function say(t, bad){ var e = $('status'); e.textContent = t; e.style.color = bad ? '#d0124f' : '#00806f'; }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  // ---------- sound ----------
+  function unlock(){
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { say('This browser has no sound engine.', true); return; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = Math.pow(+$('vol').value / 100, 2); master.connect(ctx.destination);
+    gen = new ZG.Player(ctx, master, '/audio/inst/');
+    gen.onpiece = showPiece;
+    applyToPlayer();
+    try { ctx.resume(); } catch(e){}
+  }
+  $('gate').addEventListener('click', function(){ unlock(); this.style.display = 'none'; });
+  $('vol').addEventListener('input', function(){ if (master) master.gain.setTargetAtTime(Math.pow(+this.value / 100, 2), ctx.currentTime, 0.05); });
+  var tick = null;
+  function showPiece(p){
+    var insts = (p.insts || []).filter(function(i){ return i !== 'ocean'; }).map(function(i){ return INST_NAMES[i] || i; });
+    var a = ZG.audit(p), t0 = Date.now();
+    function draw(){
+      var el = Math.max(0, Math.min(p.length, (Date.now() - t0) / 1000));
+      $('now').innerHTML = '<b>' + esc(p.name) + '</b> &middot; key of ' + NAMES[p.key] + ' &middot; beat ' + Math.round(p.bpm) + ' slowing to ' + Math.round(p.endBpm) +
+        ' &middot; ' + Math.floor(el / 60) + ':' + ('0' + Math.floor(el % 60)).slice(-2) + ' of ' + Math.floor(p.length / 60) + ':' + ('0' + Math.round(p.length % 60)).slice(-2) +
+        '<br><b>Band:</b> ' + esc(insts.join(', ')) +
+        '<br><b>Calm check:</b> ' + (a.maxOnsetsPerSec <= 4 ? '<span class="ok">at most ' + a.maxOnsetsPerSec + ' notes a second</span>' : '<span class="no">' + a.maxOnsetsPerSec + ' notes a second</span>') +
+        ' &middot; ' + (a.spikes ? '<span class="no">' + a.spikes + ' sudden loud notes</span>' : '<span class="ok">no sudden loud notes</span>') +
+        ' &middot; ' + (a.speedsUp ? '<span class="no">speeds up</span>' : '<span class="ok">never speeds up</span>') +
+        '<br><b>Saved as:</b> style ' + esc(p.recipe.style) + ', recipe number ' + p.recipe.seed;
+    }
+    draw(); clearInterval(tick); tick = setInterval(draw, 1000);
+  }
+  $('play').onclick = function(){ unlock(); gen.resetSession(); say(''); gen.start(style).catch(function(e){ say('Could not load the instruments: ' + e.message, true); }); };
+  $('next').onclick = function(){ unlock(); gen.next(style).catch(function(e){ say('Could not load the instruments: ' + e.message, true); }); };
+  $('stop').onclick = function(){ if (gen) gen.stop(2); clearInterval(tick); $('now').textContent = 'Stopped.'; };
+
+  // ---------- the dials ----------
+  function styleChips(){
+    var box = $('styles'); box.innerHTML = '';
+    var list = [{ key:'rotate', name:'Your three channels in turn' }].concat(ZG.styles());
+    list.forEach(function(s){
+      var b = document.createElement('button'); b.className = 'chip' + (s.key === style ? ' on' : ''); b.textContent = s.name;
+      b.onclick = function(){ style = s.key; styleChips(); if (gen && gen.playing) gen.next(style); };
+      box.appendChild(b);
+    });
+    var cp = $('calmpick'); cp.innerHTML = '';
+    ZG.styles().forEach(function(s){
+      var on = S.calmStyles.indexOf(s.key) >= 0, b = document.createElement('button');
+      b.className = 'chip' + (on ? ' on' : ''); b.textContent = s.name;
+      b.onclick = function(){ var i = S.calmStyles.indexOf(s.key); if (i >= 0) { if (S.calmStyles.length > 1) S.calmStyles.splice(i, 1); } else S.calmStyles.push(s.key); changed(); styleChips(); };
+      cp.appendChild(b);
+    });
+  }
+  function fader(box, key, title, help, min, max, step, get, set, fmt){
+    var d = document.createElement('div'); d.className = 'fader';
+    var lab = document.createElement('label'), t = document.createElement('span'), v = document.createElement('span'), r = document.createElement('input'), sm = document.createElement('small');
+    t.textContent = title; v.className = 'v'; lab.appendChild(t); lab.appendChild(v);
+    r.type = 'range'; r.min = min; r.max = max; r.step = step; r.setAttribute('data-k', key); sm.textContent = help;
+    d.appendChild(lab); d.appendChild(r); d.appendChild(sm);
+    r.value = get(); v.textContent = fmt(+r.value);
+    r.addEventListener('input', function(){ set(+r.value); v.textContent = fmt(+r.value); changed(); });
+    box.appendChild(d);
+  }
+  var dB = function(x){ return (x > 0 ? '+' : '') + x + ' dB'; };
+  function drawBoard(){
+    var p = $('parts'); p.innerHTML = '';
+    PARTS.forEach(function(pt){ fader(p, pt[0], pt[1], pt[2], -24, 6, 1, function(){ return S.roleDb[pt[0]] || 0; },
+      function(x){ S.roleDb[pt[0]] = x <= -24 ? -40 : x; if (gen) gen.setRoleDb(pt[0], S.roleDb[pt[0]]); }, function(x){ return x <= -24 ? 'off' : dB(x); }); });
+    var f = $('feel'); f.innerHTML = '';
+    fader(f, 'room', 'Room (echo)', 'How much of a soft hall the music sits in.', 0, 0.7, 0.02, function(){ return S.room; }, function(x){ S.room = x; if (gen) gen.setRoom(x); }, function(x){ return Math.round(x / 0.7 * 100) + '%'; });
+    fader(f, 'brightness', 'Brightness', 'Darker and warmer, or a little more open on top.', -1, 1, 0.1, function(){ return S.brightness; }, function(x){ S.brightness = x; if (gen) gen.setOptions({ brightness: x }); }, function(x){ return x === 0 ? 'as written' : (x < 0 ? 'warmer ' : 'brighter ') + Math.round(Math.abs(x) * 100) + '%'; });
+    fader(f, 'density', 'Fullness', 'Fewer or more notes in the rolling parts (from the next piece).', 0.5, 1.3, 0.05, function(){ return S.density; }, function(x){ S.density = x; if (gen) gen.setOptions({ density: x }); }, function(x){ return Math.round(x * 100) + '%'; });
+    fader(f, 'tempoBias', 'Tempo nudge', 'Beats per minute slower or quicker at the start. The calm limits still hold: never over 84 at the start, never speeds up.', -8, 8, 1, function(){ return S.tempoBias; }, function(x){ S.tempoBias = x; if (gen) gen.setOptions({ tempoBias: x }); }, function(x){ return (x > 0 ? '+' : '') + x + ' beats'; });
+    fader(f, 'weave', 'Your songs between made pieces', 'How many of your songs play before one made-live piece. 0 means your songs only.', 0, 6, 1, function(){ return S.weave; }, function(x){ S.weave = x; }, function(x){ return x === 0 ? 'songs only' : x + (x === 1 ? ' song' : ' songs'); });
+    fader(f, 'natureDb', 'Nature sound level', 'The birds, wind and ocean that match each welcome photo.', -24, 6, 1, function(){ return S.natureDb; }, function(x){ S.natureDb = x; }, dB);
+    fader(f, 'natureUnderDb', 'Nature under the music', 'How far the nature sound steps back once the music starts.', -24, 0, 1, function(){ return S.natureUnderDb; }, function(x){ S.natureUnderDb = x; }, dB);
+  }
+  function drawInsts(){
+    var box = $('insts'); box.innerHTML = '';
+    Object.keys(ZG.INST).forEach(function(k){
+      if (k === 'ocean') return;
+      var out = S.exclude.indexOf(k) >= 0, b = document.createElement('button');
+      b.className = 'chip' + (out ? ' out' : ''); b.textContent = INST_NAMES[k] || k;
+      b.onclick = function(){ var i = S.exclude.indexOf(k); if (i >= 0) S.exclude.splice(i, 1); else S.exclude.push(k); if (gen) gen.setOptions({ exclude: S.exclude.slice() }); changed(); drawInsts(); };
+      box.appendChild(b);
+    });
+  }
+  function applyToPlayer(){
+    if (!S) return;
+    ZG.ROTATE.length = 0; S.calmStyles.forEach(function(x){ ZG.ROTATE.push(x); });
+    if (!gen) return;
+    Object.keys(S.roleDb).forEach(function(k){ gen.setRoleDb(k, S.roleDb[k]); });
+    gen.setOptions({ include: S.include.slice(), exclude: S.exclude.slice(), tempoBias: S.tempoBias, density: S.density, brightness: S.brightness });
+    gen.setRoom(S.room);
+    ZG.ROTATE.length = 0; S.calmStyles.forEach(function(x){ ZG.ROTATE.push(x); });
+  }
+  function changed(){ say('Changed here. Press "Use these for every visitor" to send it to the site.'); ZG.ROTATE.length = 0; S.calmStyles.forEach(function(x){ ZG.ROTATE.push(x); }); }
+  function drawAll(){ styleChips(); drawBoard(); drawInsts(); applyToPlayer(); }
+  function load(){
+    return fetch('/api/zenisys/studio', { credentials:'same-origin' }).then(function(r){ return r.json(); }).then(function(d){ S = d; if (!DEFAULTS) DEFAULTS = null; drawAll(); });
+  }
+  $('save').onclick = function(){
+    if (saving) return; saving = true; say('Saving...');
+    fetch('/api/admin/zenisys/studio', { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ settings: S }) })
+      .then(function(r){ return r.json().then(function(d){ return [r.ok, d]; }); })
+      .then(function(x){ saving = false; if (!x[0]) { say('Not saved: ' + (x[1].error || 'please sign in again'), true); return; } S = x[1].settings; drawAll(); say('Saved. Every visitor’s player uses these from their next visit or next tap.'); })
+      .catch(function(){ saving = false; say('Not saved: the connection dropped. Try again.', true); });
+  };
+  $('reset').onclick = function(){
+    S = { weave:1, room:0.32, brightness:0, density:1, tempoBias:0, roleDb:{ melody:0, counter:0, pad:0, arp:0, bass:0, pulse:0, shaker:0, color:0, fx:0 },
+          include:[], exclude:[], natureDb:0, natureUnderDb:-9, calmStyles:['symphony','spa','pops'] };
+    drawAll(); changed();
+  };
+  $('reload').onclick = function(){ load().then(function(){ say('Back to the last saved settings.'); }); };
+
+  // ---------- saved pieces ----------
+  var onlyKept = false;
+  function ago(t){ var s = Date.now() / 1000 - t; if (s < 90) return 'just now'; if (s < 5400) return Math.round(s / 60) + ' min ago'; if (s < 129600) return Math.round(s / 3600) + ' h ago'; return new Date(t * 1000).toLocaleDateString(); }
+  function loadMade(){
+    fetch('/api/admin/zenisys/made' + (onlyKept ? '?kept=1' : ''), { credentials:'same-origin' }).then(function(r){ return r.json(); }).then(function(d){
+      var by = Object.keys(d.byStyle || {}).map(function(k){ return esc(k) + ' ' + d.byStyle[k]; }).join(', ');
+      $('madestats').innerHTML = '<b>' + (d.total || 0) + '</b> pieces made for <b>' + (d.listeners || 0) + '</b> listeners' + (by ? ' &middot; ' + by : '') +
+        '<br>' + (d.persistent ? '<span class="ok">Kept on the server’s permanent disk: they survive every update.</span>' : '<span class="no">Warning: the server has no permanent disk, so saved pieces are lost at the next update.</span>');
+      var body = $('madelist'); body.innerHTML = '';
+      (d.pieces || []).forEach(function(p){
+        var tr = document.createElement('tr');
+        [ago(p.made), p.style, NAMES[p.key] || '', p.bpm ? Math.round(p.bpm) + ' to ' + Math.round(p.endBpm) : '',
+         p.seconds ? Math.floor(p.seconds / 60) + ':' + ('0' + Math.round(p.seconds % 60)).slice(-2) : '', p.listener].forEach(function(x){
+          var td = document.createElement('td'); td.textContent = x; tr.appendChild(td); });
+        var tdp = document.createElement('td'), b = document.createElement('button'); b.className = 'chip'; b.textContent = 'Play again';
+        b.onclick = function(){ unlock(); say('Playing piece ' + p.id + ' again, note for note.'); gen.replay(p.recipe).catch(function(e){ say('Could not play it: ' + e.message, true); }); };
+        tdp.appendChild(b); tr.appendChild(tdp);
+        var tdk = document.createElement('td'), st = document.createElement('span'); st.className = 'star' + (p.kept ? ' on' : ''); st.textContent = '\u2605';
+        st.onclick = function(){
+          var on = !st.classList.contains('on');
+          fetch('/api/admin/zenisys/made/keep', { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ id:p.id, kept:on }) })
+            .then(function(r){ if (r.ok) st.classList.toggle('on', on); });
+        };
+        tdk.appendChild(st); tr.appendChild(tdk); body.appendChild(tr);
+      });
+      if (!(d.pieces || []).length) { var tr0 = document.createElement('tr'), td0 = document.createElement('td'); td0.colSpan = 8; td0.textContent = 'No pieces yet.'; tr0.appendChild(td0); body.appendChild(tr0); }
+    }).catch(function(){ $('madestats').textContent = 'Could not load the saved pieces.'; });
+  }
+  $('fall').onclick = function(){ onlyKept = false; this.classList.add('on'); $('fkept').classList.remove('on'); loadMade(); };
+  $('fkept').onclick = function(){ onlyKept = true; this.classList.add('on'); $('fall').classList.remove('on'); loadMade(); };
+  load(); loadMade(); setInterval(loadMade, 60000);
+  window.__studio = { get S(){ return S; }, get gen(){ return gen; }, get style(){ return style; } };
+})();
+</script>
+</body></html>
+"""
+
+@app.route("/watch/studio")
+def watch_studio_room():
+    if not _has_admin_access():
+        return redirect("/admin")
+    from flask import make_response
+    resp = make_response(ZENISYS_STUDIO_ROOM)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
 
 @app.route("/watch/lab")
 def watch_lab_room():
@@ -16951,7 +18274,9 @@ def admin_dashboard():
     <h2 class="ledger" id="zenisyslab" data-sec="sec-zenlab">Zenisys Lab</h2>
     <div class="card" style="background:linear-gradient(135deg,#5b3df0,#2f6bff 60%,#00a9c9);border:1px solid #8fb0ff;">
       <p style="margin-top:0;color:#ffffff;font-size:13.5px;">The sound studio is its own room now &mdash; a night studio with the Creator&rsquo;s plans, a live console, and the Calm DNA of every track.</p>
+      <a href="/watch/studio" style="display:inline-block;background:linear-gradient(90deg,#ff5f8f,#ffb800);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 24px rgba(255,95,143,.35);margin:0 8px 8px 0;">Open the Soundboard &rarr;</a>
       <a href="/watch/lab" style="display:inline-block;background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;letter-spacing:.02em;box-shadow:0 6px 24px rgba(109,93,240,.35);">Enter the Lab &rarr;</a>
+      <p style="margin:10px 0 0;color:#ffffff;font-size:12.5px;">The Soundboard shapes the music made live for each person and keeps every piece made.</p>
     </div>
     <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
     <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">

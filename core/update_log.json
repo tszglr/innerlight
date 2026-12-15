@@ -2170,6 +2170,34 @@
    "kind": "New",
    "what": "A new choice in the music menu, New music, made live, has Zenisys write brand-new music while it plays: never a recording on repeat, a new piece every time. It plays real recorded instruments (grand piano, concert harp, vibraphone, hand chimes, quiet pipe organ, bowed psaltery, singing wine glasses, kalimba, a mark tree (shimmering chimes) and an ocean drum that sounds like soft waves), each tuned and level-matched, with a room-like echo. The pieces follow real music rules: a key and mode, chords that move and come home, melodies that mostly move by step, and a breath at the end of each phrase. They follow the person the same way the songs do: Deep calm pieces when someone needs settling, Lifting pieces when they are ready to rise. Change music starts a new piece at once, blended, and a new piece begins by itself when one ends. The person's song keeps playing until the instruments are ready, and if a browser cannot play them, the songs carry on. The choice is remembered on that device. The instrument recordings are free for any use (public domain, Versilian Community Sample Library). Shown in all 14 site languages.",
    "why": "The founder asked that Zenisys generate new music with real music tones and instrument sounds."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Zenisys writes new calm music in 13 styles and blends it with the songs",
+   "kind": "New",
+   "what": "Zenisys now writes a new piece of calm music between the founder's songs. It is prepared while the song plays, in a key that fits the song (the key and beat of all 45 songs were measured from the sound itself), never faster than the song, and it rises softly over the song's last 8 seconds. There are 13 styles: Symphony, Spa and Pops (which take turns in the Calm lane), Gospel calm, Quiet storm R&B, Neo-soul, K-ballad, Lo-fi, Bossa and bolero, Afro-soul calm, Acoustic country, Ambient and Rest area. The instruments grew to 35 real recordings: violins, violas, cellos, double basses, solo violin and cello, flute, clarinet, oboe, bassoon, French horn, muted trumpet, trombone, alto, tenor and soprano saxophones, nylon, steel and electric guitars, electric bass, electric piano, glockenspiel, a soft drum and a shaker, alongside the first set. Fixed calm rules that nothing can switch off: each piece starts near the person's heart rate (never above 84, or 78 with no reading) and slows, never faster than 92 beats a minute, no sudden loud notes, no more than 4 new sounds a second, no hard drums or cymbals, no step up into a brighter key, and a safety ceiling on loudness. New pieces sit a little softer than the songs. Every piece is saved as a small recipe (no names or words) so it can be played again note for note. Styles follow a feel only; no real song is copied.",
+   "why": "The founder asked that Zenisys combine his songs with live music that follows each person, in the spirit of the Pops, Symphony and Spa channels, with a full range of instruments, and that no music ever provoke anyone."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Make it mine: every visitor can shape the music",
+   "kind": "New",
+   "what": "A new Make it mine button on the music bar opens a small panel, in all 14 site languages, where a person picks the kind of new music (the classical mix or any of the 13 styles), the speed (slower, as it is, or a little quicker, always inside the calm rules), how songs and new music mix (usual, songs only, mostly songs, half and half, or new music only), and up to 6 of 9 instrument groups to leave out. It lists the last 8 pieces made for that person, each with Play again. Choices stay in the person's own browser.",
+   "why": "The founder asked that visitors have some control over instruments, speed and style, and that each person can have their own music."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Founder Soundboard for the whole sound",
+   "kind": "New",
+   "what": "The founder page has a new Soundboard, reachable only by the founder, with dials for each part of the music (tune, second voice, chords, rolling notes, bass, soft drum), room echo, brightness, fullness, a tempo nudge, how many songs play before each new piece, and the nature sound levels. Any instrument can be left out, the three Calm channels can be chosen, and the settings can be saved for every visitor. It also lists every piece made for anyone, with Play again and a star to keep a favorite.",
+   "why": "The founder asked for a soundboard on The Watch to adjust every part of the sound, and for every made piece to be saved and retrievable."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Each welcome photo plays the real sound of its place",
+   "kind": "New",
+   "what": "From the first tap anywhere, each welcome photo plays a soft, real nature recording that matches it: garden birds and light wind for the garden photos, the Pacific Ocean for the wave photo, birds and wind with the far-off Pacific for the peaches photo, wind in the treetops, evening birds, night crickets, soft rain and still morning air. The sound changes gently with the photo and steps back under the music. A leaf button turns it off, and it mutes with the music. On iPhone, sound can only begin after the first touch, which is Apple's rule for every website. Recordings are free to use; credits are kept with the files.",
+   "why": "The founder asked for natural sound matching each photo from the first tap, with no voices."
   }
  ]
 }
