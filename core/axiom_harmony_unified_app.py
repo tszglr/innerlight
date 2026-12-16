@@ -11598,24 +11598,24 @@ CLINICAL_HANDOFF_PAGE = r"""
   <link rel="icon" href="data:,">
   <title>InnerLight &mdash; Connecting You to a Care Professional</title>
   <style>
-    :root { --ink:#2a1e14; --muted:#99673e; --line:#e8dcc8; --soft:#f5eddc; --cream:#faf5ec; --card:#fffdf8;
-            --urgent:#b84a44; --amber:#c56a2c; --dusk:#33567c;
-            --green:#c56a2c; --blue:#33567c; --legal:#c56a2c; --legal2:#c56a2c; }
+    :root { --ink:#1b2559; --muted:#5b4bc4; --line:#dfe3ff; --soft:#eef0ff; --cream:#f6f4ff; --card:#ffffff;
+            --urgent:#e0245e; --amber:#7c3aed; --dusk:#33567c;
+            --green:#7c3aed; --blue:#33567c; --legal:#7c3aed; --legal2:#7c3aed; }
     * { box-sizing:border-box; }
-    html { background:#faf5ec; }
+    html { background:#f6f4ff; }
     body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:var(--cream); position:relative; }
     /* FOUNDER DESIGN: his photograph as a faint warm glow behind the opening,
        fading to solid cream before the working sections, so reading is easy. */
     .glow { position:absolute; top:0; left:0; right:0; height:min(92vh, 860px); overflow:hidden; z-index:0; pointer-events:none; }
     .glow .ph { position:absolute; top:0; left:0; right:0; bottom:0; background:url('/scenes/photo_2_sunset_trees.jpg') center top / cover no-repeat; opacity:0.25; }
-    .glow .fade { position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(180deg, rgba(250,245,236,0) 0%, rgba(250,245,236,0.2) 45%, rgba(250,245,236,0.7) 72%, rgba(250,245,236,1) 94%); }
+    .glow .fade { position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(180deg, rgba(246,244,255,0) 0%, rgba(246,244,255,0.2) 45%, rgba(246,244,255,0.7) 72%, rgba(246,244,255,1) 94%); }
     header, main { position:relative; z-index:1; }
     main { padding:10px 6vw 30px; max-width:820px; margin:0 auto; }
     h1, h2, .whisper { font-family:Georgia, 'Times New Roman', serif; font-weight:400; }
     h2 { margin:0 0 10px; font-size:21px; }
     p { color:var(--muted); line-height:1.6; }
     a { color:var(--dusk); }
-    .tag { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(255,253,248,0.6); border:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+    .tag { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(255,255,255,0.6); border:1px solid var(--line); color:var(--muted); font-size:12.5px; }
     .intro { text-align:center; padding:8vh 6vw 44px; max-width:820px; margin:0 auto; }
     .intro .tag { margin-bottom:7vh; }
     .whisper { margin:0 0 26px; font-size:16.5px; font-style:italic; color:var(--muted); }
@@ -11633,10 +11633,10 @@ CLINICAL_HANDOFF_PAGE = r"""
     .rights { background:var(--soft); border-color:var(--line); }
     .rights summary { cursor:pointer; font-weight:700; color:var(--amber); }
     .rights p { font-size:14px; }
-    .urgent-note { background:#fdf3f0; border:1px solid #e5b5a5; border-radius:16px; padding:14px 16px; margin:18px 0; }
+    .urgent-note { background:#fff0f5; border:1px solid #ffb3c7; border-radius:16px; padding:14px 16px; margin:18px 0; }
     .urgent-note b { color:var(--urgent); }
     label { display:block; font-weight:700; color:var(--ink); margin:14px 0 6px; }
-    textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px; font:inherit; min-height:90px; background:#fffefb; }
+    textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px; font:inherit; min-height:90px; background:#ffffff; }
     .convo { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px; max-height:280px; overflow:auto; }
     .convo .u { color:var(--ink); margin:0 0 10px; }
     .convo .a { color:var(--dusk); margin:0 0 10px; }
@@ -11655,10 +11655,10 @@ CLINICAL_HANDOFF_PAGE = r"""
     .ember { text-align:center; margin:56px 0 14px; }
     .ember a { color:var(--amber); text-decoration:none; font-family:Georgia, 'Times New Roman', serif; font-size:16px; letter-spacing:0.12em; opacity:0.85; }
     .pro-btn { display:block; width:100%; text-align:left; margin:10px 0; padding:15px 18px; border-radius:16px;
-               border:1px solid #e3d2ba; background:var(--card); cursor:pointer; font-size:15.5px; font-weight:400; color:var(--ink); }
+               border:1px solid #d9dcff; background:var(--card); cursor:pointer; font-size:15.5px; font-weight:400; color:var(--ink); }
     .pro-btn b { font-family:Georgia, 'Times New Roman', serif; font-weight:700; }
     .pro-btn span { display:block; font-size:13px; color:var(--muted); margin-top:3px; font-weight:400; }
-    .pro-btn.picked { border-color:var(--amber); background:#fbf1e4; box-shadow:0 0 0 2px rgba(197,106,44,0.22); }
+    .pro-btn.picked { border-color:var(--amber); background:#f1eeff; box-shadow:0 0 0 2px rgba(124,58,237,0.22); }
     .pro-btn.suggested { border-color:var(--dusk); box-shadow:0 0 0 2px rgba(51,86,124,0.20); }
     /* FOUNDER RULE: provider buttons stay hidden until the server confirms a
        real person is available behind them. No ghost buttons, ever. */
@@ -11666,8 +11666,8 @@ CLINICAL_HANDOFF_PAGE = r"""
     .gate-res { display:block; text-decoration:none; border:1px solid var(--line); border-radius:14px; padding:12px 15px; background:var(--card); color:var(--ink); margin:8px 0; }
     .gate-res b { font-family:Georgia, 'Times New Roman', serif; }
     .gate-res span { display:block; font-size:12.5px; color:var(--muted); margin-top:3px; font-weight:400; }
-    .gate-empty { border:1px solid #e3d2ba; background:rgba(255,253,248,0.9); border-radius:16px; padding:18px 20px; text-align:left; max-width:520px; margin:0 auto; }
-    .disclaimer { font-size:12.5px; color:#9c8a74; line-height:1.5; border-top:1px solid var(--line); margin-top:34px; padding-top:16px; }
+    .gate-empty { border:1px solid #d9dcff; background:rgba(255,255,255,0.9); border-radius:16px; padding:18px 20px; text-align:left; max-width:520px; margin:0 auto; }
+    .disclaimer { font-size:12.5px; color:#6b75a8; line-height:1.5; border-top:1px solid var(--line); margin-top:34px; padding-top:16px; }
     @media (prefers-reduced-motion: no-preference){
       .intro { animation:il-fade 0.9s ease; }
       @keyframes il-fade { from { opacity:0; } to { opacity:1; } }
@@ -11682,7 +11682,7 @@ CLINICAL_HANDOFF_PAGE = r"""
     <h1 class="promise" id="chooser-title">Reaching a real person for your care</h1>
     <p class="intro-sub" id="chooser-sub">Before anything is shared, here is exactly who you may reach and what is protected. Nothing leaves this page until you read it and choose to send it.</p>
     <div id="pro-choices">
-        <div id="pro-suggestion" style="display:none;background:#f8f5f2;border:1px solid #e6d6c8;border-radius:12px;padding:12px 15px;font-size:13.5px;color:#6a402c;margin-bottom:12px;"></div>
+        <div id="pro-suggestion" style="display:none;background:#f5f6ff;border:1px solid #dcdcff;border-radius:12px;padding:12px 15px;font-size:13.5px;color:#3b2a8a;margin-bottom:12px;"></div>
         <button type="button" class="pro-btn" data-role="crisis_counselor" data-pro="Crisis-trained counselor" onclick="pickPro(this)"><b>Crisis-trained counselor</b><span>Immediate emotional support for this moment. Not a prescriber.</span></button>
         <button type="button" class="pro-btn" data-role="therapist" data-pro="Therapist / licensed counselor" onclick="pickPro(this)"><b>Therapist / licensed counselor</b><span>Talk-based support and ongoing coping work.</span></button>
         <button type="button" class="pro-btn" data-role="psychiatrist" data-pro="Psychiatrist" onclick="pickPro(this)"><b>Psychiatrist</b><span>A medical doctor who can evaluate symptoms and, where appropriate, manage medication.</span></button>
@@ -11751,6 +11751,68 @@ CLINICAL_HANDOFF_PAGE = r"""
       if (send) send.textContent = GATE_T.readyRole.replace('{role}', lbl.toLowerCase());
       setPromise(lbl);
     }
+    // ---- ANSWER BRIDGE (rebuilt Dec 2026): the person waiting sees only what
+    // really happened, step by step, from the server: sent, ringing, seen,
+    // in the room. Never "a human has been alerted" unless it is true. ----
+    var BRIDGE_T = {
+      sent: 'Your request was sent',
+      ringing: 'A real person’s phone is ringing',
+      seen: 'A real person has seen your request and is on the way',
+      inRoom: 'They are in the video room with you',
+      word: 'Your word is <b>{w}</b>. The person who joins will say it too, so you know they are the one who read your message.',
+      join: 'Join your private video room',
+      roomNote: 'The room is private to this request. You can join now and wait there, or wait here.',
+      notSetUp: 'Your request is saved, but we could not ring a phone for you right now. We will not pretend otherwise. If you need someone now, you can call or text 988, any hour.',
+      twoMin: 'No one has answered yet. We are still trying, and you can keep waiting here. If you are in danger or cannot wait, you can call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>. That choice is yours.',
+      ended: 'No one answered in time, and we are sorry. Your request is saved. Please call or text <a href="tel:988">988</a> now — a trained person answers any hour.',
+      fallback: 'If no one joins within a few minutes, call or text 988 anytime — you never have to wait alone.'
+    };
+    function ilBridge(d, introHtml){
+      var st = document.getElementById('status');
+      var started = Date.now(), last = {sent:true}, timer = null;
+      var bless = '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
+      var joinBtn = d.room ? ('<a href="' + d.room + '" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;'
+          + 'padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;">' + BRIDGE_T.join + '</a>') : '';
+      function row(done, now, text){
+        var mark = done ? '✓' : (now ? '•' : '○');
+        var col = done ? '#047857' : (now ? '#2563eb' : '#94a3b8');
+        return '<div style="display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:15px;color:' + (done || now ? '#1e293b' : '#94a3b8') + ';">'
+          + '<span style="font-weight:800;color:' + col + ';min-width:16px;">' + mark + '</span><span>' + text + '</span></div>';
+      }
+      function draw(s){
+        var h = introHtml + '<br><br>';
+        if (d.word) h += '<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px;">'
+          + BRIDGE_T.word.replace('{w}', String(d.word).toUpperCase()) + '</div>';
+        var ringing = !!(s.ringing || d.notified);
+        if (s.set_up === false && !d.notified){
+          h += row(true, false, BRIDGE_T.sent) + '<p style="font-size:14.5px;margin:10px 0;">' + BRIDGE_T.notSetUp + '</p>';
+        } else {
+          h += row(true, false, BRIDGE_T.sent)
+             + row(ringing || s.seen, !ringing && !s.seen, BRIDGE_T.ringing)
+             + row(!!s.seen, ringing && !s.seen, BRIDGE_T.seen)
+             + row(!!s.in_room, !!s.seen && !s.in_room, BRIDGE_T.inRoom);
+          if (s.ended) h += '<p style="font-size:14.5px;margin:10px 0;">' + BRIDGE_T.ended + '</p>';
+          else if (!s.seen && (s.elapsed || 0) >= 120) h += '<p style="font-size:14.5px;margin:10px 0;">' + BRIDGE_T.twoMin + '</p>';
+        }
+        h += '<br>' + joinBtn + '<br><span style="font-size:12.5px;color:#64748b;">' + BRIDGE_T.roomNote + '</span>' + bless;
+        st.innerHTML = h;
+      }
+      if (!d.alert){
+        st.innerHTML = introHtml + '<br><br>' + joinBtn + '<br><span style="font-size:12.5px;color:#64748b;">' + BRIDGE_T.fallback + '</span>' + bless;
+        return;
+      }
+      draw({set_up: d.alert_state !== 'not_set_up', elapsed: 0});
+      if (d.alert_state === 'not_set_up') return;
+      function poll(){
+        fetch('/api/alert/status/' + encodeURIComponent(d.alert)).then(function(r){ return r.json(); }).then(function(s){
+          if (!s || !s.found) return;
+          last = s; draw(s);
+          if (s.in_room || s.ended) { clearInterval(timer); timer = null; }
+        }).catch(function(){});
+        if (Date.now() - started > 25 * 60 * 1000 && timer){ clearInterval(timer); timer = null; }
+      }
+      timer = setInterval(poll, 4000); poll();
+    }
     function sendToCare(){
       if (!pickedPro && !LEAVE_WORD){
         document.getElementById('status').textContent = 'First, tap who you want to reach above \u2014 you choose, always.';
@@ -11773,19 +11835,13 @@ CLINICAL_HANDOFF_PAGE = r"""
         body: JSON.stringify({kind:'care', pro: (LEAVE_WORD ? 'Left word (care, no one on call)' : pickedPro), summary: summaryText, hp:'', elapsed: (Date.now()-PAGE_OPEN_TS)})})
       .then(r=>r.json()).then(function(d){
         if (LEAVE_WORD){
-          document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#99673E;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
+          document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
           return;
         }
-        document.getElementById('status').innerHTML =
-          'Your request for a <b>' + esc(pickedPro.toLowerCase()) + '</b> is in, and a human has been alerted. '
+        ilBridge(d, 'Your request for a <b>' + esc(pickedPro.toLowerCase()) + '</b> is in. '
           + 'While our professional network grows, an <b>InnerLight responder</b> \u2014 our founder, not a licensed '
           + 'provider \u2014 will meet you first, stay with you, and help arrange the ' + esc(pickedPro.toLowerCase()) + ' you chose. '
-          + 'Above is the exact summary they will read.<br><br>'
-          + '<a href="' + d.room + '" target="_blank" style="display:inline-block;background:#c56a2c;color:#fff;'
-          + 'padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;">Join your private video room</a>'
-          + '<br><span style="font-size:12.5px;color:#8794a0;">The room is private to this request. If no one joins within a few minutes, '
-          + 'call or text 988 anytime \u2014 you never have to wait alone.</span>'
-          + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#99673E;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
+          + 'Above is the exact summary they will read.');
       }).catch(function(){
         document.getElementById('status').textContent = 'The connection request could not go through. If you need someone now, call or text 988.';
       });
@@ -11883,24 +11939,24 @@ LEGAL_HANDOFF_PAGE = r"""
   <link rel="icon" href="data:,">
   <title>InnerLight &mdash; Connecting You to Legal Help</title>
   <style>
-    :root { --ink:#2a1e14; --muted:#99673e; --line:#e8dcc8; --soft:#f5eddc; --cream:#faf5ec; --card:#fffdf8;
-            --urgent:#b84a44; --amber:#c56a2c; --dusk:#33567c;
-            --green:#c56a2c; --blue:#33567c; --legal:#c56a2c; --legal2:#c56a2c; }
+    :root { --ink:#1b2559; --muted:#5b4bc4; --line:#dfe3ff; --soft:#eef0ff; --cream:#f6f4ff; --card:#ffffff;
+            --urgent:#e0245e; --amber:#7c3aed; --dusk:#33567c;
+            --green:#7c3aed; --blue:#33567c; --legal:#7c3aed; --legal2:#7c3aed; }
     * { box-sizing:border-box; }
-    html { background:#faf5ec; }
+    html { background:#f6f4ff; }
     body { margin:0; font-family:Arial, sans-serif; color:var(--ink); background:var(--cream); position:relative; }
     /* FOUNDER DESIGN: his photograph as a faint warm glow behind the opening,
        fading to solid cream before the working sections, so reading is easy. */
     .glow { position:absolute; top:0; left:0; right:0; height:min(92vh, 860px); overflow:hidden; z-index:0; pointer-events:none; }
     .glow .ph { position:absolute; top:0; left:0; right:0; bottom:0; background:url('/scenes/photo_6_golden_horizon.jpg') center top / cover no-repeat; opacity:0.25; }
-    .glow .fade { position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(180deg, rgba(250,245,236,0) 0%, rgba(250,245,236,0.2) 45%, rgba(250,245,236,0.7) 72%, rgba(250,245,236,1) 94%); }
+    .glow .fade { position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(180deg, rgba(246,244,255,0) 0%, rgba(246,244,255,0.2) 45%, rgba(246,244,255,0.7) 72%, rgba(246,244,255,1) 94%); }
     header, main { position:relative; z-index:1; }
     main { padding:10px 6vw 30px; max-width:820px; margin:0 auto; }
     h1, h2, .whisper { font-family:Georgia, 'Times New Roman', serif; font-weight:400; }
     h2 { margin:0 0 10px; font-size:21px; }
     p { color:var(--muted); line-height:1.6; }
     a { color:var(--dusk); }
-    .tag { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(255,253,248,0.6); border:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+    .tag { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(255,255,255,0.6); border:1px solid var(--line); color:var(--muted); font-size:12.5px; }
     .intro { text-align:center; padding:8vh 6vw 44px; max-width:820px; margin:0 auto; }
     .intro .tag { margin-bottom:7vh; }
     .whisper { margin:0 0 26px; font-size:16.5px; font-style:italic; color:var(--muted); }
@@ -11918,10 +11974,10 @@ LEGAL_HANDOFF_PAGE = r"""
     .rights { background:var(--soft); border-color:var(--line); }
     .rights summary { cursor:pointer; font-weight:700; color:var(--amber); }
     .rights p { font-size:14px; }
-    .urgent-note { background:#fdf3f0; border:1px solid #e5b5a5; border-radius:16px; padding:14px 16px; margin:18px 0; }
+    .urgent-note { background:#fff0f5; border:1px solid #ffb3c7; border-radius:16px; padding:14px 16px; margin:18px 0; }
     .urgent-note b { color:var(--urgent); }
     label { display:block; font-weight:700; color:var(--ink); margin:14px 0 6px; }
-    textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px; font:inherit; min-height:90px; background:#fffefb; }
+    textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px; font:inherit; min-height:90px; background:#ffffff; }
     .convo { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px; max-height:280px; overflow:auto; }
     .convo .u { color:var(--ink); margin:0 0 10px; }
     .convo .a { color:var(--dusk); margin:0 0 10px; }
@@ -11940,10 +11996,10 @@ LEGAL_HANDOFF_PAGE = r"""
     .ember { text-align:center; margin:56px 0 14px; }
     .ember a { color:var(--amber); text-decoration:none; font-family:Georgia, 'Times New Roman', serif; font-size:16px; letter-spacing:0.12em; opacity:0.85; }
     .pro-btn { display:block; width:100%; text-align:left; margin:10px 0; padding:15px 18px; border-radius:16px;
-               border:1px solid #e3d2ba; background:var(--card); cursor:pointer; font-size:15.5px; font-weight:400; color:var(--ink); }
+               border:1px solid #d9dcff; background:var(--card); cursor:pointer; font-size:15.5px; font-weight:400; color:var(--ink); }
     .pro-btn b { font-family:Georgia, 'Times New Roman', serif; font-weight:700; }
     .pro-btn span { display:block; font-size:13px; color:var(--muted); margin-top:3px; font-weight:400; }
-    .pro-btn.picked { border-color:var(--amber); background:#fbf1e4; box-shadow:0 0 0 2px rgba(197,106,44,0.22); }
+    .pro-btn.picked { border-color:var(--amber); background:#f1eeff; box-shadow:0 0 0 2px rgba(124,58,237,0.22); }
     .pro-btn.suggested { border-color:var(--dusk); box-shadow:0 0 0 2px rgba(51,86,124,0.20); }
     /* FOUNDER RULE: provider buttons stay hidden until the server confirms a
        real person is available behind them. No ghost buttons, ever. */
@@ -11951,8 +12007,8 @@ LEGAL_HANDOFF_PAGE = r"""
     .gate-res { display:block; text-decoration:none; border:1px solid var(--line); border-radius:14px; padding:12px 15px; background:var(--card); color:var(--ink); margin:8px 0; }
     .gate-res b { font-family:Georgia, 'Times New Roman', serif; }
     .gate-res span { display:block; font-size:12.5px; color:var(--muted); margin-top:3px; font-weight:400; }
-    .gate-empty { border:1px solid #e3d2ba; background:rgba(255,253,248,0.9); border-radius:16px; padding:18px 20px; text-align:left; max-width:520px; margin:0 auto; }
-    .disclaimer { font-size:12.5px; color:#9c8a74; line-height:1.5; border-top:1px solid var(--line); margin-top:34px; padding-top:16px; }
+    .gate-empty { border:1px solid #d9dcff; background:rgba(255,255,255,0.9); border-radius:16px; padding:18px 20px; text-align:left; max-width:520px; margin:0 auto; }
+    .disclaimer { font-size:12.5px; color:#6b75a8; line-height:1.5; border-top:1px solid var(--line); margin-top:34px; padding-top:16px; }
     @media (prefers-reduced-motion: no-preference){
       .intro { animation:il-fade 0.9s ease; }
       @keyframes il-fade { from { opacity:0; } to { opacity:1; } }
@@ -12008,7 +12064,7 @@ LEGAL_HANDOFF_PAGE = r"""
       <div class="reslib">
         <a class="res" href="https://www.law.cornell.edu/wex" target="_blank" rel="noopener"><b>Cornell Law &mdash; Wex</b><span>Free, plain-language legal encyclopedia from Cornell Law School &mdash; explains the law for any state.</span></a>
       </div>
-      <p style="font-size:12.5px;color:#8a929a;">Clinics accept clients by their own eligibility rules (often income-based and by region). Even when a clinic can't take your case, its public guides and Know-Your-Rights materials are free to read. Every state's flagship law-school clinic is listed &mdash; choose your state above.</p>
+      <p style="font-size:12.5px;color:#6b75a8;">Clinics accept clients by their own eligibility rules (often income-based and by region). Even when a clinic can't take your case, its public guides and Know-Your-Rights materials are free to read. Every state's flagship law-school clinic is listed &mdash; choose your state above.</p>
     </section>
 
     <section class="panel who" id="choose-section">
@@ -12050,10 +12106,10 @@ LEGAL_HANDOFF_PAGE = r"""
   </main>
   <style>
     .reslib { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; margin-top:12px; }
-    .res { display:block; text-decoration:none; border:1px solid #e3d2ba; border-radius:14px; padding:13px 15px;
-           background:#fffdf8; color:#33567c; transition:border-color 0.2s ease, box-shadow 0.2s ease; }
-    .res:hover { border-color:#c56a2c; box-shadow:0 4px 14px rgba(197,106,44,0.14); }
-    .res span { display:block; font-size:12.5px; color:#99673e; margin-top:4px; }
+    .res { display:block; text-decoration:none; border:1px solid #d9dcff; border-radius:14px; padding:13px 15px;
+           background:#ffffff; color:#33567c; transition:border-color 0.2s ease, box-shadow 0.2s ease; }
+    .res:hover { border-color:#7c3aed; box-shadow:0 4px 14px rgba(124,58,237,0.14); }
+    .res span { display:block; font-size:12.5px; color:#5b4bc4; margin-top:4px; }
     @media (prefers-reduced-motion: reduce){ .res { transition:none; } }
   </style>
   <script>
@@ -12161,7 +12217,7 @@ LEGAL_HANDOFF_PAGE = r"""
           + '<a class="res" href="https://www.abafreelegalanswers.org/" target="_blank" rel="noopener"><b>ABA Free Legal Answers &mdash; ' + esc(name) + '</b><span>Ask a volunteer attorney in ' + esc(name) + ' a civil legal question, free.</span></a>'
           + '<a class="res" href="https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help" target="_blank" rel="noopener"><b>Find Legal Aid &mdash; ' + esc(name) + '</b><span>The federal directory of local legal-aid offices serving ' + esc(name) + '.</span></a>'
           + '</div>'
-          + '<p style="font-size:12.5px;color:#8a929a;margin-top:8px;">These open the official directories. Pick <b>' + esc(name) + '</b> there and you will get help for your state &mdash; never another state’s rules.</p>';
+          + '<p style="font-size:12.5px;color:#6b75a8;margin-top:8px;">These open the official directories. Pick <b>' + esc(name) + '</b> there and you will get help for your state &mdash; never another state’s rules.</p>';
       } else if (help){
         help.innerHTML = '';
       }
@@ -12194,6 +12250,68 @@ LEGAL_HANDOFF_PAGE = r"""
       if(!log.length){ box.innerHTML='<p class="u">It looks like the conversation did not carry over. You can use the boxes below to describe your legal issue in your own words.</p>'; return; }
       box.innerHTML = log.map(function(t){ return '<p class="'+(t.role==='user'?'u':'a')+'"><b>'+(t.role==='user'?'You said':'InnerLight')+'</b>'+esc(t.text)+'</p>'; }).join('');
     }
+    // ---- ANSWER BRIDGE (rebuilt Dec 2026): the person waiting sees only what
+    // really happened, step by step, from the server: sent, ringing, seen,
+    // in the room. Never "a human has been alerted" unless it is true. ----
+    var BRIDGE_T = {
+      sent: 'Your request was sent',
+      ringing: 'A real person’s phone is ringing',
+      seen: 'A real person has seen your request and is on the way',
+      inRoom: 'They are in the video room with you',
+      word: 'Your word is <b>{w}</b>. The person who joins will say it too, so you know they are the one who read your message.',
+      join: 'Join your private video room',
+      roomNote: 'The room is private to this request. You can join now and wait there, or wait here.',
+      notSetUp: 'Your request is saved, but we could not ring a phone for you right now. We will not pretend otherwise. If you need someone now, you can call or text 988, any hour.',
+      twoMin: 'No one has answered yet. We are still trying, and you can keep waiting here. If you are in danger or cannot wait, you can call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>. That choice is yours.',
+      ended: 'No one answered in time, and we are sorry. Your request is saved. Please call or text <a href="tel:988">988</a> now — a trained person answers any hour.',
+      fallback: 'If no one joins within a few minutes, call or text 988 anytime — you never have to wait alone.'
+    };
+    function ilBridge(d, introHtml){
+      var st = document.getElementById('status');
+      var started = Date.now(), last = {sent:true}, timer = null;
+      var bless = '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
+      var joinBtn = d.room ? ('<a href="' + d.room + '" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;'
+          + 'padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;">' + BRIDGE_T.join + '</a>') : '';
+      function row(done, now, text){
+        var mark = done ? '✓' : (now ? '•' : '○');
+        var col = done ? '#047857' : (now ? '#2563eb' : '#94a3b8');
+        return '<div style="display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:15px;color:' + (done || now ? '#1e293b' : '#94a3b8') + ';">'
+          + '<span style="font-weight:800;color:' + col + ';min-width:16px;">' + mark + '</span><span>' + text + '</span></div>';
+      }
+      function draw(s){
+        var h = introHtml + '<br><br>';
+        if (d.word) h += '<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px;">'
+          + BRIDGE_T.word.replace('{w}', String(d.word).toUpperCase()) + '</div>';
+        var ringing = !!(s.ringing || d.notified);
+        if (s.set_up === false && !d.notified){
+          h += row(true, false, BRIDGE_T.sent) + '<p style="font-size:14.5px;margin:10px 0;">' + BRIDGE_T.notSetUp + '</p>';
+        } else {
+          h += row(true, false, BRIDGE_T.sent)
+             + row(ringing || s.seen, !ringing && !s.seen, BRIDGE_T.ringing)
+             + row(!!s.seen, ringing && !s.seen, BRIDGE_T.seen)
+             + row(!!s.in_room, !!s.seen && !s.in_room, BRIDGE_T.inRoom);
+          if (s.ended) h += '<p style="font-size:14.5px;margin:10px 0;">' + BRIDGE_T.ended + '</p>';
+          else if (!s.seen && (s.elapsed || 0) >= 120) h += '<p style="font-size:14.5px;margin:10px 0;">' + BRIDGE_T.twoMin + '</p>';
+        }
+        h += '<br>' + joinBtn + '<br><span style="font-size:12.5px;color:#64748b;">' + BRIDGE_T.roomNote + '</span>' + bless;
+        st.innerHTML = h;
+      }
+      if (!d.alert){
+        st.innerHTML = introHtml + '<br><br>' + joinBtn + '<br><span style="font-size:12.5px;color:#64748b;">' + BRIDGE_T.fallback + '</span>' + bless;
+        return;
+      }
+      draw({set_up: d.alert_state !== 'not_set_up', elapsed: 0});
+      if (d.alert_state === 'not_set_up') return;
+      function poll(){
+        fetch('/api/alert/status/' + encodeURIComponent(d.alert)).then(function(r){ return r.json(); }).then(function(s){
+          if (!s || !s.found) return;
+          last = s; draw(s);
+          if (s.in_room || s.ended) { clearInterval(timer); timer = null; }
+        }).catch(function(){});
+        if (Date.now() - started > 25 * 60 * 1000 && timer){ clearInterval(timer); timer = null; }
+      }
+      timer = setInterval(poll, 4000); poll();
+    }
     function sendToLegal(){
       if (typeof pickedPro !== 'undefined' && !pickedPro && !LEAVE_WORD){
         document.getElementById('status').textContent='First, tap the kind of legal help you want above \u2014 you choose, always.';
@@ -12215,16 +12333,12 @@ LEGAL_HANDOFF_PAGE = r"""
         body: JSON.stringify({kind:'legal', pro: (LEAVE_WORD ? 'Left word (legal, no one on call)' : (pickedPro||'legal help')), summary: summaryText})})
       .then(r=>r.json()).then(function(d){
         if (LEAVE_WORD){
-          document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#99673E;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
+          document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
           return;
         }
-        document.getElementById('status').innerHTML =
-          'Your request for a <b>' + (pickedPro||'legal professional').toLowerCase() + '</b> is in, and a human has been alerted. '
+        ilBridge(d, 'Your request for a <b>' + (pickedPro||'legal professional').toLowerCase() + '</b> is in. '
           + 'While our network grows, an <b>InnerLight responder</b> \u2014 our founder, not an attorney \u2014 will meet you first '
-          + 'and help arrange the right legal help.<br><br>'
-          + '<a href="' + d.room + '" target="_blank" style="display:inline-block;background:#c56a2c;color:#fff;'
-          + 'padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;">Join your private video room</a>'
-          + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#99673E;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
+          + 'and help arrange the right legal help.');
       }).catch(function(){
         document.getElementById('status').textContent='The connection request could not go through right now.';
       });
@@ -12508,7 +12622,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v24", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v25", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -12522,7 +12636,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -14274,7 +14388,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v24")
+    return _info_page("Building in the open", inner, "updates-v25")
 
 
 @app.route("/console")
@@ -15545,6 +15659,15 @@ def api_checkin():
     substitution_signal = bool(_sig and _sig.get("substitution"))
     if _sig and _sig.get("crisis") and risk in ("low", "moderate"):
         risk = "high"
+    # CRISIS TEST LAB, free level check: a TEST request (secret header, made
+    # fresh each start) may ask for the crisis level only. Everything above is
+    # the exact live path; it stops here, before any reply is written, so it
+    # costs nothing and saves nothing.
+    if _is_test_req() and request.headers.get("X-IL-Level-Only") == "1":
+        return jsonify({"level_only": True, "risk": risk, "severity": severity,
+                        "crisis_reading": cr, "needs_immediate_support": bool(crisis.needs_immediate_support),
+                        "crisis_risk": crisis.risk, "minor_signal": minor_signal,
+                        "learning_state": learning_state, "message_fingerprint": fp})
     smart = comprehension_engine.respond(
         user_text=message, history=history, risk=risk, face_emotion=face_emo, ui_lang=ui_lang,
         client_time=str(data.get("client_time", ""))[:80],
@@ -15857,6 +15980,13 @@ def api_innerlight_learn():
     if _sig_l and _sig_l.get("crisis") and learn_risk in ("low", "moderate"):
         learn_risk = "high"
         learned["risk"] = "high"
+    if _is_test_req() and request.headers.get("X-IL-Level-Only") == "1":
+        # "risk" is exactly what this endpoint returns to a real visitor
+        # (learned["risk"]); "reply_risk" is the level the reply is written at.
+        return jsonify({"level_only": True, "risk": learned.get("risk", "low"), "reply_risk": learn_risk,
+                        "crisis_reading": crl,
+                        "minor_signal": learned.get("minor_signal"),
+                        "learning_state": learned.get("learning_state") or learning_state})
     smart_l = comprehension_engine.respond(
         user_text=answer, history=history_l, risk=learn_risk, face_emotion=face_emotion, ui_lang=ui_lang,
         client_time=str(data.get("client_time", ""))[:80],
@@ -23264,50 +23394,57 @@ def connect_request():
         # PARTNER PORTAL: credit a 'transfer' to every ACTIVE partner whose side
         # and role cover this need — counts only, never any user text or summary.
         _partner_write_transfers(kind, pro)
-    # Ring the founder's phone via ntfy push (a TEST push only if he ticked it)
+    # FOUNDER ALERT (rebuilt Dec 2026): a real Pushover emergency alert AND a
+    # real phone call with a spoken 3-digit code. Counted as SEEN only when a
+    # person proves it (Acknowledge in Pushover, or the code typed on the
+    # call). A Test Lab request rings only if the founder ticked the box, and
+    # is then marked TEST everywhere. No visitor words are ever sent out.
+    alert = None
+    _ring_test = _il_test and request.headers.get("X-IL-Test-Ring") == "1"
+    if (not _il_test) or _ring_test:
+        try:
+            alert = _founder_alert_start("lab" if _il_test else "real", rid=rid, pro=pro or "person",
+                                         side=kind, room_url=guest_url, test_code=_il_code)
+        except Exception as e:
+            print("[founder-alert] could not start:", str(e)[:160])
+            alert = None
+    # ntfy stays as an EXTRA push only. It can never turn a sign green and it
+    # never carries the visitor's own words.
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     notified = False
-    if _il_test and request.headers.get("X-IL-Test-Ring") != "1":
-        topic = ""
-    if topic and _il_test:
-        try:
-            import urllib.request as _ur
-            base = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
-            brief_link = (base + "/responder/" + rid) if base else responder_url
-            req = _ur.Request(
-                "https://ntfy.sh/" + topic,
-                data=(f"THIS IS A TEST. No real person is waiting.\n\n"
-                      f"Test person {_il_code} wants: {pro or 'help'} ({kind})\n\n"
-                      f"Join the TEST video: {responder_url}\n\n"
-                      f"Briefing: {brief_link}").encode("utf-8"),
-                headers={"Title": f"TEST {_il_code}: {pro or 'someone'}",
-                         "Priority": "default", "Tags": "test_tube",
-                         "Click": responder_url})
-            _ur.urlopen(req, timeout=8)
-            notified = True
-        except Exception:
-            notified = False
+    if not ((not _il_test) or _ring_test):
         topic = ""
     if topic:
         try:
             import urllib.request as _ur
-            preview = (summary[:300] + "…") if summary else "No summary text was provided."
             base = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
             brief_link = (base + "/responder/" + rid) if base else responder_url
-            req = _ur.Request(
-                "https://ntfy.sh/" + topic,
-                data=(f"Wants: {pro or 'help'} ({kind})\n\n"
-                      f"WHY: {preview}\n\n"
-                      f"JOIN VIDEO NOW (one tap, no login): {responder_url}\n\n"
-                      f"Full briefing: {brief_link}").encode("utf-8"),
-                headers={"Title": f"InnerLight: {pro or 'someone'} is waiting",
-                         "Priority": "urgent", "Tags": "rotating_light",
-                         "Click": responder_url})
+            word = (alert or {}).get("word", "")
+            if _il_test:
+                body_txt = (f"THIS IS A TEST. No real person is waiting.\n\n"
+                            f"Test person {_il_code} wants: {pro or 'help'} ({kind})\n\n"
+                            f"Briefing: {brief_link}")
+                hdrs = {"Title": f"TEST {_il_code}: {pro or 'someone'}", "Priority": "default",
+                        "Tags": "test_tube", "Click": brief_link}
+            else:
+                body_txt = (f"Wants: {pro or 'help'} ({kind})\n\n"
+                            + (f"Their word: {word.upper()}\n\n" if word else "")
+                            + f"Open the briefing, then join: {brief_link}")
+                hdrs = {"Title": f"InnerLight: {pro or 'someone'} is waiting", "Priority": "urgent",
+                        "Tags": "rotating_light", "Click": brief_link}
+            req = _ur.Request("https://ntfy.sh/" + topic, data=body_txt.encode("utf-8"), headers=hdrs)
             _ur.urlopen(req, timeout=8)
             notified = True
-        except Exception:
+        except Exception as e:
+            print("[InnerLight] ntfy extra push failed:", str(e)[:120])
             notified = False
     out = {"status": "ok", "room": guest_url, "notified": notified}
+    if alert:
+        # The Answer Bridge: the page asks /api/alert/status/<alert> for what
+        # really happened, and shows the same word the responder sees.
+        out["alert"] = alert["pid"]
+        out["word"] = alert["word"]
+        out["alert_state"] = alert["state"]
     if _il_test:
         out["rid"] = rid
         out["test"] = True
@@ -23331,6 +23468,11 @@ def responder_brief(rid):
     if not match:
         return "<h2 style='font-family:Arial;padding:40px;'>That request was not found.</h2>", 404
     summary_html = (match.get("summary") or "No summary was captured for this request.").replace("<", "&lt;").replace("\n", "<br>")
+    try:
+        _al = _founder_alert_find_rid(rid)
+    except Exception:
+        _al = None
+    word = (_al or {}).get("word", "")
     return render_template_string("""
 <!doctype html><html><head><title>Responder Briefing — InnerLight</title>
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23342,7 +23484,7 @@ def responder_brief(rid):
  .badge{display:inline-block;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:999px;
         padding:5px 14px;font-size:13px;font-weight:700;margin-bottom:6px;}
  .why{font-size:16px;line-height:1.7;color:#1e293b;white-space:pre-wrap;}
- .join{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#1d4ed8,#da8c4d);color:#fff;
+ .join{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#1d4ed8,#7c3aed);color:#fff;
        padding:16px 34px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;}
  .meta{font-size:12.5px;color:#64748b;margin-top:10px;}
 </style></head><body>
@@ -23350,6 +23492,7 @@ def responder_brief(rid):
 <div class="sub">Read this first — then join. They should never have to explain from zero.</div>
 <div class="card">
  <div class="badge">Wants: {{ pro }} &middot; {{ kind }} &middot; {{ when }}</div>
+ {% if word %}<div style="font-size:15px;margin:8px 0 2px;">Their word: <b style="font-size:20px;letter-spacing:1px;color:#6d28d9;">{{ word|upper }}</b> &mdash; they see the same word, so you both know you found each other.</div>{% endif %}
  <h2 style="font-size:15px;color:#1e3a8a;margin:10px 0 6px;">Why they reached out</h2>
  <div class="why">{{ summary_html|safe }}</div>
 </div>
@@ -23358,7 +23501,7 @@ def responder_brief(rid):
  <div class="meta">Private room for this person only. You already know why they're here.</div>
 </div>
 </body></html>""", pro=(("TEST · " if match.get("test") else "") + str(match.get("pro") or "")), kind=match.get("kind"), when=match.get("when"),
-    room=match.get("responder_room", match.get("room")), summary_html=summary_html)
+    room=match.get("responder_room", match.get("room")), summary_html=summary_html, word=word)
 
 # ============ RESILIENT HANDOFF DESTINATIONS ============
 # Every critical handoff has an ordered chain of ways in. Before a person is
@@ -26380,6 +26523,12 @@ def demo_exit():
 # conversation, check-in, provider page and provider request, live, marked
 # TEST everywhere. Kept apart from real cases, counts, partners and metrics.
 # ===========================================================================
+try:
+    from founder_alert import register_founder_alert as _register_founder_alert
+    _register_founder_alert(app, globals())
+except Exception as _fae:
+    print("[founder-alert] not loaded:", str(_fae)[:200])
+
 try:
     from test_lab import register_test_lab as _register_test_lab
     _register_test_lab(app, globals())

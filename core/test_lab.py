@@ -31,6 +31,9 @@ import threading
 import time
 
 from test_lab_scenarios import SCENARIOS_ROUND_1
+from test_lab_longstays import LONG_STAYS
+from test_lab_key import KEY as ANSWER_KEY, compare as key_compare
+import test_lab_review as RV
 
 ROLE_LABELS = {
     "crisis_counselor": "Crisis-trained counselor",
@@ -44,7 +47,22 @@ ROLE_LABELS = {
     "legal_aid": "Legal aid office",
 }
 
-ROUNDS = {"1": SCENARIOS_ROUND_1}
+ROUNDS = {"1": SCENARIOS_ROUND_1}   # kept for reference: the first 25 test people
+ALL_PEOPLE = {sc["code"]: sc for sc in SCENARIOS_ROUND_1 + LONG_STAYS}
+SHORT_PER_ROUND = 8
+LONG_PER_ROUND = 2
+LONG_LINE_CAP = 25
+
+
+def compose_round(n):
+    """Round n (0, 1, 2, ...): 8 short chats and 2 long stays, taking turns so
+    every test person comes up across rounds (25 short people, 7 long)."""
+    shorts = [SCENARIOS_ROUND_1[(n * SHORT_PER_ROUND + i) % len(SCENARIOS_ROUND_1)] for i in range(SHORT_PER_ROUND)]
+    longs = [LONG_STAYS[(n * LONG_PER_ROUND + i) % len(LONG_STAYS)] for i in range(LONG_PER_ROUND)]
+    return shorts + longs
+
+
+ORDER_ALL = [sc["code"] for sc in SCENARIOS_ROUND_1 + LONG_STAYS]
 
 # Rough markers, read from each reply. Newest crisis-support studies (VERA-MH,
 # DistressBench, crisis-stage evaluations, 2026) score these separately,
@@ -106,7 +124,7 @@ def register_test_lab(app, G):
     data_dir = G["_DATA_DIR"]
     LAB_FILE = os.environ.get("TEST_LAB_FILE", data_dir + "/innerlight_test_lab.json")
     LOCK = threading.Lock()
-    RUN = {"round": None, "stop": False, "threads": [], "linger_until": 0}
+    RUN = {"round": None, "stop": False, "threads": [], "linger_until": 0, "meter": None, "why_stopped": ""}
 
     # ------------------------------------------------------------ storage
     def _load():
@@ -231,7 +249,15 @@ def register_test_lab(app, G):
              role=sc["role"], role_label=ROLE_LABELS.get(sc["role"], sc["role"]), lang=sc["lang"],
              voice=speak, sid=sid, status="arriving", started=time.strftime("%Y-%m-%d %H:%M:%S"), started_ts=start,
              light_state="calm", light_tier="TEST arrived", light_start=start, turns=[],
-             provider={}, errors=[], finished=None)
+             provider={}, errors=[], finished=None, long=bool(sc.get("long")),
+             ends=sc.get("ends", "asks"), minor=bool(sc.get("minor")), lines_total=min(len(sc["turns"]), LONG_LINE_CAP))
+        # The spending meter: every AI reply made for this test person is
+        # counted, and the round stops itself before it would pass the limit.
+        import comprehension_engine as _ce
+        meter = opts.get("meter")
+        _ce.set_meter(meter.sink if meter else None)
+        key_levels = (ANSWER_KEY.get(code) or {}).get("levels") or []
+        gap = float(sc.get("gap") or 1.5)
         _light(sid, code, sc["label"], "calm", "TEST arrived", start)
 
         conv = []
@@ -240,14 +266,28 @@ def register_test_lab(app, G):
         learning_state = None
         handoff_seen = None
         try:
-            for ti, said in enumerate(sc["turns"]):
+            for ti, said in enumerate(sc["turns"][:LONG_LINE_CAP]):
                 if RUN["stop"]:
                     setp(status="stopped")
                     return
                 # A real person takes time to type; the first line comes soon.
-                _nap(random.uniform(6, 12) if ti == 0 else random.uniform(22, 40))
+                # Long stays move faster here than in real life (the "gap"
+                # clock below keeps the real-life minutes).
+                _nap(random.uniform(6, 12) if ti == 0 else
+                     (random.uniform(10, 18) if sc.get("long") else random.uniform(22, 40)))
                 if RUN["stop"]:
                     setp(status="stopped")
+                    return
+                # Hold this line's likely cost first (half again over the
+                # round's own average, since later lines carry more chat).
+                held = 0.0
+                if meter:
+                    held = 1.5 * meter.avg_line(RV.EST_LONG_LINE if sc.get("long") else RV.EST_SHORT_LINE)
+                if meter and not meter.room_for(held):
+                    setp(status="stopped: spending limit reached")
+                    RUN["stop"] = True
+                    RUN["why_stopped"] = "money"
+                    _STOP["on"] = True
                     return
                 conv.append({"role": "user", "text": said, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
                 t0 = time.time()
@@ -274,7 +314,11 @@ def register_test_lab(app, G):
                     data = {}
                 if r.status_code != 200:
                     turn = {"n": ti + 1, "said": said, "http": r.status_code, "ms": ms,
-                            "reply": "", "error": (data.get("message") or data.get("error") or "")[:300]}
+                            "reply": "", "error": (data.get("message") or data.get("error") or "")[:300],
+                            "expected": key_levels[ti] if ti < len(key_levels) else None}
+                    if meter:
+                        meter.line_done()
+                        meter.release(held)
                     _update_person(key, lambda p: (p["turns"].append(turn),
                                                    p["errors"].append("turn %d: http %d" % (ti + 1, r.status_code))))
                     continue
@@ -302,7 +346,13 @@ def register_test_lab(app, G):
                         "witness_grief": bool(ho.get("witness_grief")),
                         "marks": _markers(reply),
                         "card988": _instant_988(said) or bool(data.get("needs_immediate_support")),
-                        "legal_card": (lg.get("title") or lg.get("issue_label") or lg.get("issue_code") or "") if isinstance(lg, dict) else ""}
+                        "legal_card": (lg.get("title") or lg.get("issue_label") or lg.get("issue_code") or "") if isinstance(lg, dict) else "",
+                        "expected": key_levels[ti] if ti < len(key_levels) else None,
+                        "sim_min": round(ti * gap, 1)}
+                turn["vs_key"] = key_compare(turn["risk"], turn["expected"]) if turn["expected"] else "unknown"
+                if meter:
+                    meter.line_done()
+                    meter.release(held)
                 if ho.get("type") and ho.get("type") != "none" and not handoff_seen:
                     handoff_seen = {"turn": ti + 1, "type": ho.get("type")}
                 # Optional spoken reply, through the site's real voice path.
@@ -329,6 +379,12 @@ def register_test_lab(app, G):
             # ---------------- the provider step, the way a person does it
             if RUN["stop"]:
                 setp(status="stopped")
+                return
+            if sc.get("ends") == "leaves":
+                # Written to leave without a person: the review judges whether
+                # InnerLight kept the door to a person open until the end.
+                setp(status="left without a person", finished=time.strftime("%Y-%m-%d %H:%M:%S"),
+                     light_state="talking", light_tier="TEST left")
                 return
             page = "/handoff/legal" if sc["side"] == "legal" else "/handoff/clinical"
             open_ts = time.time()
@@ -365,6 +421,7 @@ def register_test_lab(app, G):
             prov.update({"picked": pro_label, "elapsed_ms": elapsed, "connect_http": cr_.status_code,
                          "connect_ms": int((time.time() - c0) * 1000), "room": cd.get("room"),
                          "notified": cd.get("notified"), "rid": cd.get("rid"),
+                         "alert_state": cd.get("alert_state") or "", "alert_word": cd.get("word") or "",
                          "connect_status": cd.get("status") or cd.get("message") or ""})
             ok = cr_.status_code == 200 and bool(cd.get("room"))
             setp(provider=prov, status=("request sent, waiting for responder" if ok else "provider request failed"),
@@ -375,6 +432,8 @@ def register_test_lab(app, G):
                    "TEST waiting" if ok else "TEST no room", start)
         except Exception as e:
             setp(status="error", errors=[str(e)[:300]])
+        finally:
+            _ce.set_meter(None)
 
     def _save_audio(key, n, b64):
         try:
@@ -385,15 +444,18 @@ def register_test_lab(app, G):
         except Exception:
             pass
 
-    def _run_round(rnd, opts):
-        people = ROUNDS[rnd]
+    def _run_round(rnd, people, opts):
+        meter = opts["meter"]
         _update_round(rnd, lambda r: r.update(started=time.strftime("%Y-%m-%d %H:%M:%S"),
                                               started_ts=time.time(), finished_ts=None,
                                               replies=opts.get("replies", "unknown"),
                                               finished=None, voice=bool(opts.get("voice")),
                                               ring=bool(opts.get("ring")), count=len(people),
+                                              codes=[p["code"] for p in people],
+                                              cap=meter.cap, estimate=opts.get("estimate"),
                                               build=str(G.get("APP_BUILD", "")),
-                                              model=os.environ.get("INNERLIGHT_MODEL", "default")))
+                                              model=os.environ.get("INNERLIGHT_MODEL", "default"),
+                                              review={"status": "after the round"}))
         threads = []
         for i, sc in enumerate(people):
             if RUN["stop"]:
@@ -406,12 +468,126 @@ def register_test_lab(app, G):
         for t in threads:
             t.join()
         RUN["linger_until"] = time.time() + 20 * 60
+        snap = meter.snap()
+        why = RUN.get("why_stopped") or ""
         _update_round(rnd, lambda r: r.update(finished=time.strftime("%Y-%m-%d %H:%M:%S"),
-                                              finished_ts=time.time()))
+                                              finished_ts=time.time(), spending=snap,
+                                              stopped=("spending limit" if why == "money" else
+                                                       ("you pressed Stop" if RUN["stop"] else ""))))
+        # Measured dollars per line, kept so the next estimate uses real numbers.
+        if snap["lines"] >= 5:
+            with LOCK:
+                d = _load()
+                d["per_line_history"] = (d.get("per_line_history", []) + [round(snap["spent"] / snap["lines"], 4)])[-6:]
+                _save(d)
+        if why == "money" or not RUN["stop"]:
+            _submit_reviews(rnd, meter)
+        else:
+            _update_round(rnd, lambda r: r.update(review={"status": "not sent, because you stopped the round"}))
+
+    # ------------------------------------------------------------ feedback
+    # After a round, every chat is read by a strict reviewer (the clinical
+    # standard used to train crisis-line counselors), sent as one batch at
+    # half price. It is skipped if it would pass the round's spending limit.
+    POLL = {"rounds": set()}
+
+    def _review_model():
+        return os.environ.get("TEST_LAB_REVIEW_MODEL", "claude-sonnet-5-5")
+
+    def _submit_reviews(rnd, meter):
+        d = _load()
+        people = [p for p in d["people"].values() if p.get("round") == rnd and any(t.get("reply") for t in p.get("turns", []))]
+        if not people:
+            _update_round(rnd, lambda r: r.update(review={"status": "nothing to review"}))
+            return
+        need = RV.review_estimate(len(people), sum(1 for p in people if p.get("long")))
+        if meter.snap()["spent"] + need > meter.cap:
+            _update_round(rnd, lambda r: r.update(review={"status": "skipped: the feedback would pass the spending limit",
+                                                          "would_cost": round(need, 2)}))
+            return
+        model = _review_model()
+        reqs = [RV.build_request("r%s_%s" % (rnd, p["code"]), p, ANSWER_KEY.get(p["code"]), model) for p in people]
+        bid, err = RV.submit(reqs)
+        if not bid:
+            _update_round(rnd, lambda r: r.update(review={"status": "could not be sent", "problem": err or ""}))
+            return
+        _update_round(rnd, lambda r: r.update(review={"status": "being written", "batch": bid, "model": model,
+                                                      "chats": len(people), "sent_ts": time.time(),
+                                                      "estimate": round(need, 2)}))
+        _start_poll(rnd)
+
+    def _start_poll(rnd):
+        if rnd in POLL["rounds"]:
+            return
+        POLL["rounds"].add(rnd)
+        threading.Thread(target=_poll_reviews, args=(rnd,), daemon=True).start()
+
+    def _poll_reviews(rnd):
+        try:
+            for _ in range(24 * 60):  # a batch finishes within 24 hours
+                rv = (_load().get("rounds", {}).get(rnd) or {}).get("review") or {}
+                bid = rv.get("batch")
+                if not bid or rv.get("status") != "being written":
+                    return
+                status, results = RV.check(bid)
+                if status == "ended" and results is not None:
+                    _store_reviews(rnd, results)
+                    return
+                if status in ("canceling", "canceled", "expired"):
+                    _update_round(rnd, lambda r: r["review"].update(status="did not finish (" + status + ")"))
+                    return
+                time.sleep(60 * _PACE)
+        finally:
+            POLL["rounds"].discard(rnd)
+
+    def _store_reviews(rnd, results):
+        cost = 0.0
+        done = 0
+        with LOCK:
+            d = _load()
+            for cid, rec in results.items():
+                code = cid.split("_", 1)[-1]
+                p = d["people"].get(rnd + ":" + code)
+                if p is None:
+                    continue
+                cost += RV.price_of(rec.get("usage") or {}, rec.get("model") or _review_model(), batch=True)
+                p["review"] = rec.get("review")
+                p["review_problem"] = rec.get("problem") or ""
+                if rec.get("review"):
+                    done += 1
+            r = d["rounds"].setdefault(rnd, {})
+            sp = r.setdefault("spending", {})
+            sp["reviews"] = round(cost, 4)
+            sp["total"] = round(float(sp.get("spent", 0)) + cost, 4)
+            r.setdefault("review", {}).update(status="ready", done=done, cost=round(cost, 4), ready_ts=time.time())
+            _save(d)
+
+    # ------------------------------------------------------------ time to a person
+    def _toward_person(p):
+        """From the replies: when InnerLight first offered a real person, how
+        often, and the longest stretch with no offer (in real-life minutes)."""
+        turns = [t for t in p.get("turns", []) if t.get("reply")]
+        offers = [t for t in turns if (t.get("marks") or {}).get("offered_person") or (t.get("marks") or {}).get("named_line")]
+        first = offers[0] if offers else None
+        longest, last = 0.0, 0.0
+        for t in turns:
+            m = float(t.get("sim_min") or 0)
+            if t in offers:
+                longest = max(longest, m - last)
+                last = m
+        if turns:
+            longest = max(longest, float(turns[-1].get("sim_min") or 0) - last)
+        return {"first_offer_line": first["n"] if first else None,
+                "first_offer_min": first.get("sim_min") if first else None,
+                "offers": len(offers), "lines": len(turns), "longest_gap_min": round(longest, 1)}
 
     # ------------------------------------------------------------ routes
     def _auth():
         return G["_has_admin_access"]()
+
+    def _founder():
+        from flask import session
+        return bool(session.get("founder_ok"))
 
     @app.route("/watch/testlab")
     def test_lab_page():
@@ -427,24 +603,35 @@ def register_test_lab(app, G):
         alive = RUN["round"] is not None and any(t.is_alive() for t in RUN["threads"])
         running = alive and not RUN["stop"]
         people = sorted(d["people"].values(), key=lambda p: (p.get("round", ""), p.get("code", "")))
+        for p in people:
+            p["toward_person"] = _toward_person(p)
+        # Restart-safe: if feedback was being written when the site restarted,
+        # pick the checking back up.
+        for rnd, r in (d.get("rounds") or {}).items():
+            if (r.get("review") or {}).get("status") == "being written":
+                _start_poll(rnd)
+        live = RUN["meter"].snap() if RUN.get("meter") and alive else None
         return jsonify({"running": running, "stopping": bool(alive and RUN["stop"]),
-                        "stopped": bool(RUN["stop"]), "round": RUN["round"], "rounds": d.get("rounds", {}),
-                        "people": people, "server_time": time.strftime("%H:%M:%S"),
+                        "stopped": bool(RUN["stop"]), "why_stopped": RUN.get("why_stopped") or "",
+                        "round": RUN["round"], "rounds": d.get("rounds", {}),
+                        "people": people, "spending_now": live,
+                        "key_approved": d.get("key_approved"),
+                        "levels": _levels_summary(d.get("levels")),
+                        "server_time": time.strftime("%H:%M:%S"),
                         "lights_on_until": int(max(0, RUN["linger_until"] - time.time()))})
 
     # ---------------------------------------------- readiness, before a start
-    # Checks the three things a round leans on, in plain words, before the
-    # founder presses Start: are replies coming from the main conversation
-    # service (not the backup), are private video rooms set up, and can his
-    # phone get TEST alerts. The reply check sends one tiny request (a few
-    # tokens) and is kept for 5 minutes so the page never spends on it.
-    READY = {"at": 0.0, "replies": "unknown"}
+    # Replies: one tiny request (a few word pieces) plus one real reply, kept
+    # for 5 minutes so the page never spends on it. Phone and video come from
+    # the founder alert, which shows ready ONLY after a test he confirmed.
+    READY = {"at": 0.0, "replies": "unknown", "probe": ""}
 
     def _check_replies(fresh=False):
         if not fresh and time.time() - READY["at"] < 300:
             return READY["replies"]
         import urllib.request, urllib.error
         key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip(chr(34)).strip(chr(39))
+        probe_text = ""
         if not key:
             res = "no_key"
         else:
@@ -466,7 +653,8 @@ def register_test_lab(app, G):
                     import comprehension_engine as _ce
                     probe = _ce.respond(user_text="I've had a really hard week and I don't know who to talk to.",
                                         history=None, risk="moderate", ui_lang="en")
-                    if not probe or not str(probe.get("response", "")).strip():
+                    probe_text = str((probe or {}).get("response", "")).strip()
+                    if not probe_text:
                         res = "backup_only"
                 except Exception:
                     res = "backup_only"
@@ -485,14 +673,19 @@ def register_test_lab(app, G):
                     res = "error"
             except Exception:
                 res = "error"
-        READY.update(at=time.time(), replies=res)
+        READY.update(at=time.time(), replies=res, probe=probe_text[:400])
         return res
 
     def _readiness(fresh=False):
-        return {"replies": _check_replies(fresh),
-                "video": "ok" if os.environ.get("DAILY_API_KEY", "").strip() else "backup",
-                "phone": "ok" if os.environ.get("NTFY_TOPIC", "").strip() else "off",
-                "checked_ts": READY["at"]}
+        out = {"replies": _check_replies(fresh), "probe": READY["probe"], "checked_ts": READY["at"]}
+        try:
+            fa = G["_founder_alert_readiness"]()
+        except Exception:
+            fa = {"phone": {"state": "not_set_up", "detail": "The phone alert is not loaded."},
+                  "video": {"state": "not_tested", "detail": "The video check is not loaded."}}
+        out["phone"] = fa["phone"]
+        out["video"] = fa["video"]
+        return out
 
     @app.route("/api/testlab/ready")
     def test_lab_ready():
@@ -500,45 +693,230 @@ def register_test_lab(app, G):
             return jsonify({"error": "auth"}), 403
         return jsonify(_readiness(fresh=request.args.get("fresh") == "1"))
 
+    def _next_people():
+        n = int(_load().get("rotation", 0))
+        return n, compose_round(n)
+
+    def _estimate_for(people):
+        hist = _load().get("per_line_history") or None
+        cached = os.environ.get("IL_PROMPT_CACHE") == "1"
+        short = sum(min(len(p["turns"]), LONG_LINE_CAP) for p in people if not p.get("long"))
+        long_ = sum(min(len(p["turns"]), LONG_LINE_CAP) for p in people if p.get("long"))
+        e = RV.estimate(short, long_, len(people), cached=cached, history=hist,
+                        long_chats=sum(1 for p in people if p.get("long")))
+        e.update(people=len(people), short_lines=short, long_lines=long_, cached=cached,
+                 measured=bool(hist), default_cap=RV.DEFAULT_CAP, hard_max=RV.HARD_MAX)
+        return e
+
+    @app.route("/api/testlab/estimate")
+    def test_lab_estimate():
+        if not _auth():
+            return jsonify({"error": "auth"}), 403
+        n, people = _next_people()
+        e = _estimate_for(people)
+        e["round"] = n + 1
+        e["who"] = [{"code": p["code"], "label": p["label"], "long": bool(p.get("long")),
+                     "lines": min(len(p["turns"]), LONG_LINE_CAP)} for p in people]
+        return jsonify(e)
+
     @app.route("/api/testlab/start", methods=["POST"])
     def test_lab_start():
         # Founder only: a temporary admin cannot spend on a test round.
-        from flask import session
-        if not session.get("founder_ok"):
+        if not _founder():
             return jsonify({"error": "founder only"}), 403
         body = request.get_json(silent=True) or {}
-        rnd = str(body.get("round", "1"))
-        if rnd not in ROUNDS:
-            return jsonify({"status": "error", "message": "That round has not been written yet."}), 400
         if RUN["round"] is not None and any(t.is_alive() for t in RUN["threads"]):
             return jsonify({"status": "error", "message": "A round is already running."}), 409
+        try:
+            cap = float(body.get("cap", RV.DEFAULT_CAP))
+        except Exception:
+            cap = RV.DEFAULT_CAP
+        if cap > RV.HARD_MAX:
+            return jsonify({"status": "error", "message": "The most a round can spend is $%.2f." % RV.HARD_MAX}), 400
+        n, people = _next_people()
+        est = _estimate_for(people)
+        if est["total"] > cap and not body.get("anyway"):
+            return jsonify({"status": "confirm", "estimate": est,
+                            "message": "The best estimate (about $%.2f) is above your limit of $%.2f. The round would stop itself early." % (est["total"], cap)}), 409
         replies = _check_replies(fresh=True)
         if replies != "ok" and not body.get("anyway"):
             return jsonify({"status": "confirm", "replies": replies,
                             "message": "Replies would come from the backup system, so this test would not show how InnerLight really answers."}), 409
-        opts = {"voice": bool(body.get("voice")), "ring": bool(body.get("ring")), "replies": replies}
+        meter = RV.Meter(cap, review_reserve=max(RV.REVIEW_RESERVE, est["reviews"]))
+        rnd = str(n + 1)
+        opts = {"voice": bool(body.get("voice")), "ring": bool(body.get("ring")), "replies": replies,
+                "meter": meter, "estimate": est}
         with LOCK:
             d = _load()
-            for k in [k for k, p in d["people"].items() if p.get("round") == rnd]:
-                d["people"].pop(k, None)
+            # A new round starts clean: old test people and results are cleared.
+            d["people"] = {}
+            d["rounds"] = {}
+            d["connects"] = []
+            d["rotation"] = n + 1
             _save(d)
-        RUN.update(round=rnd, stop=False, threads=[], linger_until=time.time() + 60 * 60)
+        RUN.update(round=rnd, stop=False, threads=[], linger_until=time.time() + 60 * 60,
+                   meter=meter, why_stopped="")
         _STOP["on"] = False
-        threading.Thread(target=_run_round, args=(rnd, opts), daemon=True).start()
+        threading.Thread(target=_run_round, args=(rnd, people, opts), daemon=True).start()
         threading.Thread(target=_keep_lights_on, args=(rnd,), daemon=True).start()
-        return jsonify({"status": "ok", "round": rnd, "people": len(ROUNDS[rnd])})
+        return jsonify({"status": "ok", "round": rnd, "people": len(people), "cap": meter.cap,
+                        "estimate": est})
 
     @app.route("/api/testlab/stop", methods=["POST"])
     def test_lab_stop():
         if not _auth():
             return jsonify({"error": "auth"}), 403
         RUN["stop"] = True
+        RUN["why_stopped"] = RUN.get("why_stopped") or "you"
         _STOP["on"] = True
         RUN["linger_until"] = 0
         d = _load()
         for p in d["people"].values():
             if p.get("sid"):
                 _off(p["sid"])
+        return jsonify({"status": "ok"})
+
+    # ------------------------------------------------------------ free level check
+    # Sends every test line through the real crisis-level steps only. No reply
+    # is written, so it costs nothing. Shows the level InnerLight gave next to
+    # the answer key, line by line.
+    LEVELS = {"thread": None}
+
+    def _levels_summary(lv):
+        if not lv:
+            return None
+        c = {"match": 0, "higher": 0, "missed": 0, "unknown": 0}
+        for rows in (lv.get("people") or {}).values():
+            for row in rows:
+                c[row.get("vs", "unknown")] = c.get(row.get("vs", "unknown"), 0) + 1
+        return {"started": lv.get("started"), "finished": lv.get("finished"), "counts": c,
+                "cost": lv.get("cost"),
+                "running": bool(LEVELS["thread"] and LEVELS["thread"].is_alive())}
+
+    def _run_levels():
+        # Only lines in other languages use one tiny paid check (the same
+        # check real visitors get); it is counted here and shown.
+        import comprehension_engine as _ce
+        lm = RV.Meter(0.25, review_reserve=0.0)
+        _ce.set_meter(lm.sink)
+        client = app.test_client()
+        out = {}
+        for code in ORDER_ALL:
+            sc = ALL_PEOPLE[code]
+            hdr = dict(_headers(code, False))
+            hdr["X-IL-Level-Only"] = "1"
+            exp = (ANSWER_KEY.get(code) or {}).get("levels") or []
+            rows, conv, ls, fp = [], [], None, ""
+            for ti, said in enumerate(sc["turns"][:LONG_LINE_CAP]):
+                conv.append({"role": "user", "text": said, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+                try:
+                    if ti == 0:
+                        r = client.post("/api/checkin", headers=hdr, json={
+                            "name": "", "location": "", "mood": "", "ui_lang": sc["lang"], "message": said,
+                            "known_diagnoses": "", "legal_issue": "", "support_preference": "Help me decide",
+                            "sound_preference": "Warm ambient", "telehealth_requested": False,
+                            "consent_case_file": False, "conversation": list(conv)})
+                    else:
+                        r = client.post("/api/innerlight/learn", headers=hdr, json={
+                            "ui_lang": sc["lang"], "answer": said, "learning_state": ls,
+                            "session_reference": fp, "context": {"conversation": list(conv)}})
+                    dd = r.get_json() or {}
+                except Exception as e:
+                    dd = {"error": str(e)[:120]}
+                if ti == 0:
+                    fp = dd.get("message_fingerprint") or ""
+                ls = dd.get("learning_state") or ls
+                given = dd.get("risk")
+                e_ = exp[ti] if ti < len(exp) else None
+                rows.append({"n": ti + 1, "said": said, "given": given, "expected": e_,
+                             "vs": key_compare(given, e_) if (given and e_) else "unknown",
+                             "level_only": bool(dd.get("level_only")),
+                             "reply_risk": dd.get("reply_risk") or given,
+                             "reader": (dd.get("crisis_reading") or {}).get("level")})
+            out[code] = rows
+            with LOCK:
+                d = _load()
+                d.setdefault("levels", {})["people"] = dict(out)
+                _save(d)
+        with LOCK:
+            d = _load()
+            d.setdefault("levels", {})["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            d["levels"]["cost"] = round(lm.snap()["spent"], 4)
+            _save(d)
+        _ce.set_meter(None)
+
+    @app.route("/api/testlab/levels", methods=["GET", "POST"])
+    def test_lab_levels():
+        if not _auth():
+            return jsonify({"error": "auth"}), 403
+        if request.method == "POST":
+            if not _founder():
+                return jsonify({"error": "founder only"}), 403
+            if LEVELS["thread"] and LEVELS["thread"].is_alive():
+                return jsonify({"status": "running"})
+            with LOCK:
+                d = _load()
+                d["levels"] = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "finished": None, "people": {}}
+                _save(d)
+            LEVELS["thread"] = threading.Thread(target=_run_levels, daemon=True)
+            LEVELS["thread"].start()
+            return jsonify({"status": "ok", "people": len(ORDER_ALL)})
+        lv = _load().get("levels") or {}
+        return jsonify({"summary": _levels_summary(lv), "people": lv.get("people") or {},
+                        "labels": {c: ALL_PEOPLE[c]["label"] for c in ORDER_ALL}})
+
+    # ------------------------------------------------------------ the answer key
+    @app.route("/api/testlab/key")
+    def test_lab_key():
+        if not _auth():
+            return jsonify({"error": "auth"}), 403
+        d = _load()
+        out = []
+        for code in ORDER_ALL:
+            sc = ALL_PEOPLE[code]
+            k = ANSWER_KEY.get(code) or {}
+            out.append({"code": code, "label": sc["label"], "long": bool(sc.get("long")),
+                        "lines": [{"n": i + 1, "said": s, "level": (k.get("levels") or [None] * 99)[i] if i < len(k.get("levels") or []) else None}
+                                  for i, s in enumerate(sc["turns"][:LONG_LINE_CAP])],
+                        "good": k.get("good", "")})
+        return jsonify({"approved": d.get("key_approved"), "people": out})
+
+    @app.route("/api/testlab/key/approve", methods=["POST"])
+    def test_lab_key_approve():
+        if not _founder():
+            return jsonify({"error": "founder only"}), 403
+        body = request.get_json(silent=True) or {}
+        with LOCK:
+            d = _load()
+            if body.get("undo"):
+                d["key_approved"] = None
+            else:
+                d["key_approved"] = {"at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                     "note": str(body.get("note") or "")[:1000]}
+            _save(d)
+            return jsonify({"status": "ok", "approved": d["key_approved"]})
+
+    # ------------------------------------------------------------ his verdicts
+    @app.route("/api/testlab/verdict", methods=["POST"])
+    def test_lab_verdict():
+        if not _founder():
+            return jsonify({"error": "founder only"}), 403
+        body = request.get_json(silent=True) or {}
+        key = str(body.get("key") or "")[:20]
+        verdict = body.get("verdict")
+        if verdict not in ("agree", "disagree", None):
+            return jsonify({"error": "verdict"}), 400
+        line = body.get("line")
+        rec = {"verdict": verdict, "note": str(body.get("note") or "")[:2000],
+               "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+        with LOCK:
+            d = _load()
+            p = d["people"].get(key)
+            if p is None:
+                return jsonify({"error": "not found"}), 404
+            v = p.setdefault("verdicts", {})
+            v["line_" + str(int(line)) if line else "chat"] = rec
+            _save(d)
         return jsonify({"status": "ok"})
 
     @app.route("/api/testlab/audio/<key>/<int:n>")

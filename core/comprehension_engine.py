@@ -45,6 +45,31 @@ def _fast_fields(max_tokens):
     return fields
 
 
+# ---- Spending meter (Dec 2026, for the Crisis Test Lab's spending stop) ----
+# Every model reply carries a "usage" count of the word pieces read and
+# written. When the Test Lab runs a test person, it hands this module a place
+# to add those counts up (per thread), so the lab can stop itself BEFORE a
+# round goes over the founder's limit. Real visitors: no meter is set, so
+# nothing changes for them.
+_METER = threading.local()
+
+
+def set_meter(sink):
+    """sink(usage_dict, model) is called after every model reply on this
+    thread; pass None to turn the meter off."""
+    _METER.sink = sink
+
+
+def _meter(data):
+    sink = getattr(_METER, "sink", None)
+    if sink is None:
+        return
+    try:
+        sink(dict(data.get("usage") or {}), str(data.get("model") or MODEL))
+    except Exception:
+        pass
+
+
 def _why_empty(data):
     """One plain line for the log when a model call came back with no words."""
     try:
@@ -291,11 +316,23 @@ def respond(
             "points exactly as they are: 988, 911, and HOME to 741741."
         )
 
+    # Saving on every reply (Dec 2026, OFF until the founder says yes): the
+    # long fixed instructions are marked so the AI service can reuse them for
+    # a few minutes at about a tenth of the price. The words the model reads
+    # are exactly the same; only the price changes. Turned on only when the
+    # hosting setting IL_PROMPT_CACHE is 1.
+    sys_field: Any = system
+    if os.environ.get("IL_PROMPT_CACHE", "").strip() == "1" and system.startswith(SYSTEM_PROMPT):
+        sys_field = [{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}]
+        rest = system[len(SYSTEM_PROMPT):]
+        if rest:
+            sys_field.append({"type": "text", "text": rest})
+
     def _call(msgs):
         body = json.dumps({
             "model": MODEL,
             **_fast_fields(500),  # non-Latin scripts use more tokens per sentence; 300 once truncated real replies mid-word
-            "system": system,
+            "system": sys_field,
             "messages": msgs,
         }).encode("utf-8")
         req = urllib.request.Request(
@@ -310,6 +347,7 @@ def respond(
         )
         with urllib.request.urlopen(req, timeout=20) as r:
             data = json.loads(r.read().decode("utf-8"))
+        _meter(data)
         text = ""
         for p in data.get("content", []):
             if p.get("type") == "text":
@@ -376,6 +414,7 @@ def translate_texts(texts, ui_lang):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             data = json.loads(r.read().decode("utf-8"))
+        _meter(data)
         text = ""
         for p in data.get("content", []):
             if p.get("type") == "text":
@@ -424,6 +463,7 @@ def verify_texts(source_texts, translated_texts, ui_lang):
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
             data = json.loads(r.read().decode("utf-8"))
+        _meter(data)
         text = ""
         for p in data.get("content", []):
             if p.get("type") == "text":
@@ -489,6 +529,7 @@ def classify_signals(user_text):
     try:
         with urllib.request.urlopen(req, timeout=12) as r:
             data = json.loads(r.read().decode("utf-8"))
+        _meter(data)
         text = ""
         for p in data.get("content", []):
             if p.get("type") == "text":
@@ -608,6 +649,7 @@ def _ask_page_model(system, user_text, ui_lang, timeout=180):
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8"))
+        _meter(data)
         if data.get("stop_reason") == "max_tokens":
             # Truncated output is a hard failure: a half-written part must
             # never be treated as a translation.
