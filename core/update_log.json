@@ -2317,6 +2317,13 @@
    "kind": "fix",
    "what": "On a computer, the five buttons of The Watch (Today, Test Lab, Zenisys, Find and All tools) now stand in a strip down the left side of the screen and stay there while the page scrolls. On a phone they stay in the bar at the bottom, as before. The buttons, their order and their colors are the same on both. Help now says where to find them on each.",
    "why": "After The Watch was rebuilt, a check on a wide computer screen found that the bar of buttons had slipped to the very end of the page, out of sight. Research on screen design found that phones work best with buttons along the bottom, while wider screens work best with the same buttons in a strip down the side that is always in view."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: every finished part shows now, and a part that falls short gets one careful repair",
+   "kind": "Improved",
+   "what": "Pages in other languages are now put together part by part. Every part that passes the 0.8 quality bar shows in the visitor's language right away, and only a part that has not passed yet stays in English, instead of the whole page staying in English. When a part falls just short, the quality check now writes down exactly what is wrong, and the part is repaired once from those notes and checked again against the same 0.8 bar. Each part gets two rounds, half an hour apart, and then rests until its English changes, so no language is paid for again and again. The founder room now has a Translations page that shows, for every language, which pages are whole and which still have English parts.",
+   "why": "A look at the server's records found that the quality check was turning down a few parts of many pages, often at 0.62 to 0.72, and that one turned-down part kept a whole page in English. Tongan parts scored far lower and were tried again on every start-up with no end. Research on translation checking found that a check which names the exact problems, followed by one repair pass, recovers most near misses, that more repair rounds add little, and that languages with very little written material online need a human reader rather than endless machine tries. The old way of handling turned-down parts was rebuilt rather than patched, because the all-or-nothing page was the root of the problem."
   }
  ]
 }

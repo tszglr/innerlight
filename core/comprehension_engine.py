@@ -507,18 +507,87 @@ def classify_signals(user_text):
     return None
 
 
-def translate_html_verified(html, ui_lang, threshold=0.8):
-    """Translate a full HTML page body into ui_lang, preserving every tag,
-    attribute, URL, and entity untouched, then score the result with the
-    independent QE judge. Returns translated HTML, or None (translation
-    unavailable or judged below the bar). Used by the self-healing page
-    translation layer: pages translate themselves once, on the running
-    server, and are cached thereafter."""
+def judge_html_with_notes(src_html, out_html, ui_lang):
+    """The quality judge for one part of a page, returning (score, notes).
+
+    The score is the same whole-part 0.0-1.0 grade the founder's 0.8 bar has
+    always been measured against. The notes are new (Dec 2026): a short list
+    of the specific problems the judge found, each marked minor, major or
+    critical, in the error-span style that translation reviewers use (MQM).
+    The notes never reach a visitor; they go only into one repair pass, so a
+    part that falls just short can be fixed instead of thrown away.
+    Returns (None, []) when the judge could not be reached."""
     lang_name = LANG_NAMES.get((ui_lang or "en").strip().lower())
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip('"').strip("'")
-    if not lang_name or not key or not html or not html.strip():
-        return None
-    if api_paused():
+    if not lang_name or not key or not src_html or not out_html:
+        return None, []
+    pairs = [{"en": str(src_html), "tr": str(out_html)}]
+    body = json.dumps({
+        "model": MODEL,
+        **_fast_fields(600),
+        "system": (
+            f"You judge English-to-{lang_name} translation quality. The user sends a JSON array of "
+            "{en, tr} pairs. Score the WHOLE batch from 0.0 to 1.0 for semantic equivalence and "
+            "natural native phrasing (1.0 = every pair is a faithful, natural translation; deduct "
+            "for meaning changes, omissions, additions, or unnatural wording; ignore style "
+            "preferences). Then list the specific problems you found, at most 8, each one short "
+            "line that starts with its severity (critical, major or minor), quotes the words in "
+            "question and says what is wrong. Return ONLY this JSON: "
+            '{"score": <number>, "errors": ["<severity>: <problem>", ...]}'
+        ),
+        "messages": [{"role": "user", "content": json.dumps(pairs, ensure_ascii=False)}],
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        ANTHROPIC_URL, data=body, method="POST",
+        headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+                 "content-type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        text = ""
+        for p in data.get("content", []):
+            if p.get("type") == "text":
+                text += p.get("text", "")
+        text = text.strip()
+        if text.startswith("```"):
+            text = text.strip("`").strip()
+            if text.lower().startswith("json"):
+                text = text[4:].strip()
+        import re as _re
+        score, notes = None, []
+        try:
+            got = json.loads(text[text.find("{"):text.rfind("}") + 1])
+            score = float(got.get("score"))
+            notes = [str(e)[:300] for e in (got.get("errors") or []) if str(e).strip()][:8]
+        except Exception:
+            m = _re.search(r"(?:0?\.\d+|1\.0|0|1)", text)
+            if m:
+                score = float(m.group(0))
+        if score is not None and 0.0 <= score <= 1.0:
+            return score, notes
+    except Exception as e:
+        print(f"[comprehension] verify failed: {_api_error(e)}")
+    return None, []
+
+
+def _same_markup(src_html, out_html):
+    """True when the translated part kept the page's tags. A part that lost or
+    gained tags could break the page around it, so it is not used."""
+    # Structural tags (paragraphs, headings, links, lists, boxes) must all be
+    # there; small in-line ones (bold, italics, line breaks) may move or
+    # change, because other languages order and stress words differently.
+    tag = re.compile(r"<\s*(/?)\s*([a-zA-Z][a-zA-Z0-9]*)")
+    inline = {"em", "strong", "b", "i", "u", "br", "span", "small", "sup", "sub", "wbr", "mark"}
+    def bag(h):
+        return sorted(sl + t.lower() for sl, t in tag.findall(h or "") if t.lower() not in inline)
+    return bag(src_html) == bag(out_html)
+
+
+def _ask_page_model(system, user_text, ui_lang, timeout=180):
+    """One translation-model call for page HTML. Returns the text, or None."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip('"').strip("'")
+    if not key:
         return None
     body = json.dumps({
         "model": MODEL,
@@ -528,16 +597,8 @@ def translate_html_verified(html, ui_lang, threshold=0.8):
         # Ge'ez, Bengali) could stop half-written, be thrown away, and be
         # paid for again on every retry.
         **_fast_fields(16000),
-        "system": (
-            f"You are a professional translator producing natural, native {lang_name}. The user sends an "
-            "HTML fragment. Translate every piece of human-visible text into "
-            f"{lang_name}. PRESERVE ALL MARKUP EXACTLY: every tag, attribute, class, href, id, HTML "
-            "entity (&mdash;, &rsquo;, etc.), and any {placeholder} tokens stay byte-identical. Do not "
-            "translate content inside attribute values except title/aria-label/placeholder attributes. "
-            "Keep 988, 911, 211, proper names, and citation titles as they are. Return ONLY the "
-            "translated HTML fragment, nothing else."
-        ),
-        "messages": [{"role": "user", "content": html}],
+        "system": system,
+        "messages": [{"role": "user", "content": user_text}],
     }).encode("utf-8")
     req = urllib.request.Request(
         ANTHROPIC_URL, data=body, method="POST",
@@ -545,14 +606,11 @@ def translate_html_verified(html, ui_lang, threshold=0.8):
                  "content-type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8"))
         if data.get("stop_reason") == "max_tokens":
-            # Truncated output is a hard failure — a partial page must never
-            # be treated as a translation. (This silently broke the largest
-            # pages, and non-Latin scripts like Ge'ez hit the ceiling on
-            # pages Latin scripts fit — exactly the failure the founder
-            # caught in the African languages.)
+            # Truncated output is a hard failure: a half-written part must
+            # never be treated as a translation.
             print(f"[comprehension] page translation truncated ({ui_lang}); needs chunking")
             return None
         out = ""
@@ -566,14 +624,73 @@ def translate_html_verified(html, ui_lang, threshold=0.8):
                 out = out[4:].strip()
         if not out or "<" not in out:
             return None
-        score = verify_texts([html], [out], ui_lang)
-        if score is not None and score < threshold:
-            print(f"[comprehension] page translation rejected by QE judge ({ui_lang}): {score:.2f}")
-            return None
         return out
     except Exception as e:
         print(f"[comprehension] page translation failed ({ui_lang}): {_api_error(e)}")
     return None
+
+
+# A part that scores this low is too far from the bar for one repair pass to
+# close the gap (repair passes gain modestly), so no repair is paid for.
+_REFINE_FLOOR = 0.5
+
+
+def translate_html_part(html, ui_lang, threshold=0.8):
+    """Translate one part of a page, judge it, and when it falls just short of
+    the bar, repair it once using the judge's own notes and judge it again.
+    The bar is the founder's and never moves. Returns (html or None, score)."""
+    lang_name = LANG_NAMES.get((ui_lang or "en").strip().lower())
+    if not lang_name or not html or not html.strip() or api_paused():
+        return None, None
+    sys_tr = (
+        f"You are a professional translator producing natural, native {lang_name}. The user sends an "
+        "HTML fragment. Translate every piece of human-visible text into "
+        f"{lang_name}. PRESERVE ALL MARKUP EXACTLY: every tag, attribute, class, href, id, HTML "
+        "entity (&mdash;, &rsquo;, etc.), and any {placeholder} tokens stay byte-identical. Do not "
+        "translate content inside attribute values except title/aria-label/placeholder attributes. "
+        "Keep 988, 911, 211, proper names, and citation titles as they are. Return ONLY the "
+        "translated HTML fragment, nothing else."
+    )
+    out = _ask_page_model(sys_tr, html, ui_lang)
+    if not out:
+        return None, None
+    if not _same_markup(html, out):
+        print(f"[comprehension] page part changed the page's tags ({ui_lang}); not used")
+        return None, None
+    score, notes = judge_html_with_notes(html, out, ui_lang)
+    if score is None or score >= threshold:
+        return out, score          # judge unreachable: accepted, as before
+    print(f"[comprehension] page translation rejected by QE judge ({ui_lang}): {score:.2f}")
+    if score < _REFINE_FLOOR or not notes or api_paused():
+        return None, score
+    sys_fix = (
+        f"You are a professional {lang_name} translator and reviewer. The user sends JSON with the "
+        "English HTML fragment (en), a draft translation (draft), and a reviewer's list of problems "
+        "in the draft (problems). Return the corrected translation: fix every listed problem and "
+        "anything else that is wrong, and keep everything that is already right. PRESERVE ALL "
+        "MARKUP EXACTLY as in the English: every tag, attribute, class, href, id, HTML entity and "
+        "{placeholder} token stays byte-identical. Keep 988, 911, 211, proper names, and citation "
+        "titles as they are. Return ONLY the corrected HTML fragment, nothing else."
+    )
+    fixed = _ask_page_model(sys_fix, json.dumps(
+        {"en": html, "draft": out, "problems": notes}, ensure_ascii=False), ui_lang)
+    if not fixed or not _same_markup(html, fixed):
+        return None, score
+    score2, _ = judge_html_with_notes(html, fixed, ui_lang)
+    if score2 is None or score2 >= threshold:
+        print(f"[comprehension] page part repaired from the judge's notes ({ui_lang}): "
+              f"{score:.2f} -> {score2 if score2 is not None else 'unjudged'}")
+        return fixed, score2
+    print(f"[comprehension] repaired part still below the bar ({ui_lang}): {score2:.2f}")
+    return None, max(score, score2)
+
+
+def translate_html_verified(html, ui_lang, threshold=0.8):
+    """Translate an HTML fragment into ui_lang and hold it to the quality bar
+    (with one repair pass from the judge's notes when it falls just short).
+    Returns translated HTML, or None."""
+    out, _score = translate_html_part(html, ui_lang, threshold=threshold)
+    return out
 
 
 def _split_html_chunks(html, max_chars=4500):
@@ -683,40 +800,125 @@ def _chunk_save(lang, sha, out):
             print(f"[comprehension] chunk save failed ({lang}): {str(e)[:100]}")
 
 
-def translate_html_chunked_verified(html, ui_lang, threshold=0.8):
-    """Translate a page of ANY size into ui_lang: section-boundary chunking,
-    per-chunk translation and QE judging, strict all-or-nothing assembly —
-    a page is cached translated ONLY when every chunk succeeded, so a partial
-    or truncated translation can never be shown to anyone. Chunks already
-    translated (on any earlier day) come from the saved translations."""
+# ---- How many times a part has been tried (kept on the lasting disk) ----
+# Before Dec 2026 a part the judge turned down was tried again on every
+# start-up and every visit after 30 minutes, with no end: a language the model
+# cannot yet write well (Tongan scored 0.05-0.50) was paid for again on every
+# push. Now each part gets _CHUNK_MAX_ROUNDS rounds, 30 minutes apart, kept
+# across restarts. After that it stays in English until its English changes
+# (new English is a new part with a fresh count), and the founder's
+# translation page lists it.
+_CHUNK_MAX_ROUNDS = 2
+_CHUNK_TRIES = {}          # lang -> {sha: [rounds, last_time, best_score]}
+
+
+def _tries_path(lang):
+    return os.path.join(_CHUNK_DIR, "i18n_chunk_tries_%s.json" % lang)
+
+
+def _chunk_tries(lang):
+    with _CHUNK_LOCK:
+        t = _CHUNK_TRIES.get(lang)
+        if t is None:
+            t = {}
+            try:
+                with open(_tries_path(lang), encoding="utf-8") as f:
+                    got = json.load(f)
+                if isinstance(got, dict):
+                    t = got
+            except Exception:
+                pass
+            _CHUNK_TRIES[lang] = t
+        return t
+
+
+def _tries_note(lang, sha, score, ok):
+    with _CHUNK_LOCK:
+        t = _CHUNK_TRIES.setdefault(lang, {})
+        if ok:
+            t.pop(sha, None)
+        else:
+            rec = t.get(sha) or [0, 0, None]
+            best = rec[2]
+            if score is not None and (best is None or score > best):
+                best = round(score, 2)
+            t[sha] = [rec[0] + 1, _time.time(), best]
+        try:
+            os.makedirs(_CHUNK_DIR, exist_ok=True)
+            tmp = _tries_path(lang) + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(t, f)
+            os.replace(tmp, _tries_path(lang))
+        except Exception as e:
+            print(f"[comprehension] tries save failed ({lang}): {str(e)[:100]}")
+
+
+def translate_html_chunked_partial(html, ui_lang, threshold=0.8):
+    """Translate a page of ANY size part by part, and put the page together
+    from whatever parts passed the bar. A part that did not pass (yet) stays
+    in its original English, whole and untouched, so a visitor reads their
+    own language everywhere it is ready instead of an all-English page.
+
+    Returns None when nothing could be done (empty page, account paused),
+    otherwise a dict:
+      html     the page, translated parts plus English parts
+      total    number of parts
+      done     parts translated and passed
+      waiting  parts that will be tried again (30 minutes after a try)
+      stopped  parts that used up their rounds; English until the English changes
+      english  for each part still in English: [part number, best score or None]
+    """
     if not html or not html.strip():
         return None
     if api_paused():
         return None
     chunks = _split_html_chunks(html)
     mem = _chunk_mem(ui_lang)
-    out_parts = []
-    failed = 0
+    tries = _chunk_tries(ui_lang)
+    out_parts, english = [], []
+    done = waiting = stopped = 0
     for i, ch in enumerate(chunks):
         sha = hashlib.sha256(ch.encode("utf-8")).hexdigest()
         out = mem.get(sha)
         if not out:
-            if api_paused():
-                return None
-            last = _CHUNK_FAIL.get((ui_lang, sha), 0)
-            if _time.time() - last < _CHUNK_RETRY_AFTER:
-                failed += 1
+            rec = tries.get(sha) or [0, 0, None]
+            if rec[0] >= _CHUNK_MAX_ROUNDS:
+                stopped += 1
+                english.append([i + 1, rec[2]])
+                out_parts.append(ch)
                 continue
-            out = translate_html_verified(ch, ui_lang, threshold=threshold)
+            if api_paused() or _time.time() - rec[1] < _CHUNK_RETRY_AFTER:
+                waiting += 1
+                english.append([i + 1, rec[2]])
+                out_parts.append(ch)
+                continue
+            out, score = translate_html_part(ch, ui_lang, threshold=threshold)
             if out:
                 _chunk_save(ui_lang, sha, out)
-                _CHUNK_FAIL.pop((ui_lang, sha), None)
+                _tries_note(ui_lang, sha, score, True)
             else:
-                _CHUNK_FAIL[(ui_lang, sha)] = _time.time()
-                print(f"[comprehension] chunk {i+1}/{len(chunks)} failed ({ui_lang}); page deferred, retry in 30 min")
-                failed += 1
-                continue   # keep going: the other chunks still get saved
+                if score is not None or not api_paused():
+                    _tries_note(ui_lang, sha, score, False)
+                n = (tries.get(sha) or [0])[0]
+                if n >= _CHUNK_MAX_ROUNDS:
+                    stopped += 1
+                else:
+                    waiting += 1
+                english.append([i + 1, (tries.get(sha) or [0, 0, None])[2]])
+                print(f"[comprehension] part {i+1}/{len(chunks)} kept in English for now ({ui_lang}); "
+                      f"round {n} of {_CHUNK_MAX_ROUNDS}")
+                out_parts.append(ch)
+                continue
+        done += 1
         out_parts.append(out)
-    if failed:
-        return None
-    return "".join(out_parts)
+    return {"html": "".join(out_parts), "total": len(chunks), "done": done,
+            "waiting": waiting, "stopped": stopped, "english": english}
+
+
+def translate_html_chunked_verified(html, ui_lang, threshold=0.8):
+    """The whole page translated, or None. Kept for callers that need a page
+    with no English left in it."""
+    r = translate_html_chunked_partial(html, ui_lang, threshold=threshold)
+    if r and r["done"] == r["total"]:
+        return r["html"]
+    return None

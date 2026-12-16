@@ -12418,6 +12418,11 @@ def manifest_json():
 # "calm but alive" to match the rest of InnerLight.
 # ---------------------------------------------------------------------------
 _PAGE_I18N = {}
+# Pages that are only partly in a language yet (Dec 2026): lang -> {page key:
+# {"done", "total", "waiting", "stopped", "english", "t"}}. A page listed here
+# is shown with every finished part in the visitor's language and the rest in
+# English, and the server keeps filling in the rest within its limits.
+_PAGE_PARTIAL = {}
 _PAGE_LANGS = ("es", "zh", "hi", "pa", "bn", "tl", "to", "sw", "am", "ha", "ru", "uk", "bs")
 _PAGE_CACHE_DIR = "/var/data" if os.path.isdir("/var/data") else "/tmp/il_i18n"
 
@@ -12430,6 +12435,8 @@ def _load_page_i18n():
         pass
     for lg in _PAGE_LANGS:
         _PAGE_I18N[lg] = {}
+        _PAGE_PARTIAL[lg] = {}
+        _baked_keys = set()
         # Repo-committed translations first (native-reviewed seeds)...
         try:
             with open(_os.path.join(base, "i18n_pages_%s.json" % lg), encoding="utf-8") as f:
@@ -12447,14 +12454,31 @@ def _load_page_i18n():
                         key = fn[len(lg) + 1:-5]
                         with open(_os.path.join(baked_dir, fn), encoding="utf-8") as f:
                             _PAGE_I18N[lg][key] = _json.load(f).get("html", "")
+                        _baked_keys.add(key)
         except Exception as e:
             print("[InnerLight] baked i18n load issue (%s): %s" % (lg, str(e)[:80]))
         # ...then the runtime cache the server built for itself.
         try:
-            with open(_os.path.join(_PAGE_CACHE_DIR, "i18n_pages_%s.json" % lg), encoding="utf-8") as f:
-                _PAGE_I18N[lg].update(_json.load(f))
+            with open(_os.path.join(_PAGE_CACHE_DIR, "i18n_pages_partial_%s.json" % lg), encoding="utf-8") as f:
+                _got = _json.load(f)
+            if isinstance(_got, dict):
+                _PAGE_PARTIAL[lg] = _got
         except Exception:
             pass
+        try:
+            with open(_os.path.join(_PAGE_CACHE_DIR, "i18n_pages_%s.json" % lg), encoding="utf-8") as f:
+                _rt = _json.load(f)
+            for _k, _v in _rt.items():
+                # A whole page baked into the repo beats a partly translated
+                # one the server made for itself.
+                if _k in _baked_keys and _k in _PAGE_PARTIAL[lg]:
+                    continue
+                _PAGE_I18N[lg][_k] = _v
+        except Exception:
+            pass
+        for _k in list(_PAGE_PARTIAL[lg]):
+            if _k in _baked_keys or _k not in _PAGE_I18N[lg]:
+                _PAGE_PARTIAL[lg].pop(_k, None)
         # The Contact page no longer lists a phone number (Dec 11, 2026). A saved
         # translation made before that still has it, so drop it here: the
         # server translates the new Contact page again at start-up.
@@ -12466,6 +12490,16 @@ def _load_page_i18n():
             print("[InnerLight] page i18n %s: none yet — will self-translate on first visit" % lg)
 _load_page_i18n()
 
+def _page_needs_work(lg, key):
+    """True when a page has no translation yet, or is partly translated and
+    has parts that are due another try."""
+    if key not in _PAGE_I18N.get(lg, {}):
+        return True
+    rec = _PAGE_PARTIAL.get(lg, {}).get(key)
+    if not rec or not rec.get("waiting"):
+        return False
+    return time.time() - rec.get("t", 0) >= 30 * 60
+
 # ---- WARM-BOOT TRANSLATION: African languages first ----
 # The server does not wait to be visited. At boot it translates every info
 # page itself, in priority order set by the founder: Swahili, Amharic, and
@@ -12474,7 +12508,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v23", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v24", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -12488,7 +12522,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -12531,7 +12565,7 @@ def _warm_boot_translations():
         for lg in _WARM_ORDER:
             for key in _WARM_PAGES:
                 try:
-                    if key in _PAGE_I18N.get(lg, {}):
+                    if not _page_needs_work(lg, key):
                         continue
                     _wait_out_pause()
                     client.get(_WARM_PATHS[key] + "?lang=" + lg)  # triggers the kick
@@ -12551,7 +12585,7 @@ def _warm_boot_translations():
         # priority order again, African languages first.
         for lg in _WARM_ORDER:
             for key in _WARM_PAGES:
-                if key in _PAGE_I18N.get(lg, {}):
+                if not _page_needs_work(lg, key):
                     continue
                 try:
                     _wait_out_pause()
@@ -12570,7 +12604,10 @@ def _warm_boot_translations():
         except Exception:
             pass
         missing = [(lg, k) for lg in _WARM_ORDER for k in _WARM_PAGES if k not in _PAGE_I18N.get(lg, {})]
+        partial = [(lg, k, "%d/%d" % (r.get("done", 0), r.get("total", 0)))
+                   for lg in _WARM_ORDER for k, r in _PAGE_PARTIAL.get(lg, {}).items() if k in _WARM_PAGES]
         print("[InnerLight] warm-boot complete; still pending: %s" % (missing if missing else "none"))
+        print("[InnerLight] warm-boot: partly translated pages (parts done/total): %s" % (partial if partial else "none"))
     threading.Thread(target=_work, daemon=True).start()
 
 _warm_boot_translations()
@@ -12593,17 +12630,38 @@ def _page_i18n_kick(lang, page_key, inner_en):
         _PAGE_PENDING.add(tag)
     def _work():
         try:
-            out = comprehension_engine.translate_html_chunked_verified(inner_en, lang)
-            if out:
-                _PAGE_I18N.setdefault(lang, {})[page_key] = out
+            r = comprehension_engine.translate_html_chunked_partial(inner_en, lang)
+            if r and r["done"] > 0:
+                # Every part that passed the bar is shown now; parts that did
+                # not stay in English until they pass (or use up their tries).
+                _PAGE_I18N.setdefault(lang, {})[page_key] = r["html"]
+                parts = _PAGE_PARTIAL.setdefault(lang, {})
+                if r["done"] == r["total"]:
+                    parts.pop(page_key, None)
+                else:
+                    parts[page_key] = {"done": r["done"], "total": r["total"], "waiting": r["waiting"],
+                                       "stopped": r["stopped"], "english": r["english"], "t": time.time()}
                 try:
                     os.makedirs(_PAGE_CACHE_DIR, exist_ok=True)
                     path = os.path.join(_PAGE_CACHE_DIR, "i18n_pages_%s.json" % lang)
-                    with open(path, "w", encoding="utf-8") as f:
+                    with open(path + ".tmp", "w", encoding="utf-8") as f:
                         json.dump(_PAGE_I18N[lang], f, ensure_ascii=False)
-                    print("[InnerLight] page %r now speaks %s (cached)" % (page_key, lang))
+                    os.replace(path + ".tmp", path)
+                    ppath = os.path.join(_PAGE_CACHE_DIR, "i18n_pages_partial_%s.json" % lang)
+                    with open(ppath + ".tmp", "w", encoding="utf-8") as f:
+                        json.dump(parts, f)
+                    os.replace(ppath + ".tmp", ppath)
+                    if r["done"] == r["total"]:
+                        print("[InnerLight] page %r now speaks %s (cached)" % (page_key, lang))
+                    else:
+                        print("[InnerLight] page %r partly speaks %s: %d of %d parts (%d to try again, %d stopped)"
+                              % (page_key, lang, r["done"], r["total"], r["waiting"], r["stopped"]))
                 except Exception as e:
                     print("[InnerLight] page i18n cache write failed: %s" % str(e)[:100])
+            elif r and r["done"] == 0:
+                rec = _PAGE_PARTIAL.setdefault(lang, {}).get(page_key)
+                if rec is not None:
+                    rec["t"] = time.time()
         finally:
             with _page_pending_lock:
                 _PAGE_PENDING.discard(tag)
@@ -12845,6 +12903,9 @@ def _info_page(title, inner, page_key=None):
     if page_key and lang != "en" and lang in _PAGE_LANGS:
         _t = _PAGE_I18N.get(lang, {}).get(page_key)
         if _t:
+            if _page_needs_work(lang, page_key):
+                _PAGE_PARTIAL[lang][page_key]["t"] = time.time()
+                _page_i18n_kick(lang, page_key, inner)
             inner = _t
         else:
             _page_i18n_kick(lang, page_key, inner)
@@ -14213,7 +14274,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v23")
+    return _info_page("Building in the open", inner, "updates-v24")
 
 
 @app.route("/console")
@@ -17356,6 +17417,41 @@ def team_access(code):
         session.pop("admin_label", None)
     session.permanent = False
     return redirect("/admin")
+
+@app.route("/admin/translations")
+def admin_translations():
+    """Founder-only: which pages are fully in each language, which are partly
+    in English, and which parts stopped after their tries (Dec 2026)."""
+    if not session.get("founder_ok"):
+        return redirect("/admin")
+    names = {"es": "Spanish", "zh": "Chinese", "hi": "Hindi", "pa": "Punjabi", "bn": "Bengali",
+             "tl": "Tagalog", "to": "Tongan", "sw": "Swahili", "am": "Amharic", "ha": "Hausa",
+             "ru": "Russian", "uk": "Ukrainian", "bs": "Bosnian"}
+    rows = []
+    for lg in _WARM_ORDER:
+        have = _PAGE_I18N.get(lg, {})
+        part = _PAGE_PARTIAL.get(lg, {})
+        full = [k for k in _WARM_PAGES if k in have and k not in part]
+        partly = []
+        for k in _WARM_PAGES:
+            r = part.get(k)
+            if r:
+                partly.append("%s: %d of %d parts in %s (%d will be tried again, %d stopped)" % (
+                    _WARM_PATHS[k], r.get("done", 0), r.get("total", 0), names[lg],
+                    r.get("waiting", 0), r.get("stopped", 0)))
+        none_yet = [_WARM_PATHS[k] for k in _WARM_PAGES if k not in have]
+        rows.append("<h2>%s</h2><p>Whole pages: %d of %d</p>%s%s" % (
+            names[lg], len(full), len(_WARM_PAGES),
+            ("<p>Partly in English:</p><ul>%s</ul>" % "".join("<li>%s</li>" % x for x in partly)) if partly else "",
+            ("<p>Still all in English: %s</p>" % ", ".join(none_yet)) if none_yet else ""))
+    return ("<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            "<title>Translations</title><style>body{font-family:system-ui;margin:20px;max-width:720px;color:#1b2559}"
+            "h2{margin:18px 0 4px;font-size:18px}p,li{font-size:15px;line-height:1.45}</style></head><body>"
+            "<p><a href='/admin'>&larr; Back</a></p><h1>Translations</h1>"
+            "<p>A part that passed the 0.8 bar shows in the visitor's language. A part that did not stays in English. "
+            "Each part gets 2 rounds, 30 minutes apart, then stops until its English changes.</p>"
+            + "".join(rows) + "</body></html>")
+
 
 @app.route("/api/admin/grants", methods=["GET", "POST"])
 def admin_grants():
