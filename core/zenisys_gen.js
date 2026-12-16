@@ -398,6 +398,12 @@
       band.arp = ['harp', 'nylon', 'vibes', 'epiano', 'piano', 'steelgtr', 'kalimba'].filter(freeOf)[0] || null;
       if (!band.arp) padInst = freePad();
     }
+    // the person's own band, chosen in the lesson: the tune, the chords, the bass and the sparkle
+    var ob = opts.band || {}, usable = function (x) { return x && INST[x] && !INST[x].fx && exclude.indexOf(x) === -1; };
+    if (usable(ob.melody)) { band.melody = ob.melody; if (band.melody2 === ob.melody) band.melody2 = null; }
+    if (usable(ob.bass)) band.bass = ob.bass;
+    if (ob.color === 'none') band.color = null; else if (usable(ob.color)) band.color = ob.color;
+    if (ob.pad === 'strings' || usable(ob.pad)) padInst = ob.pad;
     if (include.length && band.counter && include.indexOf(band.counter) === -1 && S.counter.some(function (p) { return include.indexOf(p[0]) !== -1; })) band.counter = pickInst(S.counter, null);
 
     var ev = [];
@@ -520,6 +526,10 @@
 
     // the tune: a 2-bar idea, repeated and answered the way songs do
     var melR = [Math.max(S.melRange[0], INST[band.melody].range[0]) + Math.round(bright * 2), Math.min(S.melRange[1], INST[band.melody].range[1]) + Math.round(bright * 2)];
+    if (melR[1] - melR[0] < 12) {   // a lower voice (cello, horn, sax): sing in the middle of its own range, the calmest part of it
+      var ir = INST[band.melody].range, mid = Math.round((ir[0] + ir[1]) / 2);
+      melR = [Math.max(ir[0] + 2, mid - 7), Math.min(ir[1] - 2, mid + 7)];
+    }
     var dens = S.density * densityUser * (0.8 + 0.5 * a0);
     var gap = 0.34 * bpm / 60;   // tune notes at least a third of a second apart
     var motifA = makeRhythm(r, 2 * BPB, dens, S.sub, gap), contourA = makeContour(r, motifA.length);
@@ -677,11 +687,14 @@
     var recipe = { v: 2, engine: ENGINE, seed: seed, style: styleName, tension: tension, hr: opts.hr != null ? opts.hr : null,
       startBpm: opts.startBpm != null ? +opts.startBpm : null, prevKey: opts.prevKey != null ? opts.prevKey : null, key: opts.key != null ? opts.key : null, pieceIndex: idx, include: include.slice(), exclude: exclude.slice(),
       tempoBias: bias, density: densityUser, brightness: bright };
+    if (opts.band) recipe.band = { melody: ob.melody || null, pad: ob.pad || null, bass: ob.bass || null, color: ob.color || null };
     return {
       v: 2, engine: ENGINE, seed: seed, lane: laneName, style: styleName, name: S.name, levelDb: S.level || 0, mode: 'major', key: key,
       bpm: +bpm.toFixed(2), endBpm: +endBpm.toFixed(2), bars: bars, form: form.map(function (f) { return f[0]; }),
       progression: chordsByBar.map(function (c) { return c.tok; }), band: band, insts: Object.keys(insts),
-      length: +secOf(totalBeats).toFixed(3), events: out, recipe: recipe
+      length: +secOf(totalBeats).toFixed(3), events: out, recipe: recipe,
+      band: { melody: band.melody, pad: padInst, bass: band.bass, color: band.color },
+      parts: out.reduce(function (o, e) { o[e.part] = 1; return o; }, {})
     };
   }
 
@@ -771,7 +784,7 @@
   // a channel strip of the soundboard, top to bottom, like a studio console
   var ZG_readLevel = null;
   var STRIP = { trim: 0, hpOn: 0, hpHz: 80, low: 0, mid: 0, midHz: 1000, high: 0, send: 1, pan: 0, mute: 0, solo: 0 };
-  var STRIP_LIMITS = { trim: [-12, 12], hpHz: [20, 400], low: [-12, 12], mid: [-12, 12], midHz: [200, 5000], high: [-12, 12], send: [0, 1.5], pan: [-1, 1] };
+  var STRIP_LIMITS = { trim: [-12, 12], hpHz: [20, 1000], low: [-12, 12], mid: [-12, 12], midHz: [200, 5000], high: [-12, 12], send: [0, 1.5], pan: [-1, 1] };
   function cleanStrip(o) {
     var out = {}; o = o || {};
     Object.keys(STRIP).forEach(function (k) {
@@ -1034,11 +1047,47 @@
     if (lane) this.lane = lane;
     return this.prepareOne(this.lane, near).then(function (p) { return self.playPrepared(p, onEnding); });
   };
-  Player.prototype.replay = function (recipe) {   // play a saved piece again, note for note
-    var self = this, p = compose(recipe.seed, recipe.style, recipe);
-    this.playing = true;
+  Player.prototype.replay = function (recipe, fadeIn) {   // play a saved piece again, note for note
+    var self = this, p = compose(recipe.seed, recipe.style, recipe), my = (this._replays = (this._replays || 0) + 1);
+    this.playing = true; this.single = null;
     if (!this.timer) this.timer = setInterval(function () { self.tick(); }, 25);
-    return this.ready(p).then(function () { if (self.playing) self.begin(p, 2.5); return p; });
+    return this.ready(p).then(function () { if (self.playing && my === self._replays) self.begin(p, fadeIn != null ? fadeIn : 2.5); return p; });
+  };
+  // get a piece's instruments ready ahead of time, so a later Play starts at once
+  Player.prototype.preload = function (recipe) { var p = compose(recipe.seed, recipe.style, recipe); return this.ready(p); };
+  // hear one instrument alone: a few soft notes, about four seconds, on its own (used to choose instruments)
+  Player.prototype.audition = function (inst, midis) {
+    var self = this, I = INST[inst];
+    if (!I || I.fx) return Promise.reject(new Error('unknown instrument'));
+    var mid = Math.round((I.range[0] + I.range[1]) / 2), base = mid - (mid % 12);
+    midis = midis || [base, base + 4, base + 7, base + 12].filter(function (m) { return m >= I.range[0] && m <= I.range[1]; });
+    if (midis.length < 3) midis = [mid - 5, mid - 1, mid + 2];
+    var p = { events: midis.map(function (m, i) { return { inst: inst, midi: m, time: i * 0.7, dur: i === midis.length - 1 ? 1.6 : 0.65, vel: 0.62, part: 'melody' }; }) };
+    return this.load().then(function () { return self.need([inst], p); }).then(function () {
+      if (self._aud) { try { fadeOut([self._aud], self.ctx.currentTime, 0.3); } catch (e) {} }
+      var g = self.ctx.createGain(); g.gain.value = 1.4; g.connect(self.dry); self._aud = g;
+      var t = self.ctx.currentTime + 0.08, any = false;
+      p.events.forEach(function (e) { if (self.sampleFor(inst, e.midi)) { any = true; self.note(e, t + e.time, { melody: g }); } });
+      if (!any) throw new Error('the recordings for this instrument did not arrive');
+      return { seconds: p.events[p.events.length - 1].time + 2.2 };
+    });
+  };
+  // the curve a channel's tone dials make, in dB, at the frequencies asked for (for the picture on the soundboard)
+  Player.prototype.curve = function (part, freqs) {
+    var s = this.strip(part), out = new Float32Array(freqs.length), mag = new Float32Array(freqs.length), ph = new Float32Array(freqs.length);
+    [s.hp, s.lo, s.mid, s.hi].forEach(function (f) {
+      if (!f || !f.getFrequencyResponse) return;
+      f.getFrequencyResponse(freqs, mag, ph);
+      for (var i = 0; i < freqs.length; i++) { var m = mag[i]; if (isFinite(m) && m > 0) out[i] += 20 * Math.log10(m); }
+    });
+    return out;
+  };
+  // what a channel is playing right now, frequency by frequency (for the moving picture behind the curve)
+  Player.prototype.spectrum = function (part) {
+    var s = this.strips && this.strips[part];
+    if (!s || !s.an || !s.an.getFloatFrequencyData) return null;
+    s.fbuf = s.fbuf || new Float32Array(s.an.frequencyBinCount); s.an.getFloatFrequencyData(s.fbuf);
+    return { data: s.fbuf, rate: this.ctx.sampleRate };
   };
   Player.prototype.stop = function (fade) {
     this.playing = false; this.single = null;
@@ -1070,9 +1119,9 @@
     s.inp = ctx.createGain(); var tail = s.inp;
     if (ctx.createBiquadFilter) {
       s.hp = ctx.createBiquadFilter(); s.hp.type = 'highpass'; s.hp.frequency.value = 10; s.hp.Q.value = 0.7;
-      s.lo = ctx.createBiquadFilter(); s.lo.type = 'lowshelf'; s.lo.frequency.value = 150; s.lo.gain.value = 0;
+      s.lo = ctx.createBiquadFilter(); s.lo.type = 'lowshelf'; s.lo.frequency.value = 250;   // 250 Hz: low enough for warmth, high enough to hear on a laptop or phone s.lo.gain.value = 0;
       s.mid = ctx.createBiquadFilter(); s.mid.type = 'peaking'; s.mid.frequency.value = 1000; s.mid.Q.value = 0.9; s.mid.gain.value = 0;
-      s.hi = ctx.createBiquadFilter(); s.hi.type = 'highshelf'; s.hi.frequency.value = 6000; s.hi.gain.value = 0;
+      s.hi = ctx.createBiquadFilter(); s.hi.type = 'highshelf'; s.hi.frequency.value = 5000; s.hi.gain.value = 0;
       tail.connect(s.hp); s.hp.connect(s.lo); s.lo.connect(s.mid); s.mid.connect(s.hi); tail = s.hi;
     }
     if (ctx.createStereoPanner) { s.pan = ctx.createStereoPanner(); tail.connect(s.pan); tail = s.pan; }

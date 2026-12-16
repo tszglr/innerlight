@@ -2303,6 +2303,13 @@
    "kind": "fix",
    "what": "Page translations now ask for the translation alone, with no hidden thinking first, and leave enough room for the longest part of a page to finish. Short translations of buttons and labels work the same way and get more time to answer.",
    "why": "The translation requests were quietly paying for thinking that nobody reads, and that thinking used up room meant for the words. In languages whose letters take more space, such as Punjabi, Bengali and Amharic, a part of a page could stop half-written, be thrown away, and be paid for again on the next try. Now each part is paid for once and finishes."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Zenisys studio: a full-size soundboard, a working 20-second example, and 31 instruments",
+   "kind": "Improved",
+   "what": "The Zenisys soundboard now fills the page with every channel in view, so there is no sideways scrolling, and on a phone the channels sit in two rows of five. Tapping a channel opens it large, with bigger dials, plain readouts, minus and plus buttons, and a live picture of the sound, so every dial shows what it is doing. The 20-second example now waits for the instruments to load, then plays the full 20 seconds and shows how much time is left. The song lesson now offers 31 instruments to choose from, and each one plays a few notes when tapped.",
+   "why": "The founder found that the 20-second example made no sound, that the board needed sideways scrolling to reach some dials, and that some dials seemed to do nothing. The example's clock had been starting before the instruments loaded, the board had fixed widths, and some dials worked at pitches that phone speakers barely play. The studio needs to be clear, calm and complete for the people who use it."
   }
  ]
 }

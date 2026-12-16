@@ -12474,7 +12474,7 @@ _load_page_i18n()
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v21", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v22", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -12488,7 +12488,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -14213,7 +14213,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v21")
+    return _info_page("Building in the open", inner, "updates-v22")
 
 
 @app.route("/console")
@@ -14829,7 +14829,7 @@ _STUDIO_DEFAULTS = {"weave": 1, "room": 0.32, "brightness": 0, "density": 1, "te
 _STUDIO_PARTS = ("melody", "counter", "pad", "arp", "bass", "pulse", "shaker", "color", "fx")
 # one soundboard channel; the same limits as the music engine (core/zenisys_gen.js STRIP_LIMITS)
 _STRIP_FLAT = {"trim": 0, "hpOn": 0, "hpHz": 80, "low": 0, "mid": 0, "midHz": 1000, "high": 0, "send": 1, "pan": 0, "mute": 0, "solo": 0}
-_STRIP_LIMITS = {"trim": (-12, 12), "hpHz": (20, 400), "low": (-12, 12), "mid": (-12, 12), "midHz": (200, 5000), "high": (-12, 12),
+_STRIP_LIMITS = {"trim": (-12, 12), "hpHz": (20, 1000), "low": (-12, 12), "mid": (-12, 12), "midHz": (200, 5000), "high": (-12, 12),
                  "send": (0, 1.5), "pan": (-1, 1)}
 for _p in _STUDIO_PARTS:
     _STUDIO_DEFAULTS["strips"][_p] = dict(_STRIP_FLAT)
@@ -14874,6 +14874,15 @@ def _clean_recipe(rc):
         out[k] = v
     if not (0 < out["seed"] < 2 ** 31):
         return None
+    band = rc.get("band")   # the instruments the person chose in the lesson: tune, chords, bass, sparkle
+    if isinstance(band, dict):
+        kept = {}
+        for role in ("melody", "pad", "bass", "color"):
+            x = band.get(role)
+            if isinstance(x, str) and re.match(r"^[a-z0-9]{1,16}$", x):
+                kept[role] = x
+        if kept:
+            out["band"] = kept
     return out
 
 @app.route("/api/zenisys/made", methods=["POST"])
@@ -18099,7 +18108,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
 <style>
  *{box-sizing:border-box;min-width:0}
  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#eef4ff 0%,#f4efff 45%,#e9fbf8 100%);color:#1b2559;min-height:100vh;font-size:16px;line-height:1.5}
- .wrap{max-width:1100px;margin:0 auto;padding:12px 14px 110px}
+ .wrap{max-width:1440px;margin:0 auto;padding:12px 14px 110px}
  .back{color:#2f6bff;text-decoration:none;font-size:14px;font-weight:700}
  h1{font-size:28px;margin:8px 0 2px;background:linear-gradient(90deg,#6a3df0,#2f6bff,#00b3a4);-webkit-background-clip:text;background-clip:text;color:transparent}
  .sub{color:#3d4a86;font-size:15px;margin:4px 0 12px}
@@ -18152,32 +18161,62 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
  .ctop .chip.on{background:linear-gradient(90deg,#6a3df0,#2f6bff);border-color:#9b8cff}
  #helpline{background:#232a45;border-radius:10px;padding:10px 12px;font-size:14.5px;color:#fff;margin-bottom:10px;min-height:44px}
  #helpline b{color:#7ce7ff}
- .strips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
- .strip{flex:0 0 108px;scroll-snap-align:start;background:linear-gradient(180deg,#262d4a,#1b2036);border:1px solid #333c63;border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
- .strip.master{flex-basis:132px;background:linear-gradient(180deg,#2b2f55,#1d2140);border-color:#7c6cff}
- .scrib{width:100%;border-radius:8px;padding:6px 4px;text-align:center;color:#10131f;font-weight:900;font-size:13.5px;line-height:1.15}
- .scrib small{display:block;font-size:10px;font-weight:800;opacity:.75;letter-spacing:.04em}
- .kwrap{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
- .knob{width:46px;height:46px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;background:#333c63}
- .knob .cap{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f6ff,#9aa3c7 60%,#5d6690)}
- .knob .ptr{position:absolute;left:50%;top:7px;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:#10131f;transform-origin:50% 16px}
- .klab{font-size:11.5px;font-weight:800;color:#e8ecff;text-align:center;line-height:1.1;cursor:help}
- .kval{font-size:11px;color:#9fb0ff}
- .twobtn{display:flex;gap:5px}
- .ms{width:44px;height:36px;border-radius:8px;border:2px solid #4a5488;background:#2a3152;color:#e8ecff;font-weight:900;font-size:11px;cursor:pointer;line-height:1}
+ /* the board: every channel fits the page, no sideways scrolling (a grid of equal columns that shrink to fit; two rows of five on a phone) */
+ .console{container-type:inline-size}
+ .strips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding-bottom:6px;overflow:visible}
+ .strip{min-width:0;background:linear-gradient(180deg,#262d4a,#1b2036);border:1px solid #333c63;border-radius:12px;padding:6px 5px;display:flex;flex-direction:column;align-items:center;gap:5px;transition:opacity .2s}
+ .strip.master{background:linear-gradient(180deg,#2b2f55,#1d2140);border-color:#7c6cff}
+ .strip.sel{border:2px solid var(--c,#fff);box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 14px var(--c,#fff)}
+ .strip.idle>*:not(.scrib):not(.idletag){opacity:.45}
+ .scrib{width:100%;min-height:44px;border-radius:8px;padding:5px 3px;text-align:center;color:#10131f;font-weight:900;font-size:clamp(11px,1.1vw,14px);line-height:1.1;background:var(--c,#fff);border:0;cursor:pointer;overflow-wrap:anywhere}
+ .scrib small{display:block;font-size:9.5px;font-weight:800;opacity:.75;letter-spacing:.04em}
+ .idletag{font-size:10.5px;font-weight:800;color:#7cff3d;text-align:center;line-height:1.1}
+ .strip.idle .idletag{color:#ffb800}
+ .thumb{width:100%;height:40px;display:block;background:#10142a;border-radius:6px;cursor:pointer}
+ .panbar{position:relative;width:100%;height:28px;border-radius:14px;background:#10142a;border:1px solid #3a4370;touch-action:none;cursor:ew-resize}
+ .panbar span{position:absolute;top:5px;font-size:10px;font-weight:900;color:#7c86b8}
+ .panbar .L{left:6px} .panbar .R{right:6px}
+ .panbar i{position:absolute;top:4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid #fff}
+ .twobtn{display:flex;gap:4px;width:100%}
+ .ms{flex:1;min-width:24px;height:36px;border-radius:8px;border:2px solid #4a5488;background:#2a3152;color:#e8ecff;font-weight:900;font-size:11px;cursor:pointer;line-height:1;padding:0 2px}
+ .ms .sm{display:none}
  .ms.on.mute{background:#ff3d6e;border-color:#ff7a9a;color:#fff} .ms.on.solo{background:#ffd60a;border-color:#ffe766;color:#10131f}
- .fbox{display:flex;gap:6px;align-items:stretch;height:190px}
+ .fbox{display:flex;gap:5px;align-items:stretch;justify-content:center;height:clamp(180px,34vh,320px)}
  .ftrack{position:relative;width:30px;height:100%;cursor:ns-resize;touch-action:none}
  .ftrack .slot{position:absolute;left:12px;top:6px;bottom:6px;width:6px;border-radius:3px;background:#0a0c16;box-shadow:inset 0 1px 3px #000}
  .ftrack .zero{position:absolute;left:2px;right:2px;height:2px;background:#7ce7ff}
  .ftrack .fcap{position:absolute;left:1px;width:28px;height:24px;margin-bottom:-12px;border-radius:5px;background:linear-gradient(180deg,#ffffff,#cfd5ea 45%,#aab2d1 55%,#eef1fb);box-shadow:0 2px 5px rgba(0,0,0,.6)}
  .ftrack .fcap i{position:absolute;left:3px;right:3px;top:10px;height:3px;border-radius:2px}
- .meter{position:relative;width:12px;height:100%;border-radius:4px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(0,0,0,.55) 5px 7px),linear-gradient(0deg,#00e08a 0%,#7cff3d 55%,#ffd60a 78%,#ff3d6e 100%)}
+ .meter{position:relative;width:10px;height:100%;border-radius:4px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(0,0,0,.55) 5px 7px),linear-gradient(0deg,#00e08a 0%,#7cff3d 55%,#ffd60a 78%,#ff3d6e 100%)}
  .meter .cover{position:absolute;left:0;right:0;top:0;height:100%;background:#0b0e1a;transform-origin:top;transform:scaleY(1)}
  .meter .pk{position:absolute;left:0;right:0;height:3px;background:#fff;bottom:0;opacity:0}
- .scale{display:flex;flex-direction:column;justify-content:space-between;font-size:9.5px;color:#9fb0ff;padding:2px 0}
- .pm{display:flex;gap:4px}
- .pm .rnd{width:44px;height:36px;border-radius:8px;border-color:#4a5488;background:#2a3152;color:#e8ecff;font-size:18px}
+ .fval{font-size:11.5px;font-weight:800;color:#e8ecff;text-align:center}
+ .pm{display:flex;gap:4px;width:100%}
+ .kb{flex:1;min-width:24px;min-height:36px;border-radius:8px;border:2px solid #4a5488;background:#2a3152;color:#e8ecff;font-size:18px;font-weight:900;cursor:pointer}
+ .kb.wide{flex:0 0 auto;font-size:13.5px;padding:0 10px;min-height:44px}
+ .kb:disabled{opacity:.35;cursor:default}
+ @container (max-width:760px){ .strips{grid-template-columns:repeat(5,minmax(0,1fr))} .ms .lg{display:none} .ms .sm{display:inline} }
+ @supports not (container-type:inline-size){ @media (max-width:820px){ .strips{grid-template-columns:repeat(5,minmax(0,1fr))} .ms .lg{display:none} .ms .sm{display:inline} } }
+ /* the selected channel, large */
+ #detail{margin-top:10px;background:linear-gradient(180deg,#232a48,#171b30);border:2px solid var(--c,#7c6cff);border-radius:14px;padding:10px 12px;color:#e8ecff}
+ .dhead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+ .dname b{font-size:20px;color:var(--c,#fff)} .dname small{font-weight:800;opacity:.7}
+ .dsay{font-size:14.5px;color:#d7defe;margin-top:2px}
+ .bigcurve{display:block;width:100%;height:clamp(160px,28vh,260px);margin-top:10px;background:#0f1328;border-radius:10px}
+ #detail .what{color:#b9c4f5}
+ .dknobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px 10px;margin-top:12px}
+ .kwrap{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%}
+ .knob{width:46px;height:46px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;background:#333c63}
+ .knob .cap{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f6ff,#9aa3c7 60%,#5d6690)}
+ .knob .ptr{position:absolute;left:50%;top:7px;width:3px;height:13px;margin-left:-1.5px;border-radius:2px;background:#10131f;transform-origin:50% 16px}
+ .knob.big{width:68px;height:68px} .knob.big .cap{inset:8px} .knob.big .ptr{top:9px;height:20px;width:4px;margin-left:-2px;transform-origin:50% 25px}
+ .kbs{display:flex;gap:6px;width:100%;max-width:130px}
+ .klab{font-size:13px;font-weight:900;color:#fff;text-align:center;line-height:1.15;cursor:help}
+ .kval{font-size:13px;font-weight:800;color:var(--c,#9fb0ff);text-align:center;min-height:17px}
+ .khear{font-size:11.5px;color:#aab6ea;text-align:center;line-height:1.25}
+ .drow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+ .dfade{display:flex;align-items:center;gap:8px;min-width:200px}
+ .dfade .pm{width:110px}
  .rs{font-size:11px;background:transparent;border:1px solid #4a5488;color:#c7d0ff;border-radius:8px;padding:6px 6px;cursor:pointer;min-height:32px}
  .legend{background:#fff;border:2px solid #d6dcff;border-radius:14px;padding:12px;margin-top:12px}
  .legend dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 12px;margin:0;font-size:14.5px}
@@ -18192,6 +18231,19 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
  .breath{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#7ce7ff,#2f7bff);margin:10px auto;animation:breathe 4s ease-in-out infinite}
  @keyframes breathe{0%,100%{transform:scale(.7);opacity:.7}50%{transform:scale(1);opacity:1}}
  @media (prefers-reduced-motion:reduce){.breath{animation:none}}
+ /* choosing the band, and the listen line */
+ .band .role{background:#f6f7ff;border:2px solid #e1e5ff;border-radius:12px;padding:10px;margin:10px 0}
+ .band .rh b{font-size:17px;color:#3b2bb8}
+ .chip.inst{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px}
+ .chip.inst em{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;background:#eef0ff;color:#3b2bb8}
+ .chip.inst em.sug{background:#d9f8ec;color:#00705f}
+ .chip.inst em.calm.soft{background:#fff4cc;color:#7a5a00} .chip.inst em.calm.spark{background:#ffe3fb;color:#8a1a7a} .chip.inst em.calm.care{background:#ffe3e8;color:#9a1035}
+ .chip.inst.on em{background:rgba(255,255,255,.85)}
+ .band details.more{margin-top:8px} .band details.more summary{cursor:pointer;font-weight:800;color:#2f6bff;min-height:32px;padding:6px 0}
+ .band .fam{margin:6px 0} .band .fam b{display:block;font-size:13px;color:#5a63a0;margin-bottom:4px}
+ .listen{margin-top:10px}
+ .readout.ex:empty{display:none}
+ .readout.ex.green{border-left:6px solid #00c37a} .readout.ex.blue{border-left:6px solid #2f7bff} .readout.ex.amber{border-left:6px solid #ffb800} .readout.ex.no{border-left:6px solid #ff3d6e}
  .bigrange{width:100%;accent-color:#6a3df0;height:36px}
  .stars{font-size:38px;letter-spacing:4px;color:#ffb800;margin:6px 0}
  .stars .off{color:#d9dcef}
@@ -18261,8 +18313,9 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
     <button class="chip" id="pclose" type="button">Close and clear</button>
     <button class="chip" id="pflat" type="button">Reset whole board</button>
    </div>
-   <div id="helpline">Tap the name of any dial to learn what it does. Double-tap a dial to put it back where it started.</div>
+   <div id="helpline">Every channel is side by side. Tap a channel's name to open it large below, with big dials and a live picture of its sound. Tap the name of any dial to learn what it does. Double-tap a dial to put it back.</div>
    <div class="strips" id="strips"></div>
+   <div id="detail" aria-live="off"></div>
   </div>
   <div class="legend"><b style="color:#3b2bb8;font-size:16px">What each control does</b>
    <dl id="legend"></dl></div>
@@ -18321,16 +18374,6 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
     fx: ['Ocean', 'OCEAN', '#00e5b0', 'a far wash of waves in some styles']
   };
   var PARTS = ['melody', 'counter', 'pad', 'arp', 'bass', 'pulse', 'shaker', 'color', 'fx'];
-  // every control on a channel, top to bottom. [key, plain, studio name, min, max, step, start, studio view only, what it does]
-  var CTRL = [
-    ['trim', 'Starting level', 'TRIM', -12, 12, 0.5, 0, 1, 'How strong this part is before anything else changes it.'],
-    ['hpHz', 'Clean up rumble', 'LOW CUT', 0, 400, 5, 0, 1, 'Removes deep rumble this part does not need. All the way left is off.'],
-    ['high', 'Brightness', 'HIGH', -12, 12, 0.5, 0, 1, 'Adds or removes sparkle and air at the top of this part.'],
-    ['mid', 'Body', 'MID', -12, 12, 0.5, 0, 1, 'Fills out or thins the middle of this part.'],
-    ['low', 'Warmth', 'LOW', -12, 12, 0.5, 0, 1, 'Adds or removes weight and depth at the bottom of this part.'],
-    ['send', 'Space', 'REVERB SEND', 0, 1.5, 0.05, 1, 0, 'How much of this part goes into the room echo. More sounds farther away.'],
-    ['pan', 'Left / Right', 'PAN', -1, 1, 0.05, 0, 0, 'Places this part toward the left or right speaker. The middle is straight ahead.']
-  ];
   var STYLE_SAY = {
     rotate: 'Your three calm channels take turns.', symphony: 'A soft orchestra: strings, flute and harp.', pops: 'Light orchestra with piano and a gentle beat.',
     spa: 'Piano, harp and chimes, very slow, with far-off waves.', gospel: 'Warm organ and piano, like a quiet church.', quietstorm: 'Slow, smooth R&B with soft keys and sax.',
@@ -18415,7 +18458,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
     try { if (gen) gen.stop(0.5); } catch(e){}
     try { ctx.close(); } catch(e){}
     ctx = null; gen = null; rebuilt++;
-    if (makeSound() && wasPlaying) start('play');
+    if (makeSound() && wasPlaying) { if (lesson.on) lessonPlay(ex.sec, ex.label); else start('play'); }
   }
   // the light at the top
   function setBar(kind, text){
@@ -18439,7 +18482,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
     setBar('green', 'Sound is on. Press Play to hear music.');
   }
   $('bar').addEventListener('click', function(e){ if (bar.kind === 'amber' && e.target.tagName !== 'BUTTON') soundOn(); });
-  function gateGo(){ soundOn().then(function(){ chime(); }); $('gate').style.display = 'none'; }
+  function gateGo(){ soundOn().then(function(){ chime(); preloadLesson(); }); $('gate').style.display = 'none'; }
   $('gate').addEventListener('click', gateGo);
   $('gate').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') gateGo(); });
   $('chimebtn').addEventListener('click', function(){ soundOn().then(function(){ chime(); }); });
@@ -18518,7 +18561,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
   }
   $('play').addEventListener('click', function(){ lessonOff(); start('play'); });
   $('next').addEventListener('click', function(){ lessonOff(); start('next'); });
-  $('stop').addEventListener('click', function(){ if (gen) gen.stop(2); playAt = 0; clearInterval(tick); $('now').textContent = 'Stopped. The music fades out over two seconds.'; });
+  $('stop').addEventListener('click', function(){ exStop(true); if (gen) gen.stop(2); playAt = 0; clearInterval(tick); $('now').textContent = 'Stopped. The music fades out over two seconds.'; });
   function setVol(v){ v = clamp(Math.round(+v), 0, 100); $('vol').value = v; store('zs_vol', v); if (master) master.gain.setTargetAtTime(volGain(v), ctx.currentTime, 0.05); }
   $('vol').addEventListener('input', function(){ setVol(this.value); });
   $('voldn').addEventListener('click', function(){ setVol(+$('vol').value - 5); });
@@ -18526,6 +18569,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
   if (store('zs_vol') != null) $('vol').value = clamp(+store('zs_vol') || 80, 0, 100);
   var tick = null;
   function showPiece(p){
+    noteParts(p);
     if (lesson.on && lessonPiece) lessonPiece(p);
     var insts = (p.insts || []).filter(function(i){ return i !== 'ocean'; }).map(function(i){ return INST_NAMES[i] || i; });
     var a = ZG.audit(p), t0 = Date.now();
@@ -18553,61 +18597,85 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
   }
 
   // ================= the soundboard =================
-  function help(name, studio, what){ var hl = $('helpline'); clear(hl); hl.appendChild(h('b', { text: name + ' (' + studio + '): ' })); hl.appendChild(document.createTextNode(what + ' Safe to try: double-tap to put it back, or press Undo at the top.')); }
-  function fmt(key, v){
-    if (key === 'send') return Math.round(v * 100) + '%';
-    if (key === 'pan') return Math.abs(v) < 0.03 ? 'middle' : (v < 0 ? 'left ' : 'right ') + Math.round(Math.abs(v) * 100);
-    if (key === 'hpHz') return v < 20 ? 'off' : Math.round(v) + ' Hz';
-    return (v > 0 ? '+' : '') + (Math.round(v * 2) / 2) + ' dB';
+  // Built the way full-size desks and their tablet apps work: every channel side by side as a slim strip that always fits the page
+  // (no sideways scrolling), and one large "selected channel" panel below with big dials, a live picture of the sound and plain words.
+  function help(name, studio, what){ var hl = $('helpline'); clear(hl); hl.appendChild(h('b', { text: name + (studio ? ' (' + studio + ')' : '') + ': ' })); hl.appendChild(document.createTextNode(what + ' Safe to try: double-tap to put it back, or press Undo at the top.')); }
+  function r1(v){ return Math.round(v * 2) / 2; }
+  function fmt(key, v){   // what a dial is doing, in plain words
+    if (key === 'send') return Math.round(v * 100) + '% echo';
+    if (key === 'pan') return Math.abs(v) < 0.03 ? 'straight ahead' : (v < 0 ? 'left ' : 'right ') + Math.round(Math.abs(v) * 100);
+    if (key === 'hpHz') return v < 20 ? 'off' : 'cuts below ' + Math.round(v) + ' Hz';
+    if (key === 'midHz') return 'centered at ' + (v >= 1000 ? (Math.round(v / 100) / 10) + ' kHz' : Math.round(v) + ' Hz');
+    if (key === 'tone') return Math.abs(v) < 0.05 ? 'as made' : (v > 0 ? 'brighter ' : 'warmer ') + Math.round(Math.abs(v) * 100) + '%';
+    var d = r1(v), w = { trim: ['stronger', 'softer', 'as recorded'], low: ['warmer', 'less warm', 'flat'], mid: ['fuller', 'thinner', 'flat'], high: ['brighter', 'darker', 'flat'] }[key];
+    if (!w) return (d > 0 ? '+' : '') + d + ' dB';
+    return d === 0 ? w[2] : (d > 0 ? '+' : '') + d + ' dB ' + (d > 0 ? w[0] : w[1]);
   }
-  function knob(o){   // o: {label, studio, what, min, max, step, def, color, get, set, fmtKey}
-    var k = h('div', { cls: 'knob', role: 'slider', tabindex: '0', 'aria-label': o.label, 'aria-valuemin': String(o.min), 'aria-valuemax': String(o.max) });
+  // the dial that cleans up rumble works on a log scale, like a real low-cut: fine steps at the bottom, big ones at the top
+  function hpToPos(v){ return v < 20 ? 0 : 0.04 + 0.96 * Math.log(v / 20) / Math.log(50); }
+  function posToHp(p){ return p < 0.03 ? 0 : Math.round(20 * Math.pow(50, clamp((p - 0.04) / 0.96, 0, 1)) / 5) * 5; }
+  function mhToPos(v){ return Math.log(v / 200) / Math.log(25); }
+  function posToMh(p){ return Math.round(200 * Math.pow(25, clamp(p, 0, 1)) / 10) * 10; }
+  function knob(o){   // o: {label, studio, what, hear, min, max, step, def, color, get, set, fmtKey, toPos, fromPos, horiz, big}
+    var toPos = o.toPos || function(v){ return (v - o.min) / (o.max - o.min); }, fromPos = o.fromPos || function(p){ return o.min + p * (o.max - o.min); };
+    var k = h('div', { cls: 'knob' + (o.big ? ' big' : ''), role: 'slider', tabindex: '0', 'aria-label': o.label, 'aria-valuemin': String(o.min), 'aria-valuemax': String(o.max),
+      title: o.horiz ? 'Drag left or right' : 'Drag up or down' });
     var cap = h('div', { cls: 'cap' }), ptr = h('div', { cls: 'ptr' }); k.appendChild(cap); k.appendChild(ptr);
     var val = h('div', { cls: 'kval' }), lab = h('div', { cls: 'klab', text: o.label, onclick: function(){ help(o.label, o.studio, o.what); } });
+    var center = o.min < 0 && o.max > 0;   // a dial with a middle (tone, left/right) lights up from the middle, like a real desk
     function paint(){
-      var v = o.get(), f = (v - o.min) / (o.max - o.min), deg = -135 + f * 270;
+      var v = o.get(), f = clamp(toPos(v), 0, 1), deg = -135 + f * 270, c0 = center ? 135 : 0, c1 = f * 270, a = Math.min(c0, c1), b = Math.max(c0, c1);
       ptr.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
-      k.style.background = 'conic-gradient(from 225deg, ' + o.color + ' 0deg ' + (f * 270).toFixed(1) + 'deg, #333c63 ' + (f * 270).toFixed(1) + 'deg 270deg, transparent 270deg)';
+      k.style.background = 'conic-gradient(from 225deg, #333c63 0deg ' + a.toFixed(1) + 'deg, ' + o.color + ' ' + a.toFixed(1) + 'deg ' + Math.max(b, a + 2).toFixed(1) + 'deg, #333c63 ' + Math.max(b, a + 2).toFixed(1) + 'deg 270deg, transparent 270deg)';
       val.textContent = fmt(o.fmtKey, v);
       k.setAttribute('aria-valuenow', String(v)); k.setAttribute('aria-valuetext', o.label + ', ' + fmt(o.fmtKey, v));
     }
-    function setv(v){ v = clamp(Math.round(v / o.step) * o.step, o.min, o.max); if (v !== o.get()) { o.set(v); paint(); } }
+    function setv(v){ v = clamp(Math.round(v / o.step) * o.step, o.min, o.max); if (Math.abs(v - o.get()) > 1e-9) { o.set(v); paint(); } }
+    function nudge(dir){ var p = toPos(o.get()); if (o.toPos) setv(fromPos(clamp(p + dir * 0.05, 0, 1))); else setv(o.get() + dir * Math.max(o.step, (o.max - o.min) / 24)); }
     var drag = null;
-    k.addEventListener('pointerdown', function(e){ drag = { y: e.clientY, v: o.get() }; try { k.setPointerCapture(e.pointerId); } catch(x){} help(o.label, o.studio, o.what); e.preventDefault(); });
-    k.addEventListener('pointermove', function(e){ if (!drag) return; var fine = e.shiftKey ? 0.25 : 1; setv(drag.v + (drag.y - e.clientY) / 150 * (o.max - o.min) * fine); });
+    k.addEventListener('pointerdown', function(e){ drag = { x: e.clientX, y: e.clientY, p: toPos(o.get()) }; try { k.setPointerCapture(e.pointerId); } catch(x){} help(o.label, o.studio, o.what + (o.hear ? ' ' + o.hear : '')); e.preventDefault(); });
+    k.addEventListener('pointermove', function(e){ if (!drag) return; var fine = e.shiftKey ? 0.25 : 1, d = o.horiz ? (e.clientX - drag.x) : (drag.y - e.clientY); setv(fromPos(clamp(drag.p + d / 160 * fine, 0, 1))); });
     k.addEventListener('pointerup', function(){ drag = null; });
     k.addEventListener('pointercancel', function(){ drag = null; });
     k.addEventListener('dblclick', function(){ setv(o.def); });
-    k.addEventListener('wheel', function(e){ e.preventDefault(); setv(o.get() + (e.deltaY < 0 ? 1 : -1) * o.step * 2); }, { passive: false });
+    k.addEventListener('wheel', function(e){ e.preventDefault(); nudge(e.deltaY < 0 ? 1 : -1); }, { passive: false });
     k.addEventListener('keydown', function(e){
-      var big = (o.max - o.min) / 10, v = o.get(), n = null;
-      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') n = v + o.step; else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') n = v - o.step;
-      else if (e.key === 'PageUp') n = v + big; else if (e.key === 'PageDown') n = v - big; else if (e.key === 'Home') n = o.min; else if (e.key === 'End') n = o.max;
+      var n = null;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); nudge(1); return; } if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); nudge(-1); return; }
+      if (e.key === 'PageUp') n = fromPos(clamp(toPos(o.get()) + 0.2, 0, 1)); else if (e.key === 'PageDown') n = fromPos(clamp(toPos(o.get()) - 0.2, 0, 1)); else if (e.key === 'Home') n = o.min; else if (e.key === 'End') n = o.max;
       if (n != null) { e.preventDefault(); setv(n); }
     });
+    var dn = h('button', { cls: 'kb', type: 'button', 'aria-label': o.label + ' down', text: '−', onclick: function(){ nudge(-1); } });
+    var up = h('button', { cls: 'kb', type: 'button', 'aria-label': o.label + ' up', text: '+', onclick: function(){ nudge(1); } });
     paint();
-    return { el: h('div', { cls: 'kwrap' + (o.adv ? ' adv' : '') }, [k, lab, val]), paint: paint };
+    var kids = [lab, k, val, h('div', { cls: 'kbs' }, [dn, up])];
+    if (o.hear) kids.push(h('div', { cls: 'khear', text: o.hear }));
+    return { el: h('div', { cls: 'kwrap' + (o.adv ? ' adv' : '') + (o.big ? ' big' : '') }, kids), paint: paint };
   }
   // fader law: top +6 dB, 0 dB three quarters up, -20 dB a quarter up, the bottom is off
   function posToDb(p){ return p >= 0.75 ? (p - 0.75) / 0.25 * 6 : p >= 0.25 ? (p - 0.75) / 0.5 * 20 : (p <= 0.005 ? -40 : -20 - (0.25 - p) / 0.25 * 20); }
   function dbToPos(d){ return d >= 0 ? 0.75 + d / 6 * 0.25 : d >= -20 ? 0.75 + d / 20 * 0.5 : Math.max(0, 0.25 - (-20 - d) / 20 * 0.25); }
   function fader(o){   // o: {label, color, get, set, max}
-    var tr = h('div', { cls: 'ftrack', role: 'slider', tabindex: '0', 'aria-orientation': 'vertical', 'aria-label': o.label, 'aria-valuemin': '-40', 'aria-valuemax': String(o.max || 6) });
+    var tr = h('div', { cls: 'ftrack', role: 'slider', tabindex: '0', 'aria-orientation': 'vertical', 'aria-label': o.label, 'aria-valuemin': '-40', 'aria-valuemax': String(o.max || 6), title: 'Drag up or down, or tap where you want it' });
     var slot = h('div', { cls: 'slot' }), zero = h('div', { cls: 'zero' }), cap = h('div', { cls: 'fcap' }), stripe = h('i');
     stripe.style.background = o.color; cap.appendChild(stripe); tr.appendChild(slot); tr.appendChild(zero); tr.appendChild(cap);
     zero.style.bottom = 'calc(6px + ' + (dbToPos(0) * 100).toFixed(1) + '% * 0.94)';
     var mt = h('div', { cls: 'meter' }), cover = h('div', { cls: 'cover' }), pk = h('div', { cls: 'pk' }); mt.appendChild(cover); mt.appendChild(pk);
-    var sc = h('div', { cls: 'scale' }, ['+6', '0', '-10', '-20', 'off'].map(function(t){ return h('span', { text: t }); }));
-    var val = h('div', { cls: 'kval' });
+    var val = h('div', { cls: 'fval' });
     function paint(){
       var d = o.get(), p = dbToPos(d);
       cap.style.bottom = 'calc(6px + ' + (p * 100).toFixed(1) + '% * 0.94 - 12px)';
-      val.textContent = d <= -40 ? 'off' : (d > 0 ? '+' : '') + (Math.round(d * 2) / 2) + ' dB';
+      val.textContent = d <= -40 ? 'off' : (d > 0 ? '+' : '') + r1(d) + ' dB';
       tr.setAttribute('aria-valuenow', String(d)); tr.setAttribute('aria-valuetext', o.label + ' loudness, ' + val.textContent);
     }
-    function setd(d){ d = clamp(Math.round(d * 2) / 2, -40, o.max || 6); if (d < -39.5) d = -40; if (d !== o.get()) { o.set(d); paint(); } }
+    function setd(d){ d = clamp(r1(d), -40, o.max || 6); if (d < -39.5) d = -40; if (d !== o.get()) { o.set(d); paint(); } }
+    function posAt(e){ var r = tr.getBoundingClientRect ? tr.getBoundingClientRect() : null; if (!r || !r.height) return null; return clamp((r.bottom - 6 - e.clientY) / ((r.height - 12) * 0.94), 0, 1); }
     var drag = null;
-    tr.addEventListener('pointerdown', function(e){ drag = { y: e.clientY, p: dbToPos(o.get()), hgt: tr.clientHeight || 180 }; try { tr.setPointerCapture(e.pointerId); } catch(x){} help(o.label + ' loudness', 'FADER', 'How loud this part is in the mix. Push up for louder, pull down for softer; all the way down is off.'); e.preventDefault(); });
+    tr.addEventListener('pointerdown', function(e){
+      var p = dbToPos(o.get()), at = posAt(e), hgt = tr.clientHeight || 180;
+      if (at != null && Math.abs(at - p) * hgt > 18) { setd(posToDb(at)); p = at; }   // a tap away from the cap moves it there
+      drag = { y: e.clientY, p: p, hgt: hgt }; try { tr.setPointerCapture(e.pointerId); } catch(x){}
+      help(o.label + ' loudness', 'FADER', 'How loud this part is in the mix. Push up for louder, pull down for softer; all the way down is off. You can also tap where you want it.'); e.preventDefault(); });
     tr.addEventListener('pointermove', function(e){ if (!drag) return; var fine = e.shiftKey ? 0.25 : 1; setd(posToDb(clamp(drag.p + (drag.y - e.clientY) / drag.hgt * fine, 0, 1))); });
     tr.addEventListener('pointerup', function(){ drag = null; }); tr.addEventListener('pointercancel', function(){ drag = null; });
     tr.addEventListener('dblclick', function(){ setd(0); });
@@ -18617,66 +18685,210 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
       else if (e.key === 'Home') n = -40; else if (e.key === 'End') n = o.max || 6;
       if (n != null) { e.preventDefault(); setd(d <= -40 && n > -40 ? -30 : n); }
     });
-    var dn = h('button', { cls: 'rnd', type: 'button', 'aria-label': o.label + ' softer', text: '−', onclick: function(){ var d = o.get(); setd(d <= -40 ? -40 : d - 1); } });
-    var up = h('button', { cls: 'rnd', type: 'button', 'aria-label': o.label + ' louder', text: '+', onclick: function(){ var d = o.get(); setd(d <= -40 ? -30 : d + 1); } });
+    var dn = h('button', { cls: 'kb', type: 'button', 'aria-label': o.label + ' softer', text: '−', onclick: function(){ var d = o.get(); setd(d <= -40 ? -40 : d - 1); } });
+    var up = h('button', { cls: 'kb', type: 'button', 'aria-label': o.label + ' louder', text: '+', onclick: function(){ var d = o.get(); setd(d <= -40 ? -30 : d + 1); } });
     paint();
-    return { box: h('div', { cls: 'fbox' }, [sc, tr, mt]), pm: h('div', { cls: 'pm' }, [dn, up]), val: val, meter: { cover: cover, pk: pk }, paint: paint };
+    return { box: h('div', { cls: 'fbox' }, [tr, mt]), pm: h('div', { cls: 'pm' }, [dn, up]), val: val, meter: { cover: cover, pk: pk }, paint: paint };
   }
+  // ---- the live picture: a tone curve over the sound itself ----
+  var FREQS = (function(){ var n = 160, a = new Float32Array(n); for (var i = 0; i < n; i++) a[i] = 20 * Math.pow(1000, i / (n - 1)); return a; })();   // 20 Hz to 20 kHz
+  function flatCurve(st){   // when the sound is off, draw the curve from the settings (the same filters, worked out by hand)
+    var out = new Float32Array(FREQS.length);
+    for (var i = 0; i < FREQS.length; i++) {
+      var f = FREQS[i], d = 0;
+      if (st.hpOn && st.hpHz >= 20) { var x = f / st.hpHz; d += 10 * Math.log10(Math.pow(x, 4) / (1 + Math.pow(x, 4))); }
+      d += st.low / (1 + Math.pow(f / 250, 2)); d += st.high / (1 + Math.pow(5000 / f, 2));
+      var q = Math.log2(f / st.midHz); d += st.mid * Math.exp(-q * q / 0.9);
+      out[i] = d;
+    }
+    return out;
+  }
+  function curveOf(p){ var st = S.strips[p]; if (gen && gen.curve) { try { return gen.curve(p, FREQS); } catch(e){} } return flatCurve(stripForEngine(st)); }
+  function drawCurve(cv, p, opts){
+    if (!cv || !cv.getContext) return;
+    opts = opts || {};
+    var W = cv.clientWidth || cv.width, H = cv.clientHeight || cv.height, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    var g = cv.getContext('2d'); if (!g) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var col = p === 'master' ? '#ffffff' : PART[p][2], range = 15, mid = H / 2, xOf = function(f){ return Math.log(f / 20) / Math.log(1000) * W; }, yOf = function(d){ return mid - clamp(d, -range, range) / range * (H / 2 - 4); };
+    if (opts.grid) {
+      g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 1; g.fillStyle = 'rgba(200,210,255,.75)'; g.font = '11px system-ui,sans-serif';
+      [50, 100, 250, 500, 1000, 2000, 5000, 10000].forEach(function(f){ var x = xOf(f); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillText(f >= 1000 ? f / 1000 + 'k' : String(f), x + 3, H - 4); });
+      [-12, -6, 6, 12].forEach(function(d){ var y = yOf(d); g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillText((d > 0 ? '+' : '') + d, 3, y - 2); });
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.font = 'bold 12px system-ui,sans-serif';
+      g.fillText('LOW (warmth)', xOf(40), 14); g.fillText('MIDDLE (body)', xOf(500), 14); g.fillText('HIGH (brightness)', xOf(4500), 14);
+    }
+    var sp = opts.spectrum && gen ? (p === 'master' ? masterSpectrum() : gen.spectrum(p)) : null;   // the sound itself, moving
+    if (sp) {
+      var bins = sp.data.length, hz = sp.rate / 2 / bins;
+      g.beginPath(); g.moveTo(0, H);
+      for (var x = 0; x <= W; x += 2) { var f = 20 * Math.pow(1000, x / W), b = clamp(Math.round(f / hz), 1, bins - 1), db = sp.data[b]; var y = H - clamp((db + 100) / 70, 0, 1) * H; g.lineTo(x, isFinite(y) ? y : H); }
+      g.lineTo(W, H); g.closePath(); g.fillStyle = 'rgba(124,231,255,.22)'; g.fill();
+    }
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+    if (p === 'master') return;
+    var c = curveOf(p);
+    g.beginPath();
+    for (var i = 0; i < FREQS.length; i++) { var xx = xOf(FREQS[i]), yy = yOf(c[i]); if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }
+    g.strokeStyle = col; g.lineWidth = opts.grid ? 3 : 2; g.stroke();
+    if (opts.grid) {   // a dot where each tone dial works
+      var st = S.strips[p];
+      [[st.hpOn ? st.hpHz : 0, 0, 'rumble'], [250, st.low, 'warmth'], [st.midHz, st.mid, 'body'], [5000, st.high, 'brightness']].forEach(function(d){
+        if (!d[0]) return; g.beginPath(); g.arc(xOf(d[0]), yOf(d[1]), 6, 0, Math.PI * 2); g.fillStyle = col; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); });
+    }
+  }
+  var mBuf = null;
+  function masterSpectrum(){ if (!anL || !anL.getFloatFrequencyData) return null; mBuf = mBuf || new Float32Array(anL.frequencyBinCount); anL.getFloatFrequencyData(mBuf); return { data: mBuf, rate: ctx.sampleRate }; }
+  // ---- which parts are in the song playing now (a dial on a part that is not playing cannot change what you hear) ----
+  var nowParts = null, nowBand = null;
+  function playingNow(p){ return !nowParts || !!nowParts[p]; }
+  function bandSay(p){
+    if (!nowBand) return '';
+    var m = { melody: nowBand.melody, bass: nowBand.bass, color: nowBand.color, pad: nowBand.pad === 'strings' ? 'violins, violas and cellos' : nowBand.pad };
+    var x = m[p]; return x ? (INST_NAMES[x] || x) : '';
+  }
+  var CTRL = [   // key, plain name, studio name, min, max, step, start, studio view only, what it does, what you will hear
+    ['trim', 'Starting level', 'TRIM', -12, 12, 0.5, 0, 1, 'How strong this part is before anything else changes it.', 'Turn it up and the whole part gets stronger.'],
+    ['hpHz', 'Clean up rumble', 'LOW CUT', 0, 1000, 5, 0, 0, 'Removes low sound this part does not need. All the way left is off.', 'Turn it right and the part gets thinner and lighter. Past 300 Hz you hear it even on a phone.'],
+    ['low', 'Warmth', 'LOW 250 Hz', -12, 12, 0.5, 0, 0, 'Adds or removes weight and depth at the bottom of this part.', 'Up sounds fuller and rounder, down sounds lighter.'],
+    ['mid', 'Body', 'MID', -12, 12, 0.5, 0, 0, 'Fills out or thins the middle of this part.', 'Up brings the part forward, down sets it back.'],
+    ['midHz', 'Body pitch', 'MID FREQ', 200, 5000, 10, 1000, 1, 'Chooses which middle notes the Body dial works on.', 'Turn Body up first, then sweep this to hear it move.'],
+    ['high', 'Brightness', 'HIGH 5 kHz', -12, 12, 0.5, 0, 0, 'Adds or removes sparkle and air at the top of this part.', 'Up sounds clearer and airier, down sounds softer and darker.'],
+    ['send', 'Space', 'REVERB SEND', 0, 1.5, 0.05, 1, 0, 'How much of this part goes into the room echo. More sounds farther away.', 'Up and the part floats farther back in the room.'],
+    ['pan', 'Left / Right', 'PAN', -1, 1, 0.05, 0, 0, 'Places this part toward the left or right speaker. The middle is straight ahead.', 'Best heard with two speakers or headphones.']
+  ];
+  var selected = store('zs_sel') || 'melody', boardPaint = [], detailPaint = [];
+  if (selected !== 'master' && !PART[selected]) selected = 'melody';
+  function setStripVal(p, key, v, label){
+    touch(p + key, label + ' on ' + PART[p][0]);
+    if (key === 'hpHz') { S.strips[p].hpOn = v >= 20 ? 1 : 0; if (v >= 20) S.strips[p].hpHz = v; }
+    else S.strips[p][key] = v;
+    if (gen) gen.setStrip(p, stripForEngine(S.strips[p]));
+    if (!playingNow(p)) say(PART[p][0] + ' is not playing in this song, so you will hear this change when it plays. Press Next song to hear a song with it.');
+  }
+  function toggleMute(p){ remember((S.strips[p].mute ? 'Sound back on ' : 'Silence ') + PART[p][0]); S.strips[p].mute = S.strips[p].mute ? 0 : 1; if (gen) gen.setStrip(p, stripForEngine(S.strips[p])); help('Silence', 'MUTE', 'Turns this part off. Tap again to bring it back.'); drawBoard(); drawVisit(); }
+  function toggleSolo(p){ remember((S.strips[p].solo ? 'Stop playing only ' : 'Play only ') + PART[p][0]); S.strips[p].solo = S.strips[p].solo ? 0 : 1; if (gen) gen.setStrip(p, stripForEngine(S.strips[p])); help('Only this', 'SOLO', 'Plays this part alone so you can hear it clearly. Tap again to hear the whole band.'); drawBoard(); drawVisit(); }
+  function select(p){ selected = p; store('zs_sel', p); drawBoard(); }
+  function panBar(p){   // left / right as a dot between two speakers: drag it, tap a spot, or double-tap for the middle
+    var bar = h('div', { cls: 'panbar', role: 'slider', tabindex: '0', 'aria-label': PART[p][0] + ' left or right', 'aria-valuemin': '-1', 'aria-valuemax': '1', title: 'Left / Right: drag the dot' }), dot = h('i');
+    bar.appendChild(h('span', { cls: 'L', text: 'L' })); bar.appendChild(h('span', { cls: 'R', text: 'R' })); bar.appendChild(dot);
+    function paint(){ var v = S.strips[p].pan; dot.style.left = ((v + 1) / 2 * 100).toFixed(1) + '%'; dot.style.background = PART[p][2]; bar.setAttribute('aria-valuenow', String(v)); bar.setAttribute('aria-valuetext', fmt('pan', v)); }
+    function at(e){ var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : null; if (!r || !r.width) return null; return clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); }
+    function set(v){ v = clamp(Math.round(v * 20) / 20, -1, 1); if (v !== S.strips[p].pan) { setStripVal(p, 'pan', v, 'Left / Right'); paint(); detailPaint.forEach(function(f){ f(); }); } }
+    var drag = false;
+    bar.addEventListener('pointerdown', function(e){ drag = true; try { bar.setPointerCapture(e.pointerId); } catch(x){} var v = at(e); if (v != null) set(v); e.preventDefault(); });
+    bar.addEventListener('pointermove', function(e){ if (!drag) return; var v = at(e); if (v != null) set(v); });
+    bar.addEventListener('pointerup', function(){ drag = false; }); bar.addEventListener('pointercancel', function(){ drag = false; });
+    bar.addEventListener('dblclick', function(){ set(0); });
+    bar.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); set(S.strips[p].pan - 0.05); } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); set(S.strips[p].pan + 0.05); } else if (e.key === 'Home') set(-1); else if (e.key === 'End') set(1); });
+    paint(); boardPaint.push(paint);
+    return bar;
+  }
+  var thumbs = {}, bigCurve = null, idleTag = {};
   function drawBoard(){
-    var box = $('strips'); clear(box); meterEls = {};
+    var box = $('strips'); clear(box); meterEls = {}; boardPaint = []; thumbs = {}; idleTag = {};
     PARTS.forEach(function(p){
       var P = PART[p], st = S.strips[p];
-      var strip = h('div', { cls: 'strip', role: 'group', 'aria-label': P[0] + ' channel' });
-      var scrib = h('div', { cls: 'scrib', title: P[3] }, [P[0], h('small', { text: P[1] })]); scrib.style.background = P[2];
-      scrib.addEventListener('click', function(){ help(P[0], P[1], 'This channel is ' + P[3] + '.'); });
+      var strip = h('div', { cls: 'strip' + (p === selected ? ' sel' : '') + (playingNow(p) ? '' : ' idle'), role: 'group', 'aria-label': P[0] + ' channel' });
+      strip.style.setProperty('--c', P[2]);
+      var scrib = h('button', { cls: 'scrib', type: 'button', title: 'Open the ' + P[0] + ' channel below', 'aria-pressed': p === selected ? 'true' : 'false', onclick: function(){ select(p); } }, [h('span', { cls: 'nm', text: P[0] }), h('small', { text: P[1] })]);
       strip.appendChild(scrib);
-      CTRL.forEach(function(c){
-        var key = c[0];
-        var kn = knob({ label: c[1], studio: c[2], what: c[8], min: c[3], max: c[4], step: c[5], def: c[6], color: P[2], adv: c[7], fmtKey: key,
-          get: function(){ return key === 'hpHz' ? (S.strips[p].hpOn ? S.strips[p].hpHz : 0) : S.strips[p][key]; },
-          set: function(v){
-            touch(p + key, c[1] + ' on ' + P[0]);
-            if (key === 'hpHz') { S.strips[p].hpOn = v >= 20 ? 1 : 0; if (v >= 20) S.strips[p].hpHz = v; }
-            else S.strips[p][key] = v;
-            if (gen) gen.setStrip(p, stripForEngine(S.strips[p]));
-          } });
-        strip.appendChild(kn.el);
-      });
-      var mute = h('button', { cls: 'ms mute' + (st.mute ? ' on' : ''), type: 'button', 'aria-pressed': st.mute ? 'true' : 'false', title: 'Silence: turns this part off' }, ['SILENCE']);
-      var solo = h('button', { cls: 'ms solo' + (st.solo ? ' on' : ''), type: 'button', 'aria-pressed': st.solo ? 'true' : 'false', title: 'Only this: plays this part alone' }, ['ONLY THIS']);
-      mute.addEventListener('click', function(){ remember((S.strips[p].mute ? 'Sound back on ' : 'Silence ') + P[0]); S.strips[p].mute = S.strips[p].mute ? 0 : 1; if (gen) gen.setStrip(p, stripForEngine(S.strips[p])); help('Silence', 'MUTE', 'Turns this part off. Tap again to bring it back.'); drawBoard(); drawVisit(); });
-      solo.addEventListener('click', function(){ remember((S.strips[p].solo ? 'Stop playing only ' : 'Play only ') + P[0]); S.strips[p].solo = S.strips[p].solo ? 0 : 1; if (gen) gen.setStrip(p, stripForEngine(S.strips[p])); help('Only this', 'SOLO', 'Plays this part alone so you can hear it clearly. Tap again to hear the whole band.'); drawBoard(); drawVisit(); });
-      strip.appendChild(h('div', { cls: 'twobtn' }, [mute, solo]));
-      var fd = fader({ label: P[0], color: P[2], get: function(){ return S.roleDb[p]; }, set: function(d){ touch(p + 'fader', 'Loudness of ' + P[0]); S.roleDb[p] = d; if (gen) gen.setRoleDb(p, d); } });
+      var tag = h('div', { cls: 'idletag', text: playingNow(p) ? 'playing' : 'not in this song' }); idleTag[p] = tag; strip.appendChild(tag);
+      var th = h('canvas', { cls: 'thumb', width: '96', height: '40', title: 'Tone picture: tap to open this channel', onclick: function(){ select(p); } }); thumbs[p] = th; strip.appendChild(th);
+      strip.appendChild(panBar(p));
+      strip.appendChild(h('div', { cls: 'twobtn' }, [
+        h('button', { cls: 'ms mute' + (st.mute ? ' on' : ''), type: 'button', 'aria-pressed': st.mute ? 'true' : 'false', title: 'Silence: turns this part off', onclick: function(){ toggleMute(p); } }, [h('span', { cls: 'lg', text: 'Silence' }), h('span', { cls: 'sm', text: 'S' })]),
+        h('button', { cls: 'ms solo' + (st.solo ? ' on' : ''), type: 'button', 'aria-pressed': st.solo ? 'true' : 'false', title: 'Only this: plays this part alone', onclick: function(){ toggleSolo(p); } }, [h('span', { cls: 'lg', text: 'Only this' }), h('span', { cls: 'sm', text: 'O' })])]));
+      var fd = fader({ label: P[0], color: P[2], get: function(){ return S.roleDb[p]; }, set: function(d){ touch(p + 'fader', 'Loudness of ' + P[0]); S.roleDb[p] = d; if (gen) gen.setRoleDb(p, d); detailPaint.forEach(function(f){ f(); }); } });
       strip.appendChild(fd.box); strip.appendChild(fd.val); strip.appendChild(fd.pm);
+      boardPaint.push(fd.paint);
       meterEls[p] = fd.meter;
-      strip.appendChild(h('button', { cls: 'rs', type: 'button', text: 'Reset this channel', onclick: function(){ remember('Reset ' + P[0]); S.strips[p] = flatStrip(); S.roleDb[p] = 0; if (gen) { gen.setStrip(p, S.strips[p]); gen.setRoleDb(p, 0); } drawBoard(); drawVisit(); } }));
       box.appendChild(strip);
     });
-    // the master section
-    var m = h('div', { cls: 'strip master', role: 'group', 'aria-label': 'Master' });
-    var ms = h('div', { cls: 'scrib' }, ['Whole band', h('small', { text: 'MASTER' })]); ms.style.background = 'linear-gradient(90deg,#ff3d8b,#ffd60a,#7cff3d,#00d1ff,#9b5cff)';
-    m.appendChild(ms);
-    m.appendChild(knob({ label: 'Room size', studio: 'REVERB RETURN', what: 'How much room echo the whole band sits in. More sounds like a bigger hall.', min: 0, max: 0.7, step: 0.02, def: 0.32, color: '#7ce7ff', fmtKey: 'send',
-      get: function(){ return S.room; }, set: function(v){ touch('room', 'Room size'); S.room = v; if (gen) gen.setRoom(v); } }).el);
-    m.appendChild(knob({ label: 'Brightness', studio: 'MASTER TONE', what: 'Makes the whole band a little warmer or a little more open on top.', min: -1, max: 1, step: 0.1, def: 0, color: '#ffd60a', fmtKey: 'tone', adv: 1,
-      get: function(){ return S.brightness; }, set: function(v){ touch('brightness', 'Whole-band brightness'); S.brightness = v; if (gen) gen.setOptions({ brightness: v }); } }).el);
-    m.appendChild(h('div', { cls: 'klab', text: 'Safety limiter: always on' }));
-    var mf = fader({ label: 'Your listening', color: '#ffffff', max: 8, get: function(){ var v = +$('vol').value; return v <= 0 ? -40 : clamp(Math.round(volDb(v) * 2) / 2, -40, 8); },
+    // the master strip
+    var m = h('div', { cls: 'strip master' + (selected === 'master' ? ' sel' : ''), role: 'group', 'aria-label': 'Master' });
+    m.appendChild(h('button', { cls: 'scrib', type: 'button', title: 'Open the whole-band controls below', onclick: function(){ select('master'); } }, [h('span', { cls: 'nm', text: 'Whole band' }), h('small', { text: 'MASTER' })]));
+    m.appendChild(h('div', { cls: 'idletag', text: 'limiter on' }));
+    var th2 = h('canvas', { cls: 'thumb', width: '96', height: '40', onclick: function(){ select('master'); } }); thumbs.master = th2; m.appendChild(th2);
+    var mf = fader({ label: 'Your listening', color: '#ffffff', max: 8, get: function(){ var v = +$('vol').value; return v <= 0 ? -40 : clamp(r1(volDb(v)), -40, 8); },
       set: function(d){ var v = d <= -40 ? 0 : d >= -24 ? d / 0.4 + 80 : 20 - (-24 - d) / 1.8; setVol(v); } });
     var two = h('div', { cls: 'meter' }), c2 = h('div', { cls: 'cover' }), p2 = h('div', { cls: 'pk' }); two.appendChild(c2); two.appendChild(p2);
     mf.box.appendChild(two);
     meterEls.L = mf.meter; meterEls.R = { cover: c2, pk: p2 };
     m.appendChild(mf.box); m.appendChild(mf.val); m.appendChild(mf.pm);
-    m.appendChild(h('div', { cls: 'klab', text: 'Only you hear this volume' }));
+    boardPaint.push(mf.paint);
     box.appendChild(m);
+    drawDetail();
+  }
+  function drawDetail(){   // the selected channel, large
+    var box = $('detail'); if (!box) return; clear(box); detailPaint = [];
+    var p = selected, isM = p === 'master', P = isM ? ['Whole band', 'MASTER', '#ffffff', 'every part together, after the safety limiter'] : PART[p];
+    box.style.setProperty('--c', P[2]);
+    var order = PARTS.concat(['master']), i = order.indexOf(p);
+    var head = h('div', { cls: 'dhead' }, [
+      h('button', { cls: 'kb wide', type: 'button', text: '← ' + (order[i - 1] ? (order[i - 1] === 'master' ? 'Whole band' : PART[order[i - 1]][0]) : ''), disabled: i === 0 ? 'disabled' : null, onclick: function(){ if (i > 0) select(order[i - 1]); } }),
+      h('div', { cls: 'dname' }, [h('b', { text: P[0] }), h('small', { text: ' ' + P[1] }), h('div', { cls: 'dsay', text: isM ? 'Everything you hear, together. The safety limiter is always on, so nothing can get painfully loud.'
+        : 'This channel is ' + P[3] + '. ' + (playingNow(p) ? (bandSay(p) ? 'Playing now: ' + bandSay(p) + '.' : 'Playing in this song.') : 'It is not playing in the current song, so its dials change nothing you hear right now. Press Next song to hear a song with it.') })]),
+      h('button', { cls: 'kb wide', type: 'button', text: (order[i + 1] ? (order[i + 1] === 'master' ? 'Whole band' : PART[order[i + 1]][0]) : '') + ' →', disabled: i === order.length - 1 ? 'disabled' : null, onclick: function(){ if (i < order.length - 1) select(order[i + 1]); } })]);
+    box.appendChild(head);
+    var cv = h('canvas', { cls: 'bigcurve', width: '900', height: '220', role: 'img', 'aria-label': isM ? 'The sound of the whole band, from low notes on the left to high notes on the right.' : 'The tone curve for ' + P[0] + ': the line shows what the tone dials do, the light blue shape is the sound playing now.' });
+    bigCurve = cv; box.appendChild(cv);
+    box.appendChild(h('div', { cls: 'what', text: isM ? 'The light blue shape is the sound itself: low notes on the left, high notes on the right. It moves with the music.'
+      : 'The colored line shows what your tone dials do: above the middle line is boosted, below is cut. The light blue shape behind it is the sound itself, moving with the music.' }));
+    var row = h('div', { cls: 'dknobs' });
+    if (isM) {
+      [knob({ big: 1, label: 'Room size', studio: 'REVERB RETURN', what: 'How much room echo the whole band sits in.', hear: 'Up sounds like a bigger hall; down sounds close and dry.', min: 0, max: 0.7, step: 0.02, def: 0.32, color: '#7ce7ff', fmtKey: 'send',
+          get: function(){ return S.room; }, set: function(v){ touch('room', 'Room size'); S.room = v; if (gen) gen.setRoom(v); } }),
+       knob({ big: 1, label: 'Whole-band brightness', studio: 'MASTER TONE', what: 'Makes the whole band warmer or more open on top.', hear: 'A gentle change you hear on the cymbals and bells.', min: -1, max: 1, step: 0.05, def: 0, color: '#ffd60a', fmtKey: 'tone',
+          get: function(){ return S.brightness; }, set: function(v){ touch('brightness', 'Whole-band brightness'); S.brightness = v; if (gen) gen.setOptions({ brightness: v }); } })]
+        .forEach(function(k){ row.appendChild(k.el); detailPaint.push(k.paint); });
+      box.appendChild(row);
+      box.appendChild(h('div', { cls: 'what', text: 'Your listening volume is the white fader on the Whole band strip. It only changes what you hear on this computer.' }));
+      return;
+    }
+    CTRL.forEach(function(c){
+      var key = c[0];
+      var o = { big: 1, label: c[1], studio: c[2], what: c[8], hear: c[9], min: c[3], max: c[4], step: c[5], def: c[6], color: P[2], adv: c[7], fmtKey: key, horiz: key === 'pan',
+        get: function(){ return key === 'hpHz' ? (S.strips[p].hpOn ? S.strips[p].hpHz : 0) : S.strips[p][key]; },
+        set: function(v){ setStripVal(p, key, v, c[1]); boardPaint.forEach(function(f){ f(); }); } };
+      if (key === 'hpHz') { o.toPos = hpToPos; o.fromPos = posToHp; o.step = 1; }
+      if (key === 'midHz') { o.toPos = mhToPos; o.fromPos = posToMh; o.step = 1; }
+      var k = knob(o); row.appendChild(k.el); detailPaint.push(k.paint);
+    });
+    box.appendChild(row);
+    var big = fader({ label: P[0], color: P[2], get: function(){ return S.roleDb[p]; }, set: function(d){ touch(p + 'fader', 'Loudness of ' + P[0]); S.roleDb[p] = d; if (gen) gen.setRoleDb(p, d); boardPaint.forEach(function(f){ f(); }); } });
+    detailPaint.push(big.paint);
+    box.appendChild(h('div', { cls: 'drow' }, [
+      h('div', { cls: 'dfade' }, [h('div', { cls: 'klab', text: 'Loudness' }), big.val, big.pm]),
+      h('button', { cls: 'btn ' + (S.strips[p].mute ? 'danger' : 'quiet'), type: 'button', text: S.strips[p].mute ? 'Silenced: tap to bring it back' : 'Silence this part', onclick: function(){ toggleMute(p); } }),
+      h('button', { cls: 'btn ' + (S.strips[p].solo ? 'gold' : 'quiet'), type: 'button', text: S.strips[p].solo ? 'Playing only this: tap for the whole band' : 'Play only this part', onclick: function(){ toggleSolo(p); } }),
+      h('button', { cls: 'btn quiet', type: 'button', text: 'Reset this channel', onclick: function(){ remember('Reset ' + P[0]); S.strips[p] = flatStrip(); S.roleDb[p] = 0; if (gen) { gen.setStrip(p, S.strips[p]); gen.setRoleDb(p, 0); } drawBoard(); drawVisit(); } })]));
+  }
+  // the pictures move with the music: about 20 times a second, and never while the board is closed
+  function drawPictures(){
+    var open = $('boardbox') && $('boardbox').open !== false;
+    if (open && !document.hidden) {
+      Object.keys(thumbs).forEach(function(p){ drawCurve(thumbs[p], p, { spectrum: p === 'master' }); });
+      if (bigCurve) drawCurve(bigCurve, selected, { grid: 1, spectrum: 1 });
+    }
+    setTimeout(drawPictures, 50);
+  }
+  setTimeout(drawPictures, 200);
+  function noteParts(piece){   // a new song began: show which channels have something to play
+    nowParts = piece && piece.parts ? piece.parts : null; nowBand = piece && piece.band ? piece.band : null;
+    PARTS.forEach(function(p){ var el = idleTag[p]; if (!el) return; el.textContent = playingNow(p) ? 'playing' : 'not in this song'; var s = el.parentNode; if (s) s.className = 'strip' + (p === selected ? ' sel' : '') + (playingNow(p) ? '' : ' idle'); });
+    drawDetail();
   }
   function drawLegend(){
     var dl = $('legend'); clear(dl);
-    [['Channel name', 'The colored label at the top says which part of the band this channel is.']]
-      .concat(CTRL.map(function(c){ return [c[1] + ' (' + c[2] + ')' + (c[7] ? ', studio view' : ''), c[8]]; }))
+    [['Channel name', 'The colored button at the top of each strip. Tap it to open that channel large, below the strips.'],
+     ['Playing / not in this song', 'Says whether this part has notes in the song playing now. A part that is not in the song cannot change what you hear.'],
+     ['Tone picture', 'The small line under the name shows what that channel\'s tone dials are doing. Flat means untouched.'],
+     ['Left / Right bar', 'The dot shows where the part sits between your left and right speakers. Drag it, or double-tap for the middle.']]
+      .concat(CTRL.map(function(c){ return [c[1] + ' (' + c[2] + ')' + (c[7] ? ', studio view' : ''), c[8] + ' ' + c[9]]; }))
       .concat([['Silence (MUTE)', 'Turns this part off. Tap again to bring it back.'], ['Only this (SOLO)', 'Plays this part alone. Tap again to hear the whole band.'],
-        ['Loudness (FADER)', 'How loud this part is. The blue line is the starting level. All the way down is off. The − and + buttons move it one step.'],
+        ['Loudness (FADER)', 'How loud this part is. The blue line is the starting level. All the way down is off. Tap anywhere on it, drag it, or use − and +.'],
         ['Light column (METER)', 'Shows how loud this part is playing right now: green is calm, yellow is full, red is too hot.'],
         ['Reset this channel', 'Puts every control on that channel back to where it started.'],
         ['Room size (MASTER)', 'How much room echo the whole band sits in.'], ['Safety limiter', 'Always on. It catches any sudden loud moment, so nothing can ever hurt your ears.']])
@@ -18823,34 +19035,134 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
   $('fkept').addEventListener('click', function(){ onlyKept = true; $('fkept').className = 'chip on'; $('fall').className = 'chip'; loadMade(); });
 
   // ================= the lesson: make a song, get stars =================
-  var lesson = { on: false, step: 0, style: null, bpm: null, lead: null, mix: { melody: 0, pad: 0, bass: 0, pulse: 0, color: 0 }, room: 0.32, roomName: 'Chapel',
+  var lesson = { on: false, step: 0, style: null, bpm: null, band: {}, mix: { melody: 0, pad: 0, bass: 0, pulse: 0, color: 0 }, room: 0.32, roomName: 'Chapel',
     moved: {}, seed: 0, last: null, best: 0, saved: false };
-  var lessonPiece = null;
-  var STEPS = ['Meet calm music', 'Pick a style', 'Choose the speed', 'Choose the lead voice', 'Balance the band', 'Choose the room', 'Listen and get stars'];
+  var STEPS = ['Meet calm music', 'Pick a style', 'Choose the speed', 'Choose your band', 'Balance the band', 'Choose the room', 'Listen and get stars'];
   var ROOMS = [['Small room', 0.14, 'Close and cozy, like a quiet living room.'], ['Chapel', 0.32, 'A soft echo, like a small church.'], ['Big hall', 0.5, 'A large, floating echo, like a concert hall.']];
   var MIX5 = [['melody', 'The tune', 'Make the tune easy to hear. It leads the song.'], ['pad', 'Chords', 'The chords hold everything up. Keep them a little under the tune.'],
     ['bass', 'Bass', 'The low notes give the song its floor. Keep them under the tune.'], ['pulse', 'Soft pulse', 'The gentle heartbeat. Soft is best for calm.'], ['color', 'Sparkle', 'Bells and chimes. A little goes a long way.']];
+  // ---- choosing the band: every role gets the style's own picks first, then the whole orchestra, grouped by family ----
+  // How calm each sound is comes from the research (slow, soft, held, middle-register sounds feel calmest; brass and very high reeds least). My proposal, for you to tune.
+  var CALM = { strings: 'very', violins: 'very', violas: 'very', cellos: 'very', piano: 'very', harp: 'very', flute: 'very', nylon: 'very', vibes: 'very', epiano: 'very', organ: 'very', kalimba: 'very', glass: 'very',
+    horn: 'soft', trombone: 'soft', mutedtpt: 'soft', clarinet: 'soft', bassoon: 'soft', altosax: 'soft', tenorsax: 'soft', cello: 'soft', violin: 'soft', basses: 'soft', ebass: 'soft', pizzbass: 'soft', steelgtr: 'soft', egtr: 'soft',
+    chimes: 'spark', glock: 'spark', marktree: 'spark', oboe: 'care', sopsax: 'care' };
+  var CALM_SAY = { very: 'very calm', soft: 'calm when soft', spark: 'a little goes far', care: 'use gently' };
+  var FAMILY = [['Strings', ['violin', 'violins', 'violas', 'cello', 'cellos', 'basses', 'pizzbass', 'strings']], ['Woodwinds', ['flute', 'clarinet', 'oboe', 'bassoon', 'altosax', 'tenorsax', 'sopsax']],
+    ['Brass', ['horn', 'mutedtpt', 'trombone']], ['Keys', ['piano', 'epiano', 'organ', 'vibes']], ['Plucked', ['harp', 'nylon', 'steelgtr', 'egtr', 'kalimba', 'ebass']], ['Bells', ['chimes', 'glock', 'glass']]];
+  var ROLES = [
+    ['melody', 'The tune', 'The voice that sings the melody.', ['piano', 'harp', 'flute', 'nylon', 'vibes', 'epiano', 'violin', 'violins', 'cello', 'clarinet', 'horn', 'altosax', 'kalimba', 'oboe', 'mutedtpt', 'tenorsax', 'sopsax', 'steelgtr', 'egtr', 'organ']],
+    ['pad', 'The chords', 'The soft held sound under everything.', ['strings', 'organ', 'epiano', 'piano', 'harp', 'nylon', 'vibes', 'horn']],
+    ['bass', 'The bass', 'The low notes, the floor of the song.', ['cellos', 'basses', 'pizzbass', 'ebass', 'bassoon', 'trombone', 'cello', 'piano']],
+    ['color', 'The sparkle', 'Bells or chimes now and then. You can also choose none.', ['none', 'chimes', 'vibes', 'glock', 'kalimba', 'harp', 'glass']]];
+  function instName(k){ return k === 'strings' ? 'Strings (violins, violas, cellos)' : k === 'none' ? 'No sparkle' : (INST_NAMES[k] || k); }
+  function stylePicks(role){   // the style's own instruments for this role, most used first
+    var s = ZG.STYLES[lesson.style || 'spa'], v = s[role];
+    if (typeof v === 'string') return [v];
+    return (v || []).slice().sort(function(a, b){ return b[1] - a[1]; }).map(function(x){ return x[0]; });
+  }
+  function canUse(k){ return k === 'none' || k === 'strings' || (ZG.INST[k] && !ZG.INST[k].fx && S.exclude.indexOf(k) === -1); }
+  var aud = { inst: null, say: '' };
+  function audition(role, k){
+    lesson.band[role] = k; lesson.moved['band' + role] = 1;
+    aud.inst = k; aud.say = k === 'none' ? 'No sparkle chosen. The song will have no bells.' : 'Getting the ' + instName(k) + ' ready…';
+    drawLesson();
+    if (k === 'none') return;
+    var a = k === 'strings' ? 'violins' : k;
+    soundOn().then(function(){
+      if (gen.playing) { exStop(true); gen.stop(1); }
+      return gen.audition(a);
+    }).then(function(){ if (aud.inst === k) { aud.say = 'Playing a few notes of the ' + instName(k) + '.'; drawLesson(); } })
+      .catch(function(){ if (aud.inst === k) { aud.say = 'The ' + instName(k) + ' recording did not arrive. Check the internet connection, then tap it again.'; drawLesson(); } });
+  }
+  function bandPicker(){
+    var wrap = h('div', { cls: 'band' });
+    ROLES.forEach(function(r){
+      var role = r[0], picks = stylePicks(role).filter(canUse), chosen = lesson.band[role] || picks[0];
+      if (role === 'color' && picks.indexOf('none') === -1) picks.push('none');
+      function chip(k, sug){
+        var c = CALM[k];
+        return h('button', { cls: 'chip inst' + (chosen === k ? ' on' : ''), type: 'button', 'aria-pressed': chosen === k ? 'true' : 'false', title: 'Choose it and hear a few notes',
+          onclick: function(){ audition(role, k); } }, [h('span', { text: instName(k) }), sug ? h('em', { cls: 'sug', text: 'suggested' }) : null, c ? h('em', { cls: 'calm ' + c, text: CALM_SAY[c] }) : null]);
+      }
+      var row = h('div', { cls: 'row' }); picks.forEach(function(k){ row.appendChild(chip(k, 1)); });
+      var more = h('details', { cls: 'more' }, [h('summary', { text: 'More instruments for ' + r[1].toLowerCase() })]);
+      FAMILY.forEach(function(f){
+        var ks = f[1].filter(function(k){ return r[3].indexOf(k) !== -1 && picks.indexOf(k) === -1 && canUse(k); });
+        if (!ks.length) return;
+        var fr = h('div', { cls: 'row' }); ks.forEach(function(k){ fr.appendChild(chip(k, 0)); });
+        more.appendChild(h('div', { cls: 'fam' }, [h('b', { text: f[0] }), fr]));
+      });
+      if (lesson.band[role] && picks.indexOf(lesson.band[role]) === -1) more.open = true;
+      wrap.appendChild(h('div', { cls: 'role' }, [h('div', { cls: 'rh' }, [h('b', { text: r[1] }), h('span', { cls: 'what', text: ' ' + r[2] + ' Now: ' + instName(chosen || 'none') + '.' })]), row, more]));
+    });
+    if (aud.say) wrap.appendChild(h('div', { cls: 'readout', role: 'status', text: aud.say }));
+    return wrap;
+  }
   function lessonRecipe(){
-    var st = lesson.style || 'spa', S2 = ZG.STYLES[st];
-    return { seed: lesson.seed || 1, style: st, startBpm: lesson.bpm || Math.round((S2.bpm[0] + S2.bpm[1]) / 2), include: lesson.lead ? [lesson.lead] : [], exclude: S.exclude.slice(),
+    var st = lesson.style || 'spa', S2 = ZG.STYLES[st], b = {};
+    ['melody', 'pad', 'bass', 'color'].forEach(function(k){ if (lesson.band[k]) b[k] = lesson.band[k]; });
+    var rc = { seed: lesson.seed || 1, style: st, startBpm: lesson.bpm || Math.round((S2.bpm[0] + S2.bpm[1]) / 2), include: [], exclude: S.exclude.slice(),
       tension: 0.3, pieceIndex: 0, tempoBias: 0, density: S.density, brightness: S.brightness };
+    if (Object.keys(b).length) rc.band = b;
+    return rc;
   }
   function lessonApplyMix(){
     if (!gen) return;
     PARTS.forEach(function(p){ gen.setRoleDb(p, lesson.mix[p] != null ? lesson.mix[p] : S.roleDb[p]); });
     gen.setRoom(lesson.room);
   }
-  var previewTimer = null;
-  function lessonPlay(seconds){
+  // ---- the listen buttons: get ready, then play, then count down from the first sound (not from the tap) ----
+  var ex = { state: 'idle', sec: 0, label: '', end: 0, begun: 0, heard: 0, err: '', asked: 0, my: 0 }, exTimer = null, preloaded = '';
+  function preloadLesson(){   // load the instruments ahead, so the example starts at once
+    if (!gen || !lesson.style && lesson.step > 0) return;
+    var rc = lessonRecipe(), k = JSON.stringify(rc); if (k === preloaded) return; preloaded = k;
+    gen.preload(rc).catch(function(){ preloaded = ''; });
+  }
+  function exPaint(){ var el = $('exstatus'); if (el) { var x = exLine(); el.textContent = x[0]; el.className = 'readout ex ' + x[1]; } var b = $('exstop'); if (b) b.style.display = ex.state === 'playing' || ex.state === 'loading' ? '' : 'none'; }
+  function exLine(){
+    if (ex.state === 'loading') return [(Date.now() - ex.asked > 12000 ? 'Still getting the instruments ready. A slow connection can take a little while.' : 'Getting the instruments ready…'), 'blue'];
+    if (ex.state === 'playing') {
+      if (ctx && ctx.state !== 'running') return ['The browser paused the sound. Tap the light at the top to wake it. The countdown waits for you.', 'amber'];
+      var t = ctx ? ctx.currentTime : 0;
+      if (t < ex.begun) return ['Starting…', 'blue'];
+      if (!ex.heard && t - ex.begun > 6) return ['Playing, but no sound is reaching the meters yet. Check your volume, or tap "Restart sound" at the top.', 'amber'];
+      if (!ex.sec) return ['Playing your whole song. It fades in softly.', 'green'];
+      var left = Math.max(0, Math.ceil(ex.end - t));
+      return ['Playing: ' + left + (left === 1 ? ' second' : ' seconds') + ' left. It fades in softly.', 'green'];
+    }
+    if (ex.state === 'done') return ['Finished. Tap the button to hear it again.', 'ok'];
+    if (ex.state === 'error') return [ex.err, 'no'];
+    return ['', ''];
+  }
+  function exTick(){
+    if (ex.state === 'playing' && ctx) {
+      if (ctx.currentTime >= ex.begun && heardAt > ex.asked && Date.now() - heardAt < 1500) ex.heard = 1;
+      if (ex.sec && ctx.state === 'running' && ctx.currentTime >= ex.end) { ex.state = 'done'; if (gen) gen.stop(2.5); }
+    }
+    if (ex.state === 'loading' || ex.state === 'playing') { exPaint(); return; }
+    exPaint(); clearInterval(exTimer); exTimer = null;
+  }
+  function exStop(quiet){ if (ex.state === 'loading' || ex.state === 'playing') { ex.state = quiet ? 'idle' : 'done'; ex.my++; } if (!quiet && gen) gen.stop(2); exPaint(); }
+  function lessonPlay(seconds, label){
     lesson.on = true;
+    var my = ++ex.my;
+    ex.state = 'loading'; ex.sec = seconds || 0; ex.label = label || ''; ex.heard = 0; ex.err = ''; ex.asked = Date.now();
+    exPaint(); if (!exTimer) exTimer = setInterval(exTick, 250);
     soundOn().then(function(){
-      lessonApplyMix(); playAt = Date.now();
-      gen.replay(lessonRecipe()).catch(function(e){ setBar('red', 'The instruments could not load: ' + e.message + '.'); });
-      clearTimeout(previewTimer);
-      if (seconds) previewTimer = setTimeout(function(){ if (lesson.on && gen) gen.stop(2.5); }, seconds * 1000);
+      if (my !== ex.my) return;
+      lessonApplyMix();
+      return gen.replay(lessonRecipe(), 1);
+    }).catch(function(e){
+      if (my !== ex.my) return;
+      ex.state = 'error'; ex.err = 'The instruments did not arrive (' + (e && e.message || 'no connection') + '). Check the internet connection, then tap the button again.'; exPaint();
+      setBar('red', 'The instruments could not load. Check the internet connection and try again.');
     });
   }
-  function lessonOff(){ if (!lesson.on) return; lesson.on = false; clearTimeout(previewTimer); applyAll(); }
+  function lessonPiece(p){   // the song has truly begun: start the countdown now, on the sound clock
+    if (ex.state !== 'loading' || !gen) return;
+    ex.state = 'playing'; ex.begun = gen.t0; ex.end = gen.t0 + ex.sec; playAt = Date.now(); exPaint();
+  }
+  function lessonOff(){ if (!lesson.on) return; lesson.on = false; if (ex.state === 'loading' || ex.state === 'playing') { ex.state = 'idle'; ex.my++; } applyAll(); }
   function grade(){   // five stars, each a whole or a half, from things the page can measure. My proposal, for you to tune.
     var rc = lessonRecipe(), p = ZG.compose(rc.seed, rc.style, rc), a = ZG.audit(p), m = lesson.mix, out = [];
     var bpm = Math.round(p.bpm);
@@ -18885,7 +19197,14 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
     box.appendChild(steps);
     var st = lesson.style ? ZG.STYLES[lesson.style] : null, body = h('div');
     function p(t){ return h('p', { text: t }); }
-    function listenBtn(label, sec){ return h('button', { cls: 'btn alt', type: 'button', text: label, onclick: function(){ lessonPlay(sec); } }); }
+    var hasListen = false;
+    function listenBtn(label, sec){   // one listen button per step, with a line under it that says what is happening
+      hasListen = true;
+      if (ex.label !== label && ex.state !== 'loading' && ex.state !== 'playing') ex.state = 'idle';
+      return h('div', { cls: 'listen' }, [h('div', { cls: 'row' }, [h('button', { cls: 'btn alt', type: 'button', text: label, onclick: function(){ lessonPlay(sec, label); } }),
+        h('button', { cls: 'btn quiet', id: 'exstop', type: 'button', text: 'Stop', onclick: function(){ exStop(); } })]),
+        h('div', { id: 'exstatus', cls: 'readout ex', role: 'status', 'aria-live': 'polite' })]);
+    }
     if (lesson.step === 0) {
       body.appendChild(h('h3', { text: 'Step 1: Meet calm music' }));
       body.appendChild(p('Calm music follows three simple rules. Every song you make here follows them, and you will get stars for them at the end.'));
@@ -18897,7 +19216,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
       var cards = h('div', { cls: 'cards' });
       ZG.styles().forEach(function(s){
         cards.appendChild(h('button', { cls: 'card' + (lesson.style === s.key ? ' on' : ''), type: 'button', 'aria-pressed': lesson.style === s.key ? 'true' : 'false',
-          onclick: function(){ if (lesson.style !== s.key) { lesson.style = s.key; lesson.bpm = null; lesson.lead = null; lesson.moved.style = 1; } drawLesson(); lessonPlay(12); } },
+          onclick: function(){ if (lesson.style !== s.key) { lesson.style = s.key; lesson.bpm = null; lesson.band = {}; lesson.moved.style = 1; } drawLesson(); lessonPlay(12, 'style'); } },
           [h('b', { text: s.name }), h('span', { text: STYLE_SAY[s.key] || '' })]));
       });
       body.appendChild(cards);
@@ -18913,15 +19232,10 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
       body.appendChild(h('div', { cls: 'what', text: 'This style can go from ' + lo + ' to ' + hi + '. The page never lets a song go past 92, so you cannot break the calm rule here.' }));
       body.appendChild(listenBtn('Hear this speed (15 seconds)', 15));
     } else if (lesson.step === 3) {
-      body.appendChild(h('h3', { text: 'Step 4: Choose the lead voice' }));
-      body.appendChild(p('The lead voice plays the tune. Tap one to hear it.'));
-      var row = h('div', { cls: 'row' });
-      (st.melody || []).forEach(function(x){
-        var k = x[0];
-        row.appendChild(h('button', { cls: 'chip' + (lesson.lead === k ? ' on' : ''), type: 'button', 'aria-pressed': lesson.lead === k ? 'true' : 'false', text: INST_NAMES[k] || k,
-          onclick: function(){ lesson.lead = k; lesson.moved.lead = 1; drawLesson(); lessonPlay(15); } }));
-      });
-      body.appendChild(row);
+      body.appendChild(h('h3', { text: 'Step 4: Choose your band' }));
+      body.appendChild(p('Your band has four parts. The style already suggests an instrument for each one, so you can go on as it is, or tap any instrument to choose it and hear a few notes. Tap "More instruments" to see the whole orchestra.'));
+      body.appendChild(bandPicker());
+      body.appendChild(listenBtn('Hear my band (20 seconds)', 20));
     } else if (lesson.step === 4) {
       body.appendChild(h('h3', { text: 'Step 5: Balance the band' }));
       body.appendChild(p('Each slider makes one part louder or softer while the music plays. Start with the tune, then the others.'));
@@ -18944,7 +19258,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
       var cr = h('div', { cls: 'cards' });
       ROOMS.forEach(function(x){
         cr.appendChild(h('button', { cls: 'card' + (lesson.roomName === x[0] ? ' on' : ''), type: 'button', 'aria-pressed': lesson.roomName === x[0] ? 'true' : 'false',
-          onclick: function(){ lesson.roomName = x[0]; lesson.room = x[1]; lesson.moved.room = 1; if (gen && lesson.on) gen.setRoom(x[1]); drawLesson(); if (!(gen && gen.playing)) lessonPlay(15); } }, [h('b', { text: x[0] }), h('span', { text: x[2] })]));
+          onclick: function(){ lesson.roomName = x[0]; lesson.room = x[1]; lesson.moved.room = 1; if (gen && lesson.on) gen.setRoom(x[1]); drawLesson(); if (!(gen && gen.playing)) lessonPlay(15, 'room'); } }, [h('b', { text: x[0] }), h('span', { text: x[2] })]));
       });
       body.appendChild(cr);
     } else {
@@ -18956,22 +19270,24 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
       var ul = h('ul', { cls: 'grade' });
       g.items.forEach(function(it){
         var li = h('li', {}, [h('b', { text: (it.s === 1 ? '★ ' : '⯨ ') + it.name + ': ' }), it.say]);
-        if (it.fix) li.appendChild(h('div', { style: 'margin-top:6px' }, [h('button', { cls: 'btn quiet', type: 'button', text: 'Try this fix: ' + it.fix, onclick: function(){ it.act(); if (lesson.step === 6) { drawLesson(); lessonPlay(0); } else drawLesson(); } })]));
+        if (it.fix) li.appendChild(h('div', { style: 'margin-top:6px' }, [h('button', { cls: 'btn quiet', type: 'button', text: 'Try this fix: ' + it.fix, onclick: function(){ it.act(); if (lesson.step === 6) { drawLesson(); lessonPlay(0, 'Play my whole song'); } else drawLesson(); } })]));
         ul.appendChild(li);
       });
       body.appendChild(ul);
       body.appendChild(h('div', { cls: 'row' }, [listenBtn('Play my whole song', 0),
         h('button', { cls: 'btn green', type: 'button', text: lesson.saved ? 'Kept in Saved songs' : 'Keep my song', onclick: keepLessonSong }),
-        h('button', { cls: 'btn quiet', type: 'button', text: 'Make another song', onclick: function(){ lessonOff(); if (gen) gen.stop(2); lesson.step = 0; lesson.style = null; lesson.bpm = null; lesson.lead = null; lesson.moved = {}; lesson.mix = { melody: 0, pad: 0, bass: 0, pulse: 0, color: 0 }; lesson.seed = (Date.now() % 90000) + 7; lesson.saved = false; drawLesson(); } })]));
+        h('button', { cls: 'btn quiet', type: 'button', text: 'Make another song', onclick: function(){ lessonOff(); if (gen) gen.stop(2); lesson.step = 0; lesson.style = null; lesson.bpm = null; lesson.band = {}; aud.say = ''; lesson.moved = {}; lesson.mix = { melody: 0, pad: 0, bass: 0, pulse: 0, color: 0 }; lesson.seed = (Date.now() % 90000) + 7; lesson.saved = false; drawLesson(); } })]));
       body.appendChild(h('div', { cls: 'what', text: 'Your song only plays here for you. Keep my song puts it in Saved songs with a star.' }));
     }
+    if (!hasListen) body.appendChild(h('div', { id: 'exstatus', cls: 'readout ex', role: 'status', 'aria-live': 'polite' }));
     box.appendChild(body);
-    var canNext = lesson.step === 0 || (lesson.step === 1 && lesson.style) || (lesson.step === 3 && lesson.lead) || lesson.step === 2 || lesson.step === 4 || lesson.step === 5;
+    var canNext = lesson.step === 0 || (lesson.step === 1 && lesson.style) || lesson.step === 3 || lesson.step === 2 || lesson.step === 4 || lesson.step === 5;
     var nav = h('div', { cls: 'lnav' });
     nav.appendChild(h('button', { cls: 'btn quiet', type: 'button', text: '← Back', disabled: lesson.step === 0 ? 'disabled' : null, onclick: function(){ if (lesson.step > 0) { lesson.step--; drawLesson(); } } }));
-    if (lesson.step < 6) nav.appendChild(h('button', { cls: 'btn', type: 'button', text: 'Next step →', disabled: canNext ? null : 'disabled', onclick: function(){ if (!canNext) return; lesson.step++; drawLesson(); if (lesson.step === 6) lessonPlay(0); } }));
-    if (!canNext && lesson.step < 6) nav.appendChild(h('div', { cls: 'what', text: lesson.step === 1 ? 'Tap a style first.' : 'Tap a lead voice first.' }));
+    if (lesson.step < 6) nav.appendChild(h('button', { cls: 'btn', type: 'button', text: 'Next step →', disabled: canNext ? null : 'disabled', onclick: function(){ if (!canNext) return; lesson.step++; drawLesson(); if (lesson.step === 6) lessonPlay(0, 'Play my whole song'); } }));
+    if (!canNext && lesson.step < 6) nav.appendChild(h('div', { cls: 'what', text: 'Tap a style first.' }));
     box.appendChild(nav);
+    exPaint(); preloadLesson();
   }
   function keepLessonSong(){
     if (lesson.saved) return;
@@ -19000,11 +19316,9 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
   }
   drawAll(); load(); loadMade(); drawUndo(); checkBar();
   window.__studio = { S: function(){ return S; }, SERVER: function(){ return SERVER; }, grade: grade, lesson: lesson, diff: diff, posToDb: posToDb, dbToPos: dbToPos, volDb: volDb,
-    gen: function(){ return gen; }, ctx: function(){ return ctx; }, bar: function(){ return bar; }, drawLesson: drawLesson, past: function(){ return past; }, checkBar: checkBar, rebuild: rebuild };
+    gen: function(){ return gen; }, flatCurve: flatCurve, curveOf: curveOf, drawCurve: drawCurve, select: select, sel: function(){ return selected; }, ex: function(){ return ex; }, lessonRecipe: lessonRecipe, aud: aud, CTRL: CTRL, ROLES: ROLES, CALM: CALM, ctx: function(){ return ctx; }, bar: function(){ return bar; }, drawLesson: drawLesson, past: function(){ return past; }, checkBar: checkBar, rebuild: rebuild };
 })();
-
-</script>
-</body></html>
+</script></body></html>
 """
 
 @app.route("/watch/studio")
