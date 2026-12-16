@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>MADE-UP TEST FEED</title>
+<item><title>MADE-UP: Hackers breach a major hospital network</title><link>https://www.axios.com/made-up-1</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate><description>Made-up test headline.</description></item>
+<item><title>MADE-UP: Chip smuggling case grows as stolen Nvidia servers turn up</title><link>https://www.axios.com/made-up-2</link><pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate><description>Made-up.</description></item>
+<item><title>MADE-UP: City council approves new park</title><link>https://www.axios.com/made-up-3</link><pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate><description>Made-up.</description></item>
+<item><title>MADE-UP: Researchers break scrypt with a new side-channel attack</title><link>http://insecure.example/x</link><pubDate>Tue, 15 Dec 2026 13:00:00 GMT</pubDate><description>Made-up.</description></item>
+</channel></rss>

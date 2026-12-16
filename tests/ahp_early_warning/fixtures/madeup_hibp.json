@@ -1,0 +1,3 @@
+[{"Name": "MadeUpGitHost", "Title": "MADE-UP TEST breach", "Domain": "github.com", "BreachDate": "2026-12-01", "AddedDate": "2026-12-12T10:00:00Z", "PwnCount": 1000, "DataClasses": ["Email addresses", "Passwords"], "IsVerified": true},
+ {"Name": "MadeUpShop", "Title": "MADE-UP TEST shop breach", "Domain": "madeup-shop.example", "BreachDate": "2026-12-01", "AddedDate": "2026-12-13T10:00:00Z", "PwnCount": 50, "DataClasses": ["Email addresses"], "IsVerified": true},
+ {"Name": "OldMadeUpRender", "Title": "MADE-UP TEST old breach", "Domain": "render.com", "BreachDate": "2026-01-01", "AddedDate": "2026-02-01T10:00:00Z", "PwnCount": 50, "DataClasses": ["Passwords"], "IsVerified": true}]

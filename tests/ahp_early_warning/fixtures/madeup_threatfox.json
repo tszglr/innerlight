@@ -1,0 +1,5 @@
+{"query_status": "ok", "data": [
+ {"ioc": "203.0.113.7:443", "malware_printable": "MADE-UP botnet", "confidence_level": 100, "first_seen": "2026-12-16 01:00:00 UTC", "threat_type_desc": "made-up"},
+ {"ioc": "198.51.100.9", "malware_printable": "MADE-UP low", "confidence_level": 50, "first_seen": "2026-12-16 01:00:00 UTC"},
+ {"ioc": "999.1.1.1:80", "malware_printable": "MADE-UP bad address", "confidence_level": 100, "first_seen": "2026-12-16 01:00:00 UTC"},
+ {"ioc": "evil.example", "malware_printable": "MADE-UP domain", "confidence_level": 100, "first_seen": "2026-12-16 01:00:00 UTC"}]}

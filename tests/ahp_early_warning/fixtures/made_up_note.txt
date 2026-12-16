@@ -1,0 +1,4 @@
+Every file in this folder whose name starts with "madeup_" is a MADE-UP TEST EXAMPLE.
+They copy the SHAPE of each real source's answers so the indicator can be tested
+without the internet. The names, numbers and headlines in them are invented and
+describe no real event. Only kev_real_subset.json is real data.
