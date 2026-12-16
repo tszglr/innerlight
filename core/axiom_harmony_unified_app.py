@@ -12622,7 +12622,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v26", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v27", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -12636,7 +12636,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -14388,7 +14388,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v26")
+    return _info_page("Building in the open", inner, "updates-v27")
 
 
 @app.route("/console")
@@ -19707,6 +19707,8 @@ def admin_dashboard():
         handoffs = ", ".join(f"{k}: {v}" for k, v in sorted(d.get("handoffs", {}).items())) or "—"
         dislikes = ", ".join(f"{k}: {v}" for k, v in sorted(d.get("track_dislikes", {}).items(), key=lambda x: -x[1])[:5]) or "—"
         true_sessions = max(d.get('sessions', 0), len(d.get('by_session', {})))
+        _hd = d.get('heart') or {}
+        heart_td = (f"<td>{_hd['sum'] / _hd['n']:.0f} bpm</td>" if _hd.get('n') else "<td>&mdash;</td>")
         rows.append(f"<tr><td>{day}</td><td>{true_sessions}</td>"
                     f"<td>{avg_ms/1000:.1f}s</td><td>{d.get('messages',0)}</td>"
                     f"<td>{d.get('face_shifts',0)}</td><td>{d.get('lane_switches',0)}</td>"
@@ -19714,17 +19716,18 @@ def admin_dashboard():
                     f"<td>{avg_box/1000:.0f}s</td><td>{handoffs}</td>"
                     f"<td>{dislikes}</td><td>{d.get('autostops',0)}</td>"
                     f"<td>{d.get('gaze_aversions',0)}</td>"
-                    f"<td>{(d.get('heart_sum',0)/d.get('heart_count',1)):.0f} bpm</td>"
+                    f"{heart_td}"
                     f"<td>{(d.get('sam_arrival_sum',0)/max(1,d.get('sam_arrival_count',0))):.1f} &rarr; "
                     f"{(d.get('sam_later_sum',0)/max(1,d.get('sam_later_count',0))):.1f}</td></tr>")
     body = "".join(rows) or "<tr><td colspan=11>No activity recorded yet.</td></tr>"
     # Bar graph of sessions per day (oldest -> newest)
     graph_days = list(reversed(days))
-    max_sess = max([m[d0].get("sessions", 0) for d0 in graph_days] + [1])
+    _sess_n = {d0: max(m[d0].get("sessions", 0), len(m[d0].get("by_session", {}))) for d0 in graph_days}
+    max_sess = max(list(_sess_n.values()) + [1])
     bars = "".join(
-        f"<div class='bar-col'><div class='bar' style='height:{max(3, int(120 * m[d0].get('sessions',0) / max_sess))}px'"
-        f" title='{m[d0].get('sessions',0)} sessions'></div><div class='bar-lbl'>{d0[5:]}</div>"
-        f"<div class='bar-num'>{m[d0].get('sessions',0)}</div></div>"
+        f"<div class='bar-col'><div class='bar' style='height:{max(3, int(120 * _sess_n[d0] / max_sess))}px'"
+        f" title='{_sess_n[d0]} sessions'></div><div class='bar-lbl'>{d0[5:]}</div>"
+        f"<div class='bar-num'>{_sess_n[d0]}</div></div>"
         for d0 in graph_days) or "<i>No sessions yet.</i>"
     # Aggregate track reactions across shown days
     agg = {}
@@ -19756,7 +19759,7 @@ def admin_dashboard():
     if h_n:
         avg = h_sum/h_n; ttot=sum(tiers.values()) or 1
         order=["measured","estimated","baseline-held"]
-        bars="".join(
+        hbars="".join(
             f'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(106,61,240,.14);">'
             f'<span>{k.capitalize()}</span><b style="color:{"#6a3df0" if k=="measured" else "#2f6bff" if k=="estimated" else "rgba(27,37,89,.55)"};">'
             f'{tiers.get(k,0)} ({100*tiers.get(k,0)/ttot:.0f}%)</b></div>'
@@ -19764,7 +19767,7 @@ def admin_dashboard():
         meas_pct = 100*tiers.get("measured",0)/ttot
         heart_rows = (f'<div style="font-size:15px;margin-bottom:8px;">Average heart rate: <b>{avg:.0f} bpm</b> '
                       f'across <b>{h_n}</b> readings &mdash; <b style="color:#5b3df0;">100% session coverage</b>, '
-                      f'{meas_pct:.0f}% high-confidence.</div>' + bars).replace("#5b3df0","#6a3df0")
+                      f'{meas_pct:.0f}% high-confidence.</div>' + hbars).replace("#5b3df0","#6a3df0")
     else:
         heart_rows = "<i>No heart readings recorded yet. They gather as people use the camera.</i>"
     # LENS ONE (heart-rate variability) and THE THREE-LENS READING, across
@@ -19844,20 +19847,31 @@ def admin_dashboard():
         for _hk, _hv in m[_d0].get('handoffs', {}).items():
             _tot_handoffs += _hv
     _avg_heart = (h_sum / h_n) if h_n else 0
-    def _kpi(val, label, sub, ocean=False, vid=""):
-        cls = "kpi ocean" if ocean else "kpi"
-        vspan = f'<span id="{vid}">{val}</span>' if vid else str(val)
-        return (f'<div class="{cls}"><div class="kpi-v">{vspan}</div>'
-                f'<div class="kpi-l">{label}</div><div class="kpi-s">{sub}</div></div>')
-    kpi_cards = (
-        f'<div class="kpi ocean"><div class="kpi-v"><span class="dot"></span><span id="kpi-live-n">0</span></div>'
-        f'<div class="kpi-l">Live right now</div><div class="kpi-s">people in a session</div></div>'
-        + _kpi(_tot_sessions, "Sessions", "last 14 days", vid="kpi-sess")
-        + _kpi((f"{_avg_first:.1f}s" if _fs_cnt else "&mdash;"), "To first sound", "lower is better", vid="kpi-first")
-        + _kpi(_tot_messages, "Messages", "last 14 days", vid="kpi-msgs")
-        + _kpi((f"{_avg_heart:.0f}" if h_n else "&mdash;"), "Avg heart rate", "bpm seen", ocean=True, vid="kpi-heart")
-        + _kpi(_tot_handoffs, "Human handoffs", "bridges to a person", vid="kpi-hand")
-    )
+    # Every tile opens what it counts (Dec 16 2026): the same 14 days, day by day.
+    _g_tot = {"sess": str(_tot_sessions), "first": (f"{_avg_first:.1f}s" if _fs_cnt else "&mdash;"),
+              "msgs": str(_tot_messages), "heart": (f"{_avg_heart:.0f}" if h_n else "&mdash;"),
+              "hand": str(_tot_handoffs)}
+    _g_ser = {"sess": {}, "first": {}, "msgs": {}, "heart": {}, "hand": {}}
+    _g_where = {}
+    for _d0 in days:
+        _dd = m[_d0]
+        _g_ser["sess"][_d0] = max(_dd.get('sessions', 0), len(_dd.get('by_session', {})))
+        _g_ser["first"][_d0] = (_dd.get('first_sound_ms_sum', 0) / _dd['first_sound_count'] / 1000.0) if _dd.get('first_sound_count') else None
+        _g_ser["msgs"][_d0] = _dd.get('messages', 0)
+        _hh = _dd.get('heart') or {}
+        _g_ser["heart"][_d0] = (_hh.get('sum', 0) / _hh['n']) if _hh.get('n') else None
+        _g_ser["hand"][_d0] = sum(_dd.get('handoffs', {}).values())
+        for _hk, _hv in _dd.get('handoffs', {}).items():
+            _g_where[_hk] = _g_where.get(_hk, 0) + _hv
+    _g_extra = {}
+    import html as _gh
+    if _g_where:
+        _g_extra["hand"] = ('<div class="g-where"><h3>Where they went, all 14 days</h3>' + "".join(
+            f'<div><span>{_gh.escape(str(_k))}</span><b>{_v}</b></div>'
+            for _k, _v in sorted(_g_where.items(), key=lambda x: -x[1])) + '</div>')
+    _g_tot_view = dict(_g_tot, heart=(f"{_avg_heart:.0f} bpm" if h_n else "&mdash;"))
+    kpi_cards = watch_shell.glance_tiles(_g_tot)
+    glance_html = watch_shell.glance_views(days, _g_ser, _g_tot_view, _g_extra)
     # ---- THE WATCH: real numbers for the night room above the fold ----
     _today_key = time.strftime("%Y-%m-%d")
     _td = m.get(_today_key, {})
@@ -19881,7 +19895,7 @@ def admin_dashboard():
     update_log_html, update_log_count = _update_log_html()
     # The Watch's frame (rebuilt Dec 15 2026): see core/watch_shell.py
     _wc = dict(css=watch_shell.CSS, top=watch_shell.top_bar(), today=watch_shell.today_page(kpi_cards),
-               tools=watch_shell.tools_page(), find=watch_shell.find_page(), bar=watch_shell.bottom_bar(),
+               tools=watch_shell.tools_page(), find=watch_shell.find_page(), glance=glance_html, bar=watch_shell.bottom_bar(),
                js=watch_shell.script(), close=watch_shell.TOOL_CLOSE)
     _wh = {t["id"]: watch_shell.tool_head(t["id"]) for t in watch_shell.TOOLS if not t.get("href")}
     return _sim_banner + render_template_string("""
@@ -20137,6 +20151,7 @@ def admin_dashboard():
   {{ wc.today|safe }}
   {{ wc.tools|safe }}
   {{ wc.find|safe }}
+  {{ wc.glance|safe }}
   {{ wh["sec-field"]|safe }}<section class="field-wrap" aria-label="People being held right now">
     <div class="field-frame">
       <div class="field-caption">each light is a person, held anonymously</div>

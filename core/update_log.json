@@ -2345,6 +2345,13 @@
    "kind": "Behind the scenes",
    "what": "The site no longer sends pages or parts of pages for translation, so no AI credit is spent on it. Every page and part already translated keeps showing in its language, and nothing was deleted. When a person in crisis is handed to live help, that message is still put into their language.",
    "why": "To keep AI spending as low as possible for now. Translation can be switched back on later, and it picks up where it stopped."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "The Watch: every At a glance number now opens what it counts",
+   "kind": "Improved",
+   "what": "On the founder's Today page, each of the six At a glance numbers is now a button. Live right now opens Live sessions. The other five each open that number day by day for the last 14 days, with links to the tools that hold the full detail. Three wrong numbers were also fixed: the Sessions per day graph no longer turns into heart rows, the Daily ledger's heart column shows the real average instead of 0, and the graph now counts sessions the same way as the tile.",
+   "why": "So every number can be checked in one tap, on a phone or a computer."
   }
  ]
 }

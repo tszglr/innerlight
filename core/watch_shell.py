@@ -302,7 +302,7 @@ def today_page(kpi_cards):
         '<span>Zenisys Lab: the Creator&rsquo;s plans and Calm DNA</span><span aria-hidden="true">&rsaquo;</span></a>'
         '</div></div>'
         # 3. a few numbers
-        '<section class="w-card"><h2>At a glance</h2><p class="w-sub">The last fourteen days. Counts only, never names.</p>'
+        '<section class="w-card"><h2>At a glance</h2><p class="w-sub">The last fourteen days. Counts only, never names. Tap any number to see what it counts.</p>'
         '<div class="hero lh-kpis">' + kpi_cards + '</div></section>'
         # 4. his own shortcuts
         '<section class="w-card"><h2>Pinned</h2><p class="w-sub">Tap &ldquo;Pin to Today&rdquo; on any tool to keep it here.</p>'
@@ -313,6 +313,104 @@ def today_page(kpi_cards):
         '<div class="vow">Every light is a person. Nothing on this page can identify them.<br>'
         'The Watch never scores distress. It only keeps company.</div>'
         '</div>')
+
+
+# ---- At a glance: every number opens what it counts (Dec 16 2026) ----
+# Each tile is one big button. Five open a "day by day" screen for that one
+# number over the same 14 days, so the days add up to the tile, with the tools
+# that hold the full detail underneath. "Live right now" opens Live sessions.
+GLANCE = [
+    # key, label, small line, colour, unit, how the total is made, related tools
+    ("sess",  "Sessions",       "last 14 days",        "#6D28D9", "",    "sum",
+     "Each day's sessions. A session is one person's visit to InnerLight.",
+     ["sec-sessperday", "sec-personby", "sec-ledger"]),
+    ("first", "To first sound", "lower is better",     "#0F766E", "s",   "avg",
+     "How long it took, on average, from arriving to hearing the first sound. Lower is better.",
+     ["sec-room", "sec-music", "sec-ledger"]),
+    ("msgs",  "Messages",       "last 14 days",        "#BE185D", "",    "sum",
+     "Each day's messages people typed or spoke to InnerLight. Counts only, never the words.",
+     ["sec-personby", "sec-ledger"]),
+    ("heart", "Avg heart rate", "bpm seen",            "#0369A1", " bpm", "avg",
+     "The average heart rate the camera read each day, in beats a minute.",
+     ["sec-heart", "sec-lenses", "sec-live"]),
+    ("hand",  "Human handoffs", "bridges to a person", "#15803D", "",    "sum",
+     "Each day's taps that bridged a person to a human, and where they went.",
+     ["sec-humanreq", "sec-referrals", "sec-oncall"]),
+]
+
+
+def _day_label(key):
+    try:
+        import datetime as _dt
+        d = _dt.date(int(key[0:4]), int(key[5:7]), int(key[8:10]))
+        return d.strftime("%a, %b ") + str(d.day)
+    except Exception:
+        return key
+
+
+def _fmt(v, unit):
+    if v is None:
+        return "&mdash;"
+    if unit == "s":
+        return "%.1fs" % v
+    if unit == " bpm":
+        return "%.0f bpm" % v
+    return str(int(v))
+
+
+def glance_tiles(totals):
+    """The six tiles. totals: dict key -> already formatted text."""
+    e = _h.escape
+    out = ['<a class="kpi ocean w-kpi" href="#open=sec-live" data-kpi="live" style="--kc:#1D4ED8">'
+           '<div class="kpi-v"><span class="dot"></span><span id="kpi-live-n">0</span></div>'
+           '<div class="kpi-l">Live right now</div><div class="kpi-s">people in a session</div>'
+           '<div class="kpi-go">Open &rsaquo;</div></a>']
+    ids = {"sess": "kpi-sess", "first": "kpi-first", "msgs": "kpi-msgs", "heart": "kpi-heart", "hand": "kpi-hand"}
+    for key, label, sub, col, unit, how, line, rel in GLANCE:
+        out.append('<a class="kpi%s w-kpi" href="#n=%s" data-kpi="%s" style="--kc:%s">'
+                   '<div class="kpi-v"><span id="%s">%s</span></div>'
+                   '<div class="kpi-l">%s</div><div class="kpi-s">%s</div>'
+                   '<div class="kpi-go">See each day &rsaquo;</div></a>'
+                   % (" ocean" if key == "heart" else "", key, key, col, ids[key], totals.get(key, "&mdash;"),
+                      e(label), e(sub)))
+    return "".join(out)
+
+
+def glance_views(days, series, totals, extra=None):
+    """One screen for each number: the 14 days, newest first, each with a bar.
+    days: day keys newest first. series: key -> {day: value or None}.
+    totals: key -> formatted total, the same text the tile shows.
+    extra: key -> html shown under the days (for example where handoffs went)."""
+    e = _h.escape
+    extra = extra or {}
+    out = []
+    for key, label, sub, col, unit, how, line, rel in GLANCE:
+        vals = series.get(key, {})
+        nums = [v for v in vals.values() if v is not None]
+        top = max(nums + [0]) or 1
+        rows = []
+        for d in days:
+            v = vals.get(d)
+            w = 0 if not v else max(4, int(round(100.0 * v / top)))
+            rows.append('<div class="g-day"><span class="g-d">%s</span>'
+                        '<span class="g-bar"><i style="width:%d%%"></i></span>'
+                        '<b class="g-v">%s</b></div>' % (_day_label(d), w, _fmt(v, unit) if v is not None else "&mdash;"))
+        if not rows:
+            rows.append('<div class="w-calm">Nothing recorded in the last 14 days yet.</div>')
+        tot_word = "Total" if how == "sum" else "Average across the 14 days"
+        links = "".join(_row(_BYID[t]) for t in rel if t in _BYID)
+        out.append(
+            '<div class="w-view g-view" id="v-n-%s" style="--tc:%s">'
+            '<div class="t-head"><a class="t-back" href="#today" data-back="1">&lsaquo; Back</a>'
+            '<div class="t-title"><div><h1>%s</h1><p>%s</p></div></div>'
+            '<div class="g-total"><span>%s</span><b>%s</b></div></div>'
+            '<section class="w-card"><h2>Day by day</h2><p class="w-sub">Newest first. Counts only, never names.</p>'
+            '<div class="g-days">%s</div>%s</section>'
+            '<section class="w-card"><h2>The full detail</h2><p class="w-sub">The tools that hold everything behind this number.</p>'
+            '<div class="w-rows">%s</div></section></div>'
+            % (key, col, e(label), e(line), tot_word, totals.get(key, "&mdash;"), "".join(rows),
+               extra.get(key, ""), links))
+    return "".join(out)
 
 
 def find_page():
@@ -449,6 +547,24 @@ CSS = r"""
  .w-card .hero .kpi-v{ font-size:28px !important; font-weight:800 !important; color:var(--w-ink) !important; font-family:var(--w-font) !important; }
  .w-card .hero .kpi-l{ font-size:15px !important; font-weight:700 !important; color:var(--w-ink) !important; letter-spacing:0 !important; text-transform:none !important; }
  .w-card .hero .kpi-s{ font-size:13px !important; color:var(--w-ink2) !important; }
+ /* every tile is a button that opens what it counts */
+ a.w-kpi{ display:block; text-decoration:none; color:var(--w-ink); border-top-color:var(--kc) !important; min-height:44px; cursor:pointer; position:relative; }
+ a.w-kpi:active{ background:#EEF2FF !important; }
+ a.w-kpi:hover{ border-color:var(--kc) !important; }
+ a.w-kpi:focus-visible{ outline:3px solid var(--w-blue); outline-offset:2px; }
+ .w-card .hero .kpi-go{ margin-top:8px; font-size:14px; font-weight:800; color:var(--kc); }
+ .g-view .t-head{ border-top-color:var(--tc); }
+ .g-total{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:12px; padding:12px 14px;
+           border-radius:14px; background:#F5F8FF; font-size:15px; color:var(--w-ink2); }
+ .g-total b{ font-size:30px; font-weight:800; color:var(--w-ink); }
+ .g-days{ display:grid; gap:2px; margin-top:8px; }
+ .g-day{ display:grid; grid-template-columns:7.2em 1fr 5.4em; align-items:center; gap:10px; min-height:44px; border-bottom:1px solid var(--w-line); font-size:15.5px; }
+ .g-d{ color:var(--w-ink); font-weight:600; }
+ .g-bar{ height:12px; border-radius:6px; background:#EEF2F8; overflow:hidden; }
+ .g-bar i{ display:block; height:100%; border-radius:6px; background:var(--tc); }
+ .g-v{ text-align:right; font-variant-numeric:tabular-nums; font-size:16px; }
+ .g-where{ margin-top:14px; } .g-where h3{ font-size:16px; margin:0 0 6px; }
+ .g-where div{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--w-line); font-size:15.5px; }
  /* rows: one tool each, the whole row is the button */
  .w-rows{ display:grid; gap:10px; margin-top:10px; }
  .w-row{ display:flex; align-items:center; gap:14px; min-height:68px; padding:10px 14px; border-radius:16px; background:#fff;
@@ -624,6 +740,7 @@ JS = r"""
       try{ window.dispatchEvent(new Event('resize')); }catch(e){}
       setTab(tab); return;
     }
+    if((m = /^n=(\w+)$/.exec(h)) && (el = $('v-n-' + m[1]))){ el.classList.add('open'); setTab('today'); window.scrollTo(0, 0); return; }
     if(h === 'tools' || /^g-/.test(h) || /^f=/.test(h)){ tab = 'tools'; el = $('v-tools'); if(/^g-/.test(h)) jump = h; }
     else if(h === 'find'){ tab = 'find'; el = $('v-find'); }
     else { el = $('v-today'); }
@@ -644,7 +761,7 @@ JS = r"""
     if(!a) return;
     if(a.hasAttribute('data-back')){
       ev.preventDefault();
-      if(trail.length > 1){ history.back(); } else { location.hash = 'tools'; }
+      if(trail.length > 1){ history.back(); } else { location.hash = (a.getAttribute('href') || '#tools').slice(1); }
       return;
     }
     if(a.hasAttribute('data-jump')){ ev.preventDefault(); var t = $(a.getAttribute('data-jump')); if(t) t.scrollIntoView({behavior:'smooth'}); return; }
