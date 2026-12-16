@@ -1,0 +1,22 @@
+[project]
+name = "innerlight-shield"
+version = "1.0.0"
+description = "Shield, lawful active defense, by Toshay Zeigler (God's Love for Us LLC), as its own program"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+il-shield = "il_shield.__main__:main"
+
+[tool.setuptools]
+packages = ["il_shield"]
+
+[tool.importlinter]
+root_packages = ["il_shield"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Shield, lawful active defense stands alone: no web framework and no other InnerLight part"
+type = "forbidden"
+source_modules = ["il_shield"]
+forbidden_modules = ["flask", "werkzeug", "numpy", "requests"]

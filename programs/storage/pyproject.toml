@@ -1,0 +1,22 @@
+[project]
+name = "innerlight-storage"
+version = "1.0.0"
+description = "InnerLight storage home, by Toshay Zeigler (God's Love for Us LLC), as its own program"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+il-storage = "il_storage.__main__:main"
+
+[tool.setuptools]
+packages = ["il_storage"]
+
+[tool.importlinter]
+root_packages = ["il_storage"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "InnerLight storage home stands alone: no web framework and no other InnerLight part"
+type = "forbidden"
+source_modules = ["il_storage"]
+forbidden_modules = ["flask", "werkzeug", "numpy", "requests"]

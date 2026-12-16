@@ -1,0 +1,22 @@
+[project]
+name = "innerlight-dispatch"
+version = "1.0.0"
+description = "Dispatch money engine, by Toshay Zeigler (God's Love for Us LLC), as its own program"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.1", "innerlight-signin", "innerlight-storage"]
+
+[project.scripts]
+innerlight-dispatch = "dispatch.__main__:main"
+
+[tool.setuptools]
+packages = ["dispatch"]
+
+[tool.importlinter]
+root_packages = ["dispatch"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Dispatch money engine stands alone: uses only the foundation programs' front doors"
+type = "forbidden"
+source_modules = ["dispatch"]
+forbidden_modules = ["numpy", "requests"]

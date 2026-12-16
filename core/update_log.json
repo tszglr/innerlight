@@ -2380,6 +2380,13 @@
    "kind": "New",
    "what": "The AHP Omega folder now has relock_omega_records.py, a program the founder runs on his own computer. It finds records that Omega locked before the December 11 fix, makes a checked backup copy of every file that will change, locks each older record again with the UTC key, opens it to confirm the text is exactly the same, and reads the saved file back, putting the file back from the backup if anything does not match. Nothing changes until he types RELOCK, and his birth input is typed hidden and never shown or saved. Omega itself was also fixed so that on a Windows computer without the tzdata time zone package, a record that does not open now just reports that it did not open instead of stopping the program. The live website does not use Omega, so visitors see no change.",
    "why": "The founder chose to re-lock his older Omega records so they open on the first try. Research on current methods shaped it: old keys are kept only for opening, never for locking, as the US standards agency describes; moving data to a new key means reading it and writing it again; each file is saved in a way that survives a crash or a busy file on Windows; every new record is checked before it is trusted; and a record that two keys would open differently is left alone."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Every part of InnerLight as its own program: the first 8 programs",
+   "kind": "New",
+   "what": "A new programs folder now holds the first 8 parts of InnerLight as programs that each run on their own: AHP (the Axiom Harmony Protocol lock), the storage home, the founder sign-in and access links, the Shield, test-person marking, the founder phone alert, Exigent and Dispatch. A front hall program shows they can also run together as one site. Each program has its own checks, and each is checked against the live site in both directions; all 41 of 41 checks pass. The live site does not use these programs yet, so visitors see no change, and Exigent and Dispatch stay switched off.",
+   "why": "The founder asked for every part of InnerLight to be its own program that can run without the others, all on one live site. Research on how large programs are safely split shaped it: each part is built beside the live site and switched on one at a time later; each part's rules are copied exactly from the live files and checked against them; deliberate small changes were made to prove the checks catch them; and border rules stop one part from quietly reaching into another."
   }
  ]
 }

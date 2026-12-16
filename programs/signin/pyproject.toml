@@ -1,0 +1,22 @@
+[project]
+name = "innerlight-signin"
+version = "1.0.0"
+description = "InnerLight founder sign-in, by Toshay Zeigler (God's Love for Us LLC), as its own program"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+il-signin = "il_signin.__main__:main"
+
+[tool.setuptools]
+packages = ["il_signin"]
+
+[tool.importlinter]
+root_packages = ["il_signin"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "InnerLight founder sign-in stands alone: no web framework and no other InnerLight part"
+type = "forbidden"
+source_modules = ["il_signin"]
+forbidden_modules = ["flask", "werkzeug", "numpy", "requests"]
