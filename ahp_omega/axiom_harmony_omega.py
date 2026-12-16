@@ -69,7 +69,13 @@ def seed_for(birth_input, zone=KEY_ZONE):
         if zone == "UTC":
             tz = timezone.utc
         elif ZoneInfo is not None:
-            tz = ZoneInfo(zone)
+            try:
+                tz = ZoneInfo(zone)
+            except Exception:
+                # Windows has no time zone list of its own. Without the
+                # tzdata package (py -m pip install tzdata) this zone is
+                # skipped instead of stopping the program.
+                raise ValueError("This Python has no time zone data for " + zone) from None
         else:
             raise ValueError("This Python has no time zone data for " + zone)
         dt_birth = dt_birth.replace(tzinfo=tz)
