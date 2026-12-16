@@ -919,8 +919,9 @@ def translate_html_chunked_partial(html, ui_lang, threshold=0.8):
     """
     if not html or not html.strip():
         return None
-    if api_paused():
-        return None
+    # While translation is paused, the page is still put together from the
+    # parts already translated and saved; that costs nothing. Only new parts
+    # wait in English.
     chunks = _split_html_chunks(html)
     mem = _chunk_mem(ui_lang)
     tries = _chunk_tries(ui_lang)

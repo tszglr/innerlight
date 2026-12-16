@@ -2352,6 +2352,13 @@
    "kind": "Improved",
    "what": "On the founder's Today page, each of the six At a glance numbers is now a button. Live right now opens Live sessions. The other five each open that number day by day for the last 14 days, with links to the tools that hold the full detail. Three wrong numbers were also fixed: the Sessions per day graph no longer turns into heart rows, the Daily ledger's heart column shows the real average instead of 0, and the graph now counts sessions the same way as the tile.",
    "why": "So every number can be checked in one tap, on a phone or a computer."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "While translations are paused, pages keep every part already translated",
+   "kind": "Fixed",
+   "what": "While page translation is paused, a page in another language is still put together from the parts that were already translated and saved, at no AI cost. Only a part that is new since the pause shows in English until translation is switched back on.",
+   "why": "A check right after the pause found that the Updates page, which gets a new entry with almost every change, had gone back to all English in every language, even though nearly all of its parts were already translated and saved."
   }
  ]
 }
