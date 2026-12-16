@@ -125,9 +125,16 @@ def _api_error(e):
     return f"HTTP {status} {etype}: {msg}" if status else msg
 
 
+# The founder's switch for page translation (Dec 15 2026). While it is off,
+# no page or part is sent for translation, so no AI credit is spent on it.
+# Pages and parts already translated keep showing; nothing is deleted.
+PAGE_TRANSLATION_ON = False
+
+
 def api_paused():
-    """True while page translation is paused because of an account problem."""
-    return _time.time() < _API_PAUSE_UNTIL
+    """True while page translation is paused: switched off by the founder, or
+    paused because of an account problem."""
+    return (not PAGE_TRANSLATION_ON) or _time.time() < _API_PAUSE_UNTIL
 
 
 def api_last_error():

@@ -2338,6 +2338,13 @@
    "kind": "Rebuilt",
    "what": "Each practice round now has 10 pretend people: 8 short chats and 2 long stays of up to an hour, from someone who does not want to talk to anyone, a teenager, someone afraid of the police, and others. After the round, every chat gets written feedback the way a crisis-line supervisor gives it: what went well, missed chances, anything that could hurt, the turning point with a better reply, how well InnerLight kept moving the person toward a real human, and ideas. Every line is checked against an answer key of crisis levels, which the founder approves. A new check sends every practice line through the real crisis-level steps without writing replies, for about one cent. Before a round starts, the page shows the best estimate of the cost, and the founder picks a spending limit from $1 to $5. The round stops itself before it would pass that limit, with room kept for the feedback.",
    "why": "The founder asked to see real feedback and ideas from every practice chat, to test people who stay a long time and avoid other people, to review the crisis level of every line, and to keep a round's cost well under $5. Research on reviewing crisis chats found that general reviews are too lenient, so the feedback follows the strict standard used to train crisis-line counselors, and that the moment a chat turns matters most."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Page translations paused to save AI credit",
+   "kind": "Behind the scenes",
+   "what": "The site no longer sends pages or parts of pages for translation, so no AI credit is spent on it. Every page and part already translated keeps showing in its language, and nothing was deleted. When a person in crisis is handed to live help, that message is still put into their language.",
+   "why": "To keep AI spending as low as possible for now. Translation can be switched back on later, and it picks up where it stopped."
   }
  ]
 }
