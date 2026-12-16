@@ -2359,6 +2359,13 @@
    "kind": "Fixed",
    "what": "While page translation is paused, a page in another language is still put together from the parts that were already translated and saved, at no AI cost. Only a part that is new since the pause shows in English until translation is switched back on.",
    "why": "A check right after the pause found that the Updates page, which gets a new entry with almost every change, had gone back to all English in every language, even though nearly all of its parts were already translated and saved."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "The Watch: Case review reads every real case for the founder",
+   "kind": "New",
+   "what": "A new Case review in the Founder's Study reads each recorded case from real visits and gives a plain finding, any safety concern, the kinds of outside companies or agencies involved, where that kind of problem can usually be taken, and next steps for the founder to pick from. Empty visits, one-line visits, test visits and repeats are set aside first, at no cost. Names and places are removed before a case is read, on top of the emails, phone numbers, handles and long numbers already removed. Cases with a safety concern, unfair treatment, or an unsure reading come first under Needs your look, and a few others are picked at random for spot checks. Today shows how many cases need a look. Reviews run only when the founder presses the button, and each run stops by itself before it could pass $1, with a limit of $2 a day. The recurring patterns in the Policy Research Workbench now count the recorded cases too; before this, they were missing from that count. Two lines were reworded to match what really happens: the note above the cases in the Founder's Study, and the Quality review line on the page that connects a person to care, in English, Spanish and Chinese. They now say that emails, phone numbers, handles and long numbers are removed when a session is saved, and that names and places are removed before any automatic review.",
+   "why": "The founder had 129 recorded cases to review one at a time by hand. Research on reading conversations showed that a fixed list of choices, a human look at anything unsure or about safety, random spot checks, and visible supporting quotes keep reviews accurate while saving time. Research on privacy showed that removing names needs its own step, so that step comes before any reading. The two older lines said names were removed when a session is saved, which was not the case."
   }
  ]
 }

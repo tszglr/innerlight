@@ -121,6 +121,9 @@ TOOLS = [
     dict(id="study", group="research", icon="book", href="/admin/study", name="Founder's Study",
          line="Your legal and medical research room.",
          words="study founder legal medical law research cases"),
+    dict(id="casereview", group="research", icon="target", href="/admin/study#case-review", name="Case review",
+         line="Every real case read for you, with next steps you pick.",
+         words="case review cases reviewed findings next steps companies agencies complaints partners waiting automatic"),
     dict(id="sec-heart", group="research", icon="heart-line", name="Heart signal coverage",
          line="How many heart readings were measured, estimated or held.",
          words="heart signal coverage bpm research integrity"),
@@ -827,12 +830,12 @@ JS = r"""
   /* Needs you: only what is waiting on him, most important first */
   function needs(){
     var list = $('w-needs-list'); if(!list) return;
-    var items = [], pending = 3;
+    var items = [], pending = 4;
     function done(){
       if(--pending > 0) return;
       if(!items.length){ list.innerHTML = '<div class="w-calm"><span class="ok">&#10003;</span>Nothing needs you right now.</div>'; return; }
       list.innerHTML = items.map(function(x){
-        return '<a class="w-need" href="#open=' + x.id + '" style="--tc:' + x.c + '"><span class="n">' + x.n + '</span>'
+        return '<a class="w-need" href="' + (x.href || ('#open=' + x.id)) + '" style="--tc:' + x.c + '"><span class="n">' + x.n + '</span>'
           + '<span class="t">' + x.t + '<small>' + x.s + '</small></span><span class="btn">' + x.b + '</span></a>';
       }).join('');
     }
@@ -843,6 +846,12 @@ JS = r"""
     fetch('/api/admin/partners/suggestions', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
       var n = ((d && d.suggestions) || []).filter(function(s){ return s && !s.read; }).length;
       if(n) items.push({id:'sec-pvoices', c:'#BE185D', n:n, t:(n === 1 ? '1 new partner suggestion' : n + ' new partner suggestions'), s:'Partner voices: about the handoff, never about a person.', b:'Read'});
+    }).catch(function(){}).then(done);
+    fetch('/api/admin/case-review/summary', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
+      var c = (d && d.counts) || {};
+      if(c.needs_look) items.push({id:'casereview', href:'/admin/study#case-review', c:'#E0338A', n:c.needs_look, t:(c.needs_look === 1 ? '1 reviewed case needs your look' : c.needs_look + ' reviewed cases need your look'), s:'Safety, unfair treatment, or the reading was not sure.', b:'Look'});
+      else if(c.waiting) items.push({id:'casereview', href:'/admin/study#case-review', c:'#6C3EF5', n:c.waiting, t:(c.waiting === 1 ? '1 case waiting for review' : c.waiting + ' cases waiting for review'), s:(c.worth_action ? c.worth_action + ' reviewed cases are worth action.' : 'Nothing runs until you press start.'), b:'Open'});
+      else if(c.worth_action) items.push({id:'casereview', href:'/admin/study#case-review', c:'#F5B800', n:c.worth_action, t:(c.worth_action === 1 ? '1 case worth action' : c.worth_action + ' cases worth action'), s:'Reviewed and ready for your next step.', b:'Open'});
     }).catch(function(){}).then(done);
     Promise.all([
       fetch('/api/admin/connects', {credentials:'same-origin'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }),
