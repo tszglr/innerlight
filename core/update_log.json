@@ -2310,6 +2310,13 @@
    "kind": "Improved",
    "what": "The Zenisys soundboard now fills the page with every channel in view, so there is no sideways scrolling, and on a phone the channels sit in two rows of five. Tapping a channel opens it large, with bigger dials, plain readouts, minus and plus buttons, and a live picture of the sound, so every dial shows what it is doing. The 20-second example now waits for the instruments to load, then plays the full 20 seconds and shows how much time is left. The song lesson now offers 31 instruments to choose from, and each one plays a few notes when tapped.",
    "why": "The founder found that the 20-second example made no sound, that the board needed sideways scrolling to reach some dials, and that some dials seemed to do nothing. The example's clock had been starting before the instruments loaded, the board had fixed widths, and some dials worked at pitches that phone speakers barely play. The studio needs to be clear, calm and complete for the people who use it."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch: the five buttons now show on a computer screen too",
+   "kind": "fix",
+   "what": "On a computer, the five buttons of The Watch (Today, Test Lab, Zenisys, Find and All tools) now stand in a strip down the left side of the screen and stay there while the page scrolls. On a phone they stay in the bar at the bottom, as before. The buttons, their order and their colors are the same on both. Help now says where to find them on each.",
+   "why": "After The Watch was rebuilt, a check on a wide computer screen found that the bar of buttons had slipped to the very end of the page, out of sight. Research on screen design found that phones work best with buttons along the bottom, while wider screens work best with the same buttons in a strip down the side that is always in view."
   }
  ]
 }

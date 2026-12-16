@@ -337,7 +337,7 @@ def top_bar():
         '</header>'
         '<div class="w-help" id="w-help" hidden>'
         '<h2>How The Watch works</h2>'
-        '<p><b>The bar at the bottom</b> is always there. Today, Test Lab, Zenisys, Find and All tools are one tap away from any screen.</p>'
+        '<p><b>The five buttons</b> are always there: <span class="w-only-phone">at the bottom of your phone</span><span class="w-only-computer">down the left side on a computer</span>. Today, Test Lab, Zenisys, Find and All tools are one tap away from any screen.</p>'
         '<p><b>Today</b> shows what needs you first, then your two rooms, a few numbers and your pinned tools.</p>'
         '<p><b>All tools</b> lists every part of The Watch in plain groups. Tap one to open it. <b>Back</b> takes you one step back.</p>'
         '<p><b>Find</b> lets you type a word, like &ldquo;music&rdquo; or &ldquo;money&rdquo;. Spelling does not have to be perfect.</p>'
@@ -519,12 +519,23 @@ CSS = r"""
  .w-tab.on{ color:var(--w-blue); background:#EEF2FF; }
  .w-tab.lab{ color:#fff; background:var(--w-teal); }
  .w-tab.zen{ color:#fff; background:var(--w-violet); }
+ /* computer screens: the same five buttons stand in a rail down the left side, always in view
+    (Material 3: a bar on phones, a rail on wider screens, same buttons; NN/g: keep it visible, never only at the page bottom) */
  @media(min-width:900px){
-   .w-bar{ position:sticky; top:73px; bottom:auto; border-top:0; border-bottom:1px solid var(--w-line); box-shadow:none;
-           background:rgba(245,247,252,.97); max-width:980px; margin:0 auto; z-index:59; }
-   .w-tab{ flex-direction:row; gap:8px; font-size:15px; max-width:200px; }
+   body{ padding-left:112px !important; }
+   .w-bar{ top:0; bottom:0; right:auto; width:112px; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:10px;
+           padding:18px 10px; border-top:0; border-right:1px solid var(--w-line); box-shadow:none; background:#FFFFFF; overflow-y:auto; }
+   .w-bar::before{ content:""; display:block; width:14px; height:14px; margin:4px auto 14px; border-radius:50%;
+                   background:linear-gradient(135deg,#6D28D9,#1D4ED8); }
+   .w-tab{ flex:none; max-width:none; min-height:76px; gap:6px; font-size:14px; text-align:center; line-height:1.2; }
+   .w-tab:hover{ background:#EEF2FF; color:var(--w-blue); }
+   .w-tab.lab:hover{ background:#0B5E57; color:#fff; }
+   .w-tab.zen:hover{ background:#5B21B6; color:#fff; }
+   .w-tab:focus-visible{ outline:3px solid var(--w-blue); outline-offset:2px; }
    .page{ padding-bottom:60px !important; }
+   .w-only-phone{ display:none; }
  }
+ @media(max-width:899px){ .w-only-computer{ display:none; } }
  .vow{ text-align:center; padding:26px 10px 10px !important; font-size:14px !important; color:var(--w-ink2) !important; font-style:normal !important; font-family:var(--w-font) !important; }
  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
