@@ -50,6 +50,7 @@ import threading
 import time
 import urllib.parse
 import urllib.request
+import courtlistener as _cl
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, wait
 from typing import Any, Callable, Dict, List, Optional
@@ -295,38 +296,25 @@ def search_openfda_label(drug: str, n: int = 1, opener=None) -> List[Dict[str, A
 
 
 def search_courtlistener(term: str, n: int = 4, opener=None) -> List[Dict[str, Any]]:
-    tok = os.environ.get("COURTLISTENER_TOKEN", "").strip()
-    if not tok:
+    """Case law through the one shared CourtListener connection (meaning
+    search first, then keyword search). Empty when no key is set."""
+    if not _cl.is_on():
         return []
-    url = ("https://www.courtlistener.com/api/rest/v4/search/?type=o&order_by=score%%20desc&highlight=on&q=%s"
-           % _q(term))
-    d = _fetch(url, headers={"Authorization": "Token " + tok}, opener=opener)
     out = []
-    for r in (d.get("results") or [])[:n]:
-        cites = r.get("citation") or []
-        snip = ""
-        for op in (r.get("opinions") or []):
-            snip = op.get("snippet") or ""
-            if snip:
-                break
+    for r in _cl.study_cases(term, n, opener=opener):
         out.append({"kind": "Court opinion (case law)", "publisher": "CourtListener — " + _clean(r.get("court"), 90),
-                    "title": _clean(r.get("caseName"), 200), "cite": cites[0] if cites else "",
-                    "date": r.get("dateFiled") or "",
-                    "url": "https://www.courtlistener.com" + (r.get("absolute_url") or "/"),
-                    "excerpt": _clean(snip), "lii": None})
+                    "title": _clean(r.get("name"), 200), "cite": (r.get("cites") or [""])[0],
+                    "date": r.get("date") or "", "url": r.get("url") or "https://www.courtlistener.com/",
+                    "excerpt": _clean(r.get("snippet")), "lii": None})
     return out
 
 
 def verify_case_citations(text: str, opener=None) -> Optional[Dict[str, Any]]:
     """Check every case citation in a finished study against real court
-    records (CourtListener citation lookup). None when no token is set."""
-    tok = os.environ.get("COURTLISTENER_TOKEN", "").strip()
-    if not tok or not (text or "").strip():
+    records (CourtListener citation lookup). None when no key is set."""
+    if not _cl.is_on() or not (text or "").strip():
         return None
-    body = urllib.parse.urlencode({"text": text[:60000]}).encode()
-    d = _fetch("https://www.courtlistener.com/api/rest/v4/citation-lookup/", data=body,
-               headers={"Authorization": "Token " + tok,
-                        "Content-Type": "application/x-www-form-urlencoded"}, opener=opener)
+    d = _cl.citation_lookup(text, opener=opener)
     found, missing, unsure = [], [], []
     for c in (d if isinstance(d, list) else []):
         cite = str(c.get("citation") or "")
@@ -389,8 +377,8 @@ def library_status() -> List[Dict[str, Any]]:
         {"name": "openFDA — official drug labels (names matched with RxNorm)", "on": True, "needs": ""},
         {"name": "Cornell Legal Information Institute — links to read each law", "on": True, "needs": ""},
         {"name": "CourtListener — case law, and a check of every case citation against real court records",
-         "on": on("COURTLISTENER_TOKEN"),
-         "needs": "a free CourtListener account token (COURTLISTENER_TOKEN)"},
+         "on": _cl.is_on(),
+         "needs": "a CourtListener key saved in Render (COURTLISTENER_TOKEN)"},
         {"name": "GovInfo — federal bills, public laws, U.S. Code", "on": on("GOVINFO_API_KEY"),
          "needs": "a free api.data.gov key (GOVINFO_API_KEY)"},
         {"name": "Open States — bills in all 50 states", "on": on("OPENSTATES_API_KEY"),

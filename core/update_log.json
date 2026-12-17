@@ -2436,6 +2436,13 @@
    "kind": "Changed",
    "what": "The founder chose to be reached by Pushover alone. The phone sign on the Crisis Test Lab page now turns green once a Pushover test alert reaches the founder and he presses Acknowledge, and it stays green for 24 hours after that confirmed test. The \"Phone call: not set up yet\" line is gone from the page, and no phone call is placed for tests or for real requests. The phone call code is kept in place, switched off, so it can be turned back on later if the founder asks.",
    "why": "On Dec 16 the founder decided to use Pushover alone instead of also setting up a paid phone call service. The sign still only turns green from proof: a real test alert that reached his phone and that he confirmed."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: Court records search, its own room for CourtListener",
+   "kind": "Added",
+   "what": "The Watch has a new room, Court records search, under Research in All tools. It searches real court opinions (case law), federal court filings and dockets, and recordings of oral arguments, straight from CourtListener, a free legal research project of Free Law Project. Case law can be searched by meaning, so a plain-words question finds cases written in other words, and words in quotes must appear exactly. Results show the case name, court, date, official citations, how many later cases cite it, and the matching words highlighted. An opinion can be read in the room with a find box, opened on CourtListener, or sent to the Founder's Study with one tap. Court, date range and order can be chosen, and unpublished opinions can be included. The Study, its citation check and this room now share one connection to CourtListener, with one gentle speed limit and a ten-minute memory of recent searches, so the account is never overused. The key stays on the server and is never shown on any page.",
+   "why": "The founder asked for CourtListener to have its own search panel in The Watch, apart from the citation check, so he can look up court records directly."
   }
  ]
 }
