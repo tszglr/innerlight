@@ -93,3 +93,29 @@ def live_action(active: list, roles_on: int, reaches: list, now: float | None = 
                     % (n, _plural(n, "person is", "people are"), roles_on, _plural(roles_on, "role is", "roles are")),
                     "", "sec-live")
     return done("green", "No one is here right now. Nothing needs you.", "", "sec-live")
+
+
+def server_when_to_pacific(when: str) -> str:
+    """Turn a stored server-clock stamp ('2026-12-17 04:14' or with seconds)
+    into the founder's own time, e.g. 'Dec 16, 8:14 PM'. Stamps were written
+    with the server's local clock (UTC on Render), so they are read back with
+    the same clock before converting. Returns the input unchanged if unreadable."""
+    s = str(when or "").strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            st = time.strptime(s, fmt)
+            break
+        except Exception:
+            st = None
+    if st is None:
+        return s
+    try:
+        ts = time.mktime(st)
+    except Exception:
+        return s
+    return pacific_date_clock(ts)
+
+
+def pacific_date_clock(ts: float) -> str:
+    dt = datetime.fromtimestamp(ts, _PT)
+    return "%s %d, %s" % (dt.strftime("%b"), dt.day, pacific_clock(ts))

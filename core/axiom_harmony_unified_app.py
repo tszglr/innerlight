@@ -14823,7 +14823,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v43", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v44", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14837,7 +14837,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16589,7 +16589,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v43")
+    return _info_page("Building in the open", inner, "updates-v44")
 
 
 @app.route("/console")
@@ -22625,8 +22625,8 @@ def admin_dashboard():
         var connects=(res[0]&&res[0].connects)||[];
         var reaches=(res[1]&&res[1].reaches)||[];
         var items=[];
-        connects.forEach(function(c){ items.push({when:c.when||'', t:'connect', kind:c.kind||'', pro:c.pro||'', summary:c.summary||'', room:c.room||''}); });
-        reaches.forEach(function(r){ items.push({when:r.when||'', t:'reach', kind:r.kind||''}); });
+        connects.forEach(function(c){ items.push({when:c.when||'', shown:c.when_pt||c.when||'', t:'connect', kind:c.kind||'', pro:c.pro||'', summary:c.summary||'', room:c.room||''}); });
+        reaches.forEach(function(r){ items.push({when:r.when||'', shown:r.when_pt||r.when||'', t:'reach', kind:r.kind||''}); });
         if(!items.length){ el.textContent='No one has asked for a human yet.'; return; }
         // newest first (timestamps are YYYY-MM-DD HH:MM:SS, so string sort works)
         items.sort(function(a,b){ return (a.when<b.when)?1:((a.when>b.when)?-1:0); });
@@ -22639,13 +22639,13 @@ def admin_dashboard():
             accomplished = 'Reached the point of asking for '+kindLabel(x.kind);
           }
           return '<div style="border-bottom:1px solid rgba(47,107,255,.12);padding:10px 0;">'
-            +'<div><b style="color:#6a3df0;">'+esc(x.when)+'</b> &mdash; <span style="color:#7ee8a0;">completed</span>'+room+'</div>'
+            +'<div><b style="color:#6a3df0;">'+esc(x.shown)+'</b> &mdash; <span style="color:#138A52;">completed</span>'+room+'</div>'
             +'<div style="color:rgba(27,37,89,.82);margin-top:2px;">'+accomplished+'</div>'
             +(x.summary?'<div style="color:rgba(27,37,89,.66);margin-top:4px;white-space:pre-wrap;">'+esc(x.summary)+'</div>':'')
             +'</div>';
         });
         el.innerHTML = '<div style="font-size:13px;color:#6a3df0;font-weight:700;margin-bottom:6px;">'
-          + 'Newest entry on record: ' + esc(items[0].when || 'no date recorded') + '</div>'
+          + 'Newest entry on record: ' + esc(items[0].shown || 'no date recorded') + ' Pacific</div>'
           + '<div style="font-size:12px;color:rgba(27,37,89,.55);margin-bottom:8px;">'
           + 'Newest first. Every conversation that reached the point of wanting a human is logged as completed, with what was accomplished. '
           + 'A live handoff is the fullest step &mdash; not the only success.</div>'
@@ -23245,36 +23245,79 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-said"]|safe }}
-    <h2 class="ledger" data-sec="sec-said">What people said — voices from real sessions</h2>
+    <h2 class="ledger" data-sec="sec-said">What people said — anonymous feedback, grouped, distress first</h2>
     <div class="panel">
-    <div class="hint">Anonymous feedback from people who used InnerLight. Identifying details are automatically removed. This is the human evidence alongside the numbers.</div>
-    <div id="fb-report"><i style="color:rgba(27,37,89,.45);">Loading feedback…</i></div>
+    <div id="fb-report"><i style="color:rgba(27,37,89,.45);">Loading feedback&hellip;</i></div>
+    <details style="margin-top:12px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">How this sorts feedback</summary>
+    <div class="hint">People can leave a note at a pause in their session. Notes are anonymous: emails, phone numbers and handles are removed before they are saved, so no one can be reached from here. Notes with words that can mean serious distress are shown first, for you to read. A word list misses some notes and catches others wrongly, so every note stays readable in full. The rest are grouped into themes, things to fix first, then things that are working. Under 20 responses, counts are shown instead of percents, because a percent from so few is not steady. Times are Pacific.</div>
+    </details>
     </div>
     <script>
     (function(){
+      function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
+      var HELP = {yes:'said it helped', somewhat:'somewhat', no:'not really'};
+      function quote(q, withBtn){
+        var h = '<div style="border-left:3px solid rgba(47,107,255,.5);background:rgba(47,107,255,.05);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;color:#1B2559;">';
+        if(withBtn){
+          h += '<div style="margin-bottom:6px;"><button type="button" class="fb-seen" data-key="' + esc(q.key) + '" data-seen="' + (q.seen ? '0' : '1') + '" style="background:' + (q.seen ? '#fff' : '#C81E4A') + ';color:' + (q.seen ? '#C81E4A' : '#fff') + ';border:1px solid #C81E4A;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;">' + (q.seen ? 'Read &middot; mark unread' : 'Mark read') + '</button></div>';
+        }
+        h += '<div style="font-style:italic;font-size:14px;">&ldquo;' + esc(q.words) + '&rdquo;</div>';
+        h += '<div style="font-size:11px;color:rgba(27,37,89,.55);margin-top:4px;">' + esc(q.when) + (q.helped ? ' &middot; ' + esc(HELP[q.helped] || q.helped) : '') + '</div></div>';
+        return h;
+      }
       async function load(){
+        var el = document.getElementById('fb-report'); if(!el) return;
         try{
-          const r=await fetch('/api/admin/feedback'); if(!r.ok) return;
-          const d=await r.json();
-          const el=document.getElementById('fb-report'); if(!el) return;
-          if(!d.total){ el.innerHTML='<i style="color:rgba(27,37,89,.45);">No feedback yet. As people share, their words appear here.</i>'; return; }
-          const h=d.helped||{}, tot=d.total||1;
-          const pct=function(n){return Math.round(100*(n||0)/tot);};
-          let html='<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;">'
-            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.09);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:#6a3df0;">'+pct(h.yes)+'%</b><br>said it helped</div>'
-            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.06);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:rgba(27,37,89,.6);">'+pct(h.somewhat)+'%</b><br>somewhat</div>'
-            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.06);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:rgba(27,37,89,.6);">'+pct(h.no)+'%</b><br>not really</div>'
-            +'<div style="flex:1;min-width:120px;background:rgba(47,107,255,.09);border-radius:10px;padding:12px;text-align:center;"><b style="font-size:22px;color:#6a3df0;">'+d.total+'</b><br>total responses</div>'
-            +'</div>';
-          if(d.quotes&&d.quotes.length){
-            html+='<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:6px 0;">In their own words</div>';
-            html+=d.quotes.map(function(q){
-              return '<div style="border-left:3px solid rgba(47,107,255,.5);background:rgba(47,107,255,.05);border-radius:0 8px 8px 0;padding:10px 14px;margin:8px 0;font-size:14px;color:rgba(27,37,89,.8);font-style:italic;">“'
-                +(q.words||'').replace(/</g,'&lt;')+'”<span style="display:block;font-style:normal;font-size:11px;color:rgba(27,37,89,.45);margin-top:4px;">'+(q.when||'')+(q.helped?' · '+q.helped:'')+'</span></div>';
-            }).join('');
+          var r = await fetch('/api/admin/feedback'); if(!r.ok) throw 0;
+          var d = await r.json();
+          var t = d.top || {colour:'green', line:'No feedback yet. Nothing needs you.'};
+          var c = COL[t.colour] || COL.green;
+          var h = '<div style="background:' + c[0] + ';border-left:5px solid ' + c[1] + ';border-radius:10px;padding:12px 14px;margin-bottom:12px;color:#1B2559;">';
+          h += '<div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; ' + c[2] + (d.SIMULATED ? ' &middot; simulated' : '') + '</div>';
+          h += '<div style="font-weight:800;font-size:16px;margin-top:2px;">' + esc(t.line) + '</div>';
+          if(t.step){ h += '<div style="margin-top:4px;">' + esc(t.step) + '</div>'; }
+          if(t.jump){ h += '<a href="#open=' + esc(t.jump) + '" style="display:inline-block;margin-top:8px;background:' + c[1] + ';color:' + (t.colour === 'amber' ? '#1B2559' : '#fff') + ';border-radius:999px;padding:7px 16px;font-weight:700;text-decoration:none;">Open Live now</a>'; }
+          h += '</div>';
+          var dist = d.distress || [];
+          if(dist.length){
+            h += '<div style="font-weight:800;color:#C81E4A;margin:4px 0;">Notes that may mean serious distress (' + dist.length + (d.distress_unread ? ', ' + d.distress_unread + ' not read' : ', all read') + ')</div>';
+            h += dist.slice(0, 10).map(function(q){ return quote(q, true); }).join('');
           }
-          el.innerHTML=html;
-        }catch(e){}
+          if(!d.total){ el.innerHTML = h + '<i style="color:rgba(27,37,89,.55);">As people share, their words appear here.</i>'; return; }
+          var hs = d.helped_share || {};
+          function tile(v, label, strong){ return '<div style="flex:1;min-width:110px;background:rgba(47,107,255,' + (strong ? '.09' : '.06') + ');border-radius:10px;padding:10px;text-align:center;font-size:13px;color:#1B2559;"><b style="font-size:20px;color:' + (strong ? '#6a3df0' : 'rgba(27,37,89,.7)') + ';">' + esc(v) + '</b><br>' + label + '</div>'; }
+          h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;">' + tile(hs.yes, 'said it helped', true) + tile(hs.somewhat, 'somewhat') + tile(hs.no, 'not really') + tile(d.total, 'total responses', true) + '</div>';
+          if(d.small){ h += '<div style="font-size:12px;color:rgba(27,37,89,.6);margin-bottom:8px;">Fewer than 20 responses, so these are counts, not percents.</div>'; }
+          var nh = (d.not_helped || []).filter(function(q){ return !dist.some(function(x){ return x.key === q.key; }); });
+          if(nh.length){
+            h += '<details open style="margin:8px 0;"><summary style="cursor:pointer;font-weight:800;color:#1B2559;">In their words: it did not help (' + nh.length + ')</summary>' + nh.slice(0, 5).map(function(q){ return quote(q, false); }).join('') + '</details>';
+          }
+          (d.themes || []).forEach(function(th){
+            var fix = th.kind === 'fix';
+            h += '<div style="border:1px solid ' + (fix ? '#F59E0B' : '#138A52') + ';border-radius:12px;padding:10px 12px;margin:10px 0;background:' + (fix ? '#FFFBEB' : '#F3FBF6') + ';">';
+            h += '<div style="font-size:12px;color:rgba(27,37,89,.6);">' + (fix ? 'To fix' : 'Working') + ' &middot; ' + esc(th.share_label || th.share) + ' &middot; latest ' + esc(th.last) + '</div>';
+            h += '<div style="font-weight:800;color:#1B2559;font-size:15px;">' + esc(th.title) + ' (' + th.count + ')</div>';
+            h += '<div style="color:#1B2559;margin-top:2px;"><b>Suggested next step:</b> ' + esc(th.step) + '</div>';
+            var qs = th.quotes || [];
+            h += qs.slice(0, 3).map(function(q){ return quote(q, false); }).join('');
+            if(qs.length > 3){ h += '<details><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">All ' + qs.length + ' notes</summary>' + qs.slice(3).map(function(q){ return quote(q, false); }).join('') + '</details>'; }
+            h += '</div>';
+          });
+          var ot = d.other || [];
+          if(ot.length){ h += '<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Notes that fit no theme (' + ot.length + ')</summary>' + ot.slice(0, 40).map(function(q){ return quote(q, false); }).join('') + '</details>'; }
+          el.innerHTML = h;
+          el.querySelectorAll('.fb-seen').forEach(function(b){
+            b.onclick = async function(){
+              b.disabled = true;
+              try{
+                var rr = await fetch('/api/admin/feedback/seen', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({key: b.getAttribute('data-key'), seen: b.getAttribute('data-seen') === '1'})});
+                if(!rr.ok) throw 0;
+                load();
+              }catch(e){ b.disabled = false; b.textContent = 'Could not save. Try again'; }
+            };
+          });
+        }catch(e){ el.innerHTML = '<span style="color:#C81E4A;">Could not load feedback.</span>'; }
       }
       load();
     })();
@@ -25991,7 +26034,7 @@ def feedback_submit():
         return jsonify({"status": "empty"}), 200
     with _FEEDBACK_LOCK:
         fb = _fb_load()
-        fb.append({"when": time.strftime("%Y-%m-%d %H:%M"), "helped": helped,
+        fb.append({"when": time.strftime("%Y-%m-%d %H:%M"), "ts": time.time(), "helped": helped,
                    "feeling": feeling, "words": words.strip()})
         fb = fb[-2000:]
         _fb_save(fb)
@@ -26001,6 +26044,7 @@ def feedback_submit():
 def admin_feedback():
     if not _has_admin_access():
         return jsonify({"error": "auth"}), 403
+    import feedback_board
     if session.get("sim_mode"):
         import random as _rd
         R = _rd.Random(555)
@@ -26009,24 +26053,59 @@ def admin_feedback():
                   "the music slowed me down before i knew it was working",
                   "i came in shaking and left able to call my sister",
                   "someone was there at 3am when no one else was",
-                  "i almost closed the tab. i'm glad i stayed."]
-        rows = [{"helped": R.choice(["yes", "yes", "somewhat"]),
-                 "text": R.choice(voices),
-                 "when": time.strftime("%Y-%m-%d", time.gmtime(time.time() - i * 43200))}
-                for i in range(9)]
-        return jsonify({"total": 1240, "helped": {"yes": 968, "somewhat": 214, "no": 58},
-                        "recent": rows, "SIMULATED": True})
+                  "i almost closed the tab. i'm glad i stayed.",
+                  "it took too long to load on my phone",
+                  "i wanted to talk to a real person sooner"]
+        now = time.time()
+        fb = [{"helped": R.choice(["yes", "yes", "somewhat", "no"]), "words": R.choice(voices),
+               "ts": now - i * 43200, "when": time.strftime("%Y-%m-%d %H:%M", time.localtime(now - i * 43200))}
+              for i in range(24)]
+        out = feedback_board.board(fb, set(), now)
+        out["SIMULATED"] = True
+        return jsonify(out)
     with _FEEDBACK_LOCK:
         fb = _fb_load()
-    # aggregate
-    tot = len(fb)
-    helped = {"yes":0,"somewhat":0,"no":0}
-    feeling = {"calmer":0,"same":0,"worse":0}
+    feeling = {"calmer": 0, "same": 0, "worse": 0}
     for r in fb:
-        if r.get("helped") in helped: helped[r["helped"]] += 1
         if r.get("feeling") in feeling: feeling[r["feeling"]] += 1
-    quotes = [r for r in reversed(fb) if r.get("words")][:40]
-    return jsonify({"total": tot, "helped": helped, "feeling": feeling, "quotes": quotes})
+    out = feedback_board.board(fb, _fb_seen_load())
+    out["feeling"] = feeling
+    return jsonify(out)
+
+
+_FEEDBACK_SEEN_FILE = os.environ.get("FEEDBACK_SEEN_FILE", _DATA_DIR + "/innerlight_feedback_seen.json")
+
+def _fb_seen_load():
+    try:
+        with open(_FEEDBACK_SEEN_FILE) as f:
+            d = json.load(f)
+        return set(d if isinstance(d, list) else [])
+    except Exception:
+        return set()
+
+@app.route("/api/admin/feedback/seen", methods=["POST"])
+def admin_feedback_seen():
+    """The founder marks a distress note as read, so the red line can clear.
+    Only the note's short key is stored: never its words."""
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    key = str(data.get("key", ""))
+    if not re.fullmatch(r"[0-9a-f]{12}", key):
+        return jsonify({"error": "bad key"}), 400
+    with _FEEDBACK_LOCK:
+        seen = _fb_seen_load()
+        if data.get("seen", True):
+            seen.add(key)
+        else:
+            seen.discard(key)
+        try:
+            with open(_FEEDBACK_SEEN_FILE, "w") as f:
+                json.dump(sorted(seen)[-5000:], f)
+        except Exception as e:
+            print("[InnerLight] feedback seen save failed:", e)
+            return jsonify({"error": "save"}), 500
+    return jsonify({"status": "ok", "seen": key in seen})
 
 
 
@@ -27706,13 +27785,21 @@ def admin_connects():
             k, pro = R.choice(kinds)
             sims.append({"when": time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() - i * 5400)),
                          "kind": k, "pro": pro, "room": "#", "summary": "(simulated request \u2014 synthetic, never used in research)"})
+        for c in sims:
+            c["when_pt"] = live_now.server_when_to_pacific(c["when"])
         return jsonify({"connects": sims, "SIMULATED": True})
     try:
         with open(_CONNECT_FILE) as f:
             log = json.load(f)
     except Exception:
         log = []
-    return jsonify({"status": "ok", "connects": list(reversed(log))})
+    out = []
+    for c in reversed(log):
+        if isinstance(c, dict):
+            c = dict(c)
+            c["when_pt"] = live_now.server_when_to_pacific(c.get("when", ""))
+        out.append(c)
+    return jsonify({"status": "ok", "connects": out})
 
 @app.route("/api/admin/reaches")
 def admin_reaches():
@@ -27733,8 +27820,14 @@ def admin_reaches():
     # the newest requests. Reaches older than 14 days used to be hidden here,
     # which left old completed requests sitting on top. Every stored reach is
     # now returned, newest first; count_14d still counts only the last 14 days.
-    return jsonify({"status": "ok", "count_14d": len(recent),
-                    "reaches": list(reversed(reaches))})
+    shown = []
+    for r in reversed(reaches):
+        if isinstance(r, dict):
+            r = dict(r)
+            r["when_pt"] = (live_now.pacific_date_clock(float(r["ts"])) if r.get("ts")
+                            else live_now.server_when_to_pacific(r.get("when", "")))
+        shown.append(r)
+    return jsonify({"status": "ok", "count_14d": len(recent), "reaches": shown})
 
 
 # ===========================================================================

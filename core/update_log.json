@@ -2485,6 +2485,13 @@
    "kind": "Improved",
    "what": "Following the founder's new rule for every screen, these three sections now open with what they are about and the buttons to act on it. Vetting shows its summary and the providers first, with each provider's Mark vetted, Reject or Promote buttons right under their name; adding a provider by hand and the explanation of how vetting works moved into tap-to-open boxes below. Crisis referrals puts the button that makes the California report draft right under the next-step line, puts Copy and Open the state contact page above the draft, and moves its explanation to a tap-to-open box at the end. The study room puts the paperwork checklist, with its Mark done buttons, right under the next-step banner.",
    "why": "The founder asked that no screen make him scroll to the bottom to find what it is about or the button to act on it."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: What people said now shows distress first and groups the rest by theme",
+   "kind": "Improved",
+   "what": "The feedback section used to show a percent and a list of quotes. It now opens with one line that says whether anything needs the founder. Notes with words that can mean serious distress are shown first, each with a Mark read button, and the line stays red until they are read. Everyone who said it did not help comes next, in their own words. The rest are grouped into plain themes, things to fix first (waiting, hard to use, wanting a real person, camera and privacy, language) and then things that are working (feeling calmer, not feeling alone, reaching someone afterward, music), each with a suggested next step. Under 20 responses it shows counts instead of percents. Feedback stays anonymous; only a short key is kept when a note is marked read, never its words. The People who asked for a human list now shows Pacific times instead of the server's clock.",
+   "why": "Feedback is where a person in danger might write something, and it should never sit unread under a percent. Research on using patient feedback says to group comments into themes, show what to act on, and keep every comment readable, because a word list alone misses context."
   }
  ]
 }
