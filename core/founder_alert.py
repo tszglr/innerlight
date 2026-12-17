@@ -168,6 +168,13 @@ def register_founder_alert(app, G):
     def _event(a, text):
         a.setdefault("log", []).append([round(time.time(), 1), text[:160]])
         a["log"] = a["log"][-60:]
+        # Also write the step to the server log (no visitor words are ever in
+        # these steps), so a missed acknowledgment can be traced afterward.
+        try:
+            print("[founder-alert] " + ("TEST " if a.get("kind") == "test" else "")
+                  + str(a.get("id", ""))[:6] + ": " + text[:160], flush=True)
+        except Exception:
+            pass
 
     def _base():
         return _env("PUBLIC_BASE_URL").rstrip("/")
@@ -219,6 +226,8 @@ def register_founder_alert(app, G):
         code, body = _http("GET", "https://api.pushover.net/1/receipts/" + urllib.parse.quote(rc)
                            + ".json?token=" + urllib.parse.quote(_env("PUSHOVER_APP_TOKEN")))
         if code != 200 or body.get("status") != 1:
+            print("[founder-alert] " + str(aid)[:6] + ": Pushover receipt check did not work (http "
+                  + str(code) + " " + str(body.get("errors") or body.get("error") or "")[:100] + ")", flush=True)
             return
         if int(body.get("acknowledged") or 0) == 1:
             def upd(x):
@@ -419,6 +428,25 @@ def register_founder_alert(app, G):
                     phone.update(detail=have[0].upper() + have[1:] + " is set up and can be tested now. "
                                  + missing[0].upper() + missing[1:] + " is not set up yet, so this sign stays not ready.")
                 phone["state"] = "half"
+            # One line per way, so a confirmed way is plain to see at a glance.
+            po_way = {"name": "Pushover", "ok": False, "text": "not set up yet"}
+            ca_way = {"name": "Phone call", "ok": False, "text": "not set up yet"}
+            for w, way in (("pushover", po_way), ("call", ca_way)):
+                if not st[w]:
+                    continue
+                way["text"] = "set up, not tested yet"
+                if last and last["ways"].get(w):
+                    good = (last["pushover"].get("status") == "acknowledged" if w == "pushover"
+                            else bool(last["call"].get("confirmed_at")))
+                    if good:
+                        way.update(ok=True, at=(last["pushover"].get("acked_at") if w == "pushover"
+                                                else last["call"].get("confirmed_at")),
+                                   text="reached you, and you confirmed it")
+                    elif last.get("state") == "ringing":
+                        way["text"] = "test sent, waiting for you to confirm"
+                    else:
+                        way["text"] = "last test was not confirmed"
+            phone["ways"] = [po_way, ca_way]
         elif not last:
             phone.update(state="not_tested", detail="Set up, but never tested. Press Send a test.")
         else:
@@ -557,6 +585,7 @@ def register_founder_alert(app, G):
         a = _get(aid)
         if not a or not hmac.compare_digest(key, a.get("cbkey", "")):
             return Response("", status=404)
+        print("[founder-alert] " + str(aid)[:6] + ": Pushover callback arrived", flush=True)
         # Never trust the callback's word alone: ask Pushover directly.
         _pushover_check(aid)
         return Response("", status=204)

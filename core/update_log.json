@@ -2415,13 +2415,20 @@
    "kind": "New",
    "what": "Visitors can now make their own short, calm song. They pick a feeling, a lead instrument, a second instrument that blends with it, how the two play together, and how rich the chords are. More fine-tuning opens with one tap: length, pace, tone, fullness, chord spacing and the second voice's volume. A blend meter shows how well the two instruments sit together and offers one-tap fixes. After a person makes a song and plays it one time, a gentle note invites them to talk with a real person: Call 988, Text 988, Chat with 988, text someone they trust, or keep talking with InnerLight. Each new song brings that note sooner and a little stronger, always with love. After 15 minutes of song making, the song fades out slowly and song making rests. Make it mine and the founder's studio are unchanged. Every new word is in all 14 languages.",
    "why": "The founder asked for a creator detailed enough to calm a person for a few minutes, that always redirects them gently toward real human help, within 15 minutes and after their first song. Research on safety planning, required breaks, caring words and instrument blending shaped every part. It runs in the visitor's own browser at no cost."
-   },
-   {
+  },
+  {
    "date": "2026-12-17",
    "title": "Case review always shows its results, and the Policy Research Workbench has one button per issue",
    "kind": "Improved",
    "what": "Case review now opens on a new Results list that shows every case as soon as it is read, with the cases that need the founder's own eyes first. It says at the top what it is for, shows \"Reading case X of Y\" while it works, and ends with a short summary: when it finished, how many cases were read, how many need a look or are worth action, what it spent, and, if any case could not be read, the reason in plain words. It now reads four cases at a time, so 100 cases take a few minutes instead of a quarter of an hour, and the $1 and $2 self-stops still hold. The Policy Research Workbench no longer has a box to type into. Every legal issue and support need found in the cases is its own item: tapping it shows how many cases raised it, a few lines in people's own words with names and places removed, and its own Start policy research button with a best estimate of the cost. Research is saved with its issue.",
    "why": "The founder pressed the review on Dec 16 and saw no results, because finished readings went to a list that did not open first and a run left no record of what it did. He also asked for every Workbench issue to be clickable with its own research button. Research on screens for long background jobs shaped it: show progress as \"X of Y\", show each result as it arrives, end with a summary that counts what worked and what failed, and give failures a specific reason. Research on step-by-step screens shaped the Workbench: the list is the way in, one issue opens at a time and keeps its place, and counts are kept honest by counting each case once and keeping live-session flags apart."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Phone alert test: a clear check mark when Pushover reaches the founder, and the page refreshes itself",
+   "kind": "Improved",
+   "what": "After a phone test, the Crisis Test Lab page now shows one line for each way of reaching the founder. Pushover gets a green check and the time once he presses Acknowledge, and the phone call shows as not set up yet. The button changes to Send another test. The page checks again by itself when he comes back to it from the Pushover app. Each step of an alert (sent, acknowledged, confirmed, or not working) is now also written to the server's own record, with no words from any visitor, so a missed acknowledgment can be traced. The overall phone sign still stays not ready until both ways are confirmed.",
+   "why": "The founder pressed Acknowledge on two test alerts, and the page still looked like it was asking for a test. The result showed only as a small gray line under the same button, the page did not check again when he returned from the Pushover app, and the server kept no record of the steps that could be looked at without his sign-in."
   }
  ]
 }

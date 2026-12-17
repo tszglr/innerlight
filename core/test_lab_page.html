@@ -68,6 +68,9 @@
  .caps input{margin-right:6px;accent-color:#6d4dff}
  .better{background:#eefbf5;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:15px}
  .vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+ .way{font-size:15px;color:#33406e;margin-top:6px}
+ .wm{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;color:#fff;font-weight:900;font-size:13px;margin-right:6px}
+ .wm.ok{background:#12a86b}.wm.no{background:#e8a200}
  textarea{width:100%;border:1px solid #cfd5ff;border-radius:12px;padding:10px;font-size:16px;font-family:inherit;margin-top:8px}
  .money{font-size:22px;font-weight:900;color:#4b2fd6}
 </style></head><body>
@@ -164,8 +167,13 @@ async function checkReady(fresh){
     else h += row('warn', '?', 'Replies: could not check', 'Press Check again in a minute.');
     var p = d.phone || {}, pk = PHONE[p.state] || PHONE.not_tested;
     var pb = '';
-    if(p.state !== 'not_set_up' && p.state !== 'waiting') pb = '<div class="vbtns"><button class="btn soft" onclick="phoneTest()">Send a test to my phone</button></div>';
-    if(p.state === 'waiting') pb = '<div class="note">Pushover: ' + esc(p.pushover || 'sending') + '. Call: ' + esc(p.call || 'starting') + '.</div>';
+    var ways = '', anyOk = false;
+    (p.ways || []).forEach(function(w){
+      if(w.ok) anyOk = true;
+      ways += '<div class="way"><span class="wm ' + (w.ok ? 'ok' : 'no') + '">' + (w.ok ? '&#10003;' : '!') + '</span><b>' + esc(w.name) + ':</b> ' + esc(w.text) + (w.ok && w.at ? ' at ' + tm(w.at) : '') + '</div>';
+    });
+    if(p.state !== 'not_set_up' && p.state !== 'waiting') pb = ways + '<div class="vbtns"><button class="btn soft" onclick="phoneTest()">' + (anyOk ? 'Send another test' : 'Send a test to my phone') + '</button></div>';
+    if(p.state === 'waiting') pb = ways || ('<div class="note">Pushover: ' + esc(p.pushover || 'sending') + '. Call: ' + esc(p.call || 'starting') + '.</div>');
     h += row(pk[0], pk[1], pk[2], esc(p.detail || ''), pb);
     var v = d.video || {}, vk = VIDEO[v.state] || VIDEO.not_tested;
     var vb = '';
@@ -180,6 +188,7 @@ async function checkReady(fresh){
     if(p.state === 'waiting' || v.state === 'waiting') setTimeout(function(){ if(v.state === 'waiting') videoAct('poll', true); else checkReady(false); }, 5000);
   }catch(e){ el.innerHTML = '<div class="small">Could not check right now.</div>'; }
 }
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && document.getElementById('ready')) checkReady(false); });
 async function phoneTest(){
   var d = await post('/api/alert/test');
   if(d.status !== 'ok'){ alert(d.message || 'The test could not be sent.'); }
