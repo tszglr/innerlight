@@ -2429,6 +2429,13 @@
    "kind": "Improved",
    "what": "After a phone test, the Crisis Test Lab page now shows one line for each way of reaching the founder. Pushover gets a green check and the time once he presses Acknowledge, and the phone call shows as not set up yet. The button changes to Send another test. The page checks again by itself when he comes back to it from the Pushover app. Each step of an alert (sent, acknowledged, confirmed, or not working) is now also written to the server's own record, with no words from any visitor, so a missed acknowledgment can be traced. The overall phone sign still stays not ready until both ways are confirmed.",
    "why": "The founder pressed Acknowledge on two test alerts, and the page still looked like it was asking for a test. The result showed only as a small gray line under the same button, the page did not check again when he returned from the Pushover app, and the server kept no record of the steps that could be looked at without his sign-in."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Phone alert: Pushover alone now shows the green ready sign",
+   "kind": "Changed",
+   "what": "The founder chose to be reached by Pushover alone. The phone sign on the Crisis Test Lab page now turns green once a Pushover test alert reaches the founder and he presses Acknowledge, and it stays green for 24 hours after that confirmed test. The \"Phone call: not set up yet\" line is gone from the page, and no phone call is placed for tests or for real requests. The phone call code is kept in place, switched off, so it can be turned back on later if the founder asks.",
+   "why": "On Dec 16 the founder decided to use Pushover alone instead of also setting up a paid phone call service. The sign still only turns green from proof: a real test alert that reached his phone and that he confirmed."
   }
  ]
 }

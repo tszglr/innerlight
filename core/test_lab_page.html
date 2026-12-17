@@ -114,7 +114,7 @@
   <label><input type="radio" name="cap" value="5">$5</label>
  </div>
  <label class="choice"><input type="checkbox" id="voice"><div><b>Speak the replies out loud</b><span class="small">Off unless you tick it. Uses voice credits.</span></div></label>
- <label class="choice"><input type="checkbox" id="ring"><div><b>Alert my phone for each request</b><span class="small">Off unless you tick it. When a pretend person asks for a professional, your phone gets a Pushover alert and a call, both marked TEST.</span></div></label>
+ <label class="choice"><input type="checkbox" id="ring"><div><b>Alert my phone for each request</b><span class="small">Off unless you tick it. When a pretend person asks for a professional, your phone gets a Pushover alert marked TEST.</span></div></label>
 </div>
 
 <div class="box confirm" id="confirm">
@@ -144,7 +144,7 @@ function row(kind, sym, title, text, extra){ return '<div class="row"><div class
 async function post(url, body){ var r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})}); var d = {}; try{ d = await r.json(); }catch(e){} d._http = r.status; return d; }
 
 var PHONE = {ready:['ok','&#10003;','Your phone: ready'], waiting:['wait','&#8230;','Your phone: test sent'],
-  not_set_up:['bad','!','Your phone: not set up'], half:['warn','!','Your phone: only one way set up'], not_tested:['warn','!','Your phone: not tested yet'],
+  not_set_up:['bad','!','Your phone: not set up'], half:['warn','!','Your phone: not every way set up'], not_tested:['warn','!','Your phone: not tested yet'],
   stale:['warn','!','Your phone: test too old'], failed:['bad','!','Your phone: last test not confirmed']};
 var VIDEO = {ready:['ok','&#10003;','Video room: ready'], waiting:['wait','&#8230;','Video room: test open'],
   backup:['warn','!','Video room: backup only'], not_tested:['warn','!','Video room: not tested yet'],
@@ -173,7 +173,7 @@ async function checkReady(fresh){
       ways += '<div class="way"><span class="wm ' + (w.ok ? 'ok' : 'no') + '">' + (w.ok ? '&#10003;' : '!') + '</span><b>' + esc(w.name) + ':</b> ' + esc(w.text) + (w.ok && w.at ? ' at ' + tm(w.at) : '') + '</div>';
     });
     if(p.state !== 'not_set_up' && p.state !== 'waiting') pb = ways + '<div class="vbtns"><button class="btn soft" onclick="phoneTest()">' + (anyOk ? 'Send another test' : 'Send a test to my phone') + '</button></div>';
-    if(p.state === 'waiting') pb = ways || ('<div class="note">Pushover: ' + esc(p.pushover || 'sending') + '. Call: ' + esc(p.call || 'starting') + '.</div>');
+    if(p.state === 'waiting') pb = ways || ('<div class="note">Pushover: ' + esc(p.pushover || 'sending') + '.</div>');
     h += row(pk[0], pk[1], pk[2], esc(p.detail || ''), pb);
     var v = d.video || {}, vk = VIDEO[v.state] || VIDEO.not_tested;
     var vb = '';
