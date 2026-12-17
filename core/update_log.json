@@ -2387,6 +2387,13 @@
    "kind": "New",
    "what": "A new programs folder now holds the first 8 parts of InnerLight as programs that each run on their own: AHP (the Axiom Harmony Protocol lock), the storage home, the founder sign-in and access links, the Shield, test-person marking, the founder phone alert, Exigent and Dispatch. A front hall program shows they can also run together as one site. Each program has its own checks, and each is checked against the live site in both directions; all 41 of 41 checks pass. The live site does not use these programs yet, so visitors see no change, and Exigent and Dispatch stay switched off.",
    "why": "The founder asked for every part of InnerLight to be its own program that can run without the others, all on one live site. Research on how large programs are safely split shaped it: each part is built beside the live site and switched on one at a time later; each part's rules are copied exactly from the live files and checked against them; deliberate small changes were made to prove the checks catch them; and border rules stop one part from quietly reaching into another."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "E.D.E.N.: the founder's June 2026 backup records open again",
+   "kind": "Fixed",
+   "what": "The founder's eden_module.py, the Enhanced Deterministic Encryption Nexus (E.D.E.N.) file, is now in the AHP Omega folder with one fix. His June 2026 backup records begin with his birth input, and the time in it has colons, so the file used to cut those records in the wrong place and could not open them. It now finds where the record really begins, so they open with the right birth input. Records in the current EDEN:v1 form open as before. The live website does not use this file, so visitors see no change.",
+   "why": "The founder chose to have his June 2026 backup records open again. Research on the record form shaped the fix: the characters used for locked records never include the \">\" mark, and neither does the birth input, so the \">:\" mark is a safe place to split. The fix was checked against records his own files made, on a Pacific clock and a UTC clock, and a wrong birth input is still refused."
   }
  ]
 }
