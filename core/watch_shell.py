@@ -101,9 +101,9 @@ TOOLS = [
     dict(id="sec-referrals", group="safety", icon="doc", name="Crisis referrals",
          line="The count of crisis referrals for the state report.",
          words="crisis referrals 988 state report count"),
-    dict(id="sec-security", group="safety", icon="shield", name="Security",
-         line="Who is trying to get in, and the package for an attorney.",
-         words="security attacks hackers threats walls legal package investigation attorney"),
+    dict(id="sec-security", group="safety", icon="shield", href="/watch/security", name="Security",
+         line="What to do now, every attempt with its full evidence, and the attorney package.",
+         words="security attacks hackers threats walls legal package investigation attorney robots scans evidence sign-ins passwords"),
     # Numbers
     dict(id="sec-ledger", group="numbers", icon="table", name="Daily ledger",
          line="The last fourteen days, one row for each day.",
@@ -757,7 +757,8 @@ JS = r"""
   }
   function route(){
     var h = (location.hash || '').replace(/^#/, '');
-    if(DATA.old[h]) h = byId[DATA.old[h]] && byId[DATA.old[h]].x ? '' : 'open=' + DATA.old[h];
+    if(DATA.old[h]){ var _o = byId[DATA.old[h]]; if(_o && _o.x){ location.replace(_o.h); return; } h = 'open=' + DATA.old[h]; }
+    var _m = /^open=(.+)$/.exec(h); if(_m && byId[_m[1]] && byId[_m[1]].x){ location.replace(byId[_m[1]].h); return; }
     if(h === 'crisistestlab' || h === 'zenisyslab' || h === 'today') h = '';
     if(/^f=/.test(h)){ var g = h.slice(2); h = $('g-' + g) ? 'g-' + g : 'tools'; }
     if(trail[trail.length - 2] === h) trail.pop(); else trail.push(h);
@@ -834,7 +835,7 @@ JS = r"""
   /* Needs you: only what is waiting on him, most important first */
   function needs(){
     var list = $('w-needs-list'); if(!list) return;
-    var items = [], pending = 4;
+    var items = [], pending = 5;
     function done(){
       if(--pending > 0) return;
       if(!items.length){ list.innerHTML = '<div class="w-calm"><span class="ok">&#10003;</span>Nothing needs you right now.</div>'; return; }
@@ -856,6 +857,11 @@ JS = r"""
       if(c.needs_look) items.push({id:'casereview', href:'/admin/study#case-review', c:'#E0338A', n:c.needs_look, t:(c.needs_look === 1 ? '1 reviewed case needs your look' : c.needs_look + ' reviewed cases need your look'), s:'Safety, unfair treatment, or the reading was not sure.', b:'Look'});
       else if(c.waiting) items.push({id:'casereview', href:'/admin/study#case-review', c:'#6C3EF5', n:c.waiting, t:(c.waiting === 1 ? '1 case waiting for review' : c.waiting + ' cases waiting for review'), s:(c.worth_action ? c.worth_action + ' reviewed cases are worth action.' : 'Nothing runs until you press start.'), b:'Open'});
       else if(c.worth_action) items.push({id:'casereview', href:'/admin/study#case-review', c:'#F5B800', n:c.worth_action, t:(c.worth_action === 1 ? '1 case worth action' : c.worth_action + ' cases worth action'), s:'Reviewed and ready for your next step.', b:'Open'});
+    }).catch(function(){}).then(done);
+    fetch('/api/admin/security/room?lite=1&range=7d', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
+      var a = (d && d.act) || 0, l = (d && d.look) || 0;
+      if(a) items.unshift({id:'sec-security', href:'/watch/security', c:'#B91C1C', n:a, t:(a === 1 ? '1 security matter to act on now' : a + ' security matters to act on now'), s:'Open it to see what to do.', b:'Act'});
+      else if(l) items.push({id:'sec-security', href:'/watch/security', c:'#E8A200', n:l, t:(l === 1 ? '1 security matter to look at today' : l + ' security matters to look at today'), s:'Everything was stopped; this is for your eyes.', b:'Look'});
     }).catch(function(){}).then(done);
     Promise.all([
       fetch('/api/admin/connects', {credentials:'same-origin'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }),

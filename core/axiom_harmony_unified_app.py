@@ -14820,7 +14820,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v39", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v40", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14834,7 +14834,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16586,7 +16586,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v39")
+    return _info_page("Building in the open", inner, "updates-v40")
 
 
 @app.route("/console")
@@ -18565,7 +18565,15 @@ def _is_test_req():
         return False
 
 def _client_ip():
-    return (request.headers.get("X-Forwarded-For", request.remote_addr or "?").split(",")[0].strip())[:45]
+    # Dec 17 2026 (security room rebuild): the leftmost X-Forwarded-For entry is
+    # whatever the visitor typed, so a robot could pick its own address. The
+    # hosting network's edge sets CF-Connecting-IP itself; it is used when it
+    # agrees with the forwarded chain. Otherwise this works exactly as before.
+    xff = request.headers.get("X-Forwarded-For", "")
+    cf = (request.headers.get("CF-Connecting-IP") or request.headers.get("True-Client-IP") or "").strip()
+    if cf and xff and cf in [x.strip() for x in xff.split(",")]:
+        return cf[:45]
+    return ((xff or request.remote_addr or "?").split(",")[0].strip())[:45]
 
 def _rate_ok(scope, limit, window_sec):
     """Sliding-window per-IP limiter. Returns True if allowed."""
@@ -18662,8 +18670,14 @@ _HOSTILE_LOCK = threading.Lock()
 
 _SECURITY_LOG_FILE = os.environ.get("SECURITY_LOG_FILE", _DATA_DIR + "/innerlight_security.jsonl")
 _SECURITY_LOG_LOCK = threading.Lock()
-_SECURITY_LOG_MAX = 5000     # keep at most this many lines; rotate (halve) when exceeded
+_SECURITY_LOG_MAX = 5000     # (older line cap, kept for reference)
+# Dec 17 2026: the file now grows to 25 MB (about 40,000 records). When it does,
+# the older half is saved as a compressed archive beside it instead of being
+# deleted, so no evidence is lost (see watch_security.archive_rotate).
+_SECURITY_LOG_MAX_BYTES = int(os.environ.get("SECURITY_LOG_MAX_BYTES", str(25 * 1024 * 1024)))
 _SECURITY_COUNTS = {"attacks": 0, "honeypots": 0, "paths": {}}  # in-memory quick readout
+# Records that are kept as evidence but never treated as an attacker (Dec 17 2026)
+_SEC_NOT_HOSTILE = ("admin-login-ok", "partner-login-ok", "team-sign-in")
 
 
 _SEC_CHAIN = {"last": "genesis"}
@@ -18706,7 +18720,7 @@ def _sec_chain_verify(lines):
         prev = r["hash"]
     return True, None
 
-def _security_log(reason, path=None, extra=None):
+def _security_log(reason, path=None, extra=None, fields=None):
     """Append one security event to the forensic JSONL evidence file.
     Records ONLY attacker/security metadata — never any user content, message,
     or conversation. This is the package handed to law enforcement."""
@@ -18722,8 +18736,15 @@ def _security_log(reason, path=None, extra=None):
             "xff": xff,
             "ua": ua,
         }
+        _cfh = request.headers.get("CF-Connecting-IP", "")[:45]
+        if _cfh:
+            rec["cf"] = _cfh
         if extra:
             rec["note"] = str(extra)[:200]
+        if fields:
+            for _k, _v in fields.items():
+                if _k not in rec:
+                    rec[_k] = _v
         # TAMPER-EVIDENT CHAIN: each record carries the previous record's
         # hash and its own SHA-256 over canonical content. Alter, insert, or
         # delete any line and the chain breaks from that point forward —
@@ -18740,6 +18761,8 @@ def _security_log(reason, path=None, extra=None):
         return
     # update the in-memory quick counters
     try:
+        if str(reason).startswith(_SEC_NOT_HOSTILE):
+            raise ValueError("not an attack")
         _SECURITY_COUNTS["attacks"] += 1
         if str(reason).startswith("honeypot"):
             _SECURITY_COUNTS["honeypots"] += 1
@@ -18755,22 +18778,22 @@ def _security_log(reason, path=None, extra=None):
         try:
             with open(_SECURITY_LOG_FILE, "a", encoding="utf-8") as f:
                 f.write(line + "\n")
-            # cheap size-cap rotation: if the file grew past the cap, keep the
-            # most recent half so it can never fill the ops disk.
+            # size-cap rotation, checked by file size (cheap) instead of
+            # reading the whole file on every write. The older half goes to a
+            # compressed archive beside the file; nothing is thrown away.
             try:
-                with open(_SECURITY_LOG_FILE, "r", encoding="utf-8") as f:
-                    lines = f.readlines()
-                if len(lines) > _SECURITY_LOG_MAX:
-                    keep = lines[-(_SECURITY_LOG_MAX // 2):]
-                    with open(_SECURITY_LOG_FILE, "w", encoding="utf-8") as f:
-                        f.writelines(keep)
-            except Exception:
-                pass
+                if os.path.getsize(_SECURITY_LOG_FILE) > _SECURITY_LOG_MAX_BYTES:
+                    from watch_security import archive_rotate as _archive_rotate
+                    with open(_SECURITY_LOG_FILE, "rb") as f:
+                        _n = sum(1 for _ in f)
+                    _archive_rotate(_SECURITY_LOG_FILE, max(1000, _n // 2))
+            except Exception as _e:
+                print("[InnerLight] security log rotation failed:", _e)
         except Exception as e:
             print("[InnerLight] security log write failed:", e)
 
 
-def _flag_hostile(reason, hard=False):
+def _flag_hostile(reason, hard=False, extra=None, fields=None, count_abuse=True):
     """Mark the current client hostile, growing its offense count. Progressive:
     early offenses only slow the client (via _defend's sleep); after a handful
     it is temporarily hard-blocked (429). Always logs to the forensic file."""
@@ -18792,8 +18815,9 @@ def _flag_hostile(reason, hard=False):
         if len(_HOSTILE) > 10000:
             for k in list(_HOSTILE.keys())[:3000]:
                 _HOSTILE.pop(k, None)
-    _abuse_mark()
-    _security_log(reason)
+    if count_abuse:
+        _abuse_mark()
+    _security_log(reason, extra=extra, fields=fields)
 
 
 def _defend():
@@ -19737,6 +19761,10 @@ def team_access(code):
                 "<p>It may have expired or been revoked. Please ask the InnerLight team "
                 "for a new one.</p><p><a href='/' style='color:#b8783a;'>Back to InnerLight</a></p></div>"), 403
     session["team_scope"] = scope
+    try:
+        _security_log("team-sign-in:" + str(scope)[:20], extra=(_grant_label(code) or "")[:60])
+    except Exception:
+        pass
     if scope == "admin":
         session["team_readonly"] = 0
         session["admin_label"] = _grant_label(code) or "temporary admin"
@@ -19906,10 +19934,22 @@ def admin_login():
     if admin_key and secrets.compare_digest(p, admin_key) and secrets.compare_digest(u, admin_user):
         session["founder_ok"] = True
         session.permanent = False
+        # Good sign-ins are evidence too (OWASP 2025): a stolen password shows up.
+        try:
+            _nd = globals().get("_security_device_new")
+            _security_log("admin-login-ok", extra=("new-device" if (_nd and _nd()) else None))
+        except Exception:
+            pass
         return redirect("/admin")
     # A failed admin login is a security event: flag + log so repeated attempts
     # progressively slow and then lock the attacker out.
     _flag_hostile("admin-login-fail")
+    try:
+        _af = globals().get("_security_admin_fail")
+        if _af:
+            _af()
+    except Exception:
+        pass
     return render_template_string(LOGIN_PAGE, err="That username or password is not right."), 401
 
 @app.route("/admin/logout")
@@ -23224,184 +23264,7 @@ def admin_dashboard():
     </script>
     {{ wc.close|safe }}
 
-    {{ wh["sec-security"]|safe }}
-    <h2 class="ledger" id="security" data-sec="sec-security">Security — the watch on the walls</h2>
-    <div class="panel">
-    <div class="hint">Lawful active defense only &mdash; <b style="color:#6a3df0;">deter, deceive, withstand, deliver-to-justice</b>.
-    InnerLight never hacks back. These are attacker/security metadata counts pulled from the forensic evidence log &mdash;
-    <b>never any person's words, session, or content</b>. The crisis and conversation paths are never delayed or blocked by this.</div>
-    <div id="sec-readout"><i style="color:rgba(27,37,89,.45);">Loading the watch&hellip;</i></div>
-    </div>
-    <script>
-    (function(){
-      function esc3(s){ return String(s == null ? '' : s).replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-      function tile(v, lbl, warm){
-        var col = warm ? '#e8534e' : '#6a3df0';
-        return '<div style="flex:1;min-width:120px;background:rgba(47,107,255,.07);border:1px solid rgba(47,107,255,.18);border-radius:12px;padding:14px;text-align:center;">'
-          + '<b style="font-size:24px;color:' + col + ';font-variant-numeric:tabular-nums;">' + v + '</b>'
-          + '<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-top:6px;">' + lbl + '</div></div>';
-      }
-      async function load(){
-        try{
-          var r = await fetch('/api/admin/security'); if(!r.ok) return;
-          var d = await r.json();
-          var el = document.getElementById('sec-readout'); if(!el) return;
-          var html = '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">'
-            + tile(d.attacks_total||0, 'attacks deterred', (d.attacks_total||0)>0)
-            + tile(d.honeypot_hits||0, 'honeypot hits', (d.honeypot_hits||0)>0)
-            + tile(d.hostile_ips||0, 'flagged clients', false)
-            + tile(d.locked_out_now||0, 'locked out now', (d.locked_out_now||0)>0)
-            + '</div>';
-          var tp = d.top_paths || [];
-          if(tp.length){
-            html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:10px 0 4px;">Top offending paths</div>';
-            html += tp.map(function(p){
-              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.12);">'
-                + '<span style="color:rgba(27,37,89,.78);">' + esc3(p.path) + '</span>'
-                + '<b style="color:#2f6bff;">' + (p.count||0) + '</b></div>';
-            }).join('');
-          }
-          window._secKB = d.kb || {};
-          window._secEvents = d.recent || [];
-          var rec = d.recent || [];
-          if(rec.length){
-            html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:16px 0 4px;">Recent events &mdash; tap any block to learn exactly what happened</div>';
-            html += rec.slice(0,40).map(function(e, i){
-              var kb = (e.kb && window._secKB[e.kb]) ? window._secKB[e.kb] : null;
-              var nm = kb ? kb.name : e.reason;
-              return '<div class="sec-ev" data-i="' + i + '" role="button" tabindex="0" style="cursor:pointer;border-left:3px solid rgba(232,83,78,.5);background:rgba(47,107,255,.04);border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0;font-size:12.5px;color:rgba(27,37,89,.78);">'
-                + '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">'
-                + '<span><b style="color:#e8534e;">' + esc3(nm) + '</b> &middot; ' + esc3(e.method) + ' ' + esc3(e.path) + '</span>'
-                + '<span style="color:rgba(106,61,240,.55);font-size:14px;">&#8250;</span></div>'
-                + '<span style="display:block;font-size:11px;color:rgba(27,37,89,.45);margin-top:3px;">' + esc3(e.ip) + ' &middot; ' + esc3(e.ts) + '</span></div>';
-            }).join('');
-          } else {
-            html += '<div style="color:rgba(27,37,89,.45);font-style:italic;margin-top:10px;">No attempts recorded. The walls are quiet.</div>';
-          }
-          // THE LEARNING MODULE: every defense explained even when quiet
-          html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px;">Legal response</div>'
-            + '<div style="background:rgba(47,107,255,.05);border:1px solid rgba(47,107,255,.14);border-radius:10px;padding:12px 14px;">'
-            + '<div style="color:rgba(27,37,89,.8);font-size:13px;line-height:1.55;">Every event above is hash-chained evidence. Prepare the attorney package &mdash; verified chain, attacker dossiers with network ownership, the statute sheet (CFAA &sect;1030(g), Cal. Penal &sect;502(e)), and a preservation-letter skeleton.</div>'
-            + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">'
-            + '<button id="inv-start" style="background:#1c7a3d;color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;">Start investigation</button>'
-            + '<button id="inv-stop" style="background:transparent;color:rgba(27,37,89,.75);border:1px solid rgba(47,107,255,.3);border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;">Stop</button>'
-            + '<span id="inv-clock" style="color:#6a3df0;font-size:13px;font-variant-numeric:tabular-nums;"></span></div>'
-            + '<div id="inv-ledger" style="font-size:12px;color:rgba(27,37,89,.6);margin-top:6px;"></div>'
-            + '<button id="legal-pack-btn" style="margin-top:10px;background:#e0338f;color:#fff;border:0;border-radius:9px;padding:9px 18px;font-weight:700;cursor:pointer;">Prepare attorney package (opens the document)</button> <a href="/api/admin/legal/evidence?enrich=1" target="_blank" style="font-size:11.5px;color:rgba(106,61,240,.6);margin-left:8px;">raw data</a>'
-            + '<pre id="legal-pack-out" style="display:none;background:rgba(0,0,0,.35);border:1px solid rgba(47,107,255,.2);border-radius:10px;padding:12px;font-size:11.5px;color:#dfe7ff;max-height:340px;overflow:auto;margin-top:10px;white-space:pre-wrap;"></pre></div>';
-          var kbKeys = Object.keys(window._secKB || {});
-          if (kbKeys.length){
-            html += '<div style="font-size:12px;color:rgba(106,61,240,.6);letter-spacing:.14em;text-transform:uppercase;margin:18px 0 4px;">The defenses, explained &mdash; tap to open each lesson</div>';
-            html += kbKeys.map(function(k){
-              var kb = window._secKB[k];
-              return '<div class="sec-kb" data-k="' + esc3(k) + '" role="button" tabindex="0" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(47,107,255,.05);border:1px solid rgba(47,107,255,.14);border-radius:10px;padding:9px 12px;margin:6px 0;">'
-                + '<span style="color:rgba(27,37,89,.85);font-size:13px;"><b style="color:#6a3df0;">' + esc3(kb.name) + '</b></span>'
-                + '<span style="color:rgba(106,61,240,.55);font-size:14px;">&#8250;</span></div>';
-            }).join('');
-          }
-          el.innerHTML = html;
-          function openWin(title, rows){
-            var old = document.getElementById('sec-window'); if (old) old.remove();
-            var w = document.createElement('div');
-            w.id = 'sec-window';
-            w.style.cssText = 'position:fixed;inset:0;z-index:9600;background:rgba(27,37,89,0.72);display:flex;align-items:center;justify-content:center;padding:18px;';
-            var body = rows.map(function(r){
-              if (!r[1]) return '';
-              return '<div style="margin:10px 0;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e0338f;">' + r[0] + '</div>'
-                + '<div style="font-size:14px;color:#1b2559;line-height:1.6;margin-top:2px;">' + esc3(r[1]) + '</div></div>';
-            }).join('');
-            w.innerHTML = '<div style="background:#f5f8ff;border-radius:16px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);">'
-              + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
-              + '<b style="color:#5b3df0;font-size:16px;">' + esc3(title) + '</b>'
-              + '<button id="sec-window-close" style="background:none;border:1px solid #c9d6ff;border-radius:999px;padding:5px 14px;color:#5b3df0;cursor:pointer;font-size:13px;">Close</button></div>'
-              + body + '</div>';
-            w.addEventListener('click', function(ev){ if (ev.target === w) w.remove(); });
-            document.body.appendChild(w);
-            var xb = document.getElementById('sec-window-close');
-            if (xb) xb.addEventListener('click', function(){ w.remove(); });
-          }
-          function eventWin(i){
-            var e = (window._secEvents||[])[i]; if (!e) return;
-            var kb = (e.kb && window._secKB[e.kb]) ? window._secKB[e.kb] : {};
-            openWin(kb.name || e.reason, [
-              ['When', e.ts + ' (UTC)'],
-              ['What happened', (kb.what || e.reason)],
-              ['Where', e.method + ' ' + e.path + '  \u2014  from ' + e.ip + (e.ua ? ('  \u2014  client: ' + e.ua) : '')],
-              ['What the attacker wanted', kb.attacker_goal],
-              ['Why this defense exists', kb.why_up],
-              ['The harm prevented', kb.harm_prevented],
-              ['How InnerLight responded', kb.our_response],
-              ['The hard line', 'Lawful active defense only: deter, deceive, withstand, deliver-to-justice. InnerLight never hacks back \u2014 and no person in crisis is ever delayed by any of this: the conversation and crisis paths never run these gates.'],
-            ]);
-          }
-          function kbWin(k){
-            var kb = window._secKB[k]; if (!kb) return;
-            openWin(kb.name, [
-              ['What it is', kb.what],
-              ['What attackers want', kb.attacker_goal],
-              ['Why we run it', kb.why_up],
-              ['The harm it prevents', kb.harm_prevented],
-              ['What happens on a hit', kb.our_response],
-              ['The hard line', 'Lawful active defense only. Never hack back; never touch an attacker\u2019s system; crisis paths never run these gates.'],
-            ]);
-          }
-          el.querySelectorAll('.sec-ev').forEach(function(c){
-            var go = function(){ eventWin(parseInt(c.getAttribute('data-i'),10)); };
-            c.addEventListener('click', go);
-            c.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
-          });
-          var invTimer = null, invStart = 0;
-          function invPost(action){
-            return fetch('/api/admin/legal/investigation', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action: action})}).then(function(r){ return r.json(); });
-          }
-          function invLedger(){
-            fetch('/api/admin/legal/ledger').then(function(r){ return r.json(); }).then(function(l){
-              var el2 = document.getElementById('inv-ledger');
-              if (el2) el2.textContent = 'Documented: ' + l.total_hours + ' h across ' + l.sessions.length + ' session(s)' + (l.in_progress ? ' \u2014 clock RUNNING' : '');
-            }).catch(function(){});
-          }
-          function invRun(){
-            invStart = Date.now();
-            if (invTimer) clearInterval(invTimer);
-            invTimer = setInterval(function(){
-              invPost('tick');
-              var s = Math.floor((Date.now() - invStart)/1000);
-              var ck = document.getElementById('inv-clock');
-              if (ck) ck.textContent = Math.floor(s/60) + 'm ' + (s%60) + 's on the clock';
-            }, 60000);
-            var ck = document.getElementById('inv-clock');
-            if (ck) ck.textContent = 'clock running \u2014 time is being documented';
-          }
-          var ivs = document.getElementById('inv-start');
-          if (ivs) ivs.addEventListener('click', function(){ invPost('start').then(function(){ invRun(); invLedger(); }); });
-          var ivx = document.getElementById('inv-stop');
-          if (ivx) ivx.addEventListener('click', function(){
-            invPost('stop').then(function(){
-              if (invTimer) clearInterval(invTimer);
-              var ck = document.getElementById('inv-clock');
-              if (ck) ck.textContent = 'clock stopped \u2014 session recorded';
-              invLedger();
-            });
-          });
-          invLedger();
-          var lpb = document.getElementById('legal-pack-btn');
-          if (lpb) lpb.addEventListener('click', function(){
-            lpb.textContent = 'Preparing\u2026';
-            invRun();  // package preparation is investigation work — the clock documents it
-            lpb.textContent = 'Prepare attorney package';
-            window.open('/watch/legal/package', '_blank');
-          });
-          el.querySelectorAll('.sec-kb').forEach(function(c){
-            var go = function(){ kbWin(c.getAttribute('data-k')); };
-            c.addEventListener('click', go);
-            c.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
-          });
-        }catch(e){}
-      }
-      load(); setInterval(load, 30000);
-    })();
-    </script>
-    {{ wc.close|safe }}
+    {# Security moved to its own room, /watch/security (rebuilt Dec 17, 2026). #}
 
     {{ wh["sec-music"]|safe }}
     <h2 class="ledger" id="music" data-sec="sec-music">Music control — listen to any track, switch any track off</h2>
@@ -27338,11 +27201,14 @@ def watch_legal_package():
         lines = []
     intact, break_at = _sec_chain_verify(lines)
     recs = []
-    for ln in lines[-2000:]:
+    for ln in lines[-10000:]:
         try:
-            recs.append(json.loads(ln))
+            _r = json.loads(ln)
         except Exception:
             continue
+        # good sign-ins are kept as evidence but are not attackers
+        if not str(_r.get("reason", "")).startswith(_SEC_NOT_HOSTILE):
+            recs.append(_r)
     by_ip = {}
     for r in recs:
         ip = r.get("ip", "?")
@@ -27527,11 +27393,14 @@ def api_admin_legal_evidence():
         lines = []
     intact, break_at = _sec_chain_verify(lines)
     recs = []
-    for ln in lines[-2000:]:
+    for ln in lines[-10000:]:
         try:
-            recs.append(json.loads(ln))
+            _r = json.loads(ln)
         except Exception:
             continue
+        # good sign-ins are kept as evidence but are not attackers
+        if not str(_r.get("reason", "")).startswith(_SEC_NOT_HOSTILE):
+            recs.append(_r)
     by_ip = {}
     for r in recs:
         ip = r.get("ip", "?")
@@ -28062,6 +27931,10 @@ def partner_login():
         if row:
             session["partner_ok"] = row["id"]
             session.permanent = False
+            try:
+                _security_log("partner-login-ok", extra="partner " + str(row["id"]))
+            except Exception:
+                pass
             return redirect("/partner")
     # A failed partner login is a security event: flag + log so repeated
     # attempts progressively slow and then lock the attacker out.
@@ -29633,3 +29506,16 @@ try:
     _register_early_warning(app, globals())
 except Exception as _ewe:
     print("[early-warning] not loaded:", str(_ewe)[:200])
+
+# ===========================================================================
+# THE WATCH SECURITY ROOM (rebuilt Dec 17, 2026): /watch/security
+# Writes down what the shield used to miss (secret-file hunts, AI-tool-setting
+# hunts, word-list scans, hidden commands, speed and spending limits, good
+# sign-ins) and shows every case in plain words with all of its evidence.
+# Runs after each answer is ready, so it never slows or refuses anyone.
+# ===========================================================================
+try:
+    from watch_security import register_watch_security as _register_watch_security
+    _register_watch_security(app, globals())
+except Exception as _wse:
+    print("[watch-security] not loaded:", str(_wse)[:200])
