@@ -1,0 +1,22 @@
+[project]
+name = "innerlight-legal-guidance"
+version = "1.0.0"
+description = "Legal guidance and CRASH / VEIL, by Toshay Zeigler (God's Love for Us LLC), as its own program"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.1"]
+
+[project.scripts]
+innerlight-legal-guidance = "legal_guidance.__main__:main"
+
+[tool.setuptools]
+packages = ["legal_guidance"]
+
+[tool.importlinter]
+root_packages = ["legal_guidance"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Legal guidance stands alone: uses only the foundation programs' front doors"
+type = "forbidden"
+source_modules = ["legal_guidance"]
+forbidden_modules = ["numpy", "requests"]

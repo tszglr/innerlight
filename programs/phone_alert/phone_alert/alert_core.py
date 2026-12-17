@@ -71,14 +71,27 @@ def _env(k):
     return os.environ.get(k, "").strip()
 
 
+# The founder's choice on Dec 16, 2026: "Use Pushover alone". The phone call
+# way (Twilio) stays in this file but is switched off, so no call is ever
+# placed and the sign goes green from a confirmed Pushover test alone.
+# To turn the phone call back on later, set this to True (only on his word).
+CALL_IN_USE = False
+
+
+def ways_in_use():
+    """The ways a confirmed test must cover before the phone sign is green."""
+    return ["pushover", "call"] if CALL_IN_USE else ["pushover"]
+
+
 def setup_state():
-    """Which of the two ways are set up (keys present). Says nothing about
-    whether they WORK: only a confirmed test says that."""
+    """Which ways are set up (keys present). Says nothing about whether they
+    WORK: only a confirmed test says that. A way that is switched off counts
+    as not set up, so it is never used."""
     po = bool(_env("PUSHOVER_APP_TOKEN") and _env("PUSHOVER_USER_KEY"))
     tw = bool(_env("TWILIO_ACCOUNT_SID") and _env("TWILIO_AUTH_TOKEN")
               and _env("TWILIO_FROM_NUMBER") and _env("FOUNDER_PHONE"))
     base = bool(_env("PUBLIC_BASE_URL"))
-    return {"pushover": po, "call": tw and base, "base": base}
+    return {"pushover": po, "call": bool(CALL_IN_USE and tw and base), "base": base}
 
 
 # ---------------------------------------------------------------- HTTP
@@ -168,6 +181,13 @@ def register_founder_alert(app, G):
     def _event(a, text):
         a.setdefault("log", []).append([round(time.time(), 1), text[:160]])
         a["log"] = a["log"][-60:]
+        # Also write the step to the server log (no visitor words are ever in
+        # these steps), so a missed acknowledgment can be traced afterward.
+        try:
+            print("[founder-alert] " + ("TEST " if a.get("kind") == "test" else "")
+                  + str(a.get("id", ""))[:6] + ": " + text[:160], flush=True)
+        except Exception:
+            pass
 
     def _base():
         return _env("PUBLIC_BASE_URL").rstrip("/")
@@ -219,6 +239,8 @@ def register_founder_alert(app, G):
         code, body = _http("GET", "https://api.pushover.net/1/receipts/" + urllib.parse.quote(rc)
                            + ".json?token=" + urllib.parse.quote(_env("PUSHOVER_APP_TOKEN")))
         if code != 200 or body.get("status") != 1:
+            print("[founder-alert] " + str(aid)[:6] + ": Pushover receipt check did not work (http "
+                  + str(code) + " " + str(body.get("errors") or body.get("error") or "")[:100] + ")", flush=True)
             return
         if int(body.get("acknowledged") or 0) == 1:
             def upd(x):
@@ -392,29 +414,83 @@ def register_founder_alert(app, G):
                        key=lambda a: a["created"], reverse=True)
         last = tests[0] if tests else None
         phone = {"setup": st, "state": "not_set_up", "detail": ""}
-        if not (st["pushover"] and st["call"]):
-            missing = [n for n, ok in (("Pushover", st["pushover"]), ("the phone call", st["call"])) if not ok]
-            phone.update(state="not_set_up", detail="Not set up yet: " + " and ".join(missing) + ".")
+        need = ways_in_use()
+        label = {"pushover": "Pushover", "call": "the phone call"}
+        have = [w for w in need if st[w]]
+        missing = [w for w in need if not st[w]]
+
+        def cap(t):
+            return t[0].upper() + t[1:]
+
+        def way_ok(w):
+            if not (last and last["ways"].get(w)):
+                return False
+            return (last["pushover"].get("status") == "acknowledged" if w == "pushover"
+                    else bool(last["call"].get("confirmed_at")))
+
+        # One line per way in use, so a confirmed way is plain to see.
+        ways = []
+        for w in need:
+            way = {"name": "Pushover" if w == "pushover" else "Phone call", "ok": False,
+                   "text": "not set up yet"}
+            if st[w]:
+                way["text"] = "set up, not tested yet"
+                if last and last["ways"].get(w):
+                    if way_ok(w):
+                        way.update(ok=True, at=(last["pushover"].get("acked_at") if w == "pushover"
+                                                else last["call"].get("confirmed_at")),
+                                   text="reached you, and you confirmed it")
+                    elif last.get("state") == "ringing":
+                        way["text"] = "test sent, waiting for you to confirm"
+                    else:
+                        way["text"] = "last test was not confirmed"
+            ways.append(way)
+        phone["ways"] = ways
+        fresh_ring = bool(last and last.get("state") == "ringing"
+                          and time.time() - last["created"] < TEST_UNCONFIRMED_RED_S)
+        wait_detail = " and ".join(
+            ["press Acknowledge in Pushover" if w == "pushover" else "type the code you hear on the call"
+             for w in have])
+        if not have:
+            phone.update(state="not_set_up",
+                         detail="Not set up yet: " + " and ".join(label[w] for w in need) + ".")
+        elif missing:
+            # Only part of the ways in use are set up (only possible while the
+            # phone call is switched on). He can test what is set up, but the
+            # sign stays not ready until every way in use reaches him.
+            if fresh_ring:
+                phone.update(state="waiting", test_id=last["id"],
+                             detail="Test sent. " + cap(wait_detail) + ".")
+            else:
+                if last and last.get("state") == "confirmed" and all(way_ok(w) for w in have):
+                    phone.update(confirmed_one_at=last.get("seen_at"),
+                                 detail=cap(" and ".join(label[w] for w in have)) + " reached you: you confirmed the test. "
+                                 + cap(" and ".join(label[w] for w in missing)) + " is not set up yet, so this sign stays not ready.")
+                else:
+                    phone.update(detail=cap(" and ".join(label[w] for w in have)) + " is set up and can be tested now. "
+                                 + cap(" and ".join(label[w] for w in missing)) + " is not set up yet, so this sign stays not ready.")
+                phone["state"] = "half"
         elif not last:
             phone.update(state="not_tested", detail="Set up, but never tested. Press Send a test.")
         else:
-            age = time.time() - last["created"]
-            if last.get("state") == "confirmed" and time.time() - float(last.get("seen_at", 0)) < READY_FOR_S:
+            confirmed = last.get("state") == "confirmed" and all(way_ok(w) for w in need)
+            if confirmed and time.time() - float(last.get("seen_at", 0)) < READY_FOR_S:
                 phone.update(state="ready", confirmed_at=last["seen_at"],
-                             detail="You confirmed both the Pushover alert and the phone call.")
-            elif last.get("state") == "confirmed":
+                             detail="You confirmed " + " and ".join(
+                                 "the Pushover alert" if w == "pushover" else "the phone call" for w in need)
+                             + ". This stays green for 24 hours after a confirmed test.")
+            elif confirmed:
                 phone.update(state="stale", detail="Your last confirmed test is more than 24 hours old. Send a new test.")
-            elif last.get("state") == "ringing" and age < TEST_UNCONFIRMED_RED_S:
-                phone.update(state="waiting", test_id=last["id"], code_hint=True,
-                             pushover=last["pushover"].get("status"), call=last["call"].get("status"),
-                             detail="Test sent. Press Acknowledge in Pushover and type the code you hear on the call.")
+            elif fresh_ring:
+                phone.update(state="waiting", test_id=last["id"], code_hint=("call" in need),
+                             detail="Test sent. " + cap(wait_detail) + ".")
             else:
                 why = []
-                if last["pushover"].get("status") != "acknowledged":
+                if "pushover" in need and not way_ok("pushover"):
                     why.append("Pushover was not acknowledged" + (" (" + last["pushover"].get("error", "") + ")" if last["pushover"].get("error") else ""))
-                if not last["call"].get("confirmed_at"):
+                if "call" in need and not way_ok("call"):
                     why.append("the call code was not typed in" + (" (" + last["call"].get("error", "") + ")" if last["call"].get("error") else ""))
-                phone.update(state="failed", detail="The last test was not confirmed: " + "; ".join(why) + ".")
+                phone.update(state="failed", detail="The last test was not confirmed: " + "; ".join(why or ["no answer"]) + ".")
         vchk = d["checks"].get("video") or {}
         video = {"state": "not_tested", "detail": "Never tested. Press Test the video room."}
         if not _env("DAILY_API_KEY"):
@@ -533,6 +609,7 @@ def register_founder_alert(app, G):
         a = _get(aid)
         if not a or not hmac.compare_digest(key, a.get("cbkey", "")):
             return Response("", status=404)
+        print("[founder-alert] " + str(aid)[:6] + ": Pushover callback arrived", flush=True)
         # Never trust the callback's word alone: ask Pushover directly.
         _pushover_check(aid)
         return Response("", status=204)
@@ -595,7 +672,7 @@ def register_founder_alert(app, G):
         st = setup_state()
         if not (st["pushover"] or st["call"]):
             return jsonify({"status": "not_set_up",
-                            "message": "Pushover and the phone call are not set up yet, so there is nothing to test."}), 409
+                            "message": "Pushover is not set up yet, so there is nothing to test." if not CALL_IN_USE else "Pushover and the phone call are not set up yet, so there is nothing to test."}), 409
         r = start_alert("test")
         return jsonify({"status": "ok", "id": r["id"]})
 

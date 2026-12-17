@@ -2499,6 +2499,13 @@
    "kind": "Improved",
    "what": "Every public page now keeps its main buttons within reach. When a page's buttons scroll out of sight, a small Actions bar appears at the top of the screen with the same buttons. On a form, the bar takes you to the form instead of sending it, so you still check what you typed. Every brown, tan, rust and burnt-orange color on the public pages is gone. The Share feedback box, the links, the main button on the welcome screen, the microphone level bar, the mute button, the partner and provider sign-in pages, the app icon color, the beige “In plain words” and note boxes on the information pages, and the diagrams on the Research and How it works pages now use the site's own sea-greens, violet and mint by day, and the night-blue, lavender and lantern gold in the evening. A palette guard now checks every public page as it is sent, so a brown color cannot come back. Toshay's photos are untouched.",
    "why": "Toshay set the rule that the first thing on every screen says what it is about, and that action buttons sit at the top or stay in reach instead of at the very bottom, across the whole site. He also set the rule on December 12 that brown in any version is no longer a color on InnerLight, and that the colors must be brighter, more engaging and more vibrant. The Actions bar sits at the top so it never covers 988, the Crisis Text Line or the phone's own buttons."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Every part of InnerLight as its own program: four more programs",
+   "kind": "New",
+   "what": "Four more parts of InnerLight now run as programs of their own in the programs folder: the local help finder (nearby treatment places from a city or ZIP code), demonstration mode (sample on-call people for presentations, never shown to visitors), the simulation room (the Proving Ground, founder-only) and legal guidance with CRASH and VEIL (letters always marked not legal advice). The phone alert program was also brought up to date with the move to Pushover alone. Each program is checked against the live site in both directions, and all 12 programs run together in one front hall with no clashing web addresses. The live site does not use these programs yet, so visitors see no change.",
+   "why": "The founder asked for every part of InnerLight to be its own program that can run without the others, all on one live site. Each part is copied word for word or rebuilt to give the same answers, so nothing changes until the founder switches each one on."
   }
  ]
 }

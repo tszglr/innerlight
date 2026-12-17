@@ -1,0 +1,22 @@
+[project]
+name = "innerlight-help-finder"
+version = "1.0.0"
+description = "Local help finder, by Toshay Zeigler (God's Love for Us LLC), as its own program"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.1", "innerlight-shield", "innerlight-testmark"]
+
+[project.scripts]
+innerlight-help-finder = "help_finder.__main__:main"
+
+[tool.setuptools]
+packages = ["help_finder"]
+
+[tool.importlinter]
+root_packages = ["help_finder"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Help finder stands alone: uses only the foundation programs' front doors"
+type = "forbidden"
+source_modules = ["help_finder"]
+forbidden_modules = ["numpy", "requests"]
