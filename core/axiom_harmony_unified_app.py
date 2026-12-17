@@ -970,6 +970,37 @@ PUBLIC_PAGE = """
     .music-mine .mine-foot { display:flex; justify-content:center; margin-top:4px; }
     .music-mine .mine-privacy { font-size:12.5px; color:#475569; text-align:center; margin-top:2px; }
     @media (max-width:420px) { .music-mine .mine-opts.three { grid-template-columns:1fr; } }
+    /* the song creator (Make a song): same calm look as Make it mine; no brown anywhere */
+    .music-mine.cr-panel { background:linear-gradient(180deg,#eef2ff 0,#ffffff 140px); border-color:#a5b4fc; }
+    .music-mine .cr-why { font-size:13px; color:#3730a3; background:#eef2ff; border-radius:12px; padding:8px 10px; margin:6px 0 2px; }
+    .music-mine .cr-instrow { display:flex; align-items:stretch; gap:6px; }
+    .music-mine .cr-instrow .mine-opt { flex:1 1 auto; }
+    .music-mine .cr-hear { flex:0 0 auto; min-width:48px; min-height:48px; border-radius:14px; border:1.5px solid #99f6e4; background:#f0fdfa; color:#0f766e; font-size:13px; font-weight:700; cursor:pointer; padding:0 10px; }
+    .music-mine .cr-insts { grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); }
+    .music-mine .cr-blend { margin-top:10px; padding:10px 12px; background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; }
+    .music-mine .cr-blend-top { font-size:14.5px; color:#134e4a; }
+    .music-mine .cr-meter { height:12px; background:#e2e8f0; border-radius:999px; margin:8px 0 6px; overflow:hidden; }
+    .music-mine .cr-meter-fill { height:100%; border-radius:999px; transition:width .6s ease; }
+    .music-mine .cr-great { background:#0d9488; } .music-mine .cr-good { background:#14b8a6; } .music-mine .cr-ok { background:#6366f1; } .music-mine .cr-apart { background:#a78bfa; }
+    .music-mine .cr-reason { font-size:13px; color:#334155; margin-top:2px; }
+    .music-mine .cr-fine-row { margin-top:10px; }
+    .music-mine .mine-chip.cr-on { background:#4338ca; border-color:#4338ca; color:#fff; }
+    .music-mine .cr-sec-is { align-self:center; font-size:13px; color:#3730a3; padding:0 4px; }
+    .music-mine .cr-row { justify-content:center; margin-top:8px; }
+    .music-mine .cr-note { margin-top:8px; font-size:14px; color:#3730a3; background:#e0e7ff; border-radius:12px; padding:8px 10px; }
+    .music-mine .cr-card { margin:10px 0 6px; padding:16px; border-radius:18px; background:linear-gradient(180deg,#fdf2f8 0,#ffffff 100%); border:1.5px solid #f9a8d4; }
+    .music-mine .cr-card-h { font-size:17px; font-weight:800; color:#831843; margin:0 0 6px; outline:none; line-height:1.45; }
+    .music-mine .cr-card-ask { font-size:15.5px; color:#1e1b4b; margin:0 0 6px; line-height:1.5; }
+    .music-mine .cr-card-words { font-size:14px; color:#4c1d95; font-style:italic; margin:0 0 6px; }
+    .music-mine .cr-help { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; margin-top:8px; }
+    .music-mine .cr-hbtn { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:14px; border:1.5px solid #c4b5fd; background:#fff; color:#3730a3; font-size:15px; font-weight:700; text-decoration:none; cursor:pointer; padding:6px 12px; text-align:center; }
+    .music-mine .cr-hbtn.cr-call { background:#be185d; border-color:#be185d; color:#fff; font-size:16.5px; }
+    .music-mine .cr-link { background:none; border:0; color:#4338ca; text-decoration:underline; font-size:14px; font-weight:700; cursor:pointer; min-height:48px; padding:0 4px; }
+    .music-mine .cr-card-what { font-size:14px; color:#1e293b; background:#f8fafc; border-radius:12px; padding:8px 10px; margin:4px 0; line-height:1.5; }
+    .music-mine .cr-card-saved { font-size:13.5px; color:#475569; margin:8px 0 0; }
+    .music-mine .cr-keep { display:block; margin:10px auto 0; min-height:48px; border-radius:999px; border:1.5px solid #a5b4fc; background:#eef2ff; color:#3730a3; font-size:15px; font-weight:700; cursor:pointer; padding:0 20px; }
+    .music-mine .cr-keep-quiet { display:block; margin:8px auto 0; font-weight:600; font-size:13.5px; color:#475569; }
+    @media (max-width:420px) { .music-mine .cr-help { grid-template-columns:1fr; } .music-mine .cr-insts { grid-template-columns:1fr; } }
     .music-change.mine-open { background:linear-gradient(135deg,#fdf2f8,#ecfeff); border-color:#f9a8d4; color:#9d174d; font-weight:700; }
     .music-change { background:#fff; border:1px solid #c7d2fe; color:#0e7490; border-radius:999px; padding:6px 16px;
       font-size:12px; cursor:pointer; }
@@ -1318,6 +1349,131 @@ PUBLIC_PAGE = """
         "music.piece": "pieza",
         "music.tap": "toca en cualquier lugar para la música",
         "music.mine": "&#9835; Hazla tuya",
+        "music.create": "&#127932; Haz una canción",
+        "cr.title": "Haz una canción",
+        "cr.lead": "Crea una canción corta y tranquila, solo tuya. Elige, escucha y cámbiala cuanto quieras.",
+        "cr.why": "Hacer canciones descansa después de unos 15 minutos. Es a propósito: la música puede calmarte, y una persona que se preocupa por ti puede ayudarte aún más.",
+        "cr.q.kind": "Elige un sentimiento",
+        "cr.q.inst": "Elige tus instrumentos",
+        "cr.inst.lead": "La melodía",
+        "cr.inst.second": "La voz que canta con ella",
+        "cr.hear": "Escuchar",
+        "cr.q.together": "Cómo suenan juntos",
+        "cr.tg.harmony": "Cantar en armonía",
+        "cr.tg.harmony.say": "La segunda voz canta un poco por debajo de la melodía.",
+        "cr.tg.octave": "A una octava",
+        "cr.tg.octave.say": "La misma melodía, más grave y suave, como un resplandor.",
+        "cr.tg.turns": "Por turnos",
+        "cr.tg.turns.say": "La segunda voz responde a la melodía.",
+        "cr.tg.free": "Su propia línea suave",
+        "cr.tg.free.say": "La segunda voz se mueve despacio por su cuenta.",
+        "cr.q.harmony": "Qué tan ricos son los acordes",
+        "cr.h.simple": "Sencillos",
+        "cr.h.simple.say": "Acordes simples y abiertos.",
+        "cr.h.warm": "Cálidos",
+        "cr.h.warm.say": "Los acordes propios de ese sentimiento.",
+        "cr.h.lush": "Envolventes",
+        "cr.h.lush.say": "Acordes suaves y ricos, como en una película.",
+        "cr.blend": "Qué tan bien se mezclan",
+        "cr.blend.great": "Muy suave",
+        "cr.blend.good": "Suave",
+        "cr.blend.ok": "Bien",
+        "cr.blend.apart": "Suenan separados",
+        "cr.r.darker": "La segunda voz es más oscura que la melodía, así que la envuelve.",
+        "cr.r.brighter": "La segunda voz es más brillante que la melodía, así que puede sobresalir.",
+        "cr.r.family": "Son el mismo tipo de instrumento, así que se funden.",
+        "cr.r.mixed": "Dos tipos de instrumento: un poco menos de mezcla, un poco más de color.",
+        "cr.r.apart": "Las cuerdas y los metales suelen sonar por separado.",
+        "cr.r.held": "Las notas largas y sostenidas se mezclan mejor.",
+        "cr.r.plucked": "Los dos se pulsan o se golpean, así que cada nota suena por sí sola.",
+        "cr.r.far": "Sus notas están muy separadas.",
+        "cr.fix.soften": "Hacer más suave la segunda voz",
+        "cr.fix.best": "Elegir la mejor pareja",
+        "cr.fine": "Más ajustes finos",
+        "cr.fine.less": "Menos ajustes finos",
+        "cr.q.length": "Qué tan larga",
+        "cr.len.60": "Cerca de 1 minuto",
+        "cr.len.90": "Cerca de 1½ minutos",
+        "cr.len.120": "Cerca de 2 minutos",
+        "cr.q.pace": "Qué tan rápida",
+        "cr.q.tone": "Qué tan brillante",
+        "cr.t.darker": "Más oscura",
+        "cr.t.asis": "Así está bien",
+        "cr.t.brighter": "Más brillante",
+        "cr.q.full": "Qué tan llena",
+        "cr.f.lighter": "Más ligera",
+        "cr.f.asis": "Así está bien",
+        "cr.f.fuller": "Más llena",
+        "cr.q.space": "Separación de los acordes",
+        "cr.v.auto": "Como va con ese sentimiento",
+        "cr.v.close": "Notas juntas",
+        "cr.v.open": "Notas separadas",
+        "cr.q.second": "Volumen de la segunda voz",
+        "cr.sec.softer": "Más suave",
+        "cr.sec.louder": "Más fuerte",
+        "cr.sec.is": "{n} pasos más suave que la melodía",
+        "cr.make": "Hacer mi canción",
+        "cr.change": "Tocarla con mis cambios",
+        "cr.again": "Tocar otra vez",
+        "cr.new": "Hacer una canción nueva",
+        "cr.stop": "Detener",
+        "cr.surprise": "Sorpréndeme",
+        "cr.undo": "Deshacer",
+        "cr.writing": "Escribiendo tu canción y preparando los instrumentos...",
+        "cr.playing": "Sonando tu canción: {kind} ({len}).",
+        "cr.ended": "Tu canción terminó. Está guardada en este dispositivo.",
+        "cr.stopped": "Tu canción se está apagando poco a poco.",
+        "cr.nosound": "Este navegador no pudo tocar la canción. Tu otra música sigue sonando.",
+        "cr.surprised": "Hay opciones nuevas listas. Toca Hacer mi canción para escucharlas.",
+        "cr.undone": "Se deshizo tu último cambio.",
+        "cr.mine": "Tus canciones",
+        "cr.song": "Canción {n}",
+        "cr.privacy": "Tus canciones se quedan en este dispositivo. No guardan ningún nombre ni nada de lo que escribiste.",
+        "cr.note": "En unos dos minutos, hacer canciones va a descansar. Puedes terminar tu canción.",
+        "cr.now": "Tu canción",
+        "cr.c1.a": "Tú hiciste eso. Algo tranquilo, a partir de un momento difícil. Eso requiere fuerza.",
+        "cr.c1.b": "Esa fue tu canción. Crear algo suave cuando todo se siente pesado es una fortaleza real.",
+        "cr.c1.c": "Escucha lo que acabas de hacer. Esa calma salió de ti.",
+        "cr.c1.ask": "¿Estaría bien hablar también con una persona real unos minutos? Es gratis, y tú eliges qué compartir.",
+        "cr.c2.a": "Ya hiciste dos canciones, y son hermosas. Me importa cómo estás, no solo la música.",
+        "cr.c2.b": "Tu música es cada vez más hermosa. Y tú importas más que cualquier canción.",
+        "cr.c2.c": "Dos canciones, hechas con cariño. Me encantaría que también recibieras el cariño de una persona.",
+        "cr.c2.ask": "¿Dejarías que una persona que se preocupa por ti escuche cómo estás? Hay alguien disponible ahora mismo.",
+        "cr.c3.a": "Me encanta que sigas creando. Tampoco quiero que cargues con esto a solas.",
+        "cr.c3.b": "Has mostrado verdadera fuerza en cada canción. Ahora deja que alguien te acompañe.",
+        "cr.c3.c": "Tus canciones son hermosas, y tú también. Mereces tener a una persona real a tu lado ahora mismo.",
+        "cr.c3.ask": "¿Quieres buscar apoyo conmigo ahora? Una persona que se preocupa por ti está lista para escucharte.",
+        "cr.c3.words": "No tienes que explicarlo todo. Puedes empezar con: Ahora mismo no estoy bien.",
+        "cr.rest.a": "Hicimos música juntos un rato. Ahora dejemos descansar el creador de canciones.",
+        "cr.rest.ask": "Me encantaría que hablaras con alguien que pueda estar contigo ahora mismo.",
+        "cr.rest.saved": "Tus canciones están guardadas en este dispositivo. Hacer canciones volverá a estar listo después de un descanso.",
+        "cr.h.call": "Llama al 988 ahora",
+        "cr.h.text": "Envía un mensaje al 988",
+        "cr.h.chat": "Chatea en línea con 988",
+        "cr.h.trust": "Escribir a alguien en quien confío",
+        "cr.h.trust.body": "¿Puedes hablar unos minutos? Ahora mismo me vendría bien tener a alguien.",
+        "cr.h.talk": "Seguir hablando con InnerLight",
+        "cr.h.keep": "Seguir haciendo música",
+        "cr.h.what": "¿Qué pasa cuando contacto al 988?",
+        "cr.h.what.say": "El 988 es gratis, a cualquier hora. Una persona capacitada te escucha. Tú eliges qué compartir, y puedes mantenerte en el anonimato. La mayoría de las llamadas son solo para hablar. En casos poco comunes, si la vida de alguien está en peligro en este momento, pueden enviar ayuda en persona.",
+        "cr.close": "Cerrar",
+        "cr.i.piano": "Piano",
+        "cr.i.epiano": "Piano eléctrico",
+        "cr.i.organ": "Órgano",
+        "cr.i.violins": "Violines",
+        "cr.i.violas": "Violas",
+        "cr.i.cello": "Violonchelo",
+        "cr.i.cellos": "Sección de violonchelos",
+        "cr.i.flute": "Flauta",
+        "cr.i.clarinet": "Clarinete",
+        "cr.i.oboe": "Oboe",
+        "cr.i.bassoon": "Fagot",
+        "cr.i.horn": "Corno francés",
+        "cr.i.harp": "Arpa",
+        "cr.i.nylon": "Guitarra de nailon",
+        "cr.i.altosax": "Saxo alto",
+        "cr.i.tenorsax": "Saxo tenor",
+        "cr.i.vibes": "Vibráfono",
         "mine.title": "Haz tuya la música",
         "mine.lead": "Elige lo que te guste. Luego toca Escuchar mi música.",
         "mine.q1": "¿Qué quieres escuchar?",
@@ -1446,6 +1602,131 @@ PUBLIC_PAGE = """
         "music.piece": "乐曲",
         "music.tap": "轻触任意处播放音乐",
         "music.mine": "&#9835; 按我的喜好",
+        "music.create": "&#127932; 做一首歌",
+        "cr.title": "做一首歌",
+        "cr.lead": "做一首属于你自己的简短、平静的歌。挑选、聆听，想怎么改都可以。",
+        "cr.why": "做歌大约 15 分钟后会休息。这是特意安排的：音乐能让你平静，而一位关心你的人能给你更多帮助。",
+        "cr.q.kind": "选一种感受",
+        "cr.q.inst": "选你的乐器",
+        "cr.inst.lead": "主旋律",
+        "cr.inst.second": "和它一起唱的声部",
+        "cr.hear": "试听",
+        "cr.q.together": "它们怎样一起演奏",
+        "cr.tg.harmony": "和声演唱",
+        "cr.tg.harmony.say": "第二声部在旋律下方一点点唱。",
+        "cr.tg.octave": "相隔一个八度",
+        "cr.tg.octave.say": "同样的旋律，更低更柔，像一层光晕。",
+        "cr.tg.turns": "轮流演奏",
+        "cr.tg.turns.say": "第二声部回应旋律。",
+        "cr.tg.free": "自己的轻柔线条",
+        "cr.tg.free.say": "第二声部独自缓缓移动。",
+        "cr.q.harmony": "和弦有多丰富",
+        "cr.h.simple": "简单",
+        "cr.h.simple.say": "朴素、开阔的和弦。",
+        "cr.h.warm": "温暖",
+        "cr.h.warm.say": "这种感受本身的和弦。",
+        "cr.h.lush": "丰满",
+        "cr.h.lush.say": "柔和丰富的和弦，像电影配乐。",
+        "cr.blend": "融合得怎么样",
+        "cr.blend.great": "非常顺滑",
+        "cr.blend.good": "顺滑",
+        "cr.blend.ok": "不错",
+        "cr.blend.apart": "彼此分开",
+        "cr.r.darker": "第二声部比旋律更暗，所以会把旋律包裹起来。",
+        "cr.r.brighter": "第二声部比旋律更亮，所以可能会比较突出。",
+        "cr.r.family": "它们是同一类乐器，所以会融在一起。",
+        "cr.r.mixed": "两类乐器：融合少一点，色彩多一点。",
+        "cr.r.apart": "弦乐和铜管往往各自分开。",
+        "cr.r.held": "长而持续的音融合得最好。",
+        "cr.r.plucked": "两者都是拨奏或敲击，所以每个音都各自独立。",
+        "cr.r.far": "它们的音相距很远。",
+        "cr.fix.soften": "让第二声部轻一点",
+        "cr.fix.best": "挑选最佳搭档",
+        "cr.fine": "更多细调",
+        "cr.fine.less": "更少细调",
+        "cr.q.length": "要多长",
+        "cr.len.60": "约 1 分钟",
+        "cr.len.90": "约 1½ 分钟",
+        "cr.len.120": "约 2 分钟",
+        "cr.q.pace": "要多快",
+        "cr.q.tone": "要多明亮",
+        "cr.t.darker": "更暗",
+        "cr.t.asis": "刚刚好",
+        "cr.t.brighter": "更亮",
+        "cr.q.full": "要多饱满",
+        "cr.f.lighter": "更轻",
+        "cr.f.asis": "刚刚好",
+        "cr.f.fuller": "更饱满",
+        "cr.q.space": "和弦间距",
+        "cr.v.auto": "按这种感受的方式",
+        "cr.v.close": "紧凑",
+        "cr.v.open": "展开",
+        "cr.q.second": "第二声部音量",
+        "cr.sec.softer": "更轻",
+        "cr.sec.louder": "更响",
+        "cr.sec.is": "比旋律轻 {n} 级",
+        "cr.make": "做我的歌",
+        "cr.change": "按我的修改播放",
+        "cr.again": "再放一次",
+        "cr.new": "做一首新歌",
+        "cr.stop": "停止",
+        "cr.surprise": "给我惊喜",
+        "cr.undo": "撤销",
+        "cr.writing": "正在写你的歌，准备乐器……",
+        "cr.playing": "正在播放你的歌：{kind}（{len}）。",
+        "cr.ended": "你的歌放完了。已保存在这台设备上。",
+        "cr.stopped": "你的歌正在慢慢淡出。",
+        "cr.nosound": "这个浏览器无法播放这首歌。你的其他音乐会继续播放。",
+        "cr.surprised": "新的选择准备好了。点“做我的歌”就能听到。",
+        "cr.undone": "已撤销你上一次的修改。",
+        "cr.mine": "你的歌",
+        "cr.song": "第 {n} 首歌",
+        "cr.privacy": "你的歌只保存在这台设备上。不含任何名字，也不含你输入的文字。",
+        "cr.note": "大约两分钟后，做歌功能会休息。你可以把这首歌做完。",
+        "cr.now": "你的歌",
+        "cr.c1.a": "这是你做的。在艰难的时刻，做出了平静的东西。这需要力量。",
+        "cr.c1.b": "这是你的歌。在心情沉重时做出温柔的东西，是真正的力量。",
+        "cr.c1.c": "听听你刚刚做的。那份平静来自你自己。",
+        "cr.c1.ask": "也和一位真人聊几分钟，可以吗？是免费的，说什么由你决定。",
+        "cr.c2.a": "你已经做了两首歌，它们很美。我在意的是你过得怎么样，而不只是音乐。",
+        "cr.c2.b": "你的音乐越来越美了。而你比任何一首歌都更重要。",
+        "cr.c2.c": "两首用心做的歌。我也很希望你能得到一个人的关心。",
+        "cr.c2.ask": "愿意让一位关心你的人听听你现在怎么样吗？现在就有人准备好了。",
+        "cr.c3.a": "我很喜欢你一直在创作。我也不希望你独自承担这一切。",
+        "cr.c3.b": "你在每一首歌里都展现了真正的力量。现在，让别人陪在你身边吧。",
+        "cr.c3.c": "你的歌很美，你也一样。此刻，你值得有一位真人在你身边。",
+        "cr.c3.ask": "现在愿意和我一起去联系别人吗？一位关心你的人正准备倾听。",
+        "cr.c3.words": "你不必解释一切。可以这样开头：我现在不太好。",
+        "cr.rest.a": "我们一起做了一会儿音乐。现在让做歌工具休息一下吧。",
+        "cr.rest.ask": "我很希望你能和一个此刻可以陪着你的人聊聊。",
+        "cr.rest.saved": "你的歌已保存在这台设备上。休息一会儿后，就可以再做歌了。",
+        "cr.h.call": "现在拨打 988",
+        "cr.h.text": "发短信给 988",
+        "cr.h.chat": "在线与 988 聊天",
+        "cr.h.trust": "发短信给我信任的人",
+        "cr.h.trust.body": "你能聊几分钟吗？我现在很想有个人陪我说说话。",
+        "cr.h.talk": "继续和 InnerLight 聊",
+        "cr.h.keep": "继续做音乐",
+        "cr.h.what": "联系 988 时会发生什么？",
+        "cr.h.what.say": "988 免费，任何时间都可以。一位受过训练的人会倾听。说什么由你决定，你也可以匿名。大多数通话只是聊聊。在少数情况下，如果有人的生命此刻正处于危险中，他们可能会派人到现场提供帮助。",
+        "cr.close": "关闭",
+        "cr.i.piano": "钢琴",
+        "cr.i.epiano": "电钢琴",
+        "cr.i.organ": "风琴",
+        "cr.i.violins": "小提琴",
+        "cr.i.violas": "中提琴",
+        "cr.i.cello": "大提琴",
+        "cr.i.cellos": "大提琴组",
+        "cr.i.flute": "长笛",
+        "cr.i.clarinet": "单簧管",
+        "cr.i.oboe": "双簧管",
+        "cr.i.bassoon": "大管",
+        "cr.i.horn": "圆号",
+        "cr.i.harp": "竖琴",
+        "cr.i.nylon": "尼龙弦吉他",
+        "cr.i.altosax": "中音萨克斯",
+        "cr.i.tenorsax": "次中音萨克斯",
+        "cr.i.vibes": "颤音琴",
         "mine.title": "让音乐属于你",
         "mine.lead": "选你喜欢的。然后点“播放我的音乐”。",
         "mine.q1": "想听什么？",
@@ -1574,6 +1855,131 @@ PUBLIC_PAGE = """
         "music.piece": "रचना",
         "music.tap": "संगीत के लिए कहीं भी छुएँ",
         "music.mine": "&#9835; इसे अपना बनाएँ",
+        "music.create": "&#127932; गीत बनाएँ",
+        "cr.title": "गीत बनाएँ",
+        "cr.lead": "अपना एक छोटा, शांत गीत बनाएँ। चुनें, सुनें, और जितना चाहें बदलें।",
+        "cr.why": "लगभग 15 मिनट बाद गीत बनाना आराम करता है। ऐसा जान-बूझकर है: संगीत आपको शांत कर सकता है, और परवाह करने वाला कोई इंसान आपकी और भी ज़्यादा मदद कर सकता है।",
+        "cr.q.kind": "एक भावना चुनें",
+        "cr.q.inst": "अपने वाद्य चुनें",
+        "cr.inst.lead": "धुन",
+        "cr.inst.second": "साथ में गाने वाली आवाज़",
+        "cr.hear": "सुनें",
+        "cr.q.together": "वे साथ में कैसे बजते हैं",
+        "cr.tg.harmony": "हार्मनी में गाएँ",
+        "cr.tg.harmony.say": "दूसरी आवाज़ धुन से थोड़ा नीचे गाती है।",
+        "cr.tg.octave": "एक सप्तक के अंतर पर",
+        "cr.tg.octave.say": "वही धुन, नीची और कोमल, एक हल्की चमक की तरह।",
+        "cr.tg.turns": "बारी-बारी से",
+        "cr.tg.turns.say": "दूसरी आवाज़ धुन का जवाब देती है।",
+        "cr.tg.free": "अपनी अलग कोमल धारा",
+        "cr.tg.free.say": "दूसरी आवाज़ अपने आप धीरे-धीरे चलती है।",
+        "cr.q.harmony": "कॉर्ड कितने भरपूर हैं",
+        "cr.h.simple": "सरल",
+        "cr.h.simple.say": "सादे, खुले कॉर्ड।",
+        "cr.h.warm": "गर्मजोशी भरा",
+        "cr.h.warm.say": "इस भावना के अपने कॉर्ड।",
+        "cr.h.lush": "भरपूर",
+        "cr.h.lush.say": "कोमल, भरपूर कॉर्ड, किसी फ़िल्म की तरह।",
+        "cr.blend": "वे कितना अच्छा घुलते-मिलते हैं",
+        "cr.blend.great": "बहुत सहज",
+        "cr.blend.good": "सहज",
+        "cr.blend.ok": "अच्छा",
+        "cr.blend.apart": "वे अलग-अलग रहते हैं",
+        "cr.r.darker": "दूसरी आवाज़ धुन से गहरी है, इसलिए वह उसे चारों ओर से घेर लेती है।",
+        "cr.r.brighter": "दूसरी आवाज़ धुन से ज़्यादा चमकीली है, इसलिए वह उभरकर सुनाई दे सकती है।",
+        "cr.r.family": "दोनों एक ही तरह के वाद्य हैं, इसलिए वे घुल-मिल जाते हैं।",
+        "cr.r.mixed": "दो तरह के वाद्य: मेल थोड़ा कम, रंग थोड़ा ज़्यादा।",
+        "cr.r.apart": "तार वाद्य और पीतल वाद्य अक्सर अलग-अलग रहते हैं।",
+        "cr.r.held": "लंबे, टिके हुए सुर सबसे अच्छे घुलते हैं।",
+        "cr.r.plucked": "दोनों छेड़कर या ठोककर बजते हैं, इसलिए हर सुर अलग सुनाई देता है।",
+        "cr.r.far": "उनके सुर एक-दूसरे से बहुत दूर हैं।",
+        "cr.fix.soften": "दूसरी आवाज़ धीमी करें",
+        "cr.fix.best": "सबसे अच्छा साथी चुनें",
+        "cr.fine": "और बारीक बदलाव",
+        "cr.fine.less": "कम बारीक बदलाव",
+        "cr.q.length": "कितना लंबा",
+        "cr.len.60": "लगभग 1 मिनट",
+        "cr.len.90": "लगभग 1½ मिनट",
+        "cr.len.120": "लगभग 2 मिनट",
+        "cr.q.pace": "कितना तेज़",
+        "cr.q.tone": "कितना चमकीला",
+        "cr.t.darker": "ज़्यादा गहरा",
+        "cr.t.asis": "ठीक इतना ही",
+        "cr.t.brighter": "ज़्यादा चमकीला",
+        "cr.q.full": "कितना भरा हुआ",
+        "cr.f.lighter": "हल्का",
+        "cr.f.asis": "ठीक इतना ही",
+        "cr.f.fuller": "ज़्यादा भरा हुआ",
+        "cr.q.space": "कॉर्ड के सुरों की दूरी",
+        "cr.v.auto": "इस भावना के अनुसार",
+        "cr.v.close": "पास-पास",
+        "cr.v.open": "फैले हुए",
+        "cr.q.second": "दूसरी आवाज़ का स्तर",
+        "cr.sec.softer": "धीमी",
+        "cr.sec.louder": "तेज़",
+        "cr.sec.is": "धुन से {n} कदम धीमी",
+        "cr.make": "मेरा गीत बनाएँ",
+        "cr.change": "मेरे बदलावों के साथ चलाएँ",
+        "cr.again": "फिर से चलाएँ",
+        "cr.new": "नया गीत बनाएँ",
+        "cr.stop": "रोकें",
+        "cr.surprise": "मुझे चौंकाएँ",
+        "cr.undo": "वापस लें",
+        "cr.writing": "आपका गीत लिखा जा रहा है और वाद्य तैयार हो रहे हैं...",
+        "cr.playing": "आपका गीत बज रहा है: {kind} ({len})।",
+        "cr.ended": "आपका गीत पूरा हुआ। यह इस डिवाइस पर सहेजा गया है।",
+        "cr.stopped": "आपका गीत धीरे-धीरे थम रहा है।",
+        "cr.nosound": "यह ब्राउज़र गीत नहीं चला सका। आपका बाकी संगीत बजता रहेगा।",
+        "cr.surprised": "नए विकल्प तैयार हैं। उन्हें सुनने के लिए 'मेरा गीत बनाएँ' छुएँ।",
+        "cr.undone": "आपका पिछला बदलाव वापस ले लिया गया।",
+        "cr.mine": "आपके गीत",
+        "cr.song": "गीत {n}",
+        "cr.privacy": "आपके गीत इसी डिवाइस पर रहते हैं। उनमें न कोई नाम होता है, न आपके लिखे शब्द।",
+        "cr.note": "लगभग दो मिनट में गीत बनाना आराम करेगा। आप अपना गीत पूरा कर सकते हैं।",
+        "cr.now": "आपका गीत",
+        "cr.c1.a": "यह आपने बनाया। एक कठिन पल में से कुछ शांत। इसके लिए हिम्मत चाहिए।",
+        "cr.c1.b": "यह आपका गीत था। जब सब भारी लगे, तब कुछ कोमल बनाना सच्ची ताक़त है।",
+        "cr.c1.c": "सुनिए, आपने अभी क्या बनाया। वह शांति आपसे ही आई।",
+        "cr.c1.ask": "क्या कुछ मिनट किसी असली इंसान से भी बात करना ठीक रहेगा? यह मुफ़्त है, और क्या बताना है, यह आप चुनते हैं।",
+        "cr.c2.a": "आप अब दो गीत बना चुके हैं, और वे बहुत प्यारे हैं। मुझे सिर्फ़ संगीत की नहीं, आप कैसे हैं, इसकी भी परवाह है।",
+        "cr.c2.b": "आपका संगीत और सुंदर होता जा रहा है। और आप किसी भी गीत से ज़्यादा मायने रखते हैं।",
+        "cr.c2.c": "दो गीत, प्यार से बनाए हुए। मेरी बहुत इच्छा है कि आपको किसी इंसान की परवाह भी मिले।",
+        "cr.c2.ask": "क्या आप परवाह करने वाले किसी इंसान को अपना हाल सुनने देंगे? वे अभी तैयार हैं।",
+        "cr.c3.a": "मुझे अच्छा लगता है कि आप रचते जा रहे हैं। मेरी यह भी इच्छा है कि आप यह बोझ अकेले न उठाएँ।",
+        "cr.c3.b": "आपने हर गीत में सच्ची ताक़त दिखाई है। अब किसी को अपने साथ खड़ा होने दीजिए।",
+        "cr.c3.c": "आपके गीत सुंदर हैं, और आप भी। आप इस समय अपने पास एक असली इंसान के हक़दार हैं।",
+        "cr.c3.ask": "क्या आप अभी मेरे साथ किसी से संपर्क करेंगे? परवाह करने वाला एक इंसान सुनने के लिए तैयार है।",
+        "cr.c3.words": "आपको सब कुछ समझाने की ज़रूरत नहीं है। आप ऐसे शुरू कर सकते हैं: मैं अभी ठीक नहीं हूँ।",
+        "cr.rest.a": "हमने कुछ देर साथ मिलकर संगीत बनाया। अब गीत बनाने वाले को आराम करने देते हैं।",
+        "cr.rest.ask": "मेरी बहुत इच्छा है कि आप किसी ऐसे इंसान से बात करें जो अभी आपके साथ रह सके।",
+        "cr.rest.saved": "आपके गीत इस डिवाइस पर सहेजे गए हैं। थोड़े आराम के बाद गीत बनाना फिर से तैयार होगा।",
+        "cr.h.call": "अभी 988 पर कॉल करें",
+        "cr.h.text": "988 पर संदेश भेजें",
+        "cr.h.chat": "988 से ऑनलाइन चैट करें",
+        "cr.h.trust": "अपने किसी भरोसेमंद को संदेश भेजें",
+        "cr.h.trust.body": "क्या कुछ मिनट बात हो सकती है? अभी मुझे किसी का साथ चाहिए।",
+        "cr.h.talk": "InnerLight से बात करते रहें",
+        "cr.h.keep": "संगीत बनाते रहें",
+        "cr.h.what": "988 से संपर्क करने पर क्या होता है?",
+        "cr.h.what.say": "988 मुफ़्त है, किसी भी समय। एक प्रशिक्षित व्यक्ति सुनता है। क्या बताना है, यह आप चुनते हैं, और आप अपना नाम छिपाकर रख सकते हैं। ज़्यादातर कॉल सिर्फ़ बातचीत होती हैं। बहुत कम मामलों में, अगर किसी की जान अभी खतरे में हो, तो वे मदद के लिए किसी को मौके पर भेज सकते हैं।",
+        "cr.close": "बंद करें",
+        "cr.i.piano": "पियानो",
+        "cr.i.epiano": "इलेक्ट्रिक पियानो",
+        "cr.i.organ": "ऑर्गन",
+        "cr.i.violins": "वायलिन",
+        "cr.i.violas": "वियोला",
+        "cr.i.cello": "चेलो",
+        "cr.i.cellos": "चेलो समूह",
+        "cr.i.flute": "बाँसुरी",
+        "cr.i.clarinet": "क्लैरिनेट",
+        "cr.i.oboe": "ओबो",
+        "cr.i.bassoon": "बसून",
+        "cr.i.horn": "फ़्रेंच हॉर्न",
+        "cr.i.harp": "हार्प",
+        "cr.i.nylon": "नायलॉन गिटार",
+        "cr.i.altosax": "ऑल्टो सैक्स",
+        "cr.i.tenorsax": "टेनर सैक्स",
+        "cr.i.vibes": "वाइब्राफ़ोन",
         "mine.title": "संगीत को अपना बनाएँ",
         "mine.lead": "जो पसंद हो, चुनें। फिर 'मेरा संगीत चलाएँ' छुएँ।",
         "mine.q1": "क्या बजना चाहिए?",
@@ -1702,6 +2108,131 @@ PUBLIC_PAGE = """
         "music.piece": "ਰਚਨਾ",
         "music.tap": "ਸੰਗੀਤ ਲਈ ਕਿਤੇ ਵੀ ਛੂਹੋ",
         "music.mine": "&#9835; ਇਸਨੂੰ ਆਪਣਾ ਬਣਾਓ",
+        "music.create": "&#127932; ਗੀਤ ਬਣਾਓ",
+        "cr.title": "ਗੀਤ ਬਣਾਓ",
+        "cr.lead": "ਆਪਣਾ ਇੱਕ ਛੋਟਾ, ਸ਼ਾਂਤ ਗੀਤ ਬਣਾਓ। ਚੁਣੋ, ਸੁਣੋ, ਅਤੇ ਜਿੰਨਾ ਚਾਹੋ ਬਦਲੋ।",
+        "cr.why": "ਲਗਭਗ 15 ਮਿੰਟ ਬਾਅਦ ਗੀਤ ਬਣਾਉਣਾ ਆਰਾਮ ਕਰਦਾ ਹੈ। ਇਹ ਜਾਣ-ਬੁੱਝ ਕੇ ਹੈ: ਸੰਗੀਤ ਤੁਹਾਨੂੰ ਸ਼ਾਂਤ ਕਰ ਸਕਦਾ ਹੈ, ਅਤੇ ਪਰਵਾਹ ਕਰਨ ਵਾਲਾ ਕੋਈ ਇਨਸਾਨ ਤੁਹਾਡੀ ਹੋਰ ਵੀ ਵੱਧ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ।",
+        "cr.q.kind": "ਇੱਕ ਭਾਵਨਾ ਚੁਣੋ",
+        "cr.q.inst": "ਆਪਣੇ ਸਾਜ਼ ਚੁਣੋ",
+        "cr.inst.lead": "ਧੁਨ",
+        "cr.inst.second": "ਨਾਲ ਗਾਉਣ ਵਾਲੀ ਆਵਾਜ਼",
+        "cr.hear": "ਸੁਣੋ",
+        "cr.q.together": "ਉਹ ਇਕੱਠੇ ਕਿਵੇਂ ਵੱਜਦੇ ਹਨ",
+        "cr.tg.harmony": "ਹਾਰਮਨੀ ਵਿੱਚ ਗਾਓ",
+        "cr.tg.harmony.say": "ਦੂਜੀ ਆਵਾਜ਼ ਧੁਨ ਤੋਂ ਥੋੜ੍ਹਾ ਹੇਠਾਂ ਗਾਉਂਦੀ ਹੈ।",
+        "cr.tg.octave": "ਇੱਕ ਸਪਤਕ ਦੇ ਫ਼ਰਕ ਨਾਲ",
+        "cr.tg.octave.say": "ਉਹੀ ਧੁਨ, ਨੀਵੀਂ ਅਤੇ ਕੋਮਲ, ਇੱਕ ਹਲਕੀ ਚਮਕ ਵਾਂਗ।",
+        "cr.tg.turns": "ਵਾਰੀ-ਵਾਰੀ",
+        "cr.tg.turns.say": "ਦੂਜੀ ਆਵਾਜ਼ ਧੁਨ ਦਾ ਜਵਾਬ ਦਿੰਦੀ ਹੈ।",
+        "cr.tg.free": "ਆਪਣੀ ਵੱਖਰੀ ਕੋਮਲ ਧਾਰਾ",
+        "cr.tg.free.say": "ਦੂਜੀ ਆਵਾਜ਼ ਆਪਣੇ ਆਪ ਹੌਲੀ-ਹੌਲੀ ਚੱਲਦੀ ਹੈ।",
+        "cr.q.harmony": "ਕੌਰਡ ਕਿੰਨੇ ਭਰਪੂਰ ਹਨ",
+        "cr.h.simple": "ਸਾਦਾ",
+        "cr.h.simple.say": "ਸਾਦੇ, ਖੁੱਲ੍ਹੇ ਕੌਰਡ।",
+        "cr.h.warm": "ਨਿੱਘਾ",
+        "cr.h.warm.say": "ਇਸ ਭਾਵਨਾ ਦੇ ਆਪਣੇ ਕੌਰਡ।",
+        "cr.h.lush": "ਭਰਪੂਰ",
+        "cr.h.lush.say": "ਕੋਮਲ, ਭਰਪੂਰ ਕੌਰਡ, ਕਿਸੇ ਫ਼ਿਲਮ ਵਾਂਗ।",
+        "cr.blend": "ਉਹ ਕਿੰਨੇ ਚੰਗੇ ਘੁਲਦੇ-ਮਿਲਦੇ ਹਨ",
+        "cr.blend.great": "ਬਹੁਤ ਸਹਿਜ",
+        "cr.blend.good": "ਸਹਿਜ",
+        "cr.blend.ok": "ਚੰਗਾ",
+        "cr.blend.apart": "ਉਹ ਵੱਖਰੇ ਰਹਿੰਦੇ ਹਨ",
+        "cr.r.darker": "ਦੂਜੀ ਆਵਾਜ਼ ਧੁਨ ਨਾਲੋਂ ਗੂੜ੍ਹੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਉਸਨੂੰ ਚਾਰੇ ਪਾਸਿਓਂ ਘੇਰ ਲੈਂਦੀ ਹੈ।",
+        "cr.r.brighter": "ਦੂਜੀ ਆਵਾਜ਼ ਧੁਨ ਨਾਲੋਂ ਵੱਧ ਚਮਕਦਾਰ ਹੈ, ਇਸ ਲਈ ਇਹ ਉੱਭਰ ਕੇ ਸੁਣਾਈ ਦੇ ਸਕਦੀ ਹੈ।",
+        "cr.r.family": "ਦੋਵੇਂ ਇੱਕੋ ਕਿਸਮ ਦੇ ਸਾਜ਼ ਹਨ, ਇਸ ਲਈ ਉਹ ਘੁਲ-ਮਿਲ ਜਾਂਦੇ ਹਨ।",
+        "cr.r.mixed": "ਦੋ ਕਿਸਮਾਂ ਦੇ ਸਾਜ਼: ਮੇਲ ਥੋੜ੍ਹਾ ਘੱਟ, ਰੰਗ ਥੋੜ੍ਹਾ ਵੱਧ।",
+        "cr.r.apart": "ਤਾਰ ਵਾਲੇ ਸਾਜ਼ ਅਤੇ ਪਿੱਤਲ ਦੇ ਸਾਜ਼ ਅਕਸਰ ਵੱਖਰੇ ਰਹਿੰਦੇ ਹਨ।",
+        "cr.r.held": "ਲੰਮੇ, ਟਿਕੇ ਹੋਏ ਸੁਰ ਸਭ ਤੋਂ ਵਧੀਆ ਘੁਲਦੇ ਹਨ।",
+        "cr.r.plucked": "ਦੋਵੇਂ ਛੇੜ ਕੇ ਜਾਂ ਠੋਕ ਕੇ ਵਜਾਏ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਹਰ ਸੁਰ ਵੱਖਰਾ ਸੁਣਾਈ ਦਿੰਦਾ ਹੈ।",
+        "cr.r.far": "ਉਨ੍ਹਾਂ ਦੇ ਸੁਰ ਇੱਕ-ਦੂਜੇ ਤੋਂ ਬਹੁਤ ਦੂਰ ਹਨ।",
+        "cr.fix.soften": "ਦੂਜੀ ਆਵਾਜ਼ ਹੌਲੀ ਕਰੋ",
+        "cr.fix.best": "ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਥੀ ਚੁਣੋ",
+        "cr.fine": "ਹੋਰ ਬਾਰੀਕ ਬਦਲਾਅ",
+        "cr.fine.less": "ਘੱਟ ਬਾਰੀਕ ਬਦਲਾਅ",
+        "cr.q.length": "ਕਿੰਨਾ ਲੰਮਾ",
+        "cr.len.60": "ਲਗਭਗ 1 ਮਿੰਟ",
+        "cr.len.90": "ਲਗਭਗ 1½ ਮਿੰਟ",
+        "cr.len.120": "ਲਗਭਗ 2 ਮਿੰਟ",
+        "cr.q.pace": "ਕਿੰਨਾ ਤੇਜ਼",
+        "cr.q.tone": "ਕਿੰਨਾ ਚਮਕਦਾਰ",
+        "cr.t.darker": "ਵੱਧ ਗੂੜ੍ਹਾ",
+        "cr.t.asis": "ਬਿਲਕੁਲ ਠੀਕ",
+        "cr.t.brighter": "ਵੱਧ ਚਮਕਦਾਰ",
+        "cr.q.full": "ਕਿੰਨਾ ਭਰਿਆ",
+        "cr.f.lighter": "ਹਲਕਾ",
+        "cr.f.asis": "ਬਿਲਕੁਲ ਠੀਕ",
+        "cr.f.fuller": "ਵੱਧ ਭਰਿਆ",
+        "cr.q.space": "ਕੌਰਡ ਦੇ ਸੁਰਾਂ ਦੀ ਦੂਰੀ",
+        "cr.v.auto": "ਇਸ ਭਾਵਨਾ ਮੁਤਾਬਕ",
+        "cr.v.close": "ਨੇੜੇ-ਨੇੜੇ",
+        "cr.v.open": "ਫੈਲੇ ਹੋਏ",
+        "cr.q.second": "ਦੂਜੀ ਆਵਾਜ਼ ਦਾ ਪੱਧਰ",
+        "cr.sec.softer": "ਹੌਲੀ",
+        "cr.sec.louder": "ਉੱਚੀ",
+        "cr.sec.is": "ਧੁਨ ਨਾਲੋਂ {n} ਕਦਮ ਹੌਲੀ",
+        "cr.make": "ਮੇਰਾ ਗੀਤ ਬਣਾਓ",
+        "cr.change": "ਮੇਰੇ ਬਦਲਾਵਾਂ ਨਾਲ ਚਲਾਓ",
+        "cr.again": "ਫਿਰ ਚਲਾਓ",
+        "cr.new": "ਨਵਾਂ ਗੀਤ ਬਣਾਓ",
+        "cr.stop": "ਰੋਕੋ",
+        "cr.surprise": "ਮੈਨੂੰ ਹੈਰਾਨ ਕਰੋ",
+        "cr.undo": "ਵਾਪਸ ਲਓ",
+        "cr.writing": "ਤੁਹਾਡਾ ਗੀਤ ਲਿਖਿਆ ਜਾ ਰਿਹਾ ਹੈ ਅਤੇ ਸਾਜ਼ ਤਿਆਰ ਹੋ ਰਹੇ ਹਨ...",
+        "cr.playing": "ਤੁਹਾਡਾ ਗੀਤ ਵੱਜ ਰਿਹਾ ਹੈ: {kind} ({len})।",
+        "cr.ended": "ਤੁਹਾਡਾ ਗੀਤ ਪੂਰਾ ਹੋ ਗਿਆ। ਇਹ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ।",
+        "cr.stopped": "ਤੁਹਾਡਾ ਗੀਤ ਹੌਲੀ-ਹੌਲੀ ਮੱਧਮ ਹੋ ਰਿਹਾ ਹੈ।",
+        "cr.nosound": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਗੀਤ ਨਹੀਂ ਚਲਾ ਸਕਿਆ। ਤੁਹਾਡਾ ਬਾਕੀ ਸੰਗੀਤ ਵੱਜਦਾ ਰਹੇਗਾ।",
+        "cr.surprised": "ਨਵੀਆਂ ਚੋਣਾਂ ਤਿਆਰ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਸੁਣਨ ਲਈ 'ਮੇਰਾ ਗੀਤ ਬਣਾਓ' ਛੂਹੋ।",
+        "cr.undone": "ਤੁਹਾਡਾ ਪਿਛਲਾ ਬਦਲਾਅ ਵਾਪਸ ਲੈ ਲਿਆ ਗਿਆ।",
+        "cr.mine": "ਤੁਹਾਡੇ ਗੀਤ",
+        "cr.song": "ਗੀਤ {n}",
+        "cr.privacy": "ਤੁਹਾਡੇ ਗੀਤ ਇਸੇ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦੇ ਹਨ। ਉਨ੍ਹਾਂ ਵਿੱਚ ਨਾ ਕੋਈ ਨਾਮ ਹੁੰਦਾ ਹੈ, ਨਾ ਤੁਹਾਡੇ ਲਿਖੇ ਸ਼ਬਦ।",
+        "cr.note": "ਲਗਭਗ ਦੋ ਮਿੰਟਾਂ ਵਿੱਚ ਗੀਤ ਬਣਾਉਣਾ ਆਰਾਮ ਕਰੇਗਾ। ਤੁਸੀਂ ਆਪਣਾ ਗੀਤ ਪੂਰਾ ਕਰ ਸਕਦੇ ਹੋ।",
+        "cr.now": "ਤੁਹਾਡਾ ਗੀਤ",
+        "cr.c1.a": "ਇਹ ਤੁਸੀਂ ਬਣਾਇਆ। ਇੱਕ ਔਖੇ ਪਲ ਵਿੱਚੋਂ ਕੁਝ ਸ਼ਾਂਤ। ਇਸ ਲਈ ਹਿੰਮਤ ਚਾਹੀਦੀ ਹੈ।",
+        "cr.c1.b": "ਇਹ ਤੁਹਾਡਾ ਗੀਤ ਸੀ। ਜਦੋਂ ਸਭ ਕੁਝ ਭਾਰੀ ਲੱਗੇ, ਉਦੋਂ ਕੁਝ ਕੋਮਲ ਬਣਾਉਣਾ ਸੱਚੀ ਤਾਕਤ ਹੈ।",
+        "cr.c1.c": "ਸੁਣੋ, ਤੁਸੀਂ ਹੁਣੇ ਕੀ ਬਣਾਇਆ। ਉਹ ਸ਼ਾਂਤੀ ਤੁਹਾਡੇ ਅੰਦਰੋਂ ਆਈ।",
+        "cr.c1.ask": "ਕੀ ਕੁਝ ਮਿੰਟ ਕਿਸੇ ਅਸਲੀ ਇਨਸਾਨ ਨਾਲ ਵੀ ਗੱਲ ਕਰਨੀ ਠੀਕ ਰਹੇਗੀ? ਇਹ ਮੁਫ਼ਤ ਹੈ, ਅਤੇ ਕੀ ਦੱਸਣਾ ਹੈ, ਇਹ ਤੁਸੀਂ ਚੁਣਦੇ ਹੋ।",
+        "cr.c2.a": "ਤੁਸੀਂ ਹੁਣ ਦੋ ਗੀਤ ਬਣਾ ਲਏ ਹਨ, ਅਤੇ ਉਹ ਬਹੁਤ ਪਿਆਰੇ ਹਨ। ਮੈਨੂੰ ਸਿਰਫ਼ ਸੰਗੀਤ ਦੀ ਨਹੀਂ, ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ, ਇਸਦੀ ਵੀ ਪਰਵਾਹ ਹੈ।",
+        "cr.c2.b": "ਤੁਹਾਡਾ ਸੰਗੀਤ ਹੋਰ ਸੁੰਦਰ ਹੁੰਦਾ ਜਾ ਰਿਹਾ ਹੈ। ਅਤੇ ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਗੀਤ ਨਾਲੋਂ ਵੱਧ ਮਾਇਨੇ ਰੱਖਦੇ ਹੋ।",
+        "cr.c2.c": "ਦੋ ਗੀਤ, ਪਿਆਰ ਨਾਲ ਬਣਾਏ। ਮੇਰੀ ਦਿਲੋਂ ਇੱਛਾ ਹੈ ਕਿ ਤੁਹਾਨੂੰ ਕਿਸੇ ਇਨਸਾਨ ਦੀ ਪਰਵਾਹ ਵੀ ਮਿਲੇ।",
+        "cr.c2.ask": "ਕੀ ਤੁਸੀਂ ਪਰਵਾਹ ਕਰਨ ਵਾਲੇ ਕਿਸੇ ਇਨਸਾਨ ਨੂੰ ਆਪਣਾ ਹਾਲ ਸੁਣਨ ਦਿਓਗੇ? ਉਹ ਹੁਣੇ ਤਿਆਰ ਹਨ।",
+        "cr.c3.a": "ਮੈਨੂੰ ਚੰਗਾ ਲੱਗਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਰਚਦੇ ਜਾ ਰਹੇ ਹੋ। ਮੇਰੀ ਇਹ ਵੀ ਇੱਛਾ ਹੈ ਕਿ ਤੁਸੀਂ ਇਹ ਭਾਰ ਇਕੱਲੇ ਨਾ ਚੁੱਕੋ।",
+        "cr.c3.b": "ਤੁਸੀਂ ਹਰ ਗੀਤ ਵਿੱਚ ਸੱਚੀ ਤਾਕਤ ਵਿਖਾਈ ਹੈ। ਹੁਣ ਕਿਸੇ ਨੂੰ ਆਪਣੇ ਨਾਲ ਖੜ੍ਹਨ ਦਿਓ।",
+        "cr.c3.c": "ਤੁਹਾਡੇ ਗੀਤ ਸੁੰਦਰ ਹਨ, ਅਤੇ ਤੁਸੀਂ ਵੀ। ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਆਪਣੇ ਕੋਲ ਇੱਕ ਅਸਲੀ ਇਨਸਾਨ ਦੇ ਹੱਕਦਾਰ ਹੋ।",
+        "cr.c3.ask": "ਕੀ ਤੁਸੀਂ ਹੁਣ ਮੇਰੇ ਨਾਲ ਕਿਸੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋਗੇ? ਪਰਵਾਹ ਕਰਨ ਵਾਲਾ ਇੱਕ ਇਨਸਾਨ ਸੁਣਨ ਲਈ ਤਿਆਰ ਹੈ।",
+        "cr.c3.words": "ਤੁਹਾਨੂੰ ਸਭ ਕੁਝ ਸਮਝਾਉਣ ਦੀ ਲੋੜ ਨਹੀਂ। ਤੁਸੀਂ ਇਸ ਤਰ੍ਹਾਂ ਸ਼ੁਰੂ ਕਰ ਸਕਦੇ ਹੋ: ਮੈਂ ਇਸ ਵੇਲੇ ਠੀਕ ਨਹੀਂ ਹਾਂ।",
+        "cr.rest.a": "ਅਸੀਂ ਕੁਝ ਦੇਰ ਇਕੱਠੇ ਸੰਗੀਤ ਬਣਾਇਆ। ਹੁਣ ਗੀਤ ਬਣਾਉਣ ਵਾਲੇ ਨੂੰ ਆਰਾਮ ਕਰਨ ਦਿੰਦੇ ਹਾਂ।",
+        "cr.rest.ask": "ਮੇਰੀ ਦਿਲੋਂ ਇੱਛਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿਸੇ ਅਜਿਹੇ ਇਨਸਾਨ ਨਾਲ ਗੱਲ ਕਰੋ ਜੋ ਇਸ ਵੇਲੇ ਤੁਹਾਡੇ ਨਾਲ ਰਹਿ ਸਕੇ।",
+        "cr.rest.saved": "ਤੁਹਾਡੇ ਗੀਤ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੇ ਗਏ ਹਨ। ਥੋੜ੍ਹੇ ਆਰਾਮ ਤੋਂ ਬਾਅਦ ਗੀਤ ਬਣਾਉਣਾ ਫਿਰ ਤਿਆਰ ਹੋਵੇਗਾ।",
+        "cr.h.call": "ਹੁਣੇ 988 ਉੱਤੇ ਕਾਲ ਕਰੋ",
+        "cr.h.text": "988 ਉੱਤੇ ਸੁਨੇਹਾ ਭੇਜੋ",
+        "cr.h.chat": "988 ਨਾਲ ਆਨਲਾਈਨ ਚੈਟ ਕਰੋ",
+        "cr.h.trust": "ਆਪਣੇ ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
+        "cr.h.trust.body": "ਕੀ ਕੁਝ ਮਿੰਟ ਗੱਲ ਹੋ ਸਕਦੀ ਹੈ? ਮੈਨੂੰ ਇਸ ਵੇਲੇ ਕਿਸੇ ਦੇ ਸਾਥ ਦੀ ਲੋੜ ਹੈ।",
+        "cr.h.talk": "InnerLight ਨਾਲ ਗੱਲ ਕਰਦੇ ਰਹੋ",
+        "cr.h.keep": "ਸੰਗੀਤ ਬਣਾਉਂਦੇ ਰਹੋ",
+        "cr.h.what": "988 ਨਾਲ ਸੰਪਰਕ ਕਰਨ 'ਤੇ ਕੀ ਹੁੰਦਾ ਹੈ?",
+        "cr.h.what.say": "988 ਮੁਫ਼ਤ ਹੈ, ਕਿਸੇ ਵੀ ਸਮੇਂ। ਇੱਕ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ ਵਿਅਕਤੀ ਸੁਣਦਾ ਹੈ। ਕੀ ਦੱਸਣਾ ਹੈ, ਇਹ ਤੁਸੀਂ ਚੁਣਦੇ ਹੋ, ਅਤੇ ਤੁਸੀਂ ਆਪਣਾ ਨਾਮ ਗੁਪਤ ਰੱਖ ਸਕਦੇ ਹੋ। ਜ਼ਿਆਦਾਤਰ ਕਾਲਾਂ ਸਿਰਫ਼ ਗੱਲਬਾਤ ਹੁੰਦੀਆਂ ਹਨ। ਬਹੁਤ ਘੱਟ ਮਾਮਲਿਆਂ ਵਿੱਚ, ਜੇ ਕਿਸੇ ਦੀ ਜਾਨ ਇਸ ਵੇਲੇ ਖ਼ਤਰੇ ਵਿੱਚ ਹੋਵੇ, ਤਾਂ ਉਹ ਮਦਦ ਲਈ ਕਿਸੇ ਨੂੰ ਮੌਕੇ 'ਤੇ ਭੇਜ ਸਕਦੇ ਹਨ।",
+        "cr.close": "ਬੰਦ ਕਰੋ",
+        "cr.i.piano": "ਪਿਆਨੋ",
+        "cr.i.epiano": "ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ",
+        "cr.i.organ": "ਆਰਗਨ",
+        "cr.i.violins": "ਵਾਇਲਨ",
+        "cr.i.violas": "ਵਿਓਲਾ",
+        "cr.i.cello": "ਚੈਲੋ",
+        "cr.i.cellos": "ਚੈਲੋ ਸਮੂਹ",
+        "cr.i.flute": "ਬੰਸਰੀ",
+        "cr.i.clarinet": "ਕਲੈਰੀਨੈੱਟ",
+        "cr.i.oboe": "ਓਬੋ",
+        "cr.i.bassoon": "ਬਸੂਨ",
+        "cr.i.horn": "ਫ਼੍ਰੈਂਚ ਹੌਰਨ",
+        "cr.i.harp": "ਹਾਰਪ",
+        "cr.i.nylon": "ਨਾਈਲੋਨ ਗਿਟਾਰ",
+        "cr.i.altosax": "ਆਲਟੋ ਸੈਕਸ",
+        "cr.i.tenorsax": "ਟੈਨਰ ਸੈਕਸ",
+        "cr.i.vibes": "ਵਾਈਬ੍ਰਾਫ਼ੋਨ",
         "mine.title": "ਸੰਗੀਤ ਨੂੰ ਆਪਣਾ ਬਣਾਓ",
         "mine.lead": "ਜੋ ਪਸੰਦ ਹੈ ਚੁਣੋ। ਫਿਰ 'ਮੇਰਾ ਸੰਗੀਤ ਚਲਾਓ' ਛੂਹੋ।",
         "mine.q1": "ਕੀ ਵੱਜਣਾ ਚਾਹੀਦਾ ਹੈ?",
@@ -1830,6 +2361,131 @@ PUBLIC_PAGE = """
         "music.piece": "রচনা",
         "music.tap": "সংগীতের জন্য যেকোনো জায়গায় ছুঁয়ে দিন",
         "music.mine": "&#9835; নিজের মতো করুন",
+        "music.create": "&#127932; একটি গান তৈরি করুন",
+        "cr.title": "একটি গান তৈরি করুন",
+        "cr.lead": "নিজের একটি ছোট, শান্ত গান বানান। বেছে নিন, শুনুন, আর যত খুশি বদলান।",
+        "cr.why": "প্রায় ১৫ মিনিট পরে গান তৈরি বিশ্রাম নেয়। এটা ইচ্ছে করেই: সংগীত আপনাকে শান্ত করতে পারে, আর একজন যত্নশীল মানুষ আপনাকে আরও বেশি সাহায্য করতে পারেন।",
+        "cr.q.kind": "একটি অনুভূতি বেছে নিন",
+        "cr.q.inst": "আপনার বাদ্যযন্ত্র বেছে নিন",
+        "cr.inst.lead": "মূল সুর",
+        "cr.inst.second": "যে কণ্ঠ সুরের সঙ্গে গায়",
+        "cr.hear": "শুনুন",
+        "cr.q.together": "এরা একসঙ্গে কীভাবে বাজে",
+        "cr.tg.harmony": "হারমোনিতে গাওয়া",
+        "cr.tg.harmony.say": "দ্বিতীয় কণ্ঠ মূল সুরের একটু নিচে গায়।",
+        "cr.tg.octave": "এক অক্টেভ দূরে",
+        "cr.tg.octave.say": "একই সুর, নিচু আর নরম, যেন এক মৃদু আভা।",
+        "cr.tg.turns": "পালা করে",
+        "cr.tg.turns.say": "দ্বিতীয় কণ্ঠ মূল সুরের উত্তর দেয়।",
+        "cr.tg.free": "নিজের মৃদু সুররেখা",
+        "cr.tg.free.say": "দ্বিতীয় কণ্ঠ নিজের মতো ধীরে চলে।",
+        "cr.q.harmony": "কর্ডগুলো কতটা সমৃদ্ধ",
+        "cr.h.simple": "সহজ",
+        "cr.h.simple.say": "সাদামাটা, খোলা কর্ড।",
+        "cr.h.warm": "উষ্ণ",
+        "cr.h.warm.say": "এই ধরনের নিজস্ব কর্ড।",
+        "cr.h.lush": "মখমলি",
+        "cr.h.lush.say": "নরম, সমৃদ্ধ কর্ড, সিনেমার মতো।",
+        "cr.blend": "এরা কতটা মিশে যায়",
+        "cr.blend.great": "খুব মসৃণ",
+        "cr.blend.good": "মসৃণ",
+        "cr.blend.ok": "ভালো",
+        "cr.blend.apart": "এরা আলাদা থাকে",
+        "cr.r.darker": "দ্বিতীয় কণ্ঠ মূল সুরের চেয়ে গাঢ়, তাই এটি সুরটিকে জড়িয়ে রাখে।",
+        "cr.r.brighter": "দ্বিতীয় কণ্ঠ মূল সুরের চেয়ে উজ্জ্বল, তাই এটি আলাদা হয়ে শোনা যেতে পারে।",
+        "cr.r.family": "দুটোই একই ধরনের বাদ্যযন্ত্র, তাই এরা একসঙ্গে মিশে যায়।",
+        "cr.r.mixed": "দুই ধরনের বাদ্যযন্ত্র: একটু কম মেশে, একটু বেশি রং।",
+        "cr.r.apart": "তারযন্ত্র আর পিতলের বাদ্য সাধারণত আলাদা থাকে।",
+        "cr.r.held": "লম্বা, টেনে রাখা সুর সবচেয়ে ভালো মেশে।",
+        "cr.r.plucked": "দুটোই টোকা দিয়ে বা আঘাত করে বাজে, তাই প্রতিটি সুর আলাদা শোনায়।",
+        "cr.r.far": "এদের সুর অনেক দূরে দূরে থাকে।",
+        "cr.fix.soften": "দ্বিতীয় কণ্ঠ নরম করুন",
+        "cr.fix.best": "সেরা সঙ্গী বেছে নিন",
+        "cr.fine": "আরও সূক্ষ্ম সমন্বয়",
+        "cr.fine.less": "কম সূক্ষ্ম সমন্বয়",
+        "cr.q.length": "কত লম্বা",
+        "cr.len.60": "প্রায় ১ মিনিট",
+        "cr.len.90": "প্রায় দেড় মিনিট",
+        "cr.len.120": "প্রায় ২ মিনিট",
+        "cr.q.pace": "কত দ্রুত",
+        "cr.q.tone": "কত উজ্জ্বল",
+        "cr.t.darker": "আরও গাঢ়",
+        "cr.t.asis": "ঠিক এমনই",
+        "cr.t.brighter": "আরও উজ্জ্বল",
+        "cr.q.full": "কতটা ভরাট",
+        "cr.f.lighter": "আরও হালকা",
+        "cr.f.asis": "ঠিক এমনই",
+        "cr.f.fuller": "আরও ভরাট",
+        "cr.q.space": "কর্ডের ফাঁক",
+        "cr.v.auto": "এই ধরন যেভাবে বাজায়",
+        "cr.v.close": "কাছাকাছি",
+        "cr.v.open": "ছড়ানো",
+        "cr.q.second": "দ্বিতীয় কণ্ঠের আওয়াজ",
+        "cr.sec.softer": "আরও নরম",
+        "cr.sec.louder": "আরও জোরে",
+        "cr.sec.is": "মূল সুরের চেয়ে {n} ধাপ নরম",
+        "cr.make": "আমার গান তৈরি করুন",
+        "cr.change": "আমার বদলসহ বাজান",
+        "cr.again": "আবার বাজান",
+        "cr.new": "নতুন গান তৈরি করুন",
+        "cr.stop": "থামান",
+        "cr.surprise": "আমাকে চমকে দিন",
+        "cr.undo": "ফিরিয়ে নিন",
+        "cr.writing": "আপনার গান লেখা হচ্ছে আর বাদ্যযন্ত্র প্রস্তুত করা হচ্ছে...",
+        "cr.playing": "আপনার গান বাজছে: {kind} ({len})।",
+        "cr.ended": "আপনার গান শেষ হয়েছে। এটি এই ডিভাইসে সংরক্ষিত আছে।",
+        "cr.stopped": "আপনার গান ধীরে ধীরে মিলিয়ে যাচ্ছে।",
+        "cr.nosound": "এই ব্রাউজারে গানটি বাজানো যায়নি। আপনার অন্য সংগীত বাজতেই থাকবে।",
+        "cr.surprised": "নতুন পছন্দ প্রস্তুত। শুনতে ‘আমার গান তৈরি করুন’ ছুঁয়ে দিন।",
+        "cr.undone": "আপনার শেষ পরিবর্তন ফিরিয়ে নেওয়া হয়েছে।",
+        "cr.mine": "আপনার গান",
+        "cr.song": "গান {n}",
+        "cr.privacy": "আপনার গান এই ডিভাইসেই থাকে। এতে কোনো নাম নেই, আর আপনার লেখা কোনো কথাও নেই।",
+        "cr.note": "প্রায় দুই মিনিট পরে গান তৈরি বিশ্রাম নেবে। আপনি আপনার গানটি শেষ করতে পারেন।",
+        "cr.now": "আপনার গান",
+        "cr.c1.a": "এটা আপনি বানিয়েছেন। একটি কঠিন মুহূর্ত থেকে শান্ত কিছু। এর জন্য শক্তি লাগে।",
+        "cr.c1.b": "এটা ছিল আপনার গান। সবকিছু ভারী লাগার সময় কোমল কিছু তৈরি করা সত্যিকারের শক্তি।",
+        "cr.c1.c": "এইমাত্র যা বানালেন, শুনুন। সেই শান্তি আপনার কাছ থেকেই এসেছে।",
+        "cr.c1.ask": "একজন সত্যিকারের মানুষের সঙ্গেও কয়েক মিনিট কথা বলা কি আপনার জন্য ঠিক হবে? এটি বিনামূল্যে, আর কী ভাগ করবেন তা আপনিই বেছে নেন।",
+        "cr.c2.a": "আপনি এখন দুটি গান বানিয়েছেন, আর সেগুলো সুন্দর। শুধু সংগীত নয়, আপনি কেমন আছেন তা নিয়েও আমি ভাবি।",
+        "cr.c2.b": "আপনার সংগীত আরও সুন্দর হয়ে উঠছে। আর যেকোনো গানের চেয়ে আপনি বেশি গুরুত্বপূর্ণ।",
+        "cr.c2.c": "যত্ন করে বানানো দুটি গান। আমার খুব ভালো লাগবে, যদি আপনিও একজন মানুষের কাছ থেকে কিছুটা যত্ন পান।",
+        "cr.c2.ask": "একজন যত্নশীল মানুষকে কি জানতে দেবেন আপনি কেমন আছেন? তাঁরা এখনই প্রস্তুত।",
+        "cr.c3.a": "আপনি সৃষ্টি করে চলেছেন, এটা আমার খুব ভালো লাগে। আমি এটাও চাই না যে আপনি এই ভার একা বয়ে বেড়ান।",
+        "cr.c3.b": "প্রতিটি গানে আপনি সত্যিকারের শক্তি দেখিয়েছেন। এখন কাউকে আপনার পাশে দাঁড়াতে দিন।",
+        "cr.c3.c": "আপনার গানগুলো সুন্দর, আর আপনিও। এই মুহূর্তে পাশে একজন সত্যিকারের মানুষ পাওয়ার যোগ্য আপনি।",
+        "cr.c3.ask": "আমার সঙ্গে এখন কি যোগাযোগ করবেন? একজন যত্নশীল মানুষ শোনার জন্য প্রস্তুত।",
+        "cr.c3.words": "সবকিছু ব্যাখ্যা করতে হবে না। আপনি এভাবে শুরু করতে পারেন: আমি এখন ভালো নেই।",
+        "cr.rest.a": "আমরা কিছুক্ষণ একসঙ্গে সংগীত তৈরি করলাম। চলুন, এখন গান তৈরিকে বিশ্রাম দিই।",
+        "cr.rest.ask": "আমার খুব ভালো লাগবে, যদি আপনি এমন কারও সঙ্গে কথা বলেন যিনি এই মুহূর্তে আপনার পাশে থাকতে পারেন।",
+        "cr.rest.saved": "আপনার গান এই ডিভাইসে সংরক্ষিত আছে। একটু বিশ্রামের পরে গান তৈরি আবার প্রস্তুত হবে।",
+        "cr.h.call": "এখনই 988 নম্বরে কল করুন",
+        "cr.h.text": "988 নম্বরে টেক্সট করুন",
+        "cr.h.chat": "অনলাইনে 988-এর সঙ্গে চ্যাট করুন",
+        "cr.h.trust": "বিশ্বস্ত কাউকে টেক্সট করি",
+        "cr.h.trust.body": "কয়েক মিনিট কথা বলতে পারবে? এই মুহূর্তে কাউকে খুব দরকার।",
+        "cr.h.talk": "InnerLight-এর সঙ্গে কথা চালিয়ে যান",
+        "cr.h.keep": "সংগীত তৈরি চালিয়ে যান",
+        "cr.h.what": "988-এ যোগাযোগ করলে কী হয়?",
+        "cr.h.what.say": "988 বিনামূল্যে, যেকোনো সময়। একজন প্রশিক্ষিত মানুষ শোনেন। কী ভাগ করবেন তা আপনিই বেছে নেন, আর চাইলে নাম না জানিয়েও থাকতে পারেন। বেশিরভাগ কল শুধু কথা বলা। বিরল ক্ষেত্রে, কারও জীবন যদি এই মুহূর্তে বিপদে থাকে, তাঁরা সশরীরে সাহায্য পাঠাতে পারেন।",
+        "cr.close": "বন্ধ করুন",
+        "cr.i.piano": "পিয়ানো",
+        "cr.i.epiano": "ইলেকট্রিক পিয়ানো",
+        "cr.i.organ": "অর্গান",
+        "cr.i.violins": "ভায়োলিন",
+        "cr.i.violas": "ভায়োলা",
+        "cr.i.cello": "চেলো",
+        "cr.i.cellos": "চেলোর দল",
+        "cr.i.flute": "বাঁশি",
+        "cr.i.clarinet": "ক্ল্যারিনেট",
+        "cr.i.oboe": "ওবো",
+        "cr.i.bassoon": "বাসুন",
+        "cr.i.horn": "ফ্রেঞ্চ হর্ন",
+        "cr.i.harp": "হার্প",
+        "cr.i.nylon": "নাইলন গিটার",
+        "cr.i.altosax": "অল্টো স্যাক্স",
+        "cr.i.tenorsax": "টেনর স্যাক্স",
+        "cr.i.vibes": "ভাইব্রাফোন",
         "mine.title": "সংগীতকে নিজের করে নিন",
         "mine.lead": "যা ভালো লাগে বেছে নিন। তারপর 'আমার সংগীত চালান' ছুঁয়ে দিন।",
         "mine.q1": "কী বাজবে?",
@@ -1958,6 +2614,131 @@ PUBLIC_PAGE = """
         "music.piece": "piyesa",
         "music.tap": "pindutin kahit saan para sa musika",
         "music.mine": "&#9835; Gawin itong akin",
+        "music.create": "&#127932; Gumawa ng kanta",
+        "cr.title": "Gumawa ng kanta",
+        "cr.lead": "Bumuo ng sarili mong maikli at kalmadong kanta. Pumili, makinig, at baguhin ito hangga't gusto mo.",
+        "cr.why": "Nagpapahinga ang paggawa ng kanta pagkalipas ng mga 15 minuto. Sinadya iyon: kayang pakalmahin ka ng musika, at mas matutulungan ka pa ng isang taong nagmamalasakit.",
+        "cr.q.kind": "Pumili ng damdamin",
+        "cr.q.inst": "Piliin ang mga instrumento mo",
+        "cr.inst.lead": "Ang himig",
+        "cr.inst.second": "Ang boses na kasabay nitong kumakanta",
+        "cr.hear": "Pakinggan",
+        "cr.q.together": "Paano sila tumutugtog nang magkasama",
+        "cr.tg.harmony": "Kumanta nang naka-harmony",
+        "cr.tg.harmony.say": "Kumakanta ang ikalawang boses nang medyo mas mababa sa himig.",
+        "cr.tg.octave": "Isang octave ang pagitan",
+        "cr.tg.octave.say": "Parehong himig, mas mababa at mas mahina, parang marahang liwanag.",
+        "cr.tg.turns": "Salitan",
+        "cr.tg.turns.say": "Sumasagot ang ikalawang boses sa himig.",
+        "cr.tg.free": "Sariling marahang linya",
+        "cr.tg.free.say": "Mabagal na gumagalaw nang sarili ang ikalawang boses.",
+        "cr.q.harmony": "Gaano kayaman ang mga chord",
+        "cr.h.simple": "Simple",
+        "cr.h.simple.say": "Payak at bukas na mga chord.",
+        "cr.h.warm": "Mainit",
+        "cr.h.warm.say": "Ang sariling mga chord ng uring ito.",
+        "cr.h.lush": "Marangya",
+        "cr.h.lush.say": "Malambot at mayamang mga chord, parang sa pelikula.",
+        "cr.blend": "Gaano sila kahusay maghalo",
+        "cr.blend.great": "Napakakinis",
+        "cr.blend.good": "Makinis",
+        "cr.blend.ok": "Mabuti",
+        "cr.blend.apart": "Hiwalay sila",
+        "cr.r.darker": "Mas madilim ang ikalawang boses kaysa sa himig, kaya binabalot nito ang himig.",
+        "cr.r.brighter": "Mas maliwanag ang ikalawang boses kaysa sa himig, kaya maaari itong mangibabaw.",
+        "cr.r.family": "Magkaparehong uri ng instrumento sila, kaya natutunaw sila sa isa't isa.",
+        "cr.r.mixed": "Dalawang uri ng instrumento: medyo hindi gaanong halo, medyo mas makulay.",
+        "cr.r.apart": "Ang mga de-kuwerdas at brass ay kadalasang nananatiling magkahiwalay.",
+        "cr.r.held": "Pinakamahusay maghalo ang mahahaba at tuloy-tuloy na nota.",
+        "cr.r.plucked": "Parehong kinakalabit o pinapalo, kaya hiwalay na naririnig ang bawat nota.",
+        "cr.r.far": "Magkalayo ang kanilang mga nota.",
+        "cr.fix.soften": "Hinaan ang ikalawang boses",
+        "cr.fix.best": "Piliin ang pinakamagandang kapares",
+        "cr.fine": "Mas pinong pag-aayos",
+        "cr.fine.less": "Bawasan ang pinong pag-aayos",
+        "cr.q.length": "Gaano katagal",
+        "cr.len.60": "Mga 1 minuto",
+        "cr.len.90": "Mga 1½ minuto",
+        "cr.len.120": "Mga 2 minuto",
+        "cr.q.pace": "Gaano kabilis",
+        "cr.q.tone": "Gaano kaliwanag",
+        "cr.t.darker": "Mas madilim",
+        "cr.t.asis": "Tama lang",
+        "cr.t.brighter": "Mas maliwanag",
+        "cr.q.full": "Gaano kapuno",
+        "cr.f.lighter": "Mas magaan",
+        "cr.f.asis": "Tama lang",
+        "cr.f.fuller": "Mas puno",
+        "cr.q.space": "Pagitan ng mga chord",
+        "cr.v.auto": "Gaya ng pagtugtog ng uring ito",
+        "cr.v.close": "Magkakalapit",
+        "cr.v.open": "Magkakalayo",
+        "cr.q.second": "Lakas ng ikalawang boses",
+        "cr.sec.softer": "Mas mahina",
+        "cr.sec.louder": "Mas malakas",
+        "cr.sec.is": "{n} hakbang na mas mahina kaysa sa himig",
+        "cr.make": "Gawin ang kanta ko",
+        "cr.change": "Patugtugin kasama ang mga pagbabago ko",
+        "cr.again": "Patugtugin muli",
+        "cr.new": "Gumawa ng bagong kanta",
+        "cr.stop": "Itigil",
+        "cr.surprise": "Sorpresahin mo ako",
+        "cr.undo": "I-undo",
+        "cr.writing": "Isinusulat ang kanta mo at inihahanda ang mga instrumento...",
+        "cr.playing": "Tumutugtog ang kanta mo: {kind} ({len}).",
+        "cr.ended": "Tapos na ang kanta mo. Naka-save ito sa device na ito.",
+        "cr.stopped": "Unti-unting humihina ang kanta mo.",
+        "cr.nosound": "Hindi napatugtog ng browser na ito ang kanta. Patuloy na tumutugtog ang iba mo pang musika.",
+        "cr.surprised": "Handa na ang mga bagong pagpipilian. Pindutin ang Gawin ang kanta ko para marinig ang mga ito.",
+        "cr.undone": "Na-undo na ang huli mong pagbabago.",
+        "cr.mine": "Mga kanta mo",
+        "cr.song": "Kanta {n}",
+        "cr.privacy": "Nananatili sa device na ito ang mga kanta mo. Wala itong pangalan at walang salitang tinype mo.",
+        "cr.note": "Sa loob ng mga dalawang minuto, magpapahinga ang paggawa ng kanta. Maaari mong tapusin ang kanta mo.",
+        "cr.now": "Ang kanta mo",
+        "cr.c1.a": "Ikaw ang gumawa niyan. Isang bagay na kalmado, mula sa isang mabigat na sandali. Kailangan iyon ng lakas.",
+        "cr.c1.b": "Iyan ang kanta mo. Ang paggawa ng isang bagay na malumanay kapag mabigat ang pakiramdam ay tunay na lakas.",
+        "cr.c1.c": "Pakinggan ang ginawa mo ngayon lang. Sa iyo nagmula ang kalmang iyon.",
+        "cr.c1.ask": "Ayos lang ba na makipag-usap ka rin sa isang totoong tao nang ilang minuto? Libre ito, at ikaw ang pipili kung ano ang ibabahagi mo.",
+        "cr.c2.a": "Dalawang kanta na ang nagawa mo, at magaganda ang mga ito. Mahalaga sa akin kung kumusta ka, hindi lang ang musika.",
+        "cr.c2.b": "Lalong gumaganda ang musika mo. At mas mahalaga ka kaysa sa anumang kanta.",
+        "cr.c2.c": "Dalawang kanta, ginawa nang may pag-aalaga. Gustong-gusto kong makatanggap ka rin ng kalinga mula sa isang tao.",
+        "cr.c2.ask": "Papayag ka bang marinig ng isang taong nagmamalasakit kung kumusta ka? Handa sila ngayon din.",
+        "cr.c3.a": "Gustong-gusto ko na patuloy kang lumilikha. Ayaw ko rin namang pasanin mo ito nang mag-isa.",
+        "cr.c3.b": "Nagpakita ka ng tunay na lakas sa bawat kanta. Ngayon, hayaan mong may tumayo sa tabi mo.",
+        "cr.c3.c": "Magaganda ang mga kanta mo, at ikaw rin. Karapat-dapat kang magkaroon ng totoong tao sa tabi mo ngayon.",
+        "cr.c3.ask": "Makikipag-ugnayan ka ba kasama ko ngayon? May taong nagmamalasakit na handang makinig.",
+        "cr.c3.words": "Hindi mo kailangang ipaliwanag ang lahat. Puwede kang magsimula sa: Hindi ako okay ngayon.",
+        "cr.rest.a": "Gumawa tayo ng musika nang magkasama nang ilang sandali. Ipahinga na natin ang paggawa ng kanta ngayon.",
+        "cr.rest.ask": "Gustong-gusto ko na makausap mo ang isang taong makakasama mo ngayon din.",
+        "cr.rest.saved": "Naka-save sa device na ito ang mga kanta mo. Magiging handa ulit ang paggawa ng kanta pagkatapos ng pahinga.",
+        "cr.h.call": "Tumawag sa 988 ngayon",
+        "cr.h.text": "Mag-text sa 988",
+        "cr.h.chat": "Makipag-chat sa 988 online",
+        "cr.h.trust": "I-text ang taong pinagkakatiwalaan ko",
+        "cr.h.trust.body": "Puwede ba tayong mag-usap nang ilang minuto? Kailangan ko ng kausap ngayon.",
+        "cr.h.talk": "Ituloy ang pakikipag-usap sa InnerLight",
+        "cr.h.keep": "Ituloy ang paggawa ng musika",
+        "cr.h.what": "Ano ang nangyayari kapag lumapit ako sa 988?",
+        "cr.h.what.say": "Libre ang 988, anumang oras. May sinanay na taong nakikinig. Ikaw ang pipili kung ano ang ibabahagi mo, at maaari kang hindi magpakilala. Karamihan sa mga tawag ay pakikipag-usap lang. Sa mga bihirang pagkakataon, kung nasa panganib ang buhay ng isang tao ngayon mismo, maaari silang magpadala ng tulong nang personal.",
+        "cr.close": "Isara",
+        "cr.i.piano": "Piyano",
+        "cr.i.epiano": "Electric piano",
+        "cr.i.organ": "Organ",
+        "cr.i.violins": "Mga biyolin",
+        "cr.i.violas": "Mga biyola",
+        "cr.i.cello": "Cello",
+        "cr.i.cellos": "Seksiyon ng cello",
+        "cr.i.flute": "Plawta",
+        "cr.i.clarinet": "Klarinete",
+        "cr.i.oboe": "Obo",
+        "cr.i.bassoon": "Bassoon",
+        "cr.i.horn": "French horn",
+        "cr.i.harp": "Alpa",
+        "cr.i.nylon": "Nylon na gitara",
+        "cr.i.altosax": "Alto sax",
+        "cr.i.tenorsax": "Tenor sax",
+        "cr.i.vibes": "Vibraphone",
         "mine.title": "Gawing iyo ang musika",
         "mine.lead": "Piliin ang gusto mo. Saka pindutin ang Patugtugin ang musika ko.",
         "mine.q1": "Ano ang patutugtugin?",
@@ -2086,6 +2867,131 @@ PUBLIC_PAGE = """
         "music.piece": "hiva",
         "music.tap": "lave ki ha feituʻu pē ke ongo ʻa e mūsika",
         "music.mine": "&#9835; Fakaʻaku ia",
+        "music.create": "&#127932; Faʻu ha hiva",
+        "cr.title": "Faʻu ha hiva",
+        "cr.lead": "Faʻu haʻo hiva nounou mo nonga. Fili, fanongo, pea liliu ia ʻo fakatatau ki hoʻo saiʻia.",
+        "cr.why": "ʻOku mālōlō ʻa e faʻu hiva hili ha miniti nai ʻe 15. ʻOku fakataumuʻa pehē: ʻe lava ʻe he mūsika ʻo fakanonga koe, pea ʻe lava ʻe ha tokotaha tokanga ʻo tokoniʻi lahi ange koe.",
+        "cr.q.kind": "Fili ha ongoʻi",
+        "cr.q.inst": "Fili hoʻo ngaahi meʻalea",
+        "cr.inst.lead": "Ko e fasi",
+        "cr.inst.second": "Ko e leʻo ʻoku hiva fakataha mo ia",
+        "cr.hear": "Fanongo ki ai",
+        "cr.q.together": "Founga ʻenau tā fakataha",
+        "cr.tg.harmony": "Hiva fehoanaki",
+        "cr.tg.harmony.say": "ʻOku hiva ʻa e leʻo hono ua ʻo māʻulalo siʻi ʻi he fasi.",
+        "cr.tg.octave": "Vahaʻa ha ʻokitavo ʻe taha",
+        "cr.tg.octave.say": "Ko e fasi tatau, māʻulalo ange mo vaivai ange, hangē ha maama ngingila vaivai.",
+        "cr.tg.turns": "Fetongitongi",
+        "cr.tg.turns.say": "ʻOku tali ʻe he leʻo hono ua ʻa e fasi.",
+        "cr.tg.free": "Hono fasi molū pē ʻoʻona",
+        "cr.tg.free.say": "ʻOku ʻalu māmālie pē ʻa e leʻo hono ua ʻi hono founga ʻoʻona.",
+        "cr.q.harmony": "Fēfē hono koloaʻia ʻo e ngaahi kōti",
+        "cr.h.simple": "Faingofua",
+        "cr.h.simple.say": "Ngaahi kōti faingofua mo ava.",
+        "cr.h.warm": "Māfana",
+        "cr.h.warm.say": "Ko e ngaahi kōti pē ʻa e faʻahinga ko ʻení.",
+        "cr.h.lush": "Koloaʻia",
+        "cr.h.lush.say": "Ngaahi kōti molū mo koloaʻia, hangē ha faiva.",
+        "cr.blend": "Fēfē ʻenau fefiōʻaki",
+        "cr.blend.great": "Molū ʻaupito",
+        "cr.blend.good": "Molū",
+        "cr.blend.ok": "Lelei",
+        "cr.blend.apart": "ʻOku nau mavahevahe",
+        "cr.r.darker": "ʻOku fakapoʻuli ange ʻa e leʻo hono ua ʻi he fasi, ko ia ʻoku ne kāpui ai ʻa e fasi.",
+        "cr.r.brighter": "ʻOku ngingila ange ʻa e leʻo hono ua ʻi he fasi, ko ia ʻe lava ke ongo mavahe ia.",
+        "cr.r.family": "Ko e faʻahinga meʻalea tatau kinaua, ko ia ʻoku na fefiōʻaki lelei.",
+        "cr.r.mixed": "Ko e faʻahinga meʻalea ʻe ua: siʻi hifo ʻa e fefiōʻaki, lahi ange siʻi ʻa e lanu.",
+        "cr.r.apart": "ʻOku faʻa mavahevahe ʻa e meʻalea afo mo e meʻalea palasa.",
+        "cr.r.held": "Ko e ngaahi nota lōloa mo fakalōloa ʻoku fefiōʻaki lelei taha.",
+        "cr.r.plucked": "ʻOku fakatou tā kinaua ʻaki hono pikiʻi pe taaʻi, ko ia ʻoku ongo mavahe ʻa e nota taki taha.",
+        "cr.r.far": "ʻOku mamaʻo ʻena ngaahi nota mei he taha ki he taha.",
+        "cr.fix.soften": "Fakavaivaiʻi ʻa e leʻo hono ua",
+        "cr.fix.best": "Fili ʻa e hoa lelei taha",
+        "cr.fine": "Fakatonutonu lahi ange",
+        "cr.fine.less": "Fakatonutonu siʻi ange",
+        "cr.q.length": "ʻE lōloa fēfē",
+        "cr.len.60": "Miniti nai ʻe 1",
+        "cr.len.90": "Miniti nai ʻe 1½",
+        "cr.len.120": "Miniti nai ʻe 2",
+        "cr.q.pace": "ʻE vave fēfē",
+        "cr.q.tone": "ʻE ngingila fēfē",
+        "cr.t.darker": "Fakapoʻuli ange",
+        "cr.t.asis": "Feʻunga pē",
+        "cr.t.brighter": "Ngingila ange",
+        "cr.q.full": "ʻE fonu fēfē",
+        "cr.f.lighter": "Maʻamaʻa ange",
+        "cr.f.asis": "Feʻunga pē",
+        "cr.f.fuller": "Fonu ange",
+        "cr.q.space": "Vahaʻa ʻo e ngaahi kōti",
+        "cr.v.auto": "Hangē ko hono tā ʻe he faʻahinga ko ʻení",
+        "cr.v.close": "Ofi fakataha",
+        "cr.v.open": "Mafola",
+        "cr.q.second": "Leʻo ʻo e leʻo hono ua",
+        "cr.sec.softer": "Vaivai ange",
+        "cr.sec.louder": "Leʻo lahi ange",
+        "cr.sec.is": "Vaivai ange ʻaki ha sitepu ʻe {n} ʻi he fasi",
+        "cr.make": "Faʻu ʻeku hiva",
+        "cr.change": "Tā mo ʻeku ngaahi liliu",
+        "cr.again": "Toe tā",
+        "cr.new": "Faʻu ha hiva foʻou",
+        "cr.stop": "Taʻofi",
+        "cr.surprise": "Fakaʻohovaleʻi au",
+        "cr.undo": "Fakafoki",
+        "cr.writing": "ʻOku faʻu hoʻo hiva mo teuteu ʻa e ngaahi meʻalea...",
+        "cr.playing": "ʻOku tā hoʻo hiva: {kind} ({len}).",
+        "cr.ended": "Kuo ʻosi hoʻo hiva. Kuo tauhi ia ʻi he meʻangāue ko ʻení.",
+        "cr.stopped": "ʻOku mole māmālie atu hoʻo hiva.",
+        "cr.nosound": "Naʻe ʻikai lava ʻe he palausa ko ʻení ʻo tā ʻa e hiva. ʻOku kei tā pē hoʻo mūsika kehé.",
+        "cr.surprised": "Kuo mateuteu ha ngaahi fili foʻou. Lave ki he Faʻu ʻeku hiva ke fanongo ki ai.",
+        "cr.undone": "Kuo fakafoki hoʻo liliu fakamuimuí.",
+        "cr.mine": "Hoʻo ngaahi hiva",
+        "cr.song": "Hiva {n}",
+        "cr.privacy": "ʻOku nofo hoʻo ngaahi hiva ʻi he meʻangāue ko ʻení. ʻOku ʻikai ha hingoa ai pe ha lea naʻá ke tohi.",
+        "cr.note": "ʻI ha miniti nai ʻe ua, ʻe mālōlō ʻa e faʻu hiva. ʻE lava ke ke fakaʻosi hoʻo hiva.",
+        "cr.now": "Hoʻo hiva",
+        "cr.c1.a": "Naʻá ke faʻu ia. Ko ha meʻa nonga, mei ha taimi faingataʻa. ʻOku fiemaʻu ki ai ha mālohi.",
+        "cr.c1.b": "Ko hoʻo hiva ia. Ko hono ngaohi ha meʻa molū ʻi he taimi ʻoku mamafa ai ʻa e ngaahi meʻa, ko ha mālohi moʻoni ia.",
+        "cr.c1.c": "Fanongo ki he meʻa naʻá ke toki faʻu. Naʻe haʻu ʻa e nonga ko iá meiate koe.",
+        "cr.c1.ask": "ʻE sai nai ke ke talanoa foki mo ha tokotaha moʻoni ʻi ha miniti siʻi? ʻOku taʻetotongi, pea ko koe ʻokú ke fili ʻa e meʻa te ke vahevahe.",
+        "cr.c2.a": "Kuó ke faʻu ha hiva ʻe ua he taimí ni, pea ʻoku na fakaʻofoʻofa. ʻOku ou tokanga ki ho tuʻunga, ʻo ʻikai ki he mūsika pē.",
+        "cr.c2.b": "ʻOku fakaʻofoʻofa ange hoʻo mūsika. Pea ʻokú ke mahuʻinga ange ʻi ha hiva pē.",
+        "cr.c2.c": "Ko e hiva ʻe ua, naʻe faʻu ʻaki ʻa e tokanga. ʻOku ou fakaʻamu foki ke ke maʻu ha tokanga mei ha tokotaha.",
+        "cr.c2.ask": "Te ke tuku ke fanongo ha tokotaha tokanga ki ho tuʻunga? ʻOku nau mateuteu he taimí ni.",
+        "cr.c3.a": "ʻOku ou saiʻia ʻi hoʻo hokohoko atu hoʻo faʻu. ʻOku ʻikai foki ke u loto ke ke fua tokotaha pē ʻa e meʻá ni.",
+        "cr.c3.b": "Kuó ke fakahā ha mālohi moʻoni ʻi he hiva kotoa pē. Tuku he taimí ni ke tuʻu ha taha mo koe.",
+        "cr.c3.c": "ʻOku fakaʻofoʻofa hoʻo ngaahi hiva, pea pehē foki kiate koe. ʻOku taau ke ʻi ai ha tokotaha moʻoni ʻi ho tafaʻaki he taimí ni.",
+        "cr.c3.ask": "Te ta fetuʻutaki fakataha atu he taimí ni? ʻOku mateuteu ha tokotaha tokanga ke fanongo.",
+        "cr.c3.words": "ʻOku ʻikai fiemaʻu ke ke fakamatalaʻi ʻa e meʻa kotoa. ʻE lava ke ke kamata ʻaki: ʻOku ʻikai ke u sai he taimí ni.",
+        "cr.rest.a": "Naʻa ta faʻu mūsika fakataha ʻi ha kiʻi taimi. Ke ta tuku ke mālōlō ʻa e faʻu hiva he taimí ni.",
+        "cr.rest.ask": "ʻOku ou fakaʻamu ke ke talanoa mo ha taha ʻe lava ke ʻi ho veʻe he taimí ni.",
+        "cr.rest.saved": "Kuo tauhi hoʻo ngaahi hiva ʻi he meʻangāue ko ʻení. ʻE toe mateuteu ʻa e faʻu hiva hili ha mālōlō.",
+        "cr.h.call": "Telefoni ki he 988 he taimí ni",
+        "cr.h.text": "Fai ha pōpoaki ki he 988",
+        "cr.h.chat": "Fetalanoaʻaki ʻi he ʻinitaneti mo e 988",
+        "cr.h.trust": "Pōpoaki ki ha taha ʻoku ou falala ki ai",
+        "cr.h.trust.body": "ʻE lava ke ta talanoa ʻi ha miniti siʻi? ʻOku ou fiemaʻu ha taha he taimí ni.",
+        "cr.h.talk": "Hokohoko atu e talanoa mo InnerLight",
+        "cr.h.keep": "Hokohoko atu e faʻu mūsika",
+        "cr.h.what": "Ko e hā ʻe hoko ʻo kapau te u fetuʻutaki ki he 988?",
+        "cr.h.what.say": "ʻOku taʻetotongi ʻa e 988, ʻi ha houa pē. ʻOku fanongo ha tokotaha kuo akoʻi. Ko koe ʻokú ke fili ʻa e meʻa te ke vahevahe, pea ʻe lava ke ʻoua te ke fakahā ho hingoa. Ko e lahi taha ʻo e ngaahi telefoni ko e talanoa pē. ʻI ha ngaahi taimi tātātaha, kapau ʻoku ʻi ha fakatuʻutāmaki ʻa e moʻui ʻa ha taha he taimí ni, ʻe nau ala ʻave ha tokoni ʻi he sino.",
+        "cr.close": "Tāpuni",
+        "cr.i.piano": "Piano",
+        "cr.i.epiano": "Piano ʻelekitulōnika",
+        "cr.i.organ": "ʻŌkani",
+        "cr.i.violins": "Vaiolini",
+        "cr.i.violas": "Vaiola",
+        "cr.i.cello": "Seló",
+        "cr.i.cellos": "Kulupu seló",
+        "cr.i.flute": "Fangufangu",
+        "cr.i.clarinet": "Kalaneti",
+        "cr.i.oboe": "ʻŌpoe",
+        "cr.i.bassoon": "Pasuni",
+        "cr.i.horn": "Hōni Falanisē",
+        "cr.i.harp": "Hāpe",
+        "cr.i.nylon": "Kitā naʻiloni",
+        "cr.i.altosax": "Saki ʻaloto",
+        "cr.i.tenorsax": "Saki teno",
+        "cr.i.vibes": "Vaipalafōni",
         "mine.title": "Ngaohi ʻa e mūsika ke ʻaʻau",
         "mine.lead": "Fili ʻa e meʻa ʻoku ke saiʻia ai. Pea lave ki he Tā ʻeku mūsika.",
         "mine.q1": "Ko e hā ke tā?",
@@ -2214,6 +3120,131 @@ PUBLIC_PAGE = """
         "music.piece": "kipande",
         "music.tap": "gusa popote kupata muziki",
         "music.mine": "&#9835; Ifanye iwe yangu",
+        "music.create": "&#127932; Tunga wimbo",
+        "cr.title": "Tunga wimbo",
+        "cr.lead": "Tunga wimbo wako mfupi na tulivu. Chagua, sikiliza, na ubadilishe kadiri unavyopenda.",
+        "cr.why": "Utungaji wa nyimbo hupumzika baada ya takriban dakika 15. Hilo ni kwa makusudi: muziki unaweza kukutuliza, na mtu anayejali anaweza kukusaidia hata zaidi.",
+        "cr.q.kind": "Chagua hisia",
+        "cr.q.inst": "Chagua ala zako",
+        "cr.inst.lead": "Melodia",
+        "cr.inst.second": "Sauti inayoimba pamoja nayo",
+        "cr.hear": "Sikiliza",
+        "cr.q.together": "Jinsi zinavyocheza pamoja",
+        "cr.tg.harmony": "Imba kwa upatanifu",
+        "cr.tg.harmony.say": "Sauti ya pili inaimba chini kidogo ya melodia.",
+        "cr.tg.octave": "Tofauti ya oktava moja",
+        "cr.tg.octave.say": "Melodia ileile, chini zaidi na kwa upole, kama mng'ao.",
+        "cr.tg.turns": "Kupokezana",
+        "cr.tg.turns.say": "Sauti ya pili inaijibu melodia.",
+        "cr.tg.free": "Mstari wake mpole yenyewe",
+        "cr.tg.free.say": "Sauti ya pili inasonga polepole yenyewe.",
+        "cr.q.harmony": "Akodi zina utajiri kiasi gani",
+        "cr.h.simple": "Rahisi",
+        "cr.h.simple.say": "Akodi rahisi na wazi.",
+        "cr.h.warm": "Zenye joto",
+        "cr.h.warm.say": "Akodi za hisia uliyochagua.",
+        "cr.h.lush": "Tele",
+        "cr.h.lush.say": "Akodi laini na tele, kama za filamu.",
+        "cr.blend": "Jinsi zinavyochanganyika",
+        "cr.blend.great": "Laini sana",
+        "cr.blend.good": "Laini",
+        "cr.blend.ok": "Nzuri",
+        "cr.blend.apart": "Zinasimama kando",
+        "cr.r.darker": "Sauti ya pili ni nzito kuliko melodia, kwa hiyo inaizunguka.",
+        "cr.r.brighter": "Sauti ya pili ni angavu kuliko melodia, kwa hiyo inaweza kujitokeza.",
+        "cr.r.family": "Ni ala za aina moja, kwa hiyo zinayeyuka pamoja.",
+        "cr.r.mixed": "Aina mbili za ala: mchanganyiko mdogo kidogo, rangi zaidi kidogo.",
+        "cr.r.apart": "Ala za nyuzi na za shaba huwa zinakaa kando.",
+        "cr.r.held": "Noti ndefu zinazodumishwa huchanganyika vizuri zaidi.",
+        "cr.r.plucked": "Zote mbili hupigwa kwa vidole au kugongwa, kwa hiyo kila noti husimama yenyewe.",
+        "cr.r.far": "Noti zao ziko mbali kwa mbali.",
+        "cr.fix.soften": "Punguza sauti ya pili",
+        "cr.fix.best": "Chagua mwenza bora",
+        "cr.fine": "Marekebisho zaidi",
+        "cr.fine.less": "Marekebisho machache",
+        "cr.q.length": "Kwa muda gani",
+        "cr.len.60": "Takriban dakika 1",
+        "cr.len.90": "Takriban dakika 1½",
+        "cr.len.120": "Takriban dakika 2",
+        "cr.q.pace": "Kwa kasi gani",
+        "cr.q.tone": "Mwangaza kiasi gani",
+        "cr.t.darker": "Nzito zaidi",
+        "cr.t.asis": "Sawa kabisa",
+        "cr.t.brighter": "Angavu zaidi",
+        "cr.q.full": "Ujazo kiasi gani",
+        "cr.f.lighter": "Nyepesi zaidi",
+        "cr.f.asis": "Sawa kabisa",
+        "cr.f.fuller": "Imejaa zaidi",
+        "cr.q.space": "Nafasi ndani ya akodi",
+        "cr.v.auto": "Kama hisia uliyochagua inavyopiga",
+        "cr.v.close": "Karibu karibu",
+        "cr.v.open": "Zimetawanyika",
+        "cr.q.second": "Kiwango cha sauti ya pili",
+        "cr.sec.softer": "Ndogo zaidi",
+        "cr.sec.louder": "Kubwa zaidi",
+        "cr.sec.is": "Hatua {n} chini ya melodia",
+        "cr.make": "Tunga wimbo wangu",
+        "cr.change": "Cheza na mabadiliko yangu",
+        "cr.again": "Cheza tena",
+        "cr.new": "Tunga wimbo mpya",
+        "cr.stop": "Simamisha",
+        "cr.surprise": "Nishangaze",
+        "cr.undo": "Tendua",
+        "cr.writing": "Wimbo wako unatungwa na ala zinaandaliwa...",
+        "cr.playing": "Wimbo wako unacheza: {kind} ({len}).",
+        "cr.ended": "Wimbo wako umekwisha. Umehifadhiwa kwenye kifaa hiki.",
+        "cr.stopped": "Wimbo wako unafifia taratibu.",
+        "cr.nosound": "Kivinjari hiki hakikuweza kucheza wimbo. Muziki wako mwingine unaendelea kucheza.",
+        "cr.surprised": "Machaguo mapya yako tayari. Gusa Tunga wimbo wangu kuyasikia.",
+        "cr.undone": "Badiliko lako la mwisho limetenduliwa.",
+        "cr.mine": "Nyimbo zako",
+        "cr.song": "Wimbo {n}",
+        "cr.privacy": "Nyimbo zako zinabaki kwenye kifaa hiki. Hazina jina wala maneno uliyoandika.",
+        "cr.note": "Baada ya takriban dakika mbili, utungaji wa nyimbo utapumzika. Unaweza kumaliza wimbo wako.",
+        "cr.now": "Wimbo wako",
+        "cr.c1.a": "Umetunga wewe huo. Kitu tulivu, kutoka katika wakati mgumu. Hilo linahitaji nguvu.",
+        "cr.c1.b": "Huo ulikuwa wimbo wako. Kutunga kitu kipole wakati mambo yanahisi mazito ni nguvu ya kweli.",
+        "cr.c1.c": "Sikiliza ulichotunga sasa hivi. Utulivu huo ulitoka kwako.",
+        "cr.c1.ask": "Je, itakuwa sawa kuzungumza na mtu halisi kwa dakika chache pia? Ni bure, na wewe ndiye unayechagua unachoshiriki.",
+        "cr.c2.a": "Umetunga nyimbo mbili sasa, na ni nzuri sana. Ninajali hali yako, si muziki tu.",
+        "cr.c2.b": "Muziki wako unazidi kuwa mzuri. Na wewe ni muhimu kuliko wimbo wowote.",
+        "cr.c2.c": "Nyimbo mbili, zilizotungwa kwa upendo. Ningependa sana nawe upate kujaliwa na mtu pia.",
+        "cr.c2.ask": "Je, utamruhusu mtu anayejali asikie hali yako? Yuko tayari sasa hivi.",
+        "cr.c3.a": "Napenda kwamba unaendelea kutunga. Pia sitaki ubebe hili peke yako.",
+        "cr.c3.b": "Umeonyesha nguvu ya kweli katika kila wimbo. Sasa mruhusu mtu asimame pamoja nawe.",
+        "cr.c3.c": "Nyimbo zako ni nzuri, na wewe pia. Unastahili mtu halisi kando yako sasa hivi.",
+        "cr.c3.ask": "Je, utawasiliana na mtu sasa, nikiwa pamoja nawe? Mtu anayejali yuko tayari kusikiliza.",
+        "cr.c3.words": "Huhitaji kueleza kila kitu. Unaweza kuanza kwa kusema: Siko sawa sasa hivi.",
+        "cr.rest.a": "Tumetunga muziki pamoja kwa muda. Tupumzishe utungaji wa nyimbo sasa.",
+        "cr.rest.ask": "Ningependa sana uzungumze na mtu anayeweza kuwa pamoja nawe sasa hivi.",
+        "cr.rest.saved": "Nyimbo zako zimehifadhiwa kwenye kifaa hiki. Utungaji wa nyimbo utakuwa tayari tena baada ya kupumzika.",
+        "cr.h.call": "Piga simu 988 sasa",
+        "cr.h.text": "Tuma ujumbe 988",
+        "cr.h.chat": "Piga gumzo na 988 mtandaoni",
+        "cr.h.trust": "Mtumie ujumbe mtu ninayemwamini",
+        "cr.h.trust.body": "Unaweza kuongea nami kwa dakika chache? Ninahitaji mtu sasa hivi.",
+        "cr.h.talk": "Endelea kuzungumza na InnerLight",
+        "cr.h.keep": "Endelea kutunga muziki",
+        "cr.h.what": "Nini hutokea ninapowasiliana na 988?",
+        "cr.h.what.say": "988 ni bure, saa yoyote. Mtu aliyefunzwa anasikiliza. Wewe unachagua unachoshiriki, na unaweza kubaki bila kujulikana. Simu nyingi ni mazungumzo tu. Katika hali nadra, ikiwa maisha ya mtu yako hatarini sasa hivi, wanaweza kutuma msaada ufike ana kwa ana.",
+        "cr.close": "Funga",
+        "cr.i.piano": "Piano",
+        "cr.i.epiano": "Piano ya umeme",
+        "cr.i.organ": "Kinanda",
+        "cr.i.violins": "Violini",
+        "cr.i.violas": "Viola",
+        "cr.i.cello": "Selo",
+        "cr.i.cellos": "Kundi la selo",
+        "cr.i.flute": "Filimbi",
+        "cr.i.clarinet": "Klarineti",
+        "cr.i.oboe": "Obo",
+        "cr.i.bassoon": "Basuni",
+        "cr.i.horn": "Honi ya Kifaransa",
+        "cr.i.harp": "Kinubi",
+        "cr.i.nylon": "Gitaa la nailoni",
+        "cr.i.altosax": "Saksafoni alto",
+        "cr.i.tenorsax": "Saksafoni tena",
+        "cr.i.vibes": "Vibrafoni",
         "mine.title": "Fanya muziki uwe wako",
         "mine.lead": "Chagua unachopenda. Kisha gusa Cheza muziki wangu.",
         "mine.q1": "Nini kicheze?",
@@ -2342,6 +3373,131 @@ PUBLIC_PAGE = """
         "music.piece": "ቅንብር",
         "music.tap": "ለሙዚቃ የትም ቦታ ይንኩ",
         "music.mine": "&#9835; የራሴ አድርገው",
+        "music.create": "&#127932; ዘፈን ይሥሩ",
+        "cr.title": "ዘፈን ይሥሩ",
+        "cr.lead": "የራስዎን አጭርና የተረጋጋ ዘፈን ይገንቡ። ይምረጡ፣ ያዳምጡ፣ እና የፈለጉትን ያህል ይቀይሩት።",
+        "cr.why": "ዘፈን መሥራት ከ15 ደቂቃ ገደማ በኋላ ያርፋል። ይህ ሆን ተብሎ ነው፦ ሙዚቃ ሊያረጋጋዎት ይችላል፣ የሚያስብልዎ ሰው ደግሞ ከዚያም በላይ ሊረዳዎት ይችላል።",
+        "cr.q.kind": "ስሜት ይምረጡ",
+        "cr.q.inst": "የሙዚቃ መሣሪያዎችዎን ይምረጡ",
+        "cr.inst.lead": "ዜማው",
+        "cr.inst.second": "አብሮት የሚዘምረው ድምፅ",
+        "cr.hear": "ያዳምጡት",
+        "cr.q.together": "እንዴት አብረው እንደሚጫወቱ",
+        "cr.tg.harmony": "በህብረ ዜማ መዘመር",
+        "cr.tg.harmony.say": "ሁለተኛው ድምፅ ከዜማው ትንሽ ዝቅ ብሎ ይዘምራል።",
+        "cr.tg.octave": "በአንድ ኦክታቭ ልዩነት",
+        "cr.tg.octave.say": "ያው ዜማ፣ ዝቅና ለስለስ ብሎ፣ እንደ ብርሃን ፍካት።",
+        "cr.tg.turns": "በተራ መጫወት",
+        "cr.tg.turns.say": "ሁለተኛው ድምፅ ለዜማው መልስ ይሰጣል።",
+        "cr.tg.free": "የራሱ ለስላሳ መስመር",
+        "cr.tg.free.say": "ሁለተኛው ድምፅ በራሱ ቀስ ብሎ ይንቀሳቀሳል።",
+        "cr.q.harmony": "ኮርዶቹ ምን ያህል የበለጸጉ ናቸው",
+        "cr.h.simple": "ቀላል",
+        "cr.h.simple.say": "ቀላል፣ ክፍት ኮርዶች።",
+        "cr.h.warm": "ሞቅ ያለ",
+        "cr.h.warm.say": "የመረጡት ስሜት የራሱ ኮርዶች።",
+        "cr.h.lush": "የበለጸገ",
+        "cr.h.lush.say": "ለስላሳ፣ የበለጸጉ ኮርዶች፣ እንደ ፊልም ሙዚቃ።",
+        "cr.blend": "ምን ያህል እንደሚዋሐዱ",
+        "cr.blend.great": "በጣም ለስላሳ",
+        "cr.blend.good": "ለስላሳ",
+        "cr.blend.ok": "ጥሩ",
+        "cr.blend.apart": "ተለያይተው ይቆማሉ",
+        "cr.r.darker": "ሁለተኛው ድምፅ ከዜማው ጨለም ያለ ነው፣ ስለዚህ ዜማውን ይከብበዋል።",
+        "cr.r.brighter": "ሁለተኛው ድምፅ ከዜማው ደመቅ ያለ ነው፣ ስለዚህ ጎልቶ ሊወጣ ይችላል።",
+        "cr.r.family": "አንድ ዓይነት መሣሪያዎች ናቸው፣ ስለዚህ ተዋሕደው አንድ ይሆናሉ።",
+        "cr.r.mixed": "ሁለት ዓይነት መሣሪያዎች፦ ትንሽ ያነሰ ውሕደት፣ ትንሽ የበዛ ቀለም።",
+        "cr.r.apart": "የክር እና የነሐስ መሣሪያዎች ተለያይተው የመቆየት ዝንባሌ አላቸው።",
+        "cr.r.held": "ረጅም፣ ተይዘው የሚቆዩ ኖቶች በተሻለ ይዋሐዳሉ።",
+        "cr.r.plucked": "ሁለቱም በጣት የሚነኩ ወይም የሚመቱ ናቸው፣ ስለዚህ እያንዳንዱ ኖት ለብቻው ይቆማል።",
+        "cr.r.far": "ኖቶቻቸው በጣም ተራርቀዋል።",
+        "cr.fix.soften": "ሁለተኛውን ድምፅ ዝቅ ያድርጉ",
+        "cr.fix.best": "ምርጡን አጋር ይምረጡ",
+        "cr.fine": "ተጨማሪ ማስተካከያ",
+        "cr.fine.less": "ያነሰ ማስተካከያ",
+        "cr.q.length": "ምን ያህል ርዝመት",
+        "cr.len.60": "1 ደቂቃ ገደማ",
+        "cr.len.90": "1½ ደቂቃ ገደማ",
+        "cr.len.120": "2 ደቂቃ ገደማ",
+        "cr.q.pace": "ምን ያህል ፈጣን",
+        "cr.q.tone": "ምን ያህል ደማቅ",
+        "cr.t.darker": "ጨለም ያለ",
+        "cr.t.asis": "ልክ ነው",
+        "cr.t.brighter": "ደመቅ ያለ",
+        "cr.q.full": "ምን ያህል ሙሉ",
+        "cr.f.lighter": "ቀለል ያለ",
+        "cr.f.asis": "ልክ ነው",
+        "cr.f.fuller": "ሞላ ያለ",
+        "cr.q.space": "የኮርድ ክፍተት",
+        "cr.v.auto": "የመረጡት ስሜት እንደሚጫወተው",
+        "cr.v.close": "ተቀራርበው",
+        "cr.v.open": "ተዘርግተው",
+        "cr.q.second": "የሁለተኛው ድምፅ መጠን",
+        "cr.sec.softer": "ዝቅ ያለ",
+        "cr.sec.louder": "ከፍ ያለ",
+        "cr.sec.is": "ከዜማው {n} ደረጃ ዝቅ ያለ",
+        "cr.make": "ዘፈኔን ሥራ",
+        "cr.change": "በለውጦቼ አጫውት",
+        "cr.again": "እንደገና ያጫውቱ",
+        "cr.new": "አዲስ ዘፈን ሥራ",
+        "cr.stop": "አቁም",
+        "cr.surprise": "አስደንቀኝ",
+        "cr.undo": "ቀልብስ",
+        "cr.writing": "ዘፈንዎ እየተቀናበረ ነው፣ መሣሪያዎቹም እየተዘጋጁ ነው...",
+        "cr.playing": "ዘፈንዎ እየተጫወተ ነው፦ {kind} ({len})።",
+        "cr.ended": "ዘፈንዎ አልቋል። በዚህ መሣሪያ ላይ ተቀምጧል።",
+        "cr.stopped": "ዘፈንዎ ቀስ ብሎ እየደበዘዘ ነው።",
+        "cr.nosound": "ይህ ብራውዘር ዘፈኑን ማጫወት አልቻለም። ሌላው ሙዚቃዎ መጫወቱን ይቀጥላል።",
+        "cr.surprised": "አዲስ ምርጫዎች ዝግጁ ናቸው። ለመስማት «ዘፈኔን ሥራ» የሚለውን ይንኩ።",
+        "cr.undone": "የመጨረሻው ለውጥዎ ተቀልብሷል።",
+        "cr.mine": "የእርስዎ ዘፈኖች",
+        "cr.song": "ዘፈን {n}",
+        "cr.privacy": "ዘፈኖችዎ በዚህ መሣሪያ ላይ ይቆያሉ። ስምም ሆነ የጻፏቸውን ቃላት አይይዙም።",
+        "cr.note": "በሁለት ደቂቃ ገደማ ውስጥ ዘፈን መሥራት ያርፋል። ዘፈንዎን መጨረስ ይችላሉ።",
+        "cr.now": "ዘፈንዎ",
+        "cr.c1.a": "ይህን እርስዎ ሠሩት። ከከባድ ጊዜ ውስጥ የተረጋጋ ነገር። ይህ ጥንካሬ ይጠይቃል።",
+        "cr.c1.b": "ያ የእርስዎ ዘፈን ነበር። ነገሮች ሲከብዱ ለስላሳ ነገር መሥራት እውነተኛ ጥንካሬ ነው።",
+        "cr.c1.c": "አሁን የሠሩትን ያዳምጡ። ያ እርጋታ ከእርስዎ የመጣ ነው።",
+        "cr.c1.ask": "ከእውነተኛ ሰው ጋርም ለጥቂት ደቂቃዎች ቢነጋገሩ ይስማማዎታል? ነፃ ነው፣ የሚያካፍሉትንም እርስዎ ይመርጣሉ።",
+        "cr.c2.a": "እስካሁን ሁለት ዘፈኖች ሠርተዋል፣ በጣም ያማሩም ናቸው። ስለ ሙዚቃው ብቻ ሳይሆን ስለ እርስዎ ደህንነት ግድ ይለኛል።",
+        "cr.c2.b": "ሙዚቃዎ ይበልጥ እየተዋበ ነው። እርስዎ ደግሞ ከማንኛውም ዘፈን በላይ ዋጋ አለዎት።",
+        "cr.c2.c": "በእንክብካቤ የተሠሩ ሁለት ዘፈኖች። ከሰውም እንክብካቤ ቢያገኙ በጣም ደስ ይለኛል።",
+        "cr.c2.ask": "የሚያስብልዎ ሰው እንዴት እንደሆኑ እንዲሰማ ይፈቅዳሉ? አሁኑኑ ዝግጁ ናቸው።",
+        "cr.c3.a": "መፍጠርዎን መቀጠልዎ ደስ ይለኛል። ይህን ብቻዎን እንዲሸከሙም አልፈልግም።",
+        "cr.c3.b": "በእያንዳንዱ ዘፈን እውነተኛ ጥንካሬ አሳይተዋል። አሁን አንድ ሰው ከጎንዎ እንዲቆም ይፍቀዱ።",
+        "cr.c3.c": "ዘፈኖችዎ ውብ ናቸው፣ እርስዎም እንዲሁ። አሁን ከጎንዎ እውነተኛ ሰው ሊኖርዎ ይገባል።",
+        "cr.c3.ask": "አሁን ከእኔ ጋር ሆነው ወደ ሰው ይደርሳሉ? የሚያስብልዎ ሰው ለማዳመጥ ዝግጁ ነው።",
+        "cr.c3.words": "ሁሉንም ነገር ማስረዳት የለብዎትም። እንዲህ ብለው መጀመር ይችላሉ፦ አሁን ደህና አይደለሁም።",
+        "cr.rest.a": "ለተወሰነ ጊዜ አብረን ሙዚቃ ሠራን። አሁን ዘፈን መሥሪያውን እናሳርፈው።",
+        "cr.rest.ask": "አሁን ከእርስዎ ጋር ሊሆን ከሚችል ሰው ጋር ቢነጋገሩ በጣም ደስ ይለኛል።",
+        "cr.rest.saved": "ዘፈኖችዎ በዚህ መሣሪያ ላይ ተቀምጠዋል። ከዕረፍት በኋላ ዘፈን መሥራት እንደገና ዝግጁ ይሆናል።",
+        "cr.h.call": "አሁን ወደ 988 ይደውሉ",
+        "cr.h.text": "ወደ 988 መልእክት ይላኩ",
+        "cr.h.chat": "ከ988 ጋር በመስመር ላይ ይወያዩ",
+        "cr.h.trust": "ለማምነው ሰው መልእክት ላክ",
+        "cr.h.trust.body": "ለጥቂት ደቂቃዎች ማውራት ይቻላል? አሁን አብሮኝ የሚሆን ሰው ያስፈልገኛል።",
+        "cr.h.talk": "ከInnerLight ጋር መነጋገር ቀጥል",
+        "cr.h.keep": "ሙዚቃ መሥራት ቀጥል",
+        "cr.h.what": "ከ988 ጋር ስገናኝ ምን ይሆናል?",
+        "cr.h.what.say": "988 ነፃ ነው፣ በማንኛውም ሰዓት። የሰለጠነ ሰው ያዳምጥዎታል። የሚያካፍሉትን እርስዎ ይመርጣሉ፣ ማንነትዎንም ሳይገልጹ መቆየት ይችላሉ። አብዛኞቹ ጥሪዎች ንግግር ብቻ ናቸው። አልፎ አልፎ፣ የአንድ ሰው ሕይወት አሁኑኑ አደጋ ላይ ከሆነ፣ በአካል የሚመጣ እርዳታ ሊልኩ ይችላሉ።",
+        "cr.close": "ዝጋ",
+        "cr.i.piano": "ፒያኖ",
+        "cr.i.epiano": "ኤሌክትሪክ ፒያኖ",
+        "cr.i.organ": "ኦርጋን",
+        "cr.i.violins": "ቫዮሊኖች",
+        "cr.i.violas": "ቪዮላዎች",
+        "cr.i.cello": "ቼሎ",
+        "cr.i.cellos": "የቼሎ ቡድን",
+        "cr.i.flute": "ዋሽንት",
+        "cr.i.clarinet": "ክላሪኔት",
+        "cr.i.oboe": "ኦቦ",
+        "cr.i.bassoon": "ባሱን",
+        "cr.i.horn": "የፈረንሳይ ሆርን",
+        "cr.i.harp": "በገና",
+        "cr.i.nylon": "የናይሎን ጊታር",
+        "cr.i.altosax": "አልቶ ሳክስ",
+        "cr.i.tenorsax": "ቴነር ሳክስ",
+        "cr.i.vibes": "ቫይብራፎን",
         "mine.title": "ሙዚቃውን የራስዎ ያድርጉት",
         "mine.lead": "የሚወዱትን ይምረጡ። ከዚያ «ሙዚቃዬን አጫውት» የሚለውን ይንኩ።",
         "mine.q1": "ምን ይጫወት?",
@@ -2470,6 +3626,131 @@ PUBLIC_PAGE = """
         "music.piece": "waƙa",
         "music.tap": "taɓa ko'ina don kiɗa",
         "music.mine": "&#9835; Mayar da shi nawa",
+        "music.create": "&#127932; Yi waƙa",
+        "cr.title": "Yi waƙa",
+        "cr.lead": "Gina gajeriyar waƙa mai natsuwa ta kanka. Zaɓi, saurara, kuma canza ta yadda kake so.",
+        "cr.why": "Yin waƙa yana hutawa bayan kusan minti 15. Da gangan aka yi haka: kiɗa na iya kwantar maka da hankali, kuma mutum mai kulawa zai iya taimaka maka fiye da haka.",
+        "cr.q.kind": "Zaɓi yanayin zuciya",
+        "cr.q.inst": "Zaɓi kayan kiɗanka",
+        "cr.inst.lead": "Karin waƙa",
+        "cr.inst.second": "Muryar da ke rerawa tare da ita",
+        "cr.hear": "Saurare ta",
+        "cr.q.together": "Yadda suke kaɗawa tare",
+        "cr.tg.harmony": "Rera cikin jituwa",
+        "cr.tg.harmony.say": "Murya ta biyu tana rerawa ƙasa kaɗan da karin waƙar.",
+        "cr.tg.octave": "Tazarar okteb ɗaya",
+        "cr.tg.octave.say": "Karin waƙa iri ɗaya, ƙasa kuma a hankali, kamar haske mai laushi.",
+        "cr.tg.turns": "Bi da bi",
+        "cr.tg.turns.say": "Murya ta biyu tana amsa karin waƙar.",
+        "cr.tg.free": "Hanyarta mai laushi ta kanta",
+        "cr.tg.free.say": "Murya ta biyu tana tafiya a hankali da kanta.",
+        "cr.q.harmony": "Yaya armashin haɗin sautuka",
+        "cr.h.simple": "Mai sauƙi",
+        "cr.h.simple.say": "Haɗin sautuka masu sauƙi da buɗaɗɗu.",
+        "cr.h.warm": "Mai ɗumi",
+        "cr.h.warm.say": "Haɗin sautuka na yanayin da ka zaɓa.",
+        "cr.h.lush": "Mai armashi",
+        "cr.h.lush.say": "Haɗin sautuka masu laushi da armashi, kamar na fim.",
+        "cr.blend": "Yadda suke haɗuwa",
+        "cr.blend.great": "Santsi sosai",
+        "cr.blend.good": "Santsi",
+        "cr.blend.ok": "Da kyau",
+        "cr.blend.apart": "Suna tsaye daban",
+        "cr.r.darker": "Murya ta biyu ta fi karin waƙar duhu, don haka tana kewaye ta.",
+        "cr.r.brighter": "Murya ta biyu ta fi karin waƙar haske, don haka za ta iya fitowa fili.",
+        "cr.r.family": "Kayan kiɗa ne iri ɗaya, don haka suna narkewa tare.",
+        "cr.r.mixed": "Kayan kiɗa iri biyu: haɗuwa ta ɗan ragu, launi ya ɗan ƙaru.",
+        "cr.r.apart": "Kayan kiɗa masu zare da na tagulla sukan tsaya daban.",
+        "cr.r.held": "Dogayen sautuka da ake riƙewa sun fi haɗuwa da kyau.",
+        "cr.r.plucked": "Duka biyun ana kaɗa su da yatsa ko a buga su, don haka kowane sauti yana tsaye da kansa.",
+        "cr.r.far": "Sautukansu suna nesa da juna.",
+        "cr.fix.soften": "Rage ƙarar murya ta biyu",
+        "cr.fix.best": "Zaɓi abokin haɗi mafi kyau",
+        "cr.fine": "Ƙarin daidaitawa",
+        "cr.fine.less": "Rage daidaitawa",
+        "cr.q.length": "Tsawon lokaci",
+        "cr.len.60": "Kusan minti 1",
+        "cr.len.90": "Kusan minti 1½",
+        "cr.len.120": "Kusan minti 2",
+        "cr.q.pace": "Da wane sauri",
+        "cr.q.tone": "Yaya haskensa",
+        "cr.t.darker": "Mafi duhu",
+        "cr.t.asis": "Daidai yake",
+        "cr.t.brighter": "Mafi haske",
+        "cr.q.full": "Yaya cikarsa",
+        "cr.f.lighter": "Mafi sauƙi",
+        "cr.f.asis": "Daidai yake",
+        "cr.f.fuller": "Mafi cika",
+        "cr.q.space": "Tazarar haɗin sautuka",
+        "cr.v.auto": "Yadda yanayin da ka zaɓa yake kaɗawa",
+        "cr.v.close": "Kusa da juna",
+        "cr.v.open": "A bazu",
+        "cr.q.second": "Ƙarar murya ta biyu",
+        "cr.sec.softer": "Ƙasa kaɗan",
+        "cr.sec.louder": "Sama kaɗan",
+        "cr.sec.is": "Mataki {n} ƙasa da karin waƙa",
+        "cr.make": "Yi waƙata",
+        "cr.change": "Kunna da canje-canjena",
+        "cr.again": "Sake kunnawa",
+        "cr.new": "Yi sabuwar waƙa",
+        "cr.stop": "Tsaya",
+        "cr.surprise": "Ba ni mamaki",
+        "cr.undo": "Soke",
+        "cr.writing": "Ana rubuta waƙarka, ana shirya kayan kiɗa...",
+        "cr.playing": "Ana kunna waƙarka: {kind} ({len}).",
+        "cr.ended": "Waƙarka ta ƙare. An adana ta a wannan na'urar.",
+        "cr.stopped": "Waƙarka tana dusashewa a hankali.",
+        "cr.nosound": "Wannan burauza ba ta iya kunna waƙar ba. Sauran kiɗanka suna ci gaba da kaɗawa.",
+        "cr.surprised": "Sababbin zaɓuɓɓuka sun shirya. Taɓa Yi waƙata don jin su.",
+        "cr.undone": "An soke canjinka na ƙarshe.",
+        "cr.mine": "Waƙoƙinka",
+        "cr.song": "Waƙa {n}",
+        "cr.privacy": "Waƙoƙinka suna zama a wannan na'urar. Ba su ɗauke da suna ko kalmomin da ka rubuta ba.",
+        "cr.note": "Nan da kusan minti biyu, yin waƙa zai huta. Za ka iya gama waƙarka.",
+        "cr.now": "Waƙarka",
+        "cr.c1.a": "Kai ne ka yi wannan. Wani abu mai natsuwa, daga cikin lokaci mai wuya. Wannan yana bukatar ƙarfi.",
+        "cr.c1.b": "Wannan waƙarka ce. Yin abu mai taushi lokacin da abubuwa suka yi nauyi ƙarfi ne na gaske.",
+        "cr.c1.c": "Saurari abin da ka yi yanzu. Wannan natsuwar daga gare ka ta fito.",
+        "cr.c1.ask": "Ko zai yi kyau ka yi magana da mutum na gaske na 'yan mintuna ma? Kyauta ne, kuma kai ne ke zaɓar abin da za ka faɗa.",
+        "cr.c2.a": "Yanzu ka yi waƙoƙi biyu, kuma suna da kyau ƙwarai. Ina kulawa da yadda kake, ba kiɗan kaɗai ba.",
+        "cr.c2.b": "Kiɗanka yana ƙara kyau. Kuma kai ka fi kowace waƙa muhimmanci.",
+        "cr.c2.c": "Waƙoƙi biyu, da aka yi da kulawa. Zan so kai ma ka sami kulawa daga wani mutum.",
+        "cr.c2.ask": "Za ka bar mutum mai kulawa ya ji yadda kake? Suna shirye yanzu haka.",
+        "cr.c3.a": "Ina son yadda kake ci gaba da ƙirƙira. Kuma ba na so ka ɗauki wannan kai kaɗai.",
+        "cr.c3.b": "Ka nuna ƙarfi na gaske a kowace waƙa. Yanzu ka bar wani ya tsaya tare da kai.",
+        "cr.c3.c": "Waƙoƙinka suna da kyau, kai ma haka. Ka cancanci mutum na gaske a gefenka yanzu.",
+        "cr.c3.ask": "Za ka nemi wani tare da ni yanzu? Mutum mai kulawa yana shirye ya saurare ka.",
+        "cr.c3.words": "Ba sai ka bayyana komai ba. Za ka iya farawa da: Ba na cikin hali mai kyau yanzu.",
+        "cr.rest.a": "Mun yi kiɗa tare na ɗan lokaci. Bari mu hutar da mai yin waƙa yanzu.",
+        "cr.rest.ask": "Zan so ƙwarai ka yi magana da wanda zai iya kasancewa tare da kai yanzu.",
+        "cr.rest.saved": "An adana waƙoƙinka a wannan na'urar. Yin waƙa zai sake shiryawa bayan hutu.",
+        "cr.h.call": "Kira 988 yanzu",
+        "cr.h.text": "Aika saƙo zuwa 988",
+        "cr.h.chat": "Yi hira da 988 ta intanet",
+        "cr.h.trust": "Aika saƙo ga wanda na amince da shi",
+        "cr.h.trust.body": "Akwai dama mu yi magana na 'yan mintuna? Ina bukatar wani a yanzu.",
+        "cr.h.talk": "Ci gaba da magana da InnerLight",
+        "cr.h.keep": "Ci gaba da yin kiɗa",
+        "cr.h.what": "Me zai faru idan na tuntuɓi 988?",
+        "cr.h.what.say": "988 kyauta ne, kowane lokaci. Mutum da aka horar yana saurare. Kai ne ke zaɓar abin da za ka faɗa, kuma za ka iya ɓoye sunanka. Yawancin kira magana ce kawai. A wasu lokuta kaɗan, idan ran wani yana cikin haɗari a yanzu, za su iya aiko da mutane su zo su taimaka.",
+        "cr.close": "Rufe",
+        "cr.i.piano": "Piano",
+        "cr.i.epiano": "Piano mai lantarki",
+        "cr.i.organ": "Ogan",
+        "cr.i.violins": "Violin",
+        "cr.i.violas": "Viola",
+        "cr.i.cello": "Cello",
+        "cr.i.cellos": "Rukunin cello",
+        "cr.i.flute": "Sarewa",
+        "cr.i.clarinet": "Kilarinet",
+        "cr.i.oboe": "Obo",
+        "cr.i.bassoon": "Basun",
+        "cr.i.horn": "Kakakin Faransa",
+        "cr.i.harp": "Garaya",
+        "cr.i.nylon": "Gita ta naylon",
+        "cr.i.altosax": "Sakisofon alto",
+        "cr.i.tenorsax": "Sakisofon tenor",
+        "cr.i.vibes": "Vibrafon",
         "mine.title": "Mayar da kiɗan naka",
         "mine.lead": "Zaɓi abin da kake so. Sannan ka taɓa Kunna kiɗana.",
         "mine.q1": "Me za a kunna?",
@@ -2598,6 +3879,131 @@ PUBLIC_PAGE = """
         "music.piece": "пьеса",
         "music.tap": "коснитесь где угодно, чтобы включить музыку",
         "music.mine": "&#9835; Под себя",
+        "music.create": "&#127932; Создать песню",
+        "cr.title": "Создайте песню",
+        "cr.lead": "Создайте свою короткую спокойную песню. Выбирайте, слушайте и меняйте её сколько хотите.",
+        "cr.why": "Примерно через 15 минут создание песен делает перерыв. Так задумано: музыка может успокоить, а заботливый человек может помочь вам ещё больше.",
+        "cr.q.kind": "Выберите настроение",
+        "cr.q.inst": "Выберите инструменты",
+        "cr.inst.lead": "Мелодия",
+        "cr.inst.second": "Голос, который поёт вместе с ней",
+        "cr.hear": "Послушать",
+        "cr.q.together": "Как они звучат вместе",
+        "cr.tg.harmony": "Петь в гармонии",
+        "cr.tg.harmony.say": "Второй голос поёт чуть ниже мелодии.",
+        "cr.tg.octave": "Через октаву",
+        "cr.tg.octave.say": "Та же мелодия, ниже и тише, как мягкое сияние.",
+        "cr.tg.turns": "По очереди",
+        "cr.tg.turns.say": "Второй голос отвечает мелодии.",
+        "cr.tg.free": "Своя мягкая линия",
+        "cr.tg.free.say": "Второй голос медленно движется сам по себе.",
+        "cr.q.harmony": "Насколько богатые аккорды",
+        "cr.h.simple": "Простые",
+        "cr.h.simple.say": "Простые, открытые аккорды.",
+        "cr.h.warm": "Тёплые",
+        "cr.h.warm.say": "Аккорды, свойственные этому стилю.",
+        "cr.h.lush": "Пышные",
+        "cr.h.lush.say": "Мягкие, богатые аккорды, как в кино.",
+        "cr.blend": "Насколько они сливаются",
+        "cr.blend.great": "Очень плавно",
+        "cr.blend.good": "Плавно",
+        "cr.blend.ok": "Хорошо",
+        "cr.blend.apart": "Звучат отдельно",
+        "cr.r.darker": "Второй голос темнее мелодии, поэтому он её обволакивает.",
+        "cr.r.brighter": "Второй голос ярче мелодии, поэтому он может выделяться.",
+        "cr.r.family": "Это инструменты одного вида, поэтому они сливаются воедино.",
+        "cr.r.mixed": "Два вида инструментов: чуть меньше слитности, чуть больше красок.",
+        "cr.r.apart": "Струнные и медные обычно звучат отдельно.",
+        "cr.r.held": "Лучше всего сливаются долгие, протяжные ноты.",
+        "cr.r.plucked": "Оба инструмента щипковые или ударные, поэтому каждая нота звучит отдельно.",
+        "cr.r.far": "Их ноты далеко друг от друга.",
+        "cr.fix.soften": "Сделать второй голос тише",
+        "cr.fix.best": "Подобрать лучшую пару",
+        "cr.fine": "Больше тонких настроек",
+        "cr.fine.less": "Меньше тонких настроек",
+        "cr.q.length": "Какой длины",
+        "cr.len.60": "Около 1 минуты",
+        "cr.len.90": "Около 1½ минуты",
+        "cr.len.120": "Около 2 минут",
+        "cr.q.pace": "Какой темп",
+        "cr.q.tone": "Насколько ярко",
+        "cr.t.darker": "Темнее",
+        "cr.t.asis": "В самый раз",
+        "cr.t.brighter": "Ярче",
+        "cr.q.full": "Насколько насыщенно",
+        "cr.f.lighter": "Легче",
+        "cr.f.asis": "В самый раз",
+        "cr.f.fuller": "Насыщеннее",
+        "cr.q.space": "Расположение аккордов",
+        "cr.v.auto": "Как принято в этом стиле",
+        "cr.v.close": "Близко друг к другу",
+        "cr.v.open": "Широко",
+        "cr.q.second": "Громкость второго голоса",
+        "cr.sec.softer": "Тише",
+        "cr.sec.louder": "Громче",
+        "cr.sec.is": "Тише мелодии (шагов: {n})",
+        "cr.make": "Создать мою песню",
+        "cr.change": "Включить с моими изменениями",
+        "cr.again": "Включить снова",
+        "cr.new": "Создать новую песню",
+        "cr.stop": "Остановить",
+        "cr.surprise": "Удиви меня",
+        "cr.undo": "Отменить",
+        "cr.writing": "Пишу вашу песню и готовлю инструменты...",
+        "cr.playing": "Звучит ваша песня: {kind} ({len}).",
+        "cr.ended": "Ваша песня закончилась. Она сохранена на этом устройстве.",
+        "cr.stopped": "Ваша песня затихает.",
+        "cr.nosound": "Этот браузер не смог воспроизвести песню. Остальная ваша музыка продолжает звучать.",
+        "cr.surprised": "Новый выбор готов. Нажмите «Создать мою песню», чтобы послушать.",
+        "cr.undone": "Ваше последнее изменение отменено.",
+        "cr.mine": "Ваши песни",
+        "cr.song": "Песня {n}",
+        "cr.privacy": "Ваши песни остаются на этом устройстве. В них нет ни имени, ни слов, которые вы вводили.",
+        "cr.note": "Примерно через две минуты создание песен сделает перерыв. Вы можете закончить свою песню.",
+        "cr.now": "Ваша песня",
+        "cr.c1.a": "Это создали вы. Что-то спокойное — из трудной минуты. Для этого нужна сила.",
+        "cr.c1.b": "Это была ваша песня. Создавать что-то нежное, когда на душе тяжело, — это настоящая сила.",
+        "cr.c1.c": "Послушайте, что вы только что создали. Этот покой исходит от вас.",
+        "cr.c1.ask": "Может быть, вы ещё и поговорите несколько минут с живым человеком? Это бесплатно, и вы сами решаете, чем делиться.",
+        "cr.c2.a": "Вы создали уже две песни, и они прекрасны. Мне важно, как вы себя чувствуете, а не только музыка.",
+        "cr.c2.b": "Ваша музыка становится всё красивее. А вы важнее любой песни.",
+        "cr.c2.c": "Две песни, созданные с заботой. Мне бы очень хотелось, чтобы и о вас позаботился живой человек.",
+        "cr.c2.ask": "Позволите заботливому человеку услышать, как вы? Такой человек готов прямо сейчас.",
+        "cr.c3.a": "Мне нравится, что вы продолжаете творить. И я не хочу, чтобы вы несли это в одиночку.",
+        "cr.c3.b": "В каждой песне вы показали настоящую силу. Теперь позвольте кому-то быть рядом с вами.",
+        "cr.c3.c": "Ваши песни прекрасны, и вы тоже. Вы заслуживаете, чтобы рядом с вами сейчас был живой человек.",
+        "cr.c3.ask": "Обратимся за поддержкой вместе, прямо сейчас? Заботливый человек готов вас выслушать.",
+        "cr.c3.words": "Не нужно объяснять всё. Можно начать со слов: «Мне сейчас плохо».",
+        "cr.rest.a": "Мы какое-то время создавали музыку вместе. Давайте теперь сделаем перерыв в создании песен.",
+        "cr.rest.ask": "Мне бы очень хотелось, чтобы вы поговорили с тем, кто может быть рядом с вами прямо сейчас.",
+        "cr.rest.saved": "Ваши песни сохранены на этом устройстве. После перерыва создание песен снова будет доступно.",
+        "cr.h.call": "Позвонить на 988 сейчас",
+        "cr.h.text": "Написать на 988",
+        "cr.h.chat": "Чат с 988 онлайн",
+        "cr.h.trust": "Написать тому, кому я доверяю",
+        "cr.h.trust.body": "Можешь поговорить несколько минут? Мне сейчас нужен кто-то рядом.",
+        "cr.h.talk": "Продолжить разговор с InnerLight",
+        "cr.h.keep": "Продолжить создавать музыку",
+        "cr.h.what": "Что будет, когда я обращусь в 988?",
+        "cr.h.what.say": "988 — это бесплатно, в любое время суток. Вас выслушает обученный человек. Вы сами решаете, чем делиться, и можете оставаться анонимными. Чаще всего это просто разговор. В редких случаях, если чья-то жизнь в опасности прямо сейчас, могут прислать помощь лично.",
+        "cr.close": "Закрыть",
+        "cr.i.piano": "Фортепиано",
+        "cr.i.epiano": "Электропиано",
+        "cr.i.organ": "Орган",
+        "cr.i.violins": "Скрипки",
+        "cr.i.violas": "Альты",
+        "cr.i.cello": "Виолончель",
+        "cr.i.cellos": "Группа виолончелей",
+        "cr.i.flute": "Флейта",
+        "cr.i.clarinet": "Кларнет",
+        "cr.i.oboe": "Гобой",
+        "cr.i.bassoon": "Фагот",
+        "cr.i.horn": "Валторна",
+        "cr.i.harp": "Арфа",
+        "cr.i.nylon": "Классическая гитара",
+        "cr.i.altosax": "Альт-саксофон",
+        "cr.i.tenorsax": "Тенор-саксофон",
+        "cr.i.vibes": "Вибрафон",
         "mine.title": "Сделайте музыку своей",
         "mine.lead": "Выберите, что нравится. Потом нажмите «Включить мою музыку».",
         "mine.q1": "Что будет звучать?",
@@ -2726,6 +4132,131 @@ PUBLIC_PAGE = """
         "music.piece": "п’єса",
         "music.tap": "торкніться будь-де, щоб увімкнути музику",
         "music.mine": "&#9835; Під себе",
+        "music.create": "&#127932; Створити пісню",
+        "cr.title": "Створіть пісню",
+        "cr.lead": "Створіть свою коротку спокійну пісню. Обирайте, слухайте і змінюйте її скільки забажаєте.",
+        "cr.why": "Приблизно через 15 хвилин створення пісень робить перерву. Так задумано: музика може заспокоїти, а турботлива людина може допомогти вам ще більше.",
+        "cr.q.kind": "Оберіть настрій",
+        "cr.q.inst": "Оберіть інструменти",
+        "cr.inst.lead": "Мелодія",
+        "cr.inst.second": "Голос, що співає разом із нею",
+        "cr.hear": "Послухати",
+        "cr.q.together": "Як вони звучать разом",
+        "cr.tg.harmony": "Співати в гармонії",
+        "cr.tg.harmony.say": "Другий голос співає трохи нижче за мелодію.",
+        "cr.tg.octave": "Через октаву",
+        "cr.tg.octave.say": "Та сама мелодія, нижче й тихіше, як м’яке сяйво.",
+        "cr.tg.turns": "По черзі",
+        "cr.tg.turns.say": "Другий голос відповідає мелодії.",
+        "cr.tg.free": "Своя м’яка лінія",
+        "cr.tg.free.say": "Другий голос повільно рухається сам по собі.",
+        "cr.q.harmony": "Наскільки багаті акорди",
+        "cr.h.simple": "Прості",
+        "cr.h.simple.say": "Прості, відкриті акорди.",
+        "cr.h.warm": "Теплі",
+        "cr.h.warm.say": "Акорди, властиві цьому стилю.",
+        "cr.h.lush": "Пишні",
+        "cr.h.lush.say": "М’які, багаті акорди, як у кіно.",
+        "cr.blend": "Наскільки вони зливаються",
+        "cr.blend.great": "Дуже плавно",
+        "cr.blend.good": "Плавно",
+        "cr.blend.ok": "Добре",
+        "cr.blend.apart": "Звучать окремо",
+        "cr.r.darker": "Другий голос темніший за мелодію, тому він її огортає.",
+        "cr.r.brighter": "Другий голос яскравіший за мелодію, тому він може виділятися.",
+        "cr.r.family": "Це інструменти одного виду, тому вони зливаються воєдино.",
+        "cr.r.mixed": "Два види інструментів: трохи менше злиття, трохи більше барв.",
+        "cr.r.apart": "Струнні й мідні зазвичай звучать окремо.",
+        "cr.r.held": "Найкраще зливаються довгі, протяжні ноти.",
+        "cr.r.plucked": "Обидва інструменти щипкові або ударні, тому кожна нота звучить окремо.",
+        "cr.r.far": "Їхні ноти далеко одна від одної.",
+        "cr.fix.soften": "Зробити другий голос тихішим",
+        "cr.fix.best": "Дібрати найкращу пару",
+        "cr.fine": "Більше тонких налаштувань",
+        "cr.fine.less": "Менше тонких налаштувань",
+        "cr.q.length": "Якої довжини",
+        "cr.len.60": "Близько 1 хвилини",
+        "cr.len.90": "Близько 1½ хвилини",
+        "cr.len.120": "Близько 2 хвилин",
+        "cr.q.pace": "Який темп",
+        "cr.q.tone": "Наскільки яскраво",
+        "cr.t.darker": "Темніше",
+        "cr.t.asis": "Саме так",
+        "cr.t.brighter": "Яскравіше",
+        "cr.q.full": "Наскільки насичено",
+        "cr.f.lighter": "Легше",
+        "cr.f.asis": "Саме так",
+        "cr.f.fuller": "Насиченіше",
+        "cr.q.space": "Розташування акордів",
+        "cr.v.auto": "Як заведено в цьому стилі",
+        "cr.v.close": "Близько одна до одної",
+        "cr.v.open": "Широко",
+        "cr.q.second": "Гучність другого голосу",
+        "cr.sec.softer": "Тихіше",
+        "cr.sec.louder": "Гучніше",
+        "cr.sec.is": "Тихіше за мелодію (кроків: {n})",
+        "cr.make": "Створити мою пісню",
+        "cr.change": "Увімкнути з моїми змінами",
+        "cr.again": "Увімкнути знову",
+        "cr.new": "Створити нову пісню",
+        "cr.stop": "Зупинити",
+        "cr.surprise": "Здивуй мене",
+        "cr.undo": "Скасувати",
+        "cr.writing": "Пишу вашу пісню й готую інструменти...",
+        "cr.playing": "Звучить ваша пісня: {kind} ({len}).",
+        "cr.ended": "Ваша пісня закінчилася. Її збережено на цьому пристрої.",
+        "cr.stopped": "Ваша пісня затихає.",
+        "cr.nosound": "Цей браузер не зміг відтворити пісню. Інша ваша музика звучить далі.",
+        "cr.surprised": "Новий вибір готовий. Натисніть «Створити мою пісню», щоб послухати.",
+        "cr.undone": "Вашу останню зміну скасовано.",
+        "cr.mine": "Ваші пісні",
+        "cr.song": "Пісня {n}",
+        "cr.privacy": "Ваші пісні залишаються на цьому пристрої. У них немає ні імені, ні слів, які ви вводили.",
+        "cr.note": "Приблизно через дві хвилини створення пісень зробить перерву. Ви можете завершити свою пісню.",
+        "cr.now": "Ваша пісня",
+        "cr.c1.a": "Це створили ви. Щось спокійне — з важкої хвилини. Для цього потрібна сила.",
+        "cr.c1.b": "Це була ваша пісня. Створювати щось ніжне, коли на душі важко, — це справжня сила.",
+        "cr.c1.c": "Послухайте, що ви щойно створили. Цей спокій іде від вас.",
+        "cr.c1.ask": "Можливо, ви ще й поговорите кілька хвилин із живою людиною? Це безкоштовно, і ви самі вирішуєте, чим ділитися.",
+        "cr.c2.a": "Ви створили вже дві пісні, і вони чудові. Мені важливо, як ви почуваєтеся, а не лише музика.",
+        "cr.c2.b": "Ваша музика стає дедалі красивішою. А ви важливіші за будь-яку пісню.",
+        "cr.c2.c": "Дві пісні, створені з турботою. Мені б дуже хотілося, щоб і про вас подбала жива людина.",
+        "cr.c2.ask": "Дозволите турботливій людині почути, як ви? Вона готова просто зараз.",
+        "cr.c3.a": "Мені подобається, що ви продовжуєте творити. І я не хочу, щоб ви несли це наодинці.",
+        "cr.c3.b": "У кожній пісні ви показали справжню силу. Тепер дозвольте комусь бути поруч із вами.",
+        "cr.c3.c": "Ваші пісні чудові, і ви теж. Ви заслуговуєте, щоб поруч із вами зараз була жива людина.",
+        "cr.c3.ask": "Звернімося по підтримку разом, просто зараз? Турботлива людина готова вас вислухати.",
+        "cr.c3.words": "Не треба пояснювати все. Можна почати зі слів: «Мені зараз погано».",
+        "cr.rest.a": "Ми якийсь час творили музику разом. Давайте тепер зробимо перерву у створенні пісень.",
+        "cr.rest.ask": "Мені б дуже хотілося, щоб ви поговорили з кимось, хто може бути поруч із вами просто зараз.",
+        "cr.rest.saved": "Ваші пісні збережено на цьому пристрої. Після перерви створення пісень знову буде доступне.",
+        "cr.h.call": "Зателефонувати на 988 зараз",
+        "cr.h.text": "Написати на 988",
+        "cr.h.chat": "Чат з 988 онлайн",
+        "cr.h.trust": "Написати тому, кому я довіряю",
+        "cr.h.trust.body": "Можеш поговорити кілька хвилин? Мені зараз потрібен хтось поруч.",
+        "cr.h.talk": "Продовжити розмову з InnerLight",
+        "cr.h.keep": "Продовжити творити музику",
+        "cr.h.what": "Що буде, коли я звернуся до 988?",
+        "cr.h.what.say": "988 — це безкоштовно, у будь-яку годину. Вас вислухає навчена людина. Ви самі вирішуєте, чим ділитися, і можете залишатися анонімними. Здебільшого це просто розмова. У рідкісних випадках, якщо чиєсь життя в небезпеці просто зараз, можуть надіслати допомогу особисто.",
+        "cr.close": "Закрити",
+        "cr.i.piano": "Фортепіано",
+        "cr.i.epiano": "Електропіаніно",
+        "cr.i.organ": "Орган",
+        "cr.i.violins": "Скрипки",
+        "cr.i.violas": "Альти",
+        "cr.i.cello": "Віолончель",
+        "cr.i.cellos": "Група віолончелей",
+        "cr.i.flute": "Флейта",
+        "cr.i.clarinet": "Кларнет",
+        "cr.i.oboe": "Гобой",
+        "cr.i.bassoon": "Фагот",
+        "cr.i.horn": "Валторна",
+        "cr.i.harp": "Арфа",
+        "cr.i.nylon": "Класична гітара",
+        "cr.i.altosax": "Альт-саксофон",
+        "cr.i.tenorsax": "Тенор-саксофон",
+        "cr.i.vibes": "Вібрафон",
         "mine.title": "Зробіть музику своєю",
         "mine.lead": "Оберіть, що подобається. Потім натисніть «Увімкнути мою музику».",
         "mine.q1": "Що звучатиме?",
@@ -2854,6 +4385,131 @@ PUBLIC_PAGE = """
         "music.piece": "komad",
         "music.tap": "dodirnite bilo gdje za muziku",
         "music.mine": "&#9835; Po mom",
+        "music.create": "&#127932; Napravi pjesmu",
+        "cr.title": "Napravite pjesmu",
+        "cr.lead": "Napravite svoju kratku, mirnu pjesmu. Birajte, slušajte i mijenjajte koliko god želite.",
+        "cr.why": "Nakon otprilike 15 minuta, pravljenje pjesama ide na pauzu. To je namjerno: muzika vas može smiriti, a brižna osoba vam može pomoći još više.",
+        "cr.q.kind": "Izaberite osjećaj",
+        "cr.q.inst": "Izaberite instrumente",
+        "cr.inst.lead": "Melodija",
+        "cr.inst.second": "Glas koji pjeva uz nju",
+        "cr.hear": "Poslušaj",
+        "cr.q.together": "Kako sviraju zajedno",
+        "cr.tg.harmony": "Pjevaju u harmoniji",
+        "cr.tg.harmony.say": "Drugi glas pjeva malo ispod melodije.",
+        "cr.tg.octave": "Oktavu razmaka",
+        "cr.tg.octave.say": "Ista melodija, niže i tiše, kao blagi sjaj.",
+        "cr.tg.turns": "Smjenjuju se",
+        "cr.tg.turns.say": "Drugi glas odgovara melodiji.",
+        "cr.tg.free": "Svoja nježna linija",
+        "cr.tg.free.say": "Drugi glas se polako kreće sam.",
+        "cr.q.harmony": "Koliko su akordi bogati",
+        "cr.h.simple": "Jednostavni",
+        "cr.h.simple.say": "Obični, otvoreni akordi.",
+        "cr.h.warm": "Topli",
+        "cr.h.warm.say": "Akordi svojstveni ovom stilu.",
+        "cr.h.lush": "Raskošni",
+        "cr.h.lush.say": "Meki, bogati akordi, kao u filmu.",
+        "cr.blend": "Koliko se dobro stapaju",
+        "cr.blend.great": "Vrlo glatko",
+        "cr.blend.good": "Glatko",
+        "cr.blend.ok": "Dobro",
+        "cr.blend.apart": "Odvajaju se",
+        "cr.r.darker": "Drugi glas je tamniji od melodije, pa je obavija.",
+        "cr.r.brighter": "Drugi glas je svjetliji od melodije, pa se može isticati.",
+        "cr.r.family": "Instrumenti su iste vrste, pa se stapaju u jedno.",
+        "cr.r.mixed": "Dvije vrste instrumenata: malo manje stapanja, malo više boje.",
+        "cr.r.apart": "Gudači i limeni obično ostaju odvojeni.",
+        "cr.r.held": "Duge, zadržane note se najbolje stapaju.",
+        "cr.r.plucked": "Oba se trzaju ili udaraju, pa svaka nota stoji za sebe.",
+        "cr.r.far": "Njihove note su daleko jedna od druge.",
+        "cr.fix.soften": "Utišaj drugi glas",
+        "cr.fix.best": "Izaberi najboljeg partnera",
+        "cr.fine": "Više finog podešavanja",
+        "cr.fine.less": "Manje finog podešavanja",
+        "cr.q.length": "Koliko dugo",
+        "cr.len.60": "Oko 1 minute",
+        "cr.len.90": "Oko 1½ minute",
+        "cr.len.120": "Oko 2 minute",
+        "cr.q.pace": "Koliko brzo",
+        "cr.q.tone": "Koliko svijetlo",
+        "cr.t.darker": "Tamnije",
+        "cr.t.asis": "Taman",
+        "cr.t.brighter": "Svjetlije",
+        "cr.q.full": "Koliko puno",
+        "cr.f.lighter": "Lakše",
+        "cr.f.asis": "Taman",
+        "cr.f.fuller": "Punije",
+        "cr.q.space": "Razmak u akordima",
+        "cr.v.auto": "Kao u izabranom stilu",
+        "cr.v.close": "Blizu jedno drugom",
+        "cr.v.open": "Razmaknuto",
+        "cr.q.second": "Jačina drugog glasa",
+        "cr.sec.softer": "Tiše",
+        "cr.sec.louder": "Glasnije",
+        "cr.sec.is": "Tiše od melodije (koraka: {n})",
+        "cr.make": "Napravi moju pjesmu",
+        "cr.change": "Pusti s mojim izmjenama",
+        "cr.again": "Pusti ponovo",
+        "cr.new": "Napravi novu pjesmu",
+        "cr.stop": "Zaustavi",
+        "cr.surprise": "Iznenadi me",
+        "cr.undo": "Poništi",
+        "cr.writing": "Pišem vašu pjesmu i pripremam instrumente...",
+        "cr.playing": "Svira vaša pjesma: {kind} ({len}).",
+        "cr.ended": "Vaša pjesma je gotova. Sačuvana je na ovom uređaju.",
+        "cr.stopped": "Vaša pjesma polako utihuje.",
+        "cr.nosound": "Ovaj preglednik nije mogao pustiti pjesmu. Vaša ostala muzika svira dalje.",
+        "cr.surprised": "Novi izbori su spremni. Dodirnite „Napravi moju pjesmu“ da ih čujete.",
+        "cr.undone": "Vaša posljednja izmjena je poništena.",
+        "cr.mine": "Vaše pjesme",
+        "cr.song": "Pjesma {n}",
+        "cr.privacy": "Vaše pjesme ostaju na ovom uređaju. Ne sadrže ni ime ni riječi koje ste upisali.",
+        "cr.note": "Za otprilike dvije minute, pravljenje pjesama ide na pauzu. Možete završiti svoju pjesmu.",
+        "cr.now": "Vaša pjesma",
+        "cr.c1.a": "Vi ste to napravili. Nešto mirno, iz teškog trenutka. Za to treba snage.",
+        "cr.c1.b": "To je bila vaša pjesma. Napraviti nešto nježno kad se sve čini teško prava je snaga.",
+        "cr.c1.c": "Poslušajte šta ste upravo napravili. Taj mir je došao od vas.",
+        "cr.c1.ask": "Da li bi bilo u redu da razgovarate i sa pravom osobom nekoliko minuta? Besplatno je, a vi birate šta ćete podijeliti.",
+        "cr.c2.a": "Sada ste napravili dvije pjesme, i divne su. Stalo mi je do toga kako ste vi, ne samo do muzike.",
+        "cr.c2.b": "Vaša muzika je sve ljepša. A vi ste važniji od bilo koje pjesme.",
+        "cr.c2.c": "Dvije pjesme, napravljene s pažnjom. Bilo bi mi drago da i vi dobijete pažnju od neke osobe.",
+        "cr.c2.ask": "Biste li dozvolili brižnoj osobi da čuje kako ste? Ta osoba je spremna odmah sada.",
+        "cr.c3.a": "Volim što nastavljate stvarati. Isto tako, ne želim da ovo nosite sami.",
+        "cr.c3.b": "U svakoj pjesmi pokazali ste pravu snagu. Sada dozvolite nekome da bude uz vas.",
+        "cr.c3.c": "Vaše pjesme su divne, a i vi ste. Zaslužujete da prava osoba bude uz vas upravo sada.",
+        "cr.c3.ask": "Hoćete li se sada javiti nekome, zajedno sa mnom? Brižna osoba je spremna da sasluša.",
+        "cr.c3.words": "Ne morate sve objasniti. Možete početi sa: „Trenutno nisam dobro.“",
+        "cr.rest.a": "Neko vrijeme smo zajedno pravili muziku. Hajde sada da napravimo pauzu u pravljenju pjesama.",
+        "cr.rest.ask": "Bilo bi mi drago da razgovarate s nekim ko može biti uz vas upravo sada.",
+        "cr.rest.saved": "Vaše pjesme su sačuvane na ovom uređaju. Pravljenje pjesama će opet biti spremno nakon pauze.",
+        "cr.h.call": "Nazovi 988 sada",
+        "cr.h.text": "Pošalji poruku na 988",
+        "cr.h.chat": "Razgovor s 988 putem chata",
+        "cr.h.trust": "Pošalji poruku nekome kome vjerujem",
+        "cr.h.trust.body": "Imaš li par minuta da popričamo? Sad mi treba neko.",
+        "cr.h.talk": "Nastavi razgovor s InnerLightom",
+        "cr.h.keep": "Nastavi praviti muziku",
+        "cr.h.what": "Šta se dešava kad se javim na 988?",
+        "cr.h.what.say": "988 je besplatan, u bilo koje doba. Sluša vas obučena osoba. Vi birate šta ćete podijeliti i možete ostati anonimni. Većina poziva je samo razgovor. U rijetkim slučajevima, ako je nečiji život upravo sada u opasnosti, mogu poslati pomoć lično.",
+        "cr.close": "Zatvori",
+        "cr.i.piano": "Klavir",
+        "cr.i.epiano": "Električni klavir",
+        "cr.i.organ": "Orgulje",
+        "cr.i.violins": "Violine",
+        "cr.i.violas": "Viole",
+        "cr.i.cello": "Violončelo",
+        "cr.i.cellos": "Grupa violončela",
+        "cr.i.flute": "Flauta",
+        "cr.i.clarinet": "Klarinet",
+        "cr.i.oboe": "Oboa",
+        "cr.i.bassoon": "Fagot",
+        "cr.i.horn": "Rog",
+        "cr.i.harp": "Harfa",
+        "cr.i.nylon": "Klasična gitara",
+        "cr.i.altosax": "Alt saksofon",
+        "cr.i.tenorsax": "Tenor saksofon",
+        "cr.i.vibes": "Vibrafon",
         "mine.title": "Neka muzika bude vaša",
         "mine.lead": "Izaberite šta vam se sviđa. Zatim dodirnite „Pusti moju muziku“.",
         "mine.q1": "Šta da svira?",
@@ -5250,8 +6906,10 @@ PUBLIC_PAGE = """
           <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
           <select id="voice-picker" onchange="selectVoice(this.value)" aria-label="Spoken voice" style="display:none;"><option value="">Voice: default</option></select>
           <button class="music-change mine-open" type="button" id="mine-btn" onclick="toggleMine()" aria-expanded="false" aria-controls="music-mine" data-i18n="music.mine">&#9835; Make it mine</button>
+          <button class="music-change mine-open" type="button" id="cr-btn" onclick="toggleCreate()" aria-expanded="false" aria-controls="music-create" data-i18n="music.create">&#127932; Make a song</button>
         </div>
         <div id="music-mine" class="music-mine" hidden></div>
+        <div id="music-create" class="music-mine cr-panel" hidden></div>
         <!-- CLEAR, ALWAYS-VISIBLE FEEDBACK DOOR (opens only on tap; never a popup) -->
         <div style="text-align:center;margin:10px 0 2px;">
           <button type="button" onclick="openFeedback()" aria-label="Share feedback" style="background:none;border:0;color:#a56a3a;font-size:13.5px;cursor:pointer;text-decoration:underline;">&#128172; Share feedback</button>
@@ -8606,6 +10264,58 @@ var ZM = (function(){
     return true;
   }
 
+  // ---------- the song creator: the person's own short song, played once, with his music coming back softly after ----------
+  var cre = { on:false, piece:null, wasMade:false, endTimer:null, my:0 };
+  function createPrep(rc){
+    // write the song and load its instruments; nothing plays yet
+    var g = ensureGen(); if (!g || !window.ZG) return Promise.reject(new Error('no sound path'));
+    try { var p = ZG.compose(rc.seed, rc.style, rc); return g.ready(p); } catch(e){ return Promise.reject(e); }
+  }
+  function createPlay(p, onEnd){
+    // play one song of theirs, once. His songs fade out under it, and come back softly after it ends.
+    var g = ensureGen(); if (!g || !p) return false;
+    quitWeave();
+    if (blend.active) { clearTimeout(blend.timer); blend.active = false; }
+    clearTimeout(cre.endTimer);
+    if (!cre.on) cre.wasMade = made();
+    cre.on = true; cre.piece = p; var my = ++cre.my;
+    g.playPrepared(p, function(){   // 8 s before the end: the song is finishing on its own soft ending
+      cre.endTimer = setTimeout(function(){ if (my === cre.my) { createBack(); if (onEnd) try { onEnd(p); } catch(e){} } }, 8500);
+    });
+    var a = active(); if (a) setFade(a, 0, 3, 'out');
+    var b = idle(); if (b) { zeroFade(b); b._zmNext = null; }
+    current = null;
+    setTimeout(function(){ if (cre.on && my === cre.my) decks().forEach(function(el){ try { if (el) el.pause(); } catch(e){} }); }, 3400);
+    var nowEl = document.getElementById('music-now');
+    if (nowEl) nowEl.textContent = String.fromCharCode(9834) + ' ' + tr('cr.now', 'Your song');
+    return true;
+  }
+  function createBack(){
+    // his music comes back, softly (a made piece if new music was on, his songs otherwise)
+    if (!cre.on) return;
+    cre.on = false; cre.piece = null; clearTimeout(cre.endTimer);
+    var g = ensureGen();
+    if (cre.wasMade && made() && g) { g.start(genLane()); return; }
+    if (g && g.playing) g.stop(4);
+    setTimeout(function(){ if (!cre.on && !made()) next('auto'); }, 1500);
+  }
+  function createStop(fade){
+    // stop their song gently (a slow fade), then his music comes back
+    cre.my++;
+    var g = ensureGen(); if (g && g.playing) g.stop(Math.max(2, fade || 3));
+    var wait = Math.max(2, fade || 3) * 1000 + 2500;   // the fade, then a few seconds of quiet
+    clearTimeout(cre.endTimer);
+    cre.endTimer = setTimeout(function(){ createBack(); }, wait);
+    return wait;
+  }
+  function createDuck(f){
+    // lower (f < 1) or bring back (f = 1) their song while a caring note is on screen; never a sudden jump
+    var g = ensureGen(); if (!g || !cre.on || !g.pieceGain || !g.piece) return;
+    var lvl = Math.pow(10, (g.piece.levelDb || 0) / 20) * Math.max(0.1, Math.min(1, +f || 1)), now = g.ctx.currentTime;
+    g.pieceGain.forEach(function(n){ try { n.gain.cancelScheduledValues(now); n.gain.setValueAtTime(n.gain.value, now); n.gain.setTargetAtTime(lvl, now, 0.9); } catch(e){} });
+  }
+  function createHear(inst){ var g = ensureGen(); if (!g) return Promise.reject(new Error('no sound path')); return g.audition(inst); }
+
   // ---------- one made-live piece between two of his songs ----------
   function nearOf(t){ var m = (t && t.mu) || {}; return { key: m.key, minor: !!m.minor, bpm: m.beat }; }
   function weaveDue(){ return weave.ratio > 0 && !made() && current && (weave.since + 1) >= weave.ratio; }
@@ -8641,6 +10351,7 @@ var ZM = (function(){
   function quitWeave(){ if (weave.on) { weave.on = false; if (gen) gen.stop(2); } weave.prep = null; }
 
   function next(reason){
+    if (cre.on && reason !== 'auto') { cre.on = false; cre.my++; clearTimeout(cre.endTimer); if (gen) gen.single = null; }   // the person changed the music during their song
     if (made()) { var g = ensureGen(); if (g) { g.next(genLane()); return; } }
     if (weave.on) quitWeave();   // a change of music during a made piece goes straight to a song
     if (!loaded) { load().then(function(){ next(reason); }); return; }
@@ -8808,14 +10519,14 @@ var ZM = (function(){
     playTrack(t, 'auto', 4);
   }
   function check(){
-    if (blend.active || made() || weave.on) return;
+    if (blend.active || made() || weave.on || cre.on) return;
     var a = active();
     if (!a || !a.duration || isNaN(a.duration)) return;
     var rem = a.duration - a.currentTime;
     if (rem > 0 && rem <= 40) prepWeave();
     if (rem > 0 && rem <= 8) { if (!startWeave(a, rem)) next('auto'); }
   }
-  function onEnded(el){ if (!blend.active && !made() && !weave.on && el === active()) next('auto'); }
+  function onEnded(el){ if (!blend.active && !made() && !weave.on && !cre.on && el === active()) next('auto'); }
   function onError(el){
     if (!el || !el.src) return;
     var bad = fileOf(el.currentSrc || el.src);
@@ -8896,6 +10607,7 @@ var ZM = (function(){
       voiceQuiet: voiceQuiet, soft: soft, adapt: adapt, pools: { calm: pools.calm.length, deepcalm: pools.deepcalm.length, lifting: pools.lifting.length } }; },
     setWeave: function(n){ weave.ratio = Math.max(0, Math.min(6, Math.round(+n || 0))); weave.since = 0; if (!weave.ratio) quitWeave(); },
     mine: function(){ return JSON.parse(JSON.stringify(mine)); }, setMine: setMine, playMine: playMine, styleInsts: styleInsts, listener: listenerId,
+    createPrep: createPrep, createPlay: createPlay, createStop: createStop, createDuck: createDuck, createHear: createHear, creating: function(){ return cre.on; },
     _graph: function(){ return graph; }, _ctx: function(){ return ctx; }, _fallBack: fallBack, _gen: function(){ return gen; }
   };
 })();
@@ -9666,6 +11378,491 @@ var ilMine = (function(){
   return { toggle: toggle, draw: draw, sync: sync, _saved: function(){ return saved; }, _draft: function(){ return draft; } };
 })();
 function toggleMine(){ try { ZM.unlock(); } catch(e){} ilMine.toggle(); }
+
+var ilCreate = (function(){
+  // THE SONG CREATOR. The founder's rules (Dec 16, 2026), built as he wrote them:
+  //  - a detailed way to make a song: fine-tuning, more options, options of harmonious blending,
+  //    so it can calm a person and hold their attention for a few minutes;
+  //  - a gentle redirect after a song is made and played one time; each later song brings the
+  //    redirect sooner and stronger, never too strong, always with love;
+  //  - a gentle stop and redirect within 15 minutes of use, so the person is not there for that.
+  // Every redirect points toward a real person. The wording, the 13-minute note and the length
+  // of the rest are suggestions for the founder's approval.
+  var LIMIT_MS = 15 * 60 * 1000, NOTE_MS = 13 * 60 * 1000, REST_MS = 2 * 60 * 60 * 1000;
+  var KINDS = ['spa', 'symphony', 'pops', 'gospel'];
+  var MORE_KINDS = ['quietstorm', 'neosoul', 'lofi', 'kballad', 'bossa', 'afrosoul', 'country', 'ambient', 'game'];
+  var KIND_EN = { symphony:'Symphony', pops:'Pops', spa:'Spa', gospel:'Gospel calm', quietstorm:'Quiet storm R&B', neosoul:'Neo-soul', lofi:'Lo-fi',
+    kballad:'K-ballad', bossa:'Bossa and bolero', afrosoul:'Afro-soul calm', country:'Acoustic country', ambient:'Ambient', game:'Rest area' };
+  var LEADS = ['flute', 'piano', 'violins', 'clarinet', 'cello', 'harp', 'nylon', 'altosax', 'vibes'];
+  var NAMED = ['piano', 'epiano', 'organ', 'violins', 'violas', 'cello', 'cellos', 'flute', 'clarinet', 'oboe', 'bassoon', 'horn', 'harp', 'nylon', 'altosax', 'tenorsax', 'vibes'];
+  var PACE = { slower:-6, asis:0, quicker:4 }, TONE = { darker:-0.6, asis:0, brighter:0.5 }, FULL = { lighter:0.75, asis:1, fuller:1.2 };
+  var EN = {
+    "cr.title": "Make a song",
+    "cr.lead": "Build a short, calm song of your own. Pick, listen, and change it as much as you like.",
+    "cr.why": "Song making rests after about 15 minutes. That is on purpose: music can calm you, and a caring person can help you even more.",
+    "cr.q.kind": "Pick a feeling",
+    "cr.q.inst": "Pick your instruments",
+    "cr.inst.lead": "The tune",
+    "cr.inst.second": "The voice that sings with it",
+    "cr.hear": "Hear it",
+    "cr.q.together": "How they play together",
+    "cr.tg.harmony": "Sing in harmony",
+    "cr.tg.harmony.say": "The second voice sings a little below the tune.",
+    "cr.tg.octave": "One octave apart",
+    "cr.tg.octave.say": "The same tune, lower and softer, like a glow.",
+    "cr.tg.turns": "Take turns",
+    "cr.tg.turns.say": "The second voice answers the tune.",
+    "cr.tg.free": "Its own gentle line",
+    "cr.tg.free.say": "The second voice moves slowly on its own.",
+    "cr.q.harmony": "How rich the chords are",
+    "cr.h.simple": "Simple",
+    "cr.h.simple.say": "Plain, open chords.",
+    "cr.h.warm": "Warm",
+    "cr.h.warm.say": "This style's own chords.",
+    "cr.h.lush": "Lush",
+    "cr.h.lush.say": "Soft, rich chords, like a film.",
+    "cr.blend": "How well they blend",
+    "cr.blend.great": "Very smooth",
+    "cr.blend.good": "Smooth",
+    "cr.blend.ok": "Good",
+    "cr.blend.apart": "They stand apart",
+    "cr.r.darker": "The second voice is darker than the tune, so it wraps around it.",
+    "cr.r.brighter": "The second voice is brighter than the tune, so it can stick out.",
+    "cr.r.family": "They are the same kind of instrument, so they melt together.",
+    "cr.r.mixed": "Two kinds of instrument: a little less blended, a little more color.",
+    "cr.r.apart": "Strings and brass tend to stay apart.",
+    "cr.r.held": "Long, held notes blend best.",
+    "cr.r.plucked": "Both are plucked or struck, so each note stands on its own.",
+    "cr.r.far": "Their notes sit far apart.",
+    "cr.fix.soften": "Make the second voice softer",
+    "cr.fix.best": "Pick the best partner",
+    "cr.fine": "More fine-tuning",
+    "cr.fine.less": "Less fine-tuning",
+    "cr.q.length": "How long",
+    "cr.len.60": "About 1 minute",
+    "cr.len.90": "About 1½ minutes",
+    "cr.len.120": "About 2 minutes",
+    "cr.q.pace": "How fast",
+    "cr.q.tone": "How bright",
+    "cr.t.darker": "Darker",
+    "cr.t.asis": "Just right",
+    "cr.t.brighter": "Brighter",
+    "cr.q.full": "How full",
+    "cr.f.lighter": "Lighter",
+    "cr.f.asis": "Just right",
+    "cr.f.fuller": "Fuller",
+    "cr.q.space": "Chord spacing",
+    "cr.v.auto": "As this style plays it",
+    "cr.v.close": "Close together",
+    "cr.v.open": "Spread out",
+    "cr.q.second": "Second voice level",
+    "cr.sec.softer": "Softer",
+    "cr.sec.louder": "Louder",
+    "cr.sec.is": "{n} steps softer than the tune",
+    "cr.make": "Make my song",
+    "cr.change": "Play it with my changes",
+    "cr.again": "Play again",
+    "cr.new": "Make a new song",
+    "cr.stop": "Stop",
+    "cr.surprise": "Surprise me",
+    "cr.undo": "Undo",
+    "cr.writing": "Writing your song and getting the instruments ready...",
+    "cr.playing": "Playing your song: {kind} ({len}).",
+    "cr.ended": "Your song is finished. It is saved on this device.",
+    "cr.stopped": "Your song is fading out.",
+    "cr.nosound": "This browser could not play the song. Your other music keeps playing.",
+    "cr.surprised": "New choices are ready. Tap Make my song to hear them.",
+    "cr.undone": "Your last change was undone.",
+    "cr.mine": "Your songs",
+    "cr.song": "Song {n}",
+    "cr.privacy": "Your songs stay on this device. They hold no name and no words you typed.",
+    "cr.note": "In about two minutes, song making will rest. You can finish your song.",
+    "cr.now": "Your song",
+    "cr.c1.a": "You made that. Something calm, out of a hard moment. That takes strength.",
+    "cr.c1.b": "That was your song. Making something gentle when things feel heavy is a real strength.",
+    "cr.c1.c": "Listen to what you just made. That calm came from you.",
+    "cr.c1.ask": "Would it be okay to talk with a real person for a few minutes too? It is free, and you choose what you share.",
+    "cr.c2.a": "You have made two songs now, and they are lovely. I care about how you are doing, not only the music.",
+    "cr.c2.b": "Your music is getting more beautiful. And you matter more than any song.",
+    "cr.c2.c": "Two songs, made with care. I would love for you to have some care from a person, too.",
+    "cr.c2.ask": "Would you let a caring person hear how you are? They are ready right now.",
+    "cr.c3.a": "I love that you keep creating. I also do not want you to carry this alone.",
+    "cr.c3.b": "You have shown real strength in every song. Now let someone stand with you.",
+    "cr.c3.c": "Your songs are beautiful, and so are you. You deserve a real person beside you right now.",
+    "cr.c3.ask": "Will you reach out with me now? A caring person is ready to listen.",
+    "cr.c3.words": "You do not have to explain everything. You can start with: I am not okay right now.",
+    "cr.rest.a": "We made music together for a while. Let's rest the song maker now.",
+    "cr.rest.ask": "I would love for you to talk with someone who can be with you right now.",
+    "cr.rest.saved": "Your songs are saved on this device. Song making will be ready again after a rest.",
+    "cr.h.call": "Call 988 now",
+    "cr.h.text": "Text 988",
+    "cr.h.chat": "Chat with 988 online",
+    "cr.h.trust": "Text someone I trust",
+    "cr.h.trust.body": "Can you talk for a few minutes? I could use someone right now.",
+    "cr.h.talk": "Keep talking with InnerLight",
+    "cr.h.keep": "Keep making music",
+    "cr.h.what": "What happens when I reach out to 988?",
+    "cr.h.what.say": "988 is free, any hour. A trained person listens. You choose what to share, and you can stay anonymous. Most calls are just talking. In rare cases, if someone's life is in danger right now, they may send help in person.",
+    "cr.close": "Close",
+    "mine.k.more": "Show more kinds", "mine.k.less": "Show fewer kinds",
+    "mine.p.slower": "Slower", "mine.p.asis": "Just right", "mine.p.quicker": "A little faster",
+    "mine.s.symphony.say": "Soft orchestra: strings, flute and harp.",
+    "mine.s.spa.say": "Piano, harp and chimes, very slow, with far-off waves.",
+    "mine.s.pops.say": "Light orchestra with piano and a gentle beat.",
+    "mine.s.gospel.say": "Warm organ and piano, like a quiet church.",
+    "mine.s.quietstorm.say": "Slow, smooth R&B with soft keys and sax.",
+    "mine.s.neosoul.say": "Mellow soul chords with a relaxed feel.",
+    "mine.s.lofi.say": "Soft, dusty keys and a lazy beat.",
+    "mine.s.kballad.say": "A tender ballad in the style loved in Korea.",
+    "mine.s.bossa.say": "Gentle nylon guitar from Brazil, and Latin bolero.",
+    "mine.s.afrosoul.say": "Warm, calm grooves with African roots.",
+    "mine.s.country.say": "Acoustic guitars and a front-porch feel.",
+    "mine.s.ambient.say": "Long, floating sounds with almost no beat.",
+    "mine.s.game.say": "Peaceful music like a rest stop in a video game."
+  };
+  function t(key, fb){
+    try { var d = (typeof I18N !== 'undefined') ? I18N[window._ilLang || 'en'] : null;
+      if (d && d[key] != null) { var s = document.createElement('span'); s.innerHTML = d[key]; return s.textContent; } } catch(e){}
+    return fb != null ? fb : (EN[key] != null ? EN[key] : key);
+  }
+  function tf(key, map){ var s = t(key); Object.keys(map || {}).forEach(function(k){ s = s.split('{' + k + '}').join(map[k]); }); return s; }
+  function kindName(k){ return t('mine.s.' + k, KIND_EN[k] || k); }
+  function instName(i){ return t('cr.i.' + i, INST_EN[i] || i); }
+  var INST_EN = { piano:'Piano', epiano:'Electric piano', organ:'Organ', violins:'Violins', violas:'Violas', cello:'Cello', cellos:'Cello section',
+    flute:'Flute', clarinet:'Clarinet', oboe:'Oboe', bassoon:'Bassoon', horn:'French horn', harp:'Harp', nylon:'Nylon guitar',
+    altosax:'Alto sax', tenorsax:'Tenor sax', vibes:'Vibraphone' };
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function box(){ return document.getElementById('music-create'); }
+  function now(){ return Date.now(); }
+  function metricSafe(a, b){ try { metric(a, b); } catch(e){} }
+
+  // ---------- the clock: 15 minutes of use, kept across closing and reopening ----------
+  var clock = (function(){ try { return JSON.parse(localStorage.getItem('il_create') || '{}') || {}; } catch(e){ return {}; } })();
+  function keepClock(){ try { localStorage.setItem('il_create', JSON.stringify(clock)); } catch(e){} }
+  function freshen(){
+    var n = now();
+    if (clock.restUntil && n >= clock.restUntil) { clock = {}; noted = false; if (card && card.level === 'rest') card = null; }   // the rest is over: a fresh 15 minutes
+    else if (!clock.restUntil && clock.last && n - clock.last > REST_MS) { clock = {}; } // a long break also starts fresh
+    clock.used = +clock.used || 0; clock.songs = +clock.songs || 0; clock.level = +clock.level || 0;
+    keepClock();
+  }
+  function resting(){ return !!(clock.restUntil && now() < clock.restUntil); }
+  var songs = (function(){ try { var a = JSON.parse(localStorage.getItem('il_create_songs') || '[]'); return Array.isArray(a) ? a.slice(0, 8) : []; } catch(e){ return []; } })();
+  function keepSongs(){ try { localStorage.setItem('il_create_songs', JSON.stringify(songs.slice(0, 8))); } catch(e){} }
+
+  // ---------- the person's choices ----------
+  function partners(lead){
+    var list = [];
+    try { list = ZG.blendPartners(lead).filter(function(i){ return NAMED.indexOf(i) >= 0; }); } catch(e){}
+    return list.slice(0, 4);
+  }
+  function fresh(){
+    return { style:'spa', lead:'flute', second:'clarinet', together:'harmony', harmony:'warm', seconds:90, pace:'asis', tone:'asis', full:'asis', voicing:'auto', secondDb:-2 };
+  }
+  var draft = (function(){ try { var d = JSON.parse(localStorage.getItem('il_create_draft') || 'null'); return d && d.lead ? clean(d) : fresh(); } catch(e){ return fresh(); } })();
+  function clean(d){
+    var f = fresh(), o = {};
+    o.style = (KINDS.concat(MORE_KINDS).indexOf(d.style) >= 0) ? d.style : f.style;
+    o.lead = LEADS.indexOf(d.lead) >= 0 ? d.lead : f.lead;
+    o.second = (NAMED.indexOf(d.second) >= 0 && d.second !== o.lead) ? d.second : (partners(o.lead)[0] || null);
+    o.together = ['harmony', 'octave', 'turns', 'free'].indexOf(d.together) >= 0 ? d.together : f.together;
+    o.harmony = ['simple', 'warm', 'lush'].indexOf(d.harmony) >= 0 ? d.harmony : f.harmony;
+    o.seconds = [60, 90, 120].indexOf(+d.seconds) >= 0 ? +d.seconds : f.seconds;
+    o.pace = PACE.hasOwnProperty(d.pace) ? d.pace : f.pace;
+    o.tone = TONE.hasOwnProperty(d.tone) ? d.tone : f.tone;
+    o.full = FULL.hasOwnProperty(d.full) ? d.full : f.full;
+    o.voicing = ['auto', 'close', 'open'].indexOf(d.voicing) >= 0 ? d.voicing : f.voicing;
+    o.secondDb = Math.max(-9, Math.min(0, Math.round((+d.secondDb || 0) * 2) / 2));
+    return o;
+  }
+  function keepDraft(){ try { localStorage.setItem('il_create_draft', JSON.stringify(draft)); } catch(e){} }
+  var undo = [];
+  function change(fn){ undo.push(JSON.stringify(draft)); if (undo.length > 12) undo.shift(); fn(draft); draft = clean(draft); keepDraft(); changed = true; say(null); draw(); }
+  function recipeOf(d, seed){
+    var S = (window.ZG && ZG.STYLES && ZG.STYLES[d.style]) || { bpm:[56, 72] };
+    var start = Math.min(74, Math.round((S.bpm[0] + S.bpm[1]) / 2));
+    var r = { seed: seed, style: d.style, tension: 0.3, startBpm: start, pieceIndex: 0, include: [], exclude: [],
+      tempoBias: PACE[d.pace] || 0, density: FULL[d.full] || 1, brightness: TONE[d.tone] || 0,
+      seconds: d.seconds, harmony: d.harmony,
+      doubling: d.together === 'harmony' ? 'thirds' : (d.together === 'octave' ? 'octave' : 'none'),
+      blend: d.together === 'turns' ? 'conversation' : 'glow', secondDb: d.secondDb,
+      band: { melody: d.lead, second: d.second || null } };
+    if (d.voicing !== 'auto') r.voicing = d.voicing;
+    return r;
+  }
+
+  // ---------- making and playing ----------
+  var song = null, fromList = false, playing = false, changed = true, status = null, card = null, showFine = false, showKinds = false, noted = false, keepTimer = null, laterTimer = null;
+  function say(kind, text){ status = kind ? { kind: kind, text: text } : null; }
+  function lenWord(sec){ return t('cr.len.' + sec); }
+  function make(asNew){
+    if (resting()) { draw(); return; }
+    try { ZM.unlock(); } catch(e){}
+    var seed = (asNew || !song) ? (Math.floor(Math.random() * 2000000) + 11) : song.seed;
+    var rc = recipeOf(draft, seed), isNew = asNew || !song;
+    say('wait', t('cr.writing')); draw();
+    ZM.createPrep(rc).then(function(p){
+      if (resting()) return;
+      if (isNew) {
+        clock.songs = (clock.songs || 0) + 1; keepClock();
+        song = { seed: seed, n: clock.songs, heard: 0 };
+        songs.unshift({ recipe: rc, n: song.n, style: rc.style, seconds: Math.round(p.length), made: now() }); keepSongs();
+      } else if (songs.length && songs[0].n === song.n) { songs[0].recipe = rc; songs[0].seconds = Math.round(p.length); keepSongs(); }
+      changed = false;
+      start(p, isNew);
+    }, function(){ say('wait', t('cr.nosound')); draw(); });
+  }
+  function start(p, isNew, listed){
+    fromList = !!listed;
+    playing = ZM.createPlay(p, function(){ ended(); });
+    if (!playing) { say('wait', t('cr.nosound')); draw(); return; }
+    say('ok', tf('cr.playing', { kind: kindName(p.style), len: lenWord(draft.seconds) }));
+    metricSafe('create_song', p.style + ':' + (song ? song.n : 0));
+    // the redirect ladder: song 1 after it plays once; song 2 halfway through; song 3 and on, soon after it starts
+    clearTimeout(laterTimer);
+    var n = song ? song.n : 1, crisis = !!window._crisisActive;
+    var step = Math.min(3, n + (crisis ? 1 : 0));   // in a crisis the gentle redirect comes one step sooner (suggestion)
+    if (isNew && step === 2) laterTimer = setTimeout(function(){ if (playing) redirect(2); }, Math.max(15, p.length * 0.5) * 1000);
+    if (isNew && step >= 3) laterTimer = setTimeout(function(){ if (playing) redirect(3); }, 12000);
+    if (isNew) song.step = step;
+    draw();
+  }
+  function ended(){
+    playing = false;
+    if (song && !fromList) song.heard++;
+    say('ok', t('cr.ended'));
+    if (song && song.heard === 1 && song.step === 1 && !card) redirect(1);   // made and played one time: the first gentle redirect
+    draw();
+  }
+  function stop(){ clearTimeout(laterTimer); if (playing) { ZM.createStop(3); playing = false; say('ok', t('cr.stopped')); } draw(); }
+  function replay(rc, listed){
+    if (resting()) return;
+    try { ZM.unlock(); } catch(e){}
+    say('wait', t('cr.writing')); draw();
+    ZM.createPrep(rc).then(function(p){ if (resting()) return; start(p, false, listed); }, function(){ say('wait', t('cr.nosound')); draw(); });
+  }
+  function surprise(){
+    change(function(d){
+      var pick = function(a){ return a[Math.floor(Math.random() * a.length)]; };
+      d.style = pick(KINDS); d.lead = pick(LEADS); d.second = partners(d.lead)[0] || null;
+      d.together = pick(['harmony', 'octave', 'turns']); d.harmony = pick(['warm', 'lush']); d.secondDb = -2;
+    });
+    say('ok', t('cr.surprised')); draw();
+  }
+
+  // ---------- the gentle redirect: always toward a real person, always with love ----------
+  function pickLine(level){
+    var keys = ['a', 'b', 'c'], last = clock.lastLine || '', pool = keys.filter(function(k){ return ('c' + level + '.' + k) !== last; });
+    var k = 'cr.c' + level + '.' + pool[Math.floor(Math.random() * pool.length)];
+    clock.lastLine = k.slice(3); keepClock();
+    return k;
+  }
+  function redirect(level){
+    if (card && card.level >= level) return;
+    clock.level = Math.max(clock.level || 0, level); keepClock();
+    card = { level: level, line: pickLine(level), at: now(), keepOk: level < 3, what: false };
+    if (playing) { try { ZM.createDuck(level === 2 ? 0.4 : 0.25); } catch(e){} }   // the song keeps going, softly, under the note
+    metricSafe('create_redirect', String(level));
+    if (level >= 3) { clearTimeout(keepTimer); keepTimer = setTimeout(function(){ if (card && card.level === level) { card.keepOk = true; draw(); } }, 8000); }
+    var b = box(); if (b && b.hidden) { /* shown the next time they open it */ }
+    draw(true);
+  }
+  function rest(){
+    // 15 minutes of use: let the song fade out slowly, a few seconds of quiet, then a loving note toward a person
+    if (clock.restUntil) return;
+    clock.restUntil = now() + REST_MS; keepClock();
+    clearTimeout(laterTimer); clearTimeout(keepTimer);
+    var wait = 0;
+    if (playing) { wait = ZM.createStop(10); playing = false; say('ok', t('cr.stopped')); }
+    metricSafe('create_rest', String(clock.songs || 0));
+    card = null; draw();
+    setTimeout(function(){ card = { level: 'rest', line: 'cr.rest.a', at: now(), keepOk: false, what: false }; draw(true); }, wait);
+  }
+  function choose(what){
+    metricSafe('create_choice', (card ? card.level : '-') + ':' + what);
+    if (what === 'keep') { card = null; try { ZM.createDuck(1); } catch(e){} draw(); return; }
+    if (what === 'chat') { try { if (typeof performBridgeAction === 'function') performBridgeAction('chat_988'); else window.open('https://988lifeline.org/chat/', '_blank'); } catch(e){} return; }
+    if (what === 'talk') {
+      var b = box(); if (b) b.hidden = true;
+      var btn = document.getElementById('cr-btn'); if (btn) btn.setAttribute('aria-expanded', 'false');
+      var m = document.getElementById('message'); if (m) { try { m.focus(); m.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e){} }
+    }
+  }
+  function cardView(){
+    var c = el('div', 'cr-card'); c.setAttribute('role', 'group'); c.setAttribute('aria-labelledby', 'cr-card-h');
+    var rest = card.level === 'rest';
+    var h = el('p', 'cr-card-h', t(card.line)); h.id = 'cr-card-h'; h.setAttribute('tabindex', '-1'); c.appendChild(h);
+    c.appendChild(el('p', 'cr-card-ask', t(rest ? 'cr.rest.ask' : 'cr.c' + card.level + '.ask')));
+    if (card.level === 3 || rest) c.appendChild(el('p', 'cr-card-words', t('cr.c3.words')));
+    var row = el('div', 'cr-help');
+    var call = el('a', 'cr-hbtn cr-call', '📞  ' + t('cr.h.call')); call.href = 'tel:988'; call.onclick = function(){ choose('call'); }; row.appendChild(call);
+    var txt = el('a', 'cr-hbtn', '💬  ' + t('cr.h.text')); txt.href = 'sms:988'; txt.onclick = function(){ choose('text'); }; row.appendChild(txt);
+    var chat = el('button', 'cr-hbtn', '🌐  ' + t('cr.h.chat')); chat.type = 'button'; chat.onclick = function(){ choose('chat'); }; row.appendChild(chat);
+    var tr2 = el('a', 'cr-hbtn', '🤝  ' + t('cr.h.trust')); tr2.href = 'sms:?&body=' + encodeURIComponent(t('cr.h.trust.body')); tr2.onclick = function(){ choose('trust'); }; row.appendChild(tr2);
+    var talk = el('button', 'cr-hbtn', '💛  ' + t('cr.h.talk')); talk.type = 'button'; talk.onclick = function(){ choose('talk'); }; row.appendChild(talk);
+    c.appendChild(row);
+    var w = el('button', 'cr-link', t('cr.h.what')); w.type = 'button'; w.setAttribute('aria-expanded', card.what ? 'true' : 'false');
+    w.onclick = function(){ card.what = !card.what; draw(); }; c.appendChild(w);
+    if (card.what) c.appendChild(el('p', 'cr-card-what', t('cr.h.what.say')));
+    if (rest) c.appendChild(el('p', 'cr-card-saved', t('cr.rest.saved')));
+    else if (card.keepOk) {
+      var k = el('button', card.level === 1 ? 'cr-keep' : 'cr-link cr-keep-quiet', t('cr.h.keep')); k.type = 'button'; k.onclick = function(){ choose('keep'); }; c.appendChild(k);
+    }
+    return c;
+  }
+
+  // ---------- drawing the panel ----------
+  function opt(cls, on, title, sayText, onclick){
+    var b = el('button', 'mine-opt' + (on ? ' on' : '') + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.appendChild(el('span', 'mine-mark', on ? '✓' : ''));
+    var s = el('span'); s.appendChild(el('b', null, title)); if (sayText) s.appendChild(el('span', 'mine-say', sayText)); b.appendChild(s);
+    b.onclick = onclick; return b;
+  }
+  function chip(text, on, onclick){ var b = el('button', 'mine-chip' + (on ? ' cr-on' : ''), text); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = onclick; return b; }
+  function q(n, title){ var d = el('div', 'mine-q'); var h = el('div', 'mine-h'); h.appendChild(el('span', 'mine-n', String(n))); h.appendChild(el('span', null, title)); d.appendChild(h); return d; }
+  function three(key, vals, cur, setter){
+    var d = el('div', 'cr-fine-row'); d.appendChild(el('div', 'mine-h2', t(key)));
+    var r = el('div', 'mine-chips'); vals.forEach(function(v){ r.appendChild(chip(v[1], cur === v[0], function(){ change(function(dd){ setter(dd, v[0]); }); })); }); d.appendChild(r); return d;
+  }
+  function hearBtn(inst){
+    var b = el('button', 'cr-hear', '▶ ' + t('cr.hear')); b.type = 'button'; b.setAttribute('aria-label', t('cr.hear') + ': ' + instName(inst));
+    b.onclick = function(ev){ if (ev && ev.stopPropagation) ev.stopPropagation(); try { ZM.unlock(); } catch(e){} try { ZM.createHear(inst).catch(function(){}); } catch(e){} };
+    return b;
+  }
+  function instRow(o, inst){ var w = el('div', 'cr-instrow'); w.appendChild(o); w.appendChild(hearBtn(inst)); return w; }
+  function blendView(){
+    var g = null; try { g = ZG.blendGuide(draft.lead, draft.second, { secondDb: draft.secondDb }); } catch(e){}
+    if (!g || !draft.second) return null;
+    var d = el('div', 'cr-blend');
+    var word = g.score >= 85 ? 'great' : g.score >= 70 ? 'good' : g.score >= 55 ? 'ok' : 'apart';
+    var top = el('div', 'cr-blend-top'); top.appendChild(el('b', null, t('cr.blend') + ': ')); top.appendChild(el('span', 'cr-blend-w', t('cr.blend.' + word) + ' (' + g.score + ')')); d.appendChild(top);
+    var bar = el('div', 'cr-meter'); var fill = el('div', 'cr-meter-fill cr-' + word); fill.style.width = g.score + '%'; bar.appendChild(fill);
+    bar.setAttribute('role', 'meter'); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(g.score)); bar.setAttribute('aria-label', t('cr.blend'));
+    d.appendChild(bar);
+    g.reasons.slice(0, 2).forEach(function(r){ d.appendChild(el('div', 'cr-reason', t('cr.r.' + r))); });
+    var fixes = el('div', 'mine-chips');
+    if (g.fixes.indexOf('soften') >= 0 && draft.secondDb > -9) fixes.appendChild(chip(t('cr.fix.soften'), false, function(){ change(function(dd){ dd.secondDb = Math.max(-9, dd.secondDb - 3); }); }));
+    var best = partners(draft.lead)[0];
+    if (g.score < 85 && best && best !== draft.second) fixes.appendChild(chip(t('cr.fix.best') + ' (' + instName(best) + ')', false, function(){ change(function(dd){ dd.second = best; }); }));
+    if (fixes.children && fixes.children.length) d.appendChild(fixes);
+    return d;
+  }
+  function draw(focusCard){
+    var b = box(); if (!b) return;
+    b.innerHTML = '';
+    freshen();
+    var top = el('div', 'mine-top'); top.appendChild(el('div', 'mine-title', '🎼 ' + t('cr.title')));
+    var x = el('button', 'mine-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t('cr.close')); x.onclick = toggle; top.appendChild(x);
+    b.appendChild(top);
+    if (card) { b.appendChild(cardView()); }
+    if (resting()) {
+      if (!card) { card = { level: 'rest', line: 'cr.rest.a', at: now(), keepOk: false, what: false }; b.appendChild(cardView()); }
+      if (focusCard) { var hh = document.getElementById('cr-card-h'); if (hh && hh.focus) try { hh.focus(); } catch(e){} }
+      return;
+    }
+    b.appendChild(el('p', 'mine-lead', t('cr.lead')));
+    b.appendChild(el('p', 'cr-why', t('cr.why')));
+    // 1. a feeling
+    var q1 = q(1, t('cr.q.kind')), o1 = el('div', 'mine-opts');
+    var kinds = KINDS.slice(); if (showKinds) kinds = kinds.concat(MORE_KINDS);
+    if (kinds.indexOf(draft.style) < 0) kinds.push(draft.style);
+    kinds.forEach(function(k){ o1.appendChild(opt('', draft.style === k, kindName(k), t('mine.s.' + k + '.say', ''), function(){ change(function(d){ d.style = k; }); })); });
+    q1.appendChild(o1);
+    var mk = el('button', 'mine-link', showKinds ? t('mine.k.less') : t('mine.k.more')); mk.type = 'button'; mk.onclick = function(){ showKinds = !showKinds; draw(); }; q1.appendChild(mk);
+    b.appendChild(q1);
+    // 2. instruments, and how well they blend
+    var q2 = q(2, t('cr.q.inst'));
+    q2.appendChild(el('div', 'mine-h2', t('cr.inst.lead')));
+    var o2 = el('div', 'mine-opts cr-insts');
+    LEADS.forEach(function(i){ o2.appendChild(instRow(opt('', draft.lead === i, instName(i), null, function(){ change(function(d){ d.lead = i; if (d.second === i || !d.second) d.second = partners(i)[0] || null; }); }), i)); });
+    q2.appendChild(o2);
+    q2.appendChild(el('div', 'mine-h2', t('cr.inst.second')));
+    var o3 = el('div', 'mine-opts cr-insts'), plist = partners(draft.lead);
+    if (draft.second && plist.indexOf(draft.second) < 0) plist.push(draft.second);
+    plist.forEach(function(i){ o3.appendChild(instRow(opt('', draft.second === i, instName(i), null, function(){ change(function(d){ d.second = i; }); }), i)); });
+    q2.appendChild(o3);
+    var bl = blendView(); if (bl) q2.appendChild(bl);
+    b.appendChild(q2);
+    // 3. how they play together
+    var q3 = q(3, t('cr.q.together')), o4 = el('div', 'mine-opts');
+    ['harmony', 'octave', 'turns', 'free'].forEach(function(k){ o4.appendChild(opt('', draft.together === k, t('cr.tg.' + k), t('cr.tg.' + k + '.say'), function(){ change(function(d){ d.together = k; }); })); });
+    q3.appendChild(o4); b.appendChild(q3);
+    // 4. how rich the chords are
+    var q4 = q(4, t('cr.q.harmony')), o5 = el('div', 'mine-opts three');
+    ['simple', 'warm', 'lush'].forEach(function(k){ o5.appendChild(opt('', draft.harmony === k, t('cr.h.' + k), t('cr.h.' + k + '.say'), function(){ change(function(d){ d.harmony = k; }); })); });
+    q4.appendChild(o5); b.appendChild(q4);
+    // more fine-tuning, behind one tap
+    var fl = el('button', 'mine-link', showFine ? t('cr.fine.less') : t('cr.fine')); fl.type = 'button'; fl.setAttribute('aria-expanded', showFine ? 'true' : 'false');
+    fl.onclick = function(){ showFine = !showFine; draw(); }; b.appendChild(fl);
+    if (showFine) {
+      var fine = el('div', 'mine-more');
+      fine.appendChild(three('cr.q.length', [[60, t('cr.len.60')], [90, t('cr.len.90')], [120, t('cr.len.120')]], draft.seconds, function(d, v){ d.seconds = v; }));
+      fine.appendChild(three('cr.q.pace', [['slower', t('mine.p.slower')], ['asis', t('mine.p.asis')], ['quicker', t('mine.p.quicker')]], draft.pace, function(d, v){ d.pace = v; }));
+      fine.appendChild(three('cr.q.tone', [['darker', t('cr.t.darker')], ['asis', t('cr.t.asis')], ['brighter', t('cr.t.brighter')]], draft.tone, function(d, v){ d.tone = v; }));
+      fine.appendChild(three('cr.q.full', [['lighter', t('cr.f.lighter')], ['asis', t('cr.f.asis')], ['fuller', t('cr.f.fuller')]], draft.full, function(d, v){ d.full = v; }));
+      fine.appendChild(three('cr.q.space', [['auto', t('cr.v.auto')], ['close', t('cr.v.close')], ['open', t('cr.v.open')]], draft.voicing, function(d, v){ d.voicing = v; }));
+      var sr = el('div', 'cr-fine-row'); sr.appendChild(el('div', 'mine-h2', t('cr.q.second')));
+      var sc = el('div', 'mine-chips');
+      sc.appendChild(chip('−  ' + t('cr.sec.softer'), false, function(){ change(function(d){ d.secondDb = Math.max(-9, d.secondDb - 1.5); }); }));
+      sc.appendChild(el('span', 'cr-sec-is', tf('cr.sec.is', { n: String(Math.round(-draft.secondDb / 1.5)) })));
+      sc.appendChild(chip('+  ' + t('cr.sec.louder'), false, function(){ change(function(d){ d.secondDb = Math.min(0, d.secondDb + 1.5); }); }));
+      sr.appendChild(sc); fine.appendChild(sr);
+      b.appendChild(fine);
+    }
+    // the big button, and the smaller ones
+    var mainText = !song ? t('cr.make') : (changed ? t('cr.change') : t('cr.again'));
+    var go = el('button', 'mine-play' + (changed ? ' glow' : ''), '▶  ' + mainText); go.type = 'button';
+    go.onclick = function(){ if (!song) make(true); else if (changed) make(false); else replay(songs.length && songs[0].n === song.n ? songs[0].recipe : recipeOf(draft, song.seed)); };
+    b.appendChild(go);
+    var row = el('div', 'mine-chips cr-row');
+    if (playing) row.appendChild(chip('■  ' + t('cr.stop'), false, stop));
+    if (song) row.appendChild(chip('✚  ' + t('cr.new'), false, function(){ make(true); }));
+    row.appendChild(chip('✨  ' + t('cr.surprise'), false, surprise));
+    if (undo.length) row.appendChild(chip('↶  ' + t('cr.undo'), false, function(){ draft = clean(JSON.parse(undo.pop())); keepDraft(); changed = true; say('ok', t('cr.undone')); draw(); }));
+    b.appendChild(row);
+    var st = el('div', 'mine-status'); st.setAttribute('role', 'status');
+    if (status) st.appendChild(el('span', status.kind === 'ok' ? 'mine-ok' : 'mine-wait', status.text));
+    b.appendChild(st);
+    if (noted) b.appendChild(el('div', 'cr-note', t('cr.note')));
+    if (songs.length) {
+      var list = el('div', 'mine-more'); list.appendChild(el('div', 'mine-h2', t('cr.mine')));
+      songs.slice(0, 8).forEach(function(s){
+        var r = el('div', 'mine-piece');
+        r.appendChild(el('span', 'mine-pname', tf('cr.song', { n: String(s.n) }) + ' · ' + kindName(s.style) + ' · ' + t('cr.len.' + (s.recipe && s.recipe.seconds || 90))));
+        r.appendChild(chip('▶ ' + t('cr.again'), false, function(){ replay(s.recipe, !(song && s.n === song.n)); }));
+        list.appendChild(r);
+      });
+      b.appendChild(list);
+    }
+    b.appendChild(el('div', 'mine-privacy', t('cr.privacy')));
+    if (focusCard) { var fh = document.getElementById('cr-card-h'); if (fh && fh.focus) try { fh.focus(); } catch(e){} }
+  }
+
+  // ---------- counting the minutes of use ----------
+  var lastTick = 0;
+  function tick(){
+    var n = now(), b = box(), open = b && !b.hidden && !document.hidden, using = open || playing;
+    if (lastTick && using && !resting()) {
+      freshen();
+      clock.used = (clock.used || 0) + Math.min(5000, n - lastTick); clock.last = n; keepClock();
+      if (!noted && clock.used >= NOTE_MS && clock.used < LIMIT_MS) { noted = true; draw(); }
+      if (clock.used >= LIMIT_MS) rest();
+    }
+    lastTick = n;
+  }
+  setInterval(tick, 1000);
+
+  function toggle(){
+    var b = box(); if (!b) return;
+    b.hidden = !b.hidden;
+    var btn = document.getElementById('cr-btn'); if (btn) btn.setAttribute('aria-expanded', b.hidden ? 'false' : 'true');
+    if (!b.hidden) { freshen(); draw(!!card); }
+  }
+  return { toggle: toggle, draw: draw, _state: function(){ return { clock: clock, draft: draft, song: song, playing: playing, card: card, songs: songs, noted: noted }; },
+    _limits: { LIMIT_MS: LIMIT_MS, NOTE_MS: NOTE_MS, REST_MS: REST_MS } };
+})();
+function toggleCreate(){ try { ZM.unlock(); } catch(e){} ilCreate.toggle(); }
+
 
 // ISO EASE (researched): the dose-response literature finds the strongest
 // anxiety reduction around 24 minutes, with music shifting toward calm — the

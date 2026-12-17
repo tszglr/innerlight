@@ -121,6 +121,22 @@
     var iv = QUAL[q][up ? 'M' : 'm'];
     return { tok: tok, root: root, iv: iv, pcs: iv.map(function (x) { return pc(root + x); }), minor: !up };
   }
+  // harmony richness for the song creator. simple: plain three-note chords. lush: soft sevenths and ninths that stay
+  // inside the key (major 9 on I and IV, minor 9 on ii and vi, minor 7 on iii, a soft suspended V). Never diminished or clashing chords.
+  function reharm(tok, mode) {
+    if (!mode || mode === 'warm') return tok;
+    var m = /^(b?)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)(.*)$/.exec(tok);
+    if (!m) return tok;
+    var head = m[1] + m[2], q = m[3], up = m[2] === m[2].toUpperCase(), deg = m[2].toUpperCase();
+    if (deg === 'VII' && !up && !m[1]) return mode === 'simple' ? 'V' : 'V9sus';   // no diminished chord
+    if (mode === 'simple') { if (q === 'sus' || q === 'sus2') return tok; if (q === '9sus') return head + 'sus'; return head; }
+    if (['', '7', 'add9', '6'].indexOf(q) === -1) return tok;   // already rich
+    if (m[1]) return head + 'add9';
+    if (!up) return (deg === 'II' || deg === 'VI') ? head + '9' : head + '7';
+    if (deg === 'I' || deg === 'IV') return head + 'maj9';
+    if (deg === 'V') return 'V9sus';
+    return head + (q === '6' ? '6' : 'add9');
+  }
   // the notes a pad plays: leave the root to the bass, keep the colour (3rd, 7th, 9th, 13th) first
   function padPcs(ch, n) {
     var iv = ch.iv.slice(), order = [];
@@ -335,6 +351,15 @@
     var a0 = clamp((0.2 + 0.5 * tension) * Math.pow(0.85, idx), 0.15, 0.7);
     var densityUser = clamp(opts.density != null ? +opts.density : 1, 0.5, 1.3);
     var bright = clamp(opts.brightness != null ? +opts.brightness : 0, -1, 1);
+    // the song creator's choices (all off unless given, so every older piece stays note for note the same)
+    var ext = {
+      seconds: opts.seconds != null && isFinite(+opts.seconds) ? clamp(+opts.seconds, 45, 150) : null,
+      harmony: ['simple', 'warm', 'lush'].indexOf(opts.harmony) !== -1 ? opts.harmony : null,
+      voicing: ['close', 'open'].indexOf(opts.voicing) !== -1 ? opts.voicing : null,
+      doubling: ['none', 'octave', 'thirds'].indexOf(opts.doubling) !== -1 ? opts.doubling : null,
+      blend: ['glow', 'conversation'].indexOf(opts.blend) !== -1 ? opts.blend : null,
+      secondDb: opts.secondDb != null && isFinite(+opts.secondDb) ? clamp(+opts.secondDb, -9, 0) : null
+    };
 
     // key: the same key, or a calmer step (down, or to the key of IV); never up a step
     var keys = [0, 2, 3, 5, 7, 8, 10];
@@ -354,7 +379,17 @@
     // form: intro, A, A again, B, A once more, outro (about 3 to 5 minutes)
     var form = [['intro', 4], ['A', 8], ['A2', 8], ['B', 8], ['A3', 8], ['outro', 4]];
     var BPB = S.bpb || 4;
-    if (40 * BPB / ((bpm + Math.max(settle, bpm - 4)) / 2) < 2.8) form.splice(5, 0, ['B2', 8], ['A4', 8]);   // under about 3 minutes: one more B and A
+    if (ext.seconds) {   // the person chose a short song: the form closest to that length, always ending on its soft outro
+      var avgBpm = (bpm + Math.max(settle, bpm - 2)) / 2, wantBars = ext.seconds * avgBpm / 60 / BPB;
+      var FORMS = [];
+      [[['A', 8]], [['A', 8], ['B', 8]], [['A', 8], ['A2', 8], ['B', 8]], [['A', 8], ['A2', 8], ['B', 8], ['A3', 8]]].forEach(function (core) {
+        [2, 4].forEach(function (i) { [4, 6].forEach(function (o) { FORMS.push([['intro', i]].concat(core, [['outro', o]])); }); });
+      });
+      form = FORMS.reduce(function (best, f) {
+        var n = f.reduce(function (a, x) { return a + x[1]; }, 0), nb = best.reduce(function (a, x) { return a + x[1]; }, 0);
+        return Math.abs(n - wantBars) < Math.abs(nb - wantBars) ? f : best;
+      }, FORMS[0]).map(function (f) { return f.slice(); });
+    } else if (40 * BPB / ((bpm + Math.max(settle, bpm - 4)) / 2) < 2.8) form.splice(5, 0, ['B2', 8], ['A4', 8]);   // under about 3 minutes: one more B and A
     var bars = 0; form.forEach(function (f) { bars += f[1]; });
     var totalBeats = bars * BPB;
     var estMin = totalBeats / bpm;   // close enough to set the glide
@@ -362,17 +397,18 @@
     endBpm = Math.min(endBpm, bpm);
 
     // chords, bar by bar
-    var progA = choose(r, S.prog), progB = choose(r, S.B), progA2 = r() < 0.5 ? progA : choose(r, S.prog);
+    var H = function (tok) { return reharm(tok, ext.harmony); }, HL = function (a) { return ext.harmony ? a.map(H) : a; };
+    var progA = HL(choose(r, S.prog)), progB = HL(choose(r, S.B)), progA2 = r() < 0.5 ? progA : HL(choose(r, S.prog));
     var chordsByBar = [], secOfBar = [];
     form.forEach(function (f) {
       var name = f[0], len = f[1], p = (name === 'B' || name === 'B2') ? progB : (name === 'A2' || name === 'A4' ? progA2 : progA);
       var slots = Math.ceil(len / S.hr), toks = [];
       for (var s = 0; s < slots; s++) toks.push(p[s % p.length]);
       if (name !== 'intro' && name !== 'outro') {
-        var cad = choose(r, S.cad);
+        var cad = HL(choose(r, S.cad));
         if (cad.length <= slots) for (var c = 0; c < cad.length; c++) toks[slots - cad.length + c] = cad[c];
       }
-      if (name === 'outro') { toks = []; for (s = 0; s < slots; s++) toks.push(s === slots - 1 ? S.cad[0][S.cad[0].length - 1] : (s % 2 ? p[0] : S.cad[0][0])); }
+      if (name === 'outro') { var cad0 = HL(S.cad[0]); toks = []; for (s = 0; s < slots; s++) toks.push(s === slots - 1 ? cad0[cad0.length - 1] : (s % 2 ? p[0] : cad0[0])); }
       for (var b = 0; b < len; b++) { chordsByBar.push(parseChord(toks[Math.floor(b / S.hr)], key)); secOfBar.push(name); }
     });
     var chordAt = function (beat) { return chordsByBar[clamp(Math.floor(beat / BPB), 0, bars - 1)]; };
@@ -402,6 +438,7 @@
     var ob = opts.band || {}, usable = function (x) { return x && INST[x] && !INST[x].fx && exclude.indexOf(x) === -1; };
     if (usable(ob.melody)) { band.melody = ob.melody; if (band.melody2 === ob.melody) band.melody2 = null; }
     if (usable(ob.bass)) band.bass = ob.bass;
+    if (usable(ob.second) && ob.second !== band.melody) band.counter = ob.second;
     if (ob.color === 'none') band.color = null; else if (usable(ob.color)) band.color = ob.color;
     if (ob.pad === 'strings' || usable(ob.pad)) padInst = ob.pad;
     if (include.length && band.counter && include.indexOf(band.counter) === -1 && S.counter.some(function (p) { return include.indexOf(p[0]) !== -1; })) band.counter = pickInst(S.counter, null);
@@ -427,11 +464,14 @@
 
     // pad: a sustained chord each chord change, voice-led
     var prevV = null, padN = S.padVoices || 3;
+    if (ext.harmony === 'simple') padN = 3; else if (ext.harmony === 'lush') padN = Math.min(5, padN + 1);
+    var openV = ext.voicing ? ext.voicing === 'open' : padInst === 'strings';
     var pr = [S.padRange[0] + Math.round(bright * 2), S.padRange[1] + Math.round(bright * 2)];
     for (var b = 0; b < bars; b += S.hr) {
       if (padInst === 'none') break;
       var ch = chordsByBar[b];
-      var v = voiceLead(padPcs(ch, padN), prevV, pr[0], pr[1], padInst === 'strings'); prevV = v;
+      var v = ext.voicing ? voiceLead(padPcs(ch, padN), prevV, openV ? pr[0] : Math.max(pr[0], 55), Math.min(pr[1], 84), openV)
+                          : voiceLead(padPcs(ch, padN), prevV, pr[0], pr[1], padInst === 'strings'); prevV = v;
       var len = Math.min(S.hr, bars - b) * BPB, padVel = baseVel * dbv(-9);
       for (var i = 0; i < v.length; i++) {
         var inst = padInst;
@@ -581,14 +621,31 @@
         notes.forEach(function (nn) {
           var vel = baseVel * (nn.strong ? 1 : 0.87) * (useB ? 0.95 : 1);
           push(inst, nn.t, nn.dur, nn.midi, vel, 'melody');
-          melEvents.push({ t: nn.t, midi: nn.midi });
+          melEvents.push({ t: nn.t, midi: nn.midi, dur: nn.dur, vel: vel });
         });
       }
       bar0 += lenB;
     });
 
+    // the person's own blend: the second instrument sings along with the tune, an octave or a harmony below, a little softer
+    var sDb = (ext.secondDb != null ? ext.secondDb : 0) + (ext.blend === 'glow' ? -1.5 : 0);
+    if (ext.doubling && ext.doubling !== 'none' && band.counter) {
+      var dI = band.counter, dR = INST[dI].range;
+      melEvents.forEach(function (m) {
+        var n;
+        if (ext.doubling === 'octave') n = m.midi - 12;
+        else {   // a third below, on the notes of the key and chord: the way two voices sing in harmony
+          var sc = scaleAt(key, chordAt(m.t)), below = notesIn(sc, m.midi - 5, m.midi - 1);
+          n = below.length >= 2 ? below[below.length - 2] : (below.length ? below[0] : m.midi - 12);
+        }
+        while (n < dR[0]) n += 12;
+        while (n > dR[1]) n -= 12;
+        if (n < dR[0] || n >= m.midi) return;   // always below the tune, never above it
+        push(dI, m.t, m.dur, n, m.vel * dbv(-4 + sDb), 'counter');
+      });
+    }
     // the second voice: slower notes below the tune, moving against it
-    if (band.counter) {
+    if (band.counter && !(ext.doubling && ext.doubling !== 'none')) {
       var cR = INST[band.counter].range, cr = [Math.max(cR[0], 45), Math.min(cR[1], 69)];
       var curC = Math.round((cr[0] + cr[1]) / 2), melAt = function (t) {
         var best = null; for (var i = 0; i < melEvents.length; i++) { if (melEvents[i].t <= t + 1e-6) best = melEvents[i].midi; else break; } return best;
@@ -611,7 +668,8 @@
           });
           if (bestN == null) continue;
           curC = bestN;
-          push(band.counter, tt, half === 0 ? (r() < 0.5 ? 4 : 2) : 2, bestN, baseVel * dbv(-4), 'counter');
+          if (ext.blend === 'conversation' && b % 2 === 0) continue;   // conversation: the second voice answers in the other bar
+          push(band.counter, tt, half === 0 ? (r() < 0.5 ? 4 : 2) : 2, bestN, baseVel * dbv(-4 + sDb + (ext.blend === 'conversation' ? 1 : 0)), 'counter');
         }
       }
     }
@@ -688,12 +746,14 @@
       startBpm: opts.startBpm != null ? +opts.startBpm : null, prevKey: opts.prevKey != null ? opts.prevKey : null, key: opts.key != null ? opts.key : null, pieceIndex: idx, include: include.slice(), exclude: exclude.slice(),
       tempoBias: bias, density: densityUser, brightness: bright };
     if (opts.band) recipe.band = { melody: ob.melody || null, pad: ob.pad || null, bass: ob.bass || null, color: ob.color || null };
+    if (opts.band && ob.second) recipe.band.second = ob.second;
+    Object.keys(ext).forEach(function (k) { if (ext[k] != null) recipe[k] = ext[k]; });
     return {
       v: 2, engine: ENGINE, seed: seed, lane: laneName, style: styleName, name: S.name, levelDb: S.level || 0, mode: 'major', key: key,
       bpm: +bpm.toFixed(2), endBpm: +endBpm.toFixed(2), bars: bars, form: form.map(function (f) { return f[0]; }),
       progression: chordsByBar.map(function (c) { return c.tok; }), band: band, insts: Object.keys(insts),
       length: +secOf(totalBeats).toFixed(3), events: out, recipe: recipe,
-      band: { melody: band.melody, pad: padInst, bass: band.bass, color: band.color },
+      band: { melody: band.melody, pad: padInst, bass: band.bass, color: band.color, second: band.counter || null },
       parts: out.reduce(function (o, e) { o[e.part] = 1; return o; }, {})
     };
   }
@@ -1185,7 +1245,43 @@
       state: this.ctx.state, time: this.ctx.currentTime, playing: this.playing };
   };
 
-  var ZG = { compose: compose, audit: audit, Player: Player, PARTS: PARTS, STRIP: STRIP, cleanStrip: cleanStrip, readLevel: function (an, buf) { return ZG_readLevel(an, buf); }, STYLES: STYLES, LANES: STYLES, INST: INST, RULES: RULES, ENGINE: ENGINE, ROTATE: ROTATE,
+  // how bright each instrument sounds, 0 dark to 1 bright (ordered from published timbre studies), and its family
+  var TONE = { cellos: 0.12, cello: 0.15, basses: 0.05, bassoon: 0.15, horn: 0.18, trombone: 0.22, violas: 0.28, clarinet: 0.30, nylon: 0.32,
+    organ: 0.32, tenorsax: 0.36, harp: 0.38, piano: 0.40, epiano: 0.40, steelgtr: 0.45, egtr: 0.42, flute: 0.46, altosax: 0.48, violins: 0.50,
+    violin: 0.55, vibes: 0.55, bowed: 0.55, oboe: 0.66, sopsax: 0.66, mutedtpt: 0.70, kalimba: 0.70, glass: 0.72, glock: 0.85, chimes: 0.85,
+    pizzbass: 0.10, ebass: 0.10 };
+  var FAMILY = { violin: 'strings', violins: 'strings', violas: 'strings', cellos: 'strings', cello: 'strings', basses: 'strings', bowed: 'strings',
+    flute: 'winds', clarinet: 'winds', oboe: 'winds', bassoon: 'winds', horn: 'brass', trombone: 'brass', mutedtpt: 'brass',
+    altosax: 'sax', tenorsax: 'sax', sopsax: 'sax', piano: 'keys', epiano: 'keys', organ: 'keys', nylon: 'guitar', steelgtr: 'guitar', egtr: 'guitar',
+    harp: 'harp', vibes: 'bells', glock: 'bells', chimes: 'bells', kalimba: 'bells', glass: 'bells' };
+  // a blend score 0-100 for a tune instrument and the second instrument that sings with it, with plain reasons
+  function blendGuide(lead, second, opts) {
+    opts = opts || {};
+    var L = INST[lead], S2 = INST[second];
+    if (!L || !S2 || lead === second) return { score: 100, reasons: [], fixes: [] };
+    var score = 100, reasons = [], fixes = [];
+    var tl = TONE[lead] != null ? TONE[lead] : 0.45, ts = TONE[second] != null ? TONE[second] : 0.45;
+    var over = ts - tl + (opts.secondDb != null ? opts.secondDb * 0.01 : 0);
+    if (over > 0.02) { score -= Math.round(Math.min(35, over * 80)); reasons.push('brighter'); fixes.push('soften'); }
+    else reasons.push('darker');
+    var fl = FAMILY[lead], fs = FAMILY[second];
+    if (fl && fl === fs) reasons.push('family');
+    else if ((fl === 'strings' && fs === 'brass') || (fl === 'brass' && fs === 'strings')) { score -= 18; reasons.push('apart'); fixes.push('family'); }
+    else { score -= 8; reasons.push('mixed'); }
+    if (!L.sus && !S2.sus) { score -= 8; reasons.push('plucked'); fixes.push('held'); }
+    else if (S2.sus) reasons.push('held');
+    var lowOverlap = Math.max(0, Math.min(L.range[1], S2.range[1]) - Math.max(L.range[0], S2.range[0]));
+    if (lowOverlap < 6) { score -= 10; reasons.push('far'); }
+    if (opts.secondDb != null && opts.secondDb <= -2) score += 4;
+    return { score: clamp(Math.round(score), 20, 100), reasons: reasons, fixes: fixes };
+  }
+  // instruments of the same family that sound darker than the tune: the best partners for a blend
+  function blendPartners(lead) {
+    var tl = TONE[lead] != null ? TONE[lead] : 0.45, fam = FAMILY[lead];
+    return Object.keys(TONE).filter(function (k) { return k !== lead && INST[k] && !INST[k].fx && FAMILY[k] && TONE[k] <= tl && k !== 'basses' && k !== 'pizzbass' && k !== 'ebass'; })
+      .sort(function (a, b) { return (FAMILY[b] === fam) - (FAMILY[a] === fam) || TONE[b] - TONE[a]; });
+  }
+  var ZG = { compose: compose, blendGuide: blendGuide, blendPartners: blendPartners, TONE: TONE, FAMILY: FAMILY, reharm: reharm, audit: audit, Player: Player, PARTS: PARTS, STRIP: STRIP, cleanStrip: cleanStrip, readLevel: function (an, buf) { return ZG_readLevel(an, buf); }, STYLES: STYLES, LANES: STYLES, INST: INST, RULES: RULES, ENGINE: ENGINE, ROTATE: ROTATE,
     parseChord: parseChord, makeIR: makeIR, rng: rng, styleKey: styleKey,
     laneFor: function (k) { return styleKey(k); },
     styles: function () { return Object.keys(STYLES).map(function (k) { return { key: k, name: STYLES[k].name, bpm: STYLES[k].bpm.slice() }; }); } };
