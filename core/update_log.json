@@ -2464,6 +2464,13 @@
    "kind": "Improved",
    "what": "The founder's Crisis referrals section on The Watch was rebuilt. It still counts each time the crisis protocol puts 988 in front of a person, counts only and never words. It now shows the state laws that ask for this count (California, Rhode Island, Colorado, Oregon, Washington, Hawaii and New York), how many days are left until each is due, and whether each fact was read from the law itself. One button writes California's yearly report with exactly the three items the law allows, for the founder to check and send himself. The count now follows Pacific time, so a calendar year lines up with California's.",
    "why": "The section had not changed since July and only listed numbers. California's first report is due on or after July 1, 2027, and several other states passed similar laws in 2026, so the founder needs to see what is coming and have the report ready, not rebuild it by hand."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: the research boards now say where the study stands and what to do next",
+   "kind": "Improved",
+   "what": "The founder's research section on The Watch was rebuilt into a study room. A banner at the top names the next step. Plain checks follow, worst first: whether new sessions are coming in, how many camera pulse readings passed the quality check, a fairness question about skin tone, whether people who asked for a person were reached, and progress toward a 70-session pilot. A paperwork checklist (progression rules, pre-registration, consent wording, harms log, public involvement, data sharing) can be marked done. Labels were made honest: the camera pulse is a wellness estimate, not a medical reading; heart variability and the eye and mouth zones are marked experimental; track reactions now describe face movement, not feelings. The scientific method steps are kept, inside a tap-to-open box, and the research basis has a new dated list of what newer studies change.",
+   "why": "The research boards had not changed since they were first built and only listed numbers. Newer studies show camera pulse readings drop out more often for darker skin, that face movement is not a reliable sign of feeling, and that people often calm down on their own after the worst moment. The founder needs the board to say this plainly and point to the next step."
   }
  ]
 }

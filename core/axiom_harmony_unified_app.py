@@ -35,6 +35,7 @@ from zenisys_lab import ZENISYS_LAB_PAGE
 import watch_shell
 import vetting_checks
 import crisis_referrals
+import study_board
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
     get_resolution_tracker
@@ -14821,7 +14822,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v41", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v42", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14835,7 +14836,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16587,7 +16588,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v41")
+    return _info_page("Building in the open", inner, "updates-v42")
 
 
 @app.route("/console")
@@ -22005,8 +22006,9 @@ def admin_dashboard():
             for k in order if tiers.get(k,0))
         meas_pct = 100*tiers.get("measured",0)/ttot
         heart_rows = (f'<div style="font-size:15px;margin-bottom:8px;">Average heart rate: <b>{avg:.0f} bpm</b> '
-                      f'across <b>{h_n}</b> readings &mdash; <b style="color:#5b3df0;">100% session coverage</b>, '
-                      f'{meas_pct:.0f}% high-confidence.</div>' + hbars).replace("#5b3df0","#6a3df0")
+                      f'across <b>{h_n}</b> readings. <b style="color:#6a3df0;">{meas_pct:.0f}% passed the quality check</b> (measured); '
+                      f'the rest were estimated or held, which fill gaps on screen but are not measurements. '
+                      f'Every number here is an estimated pulse from the camera: a wellness estimate, not a medical reading.</div>' + hbars)
     else:
         heart_rows = "<i>No heart readings recorded yet. They gather as people use the camera.</i>"
     # LENS ONE (heart-rate variability) and THE THREE-LENS READING, across
@@ -22028,7 +22030,7 @@ def admin_dashboard():
             for k, v in e.items():
                 a[k] = a.get(k, 0) + v
     if hv_n:
-        lens_rows = (f'<div style="font-size:14px;margin-bottom:6px;">Clean 2-minute variability readings: <b>{hv_n}</b>. '
+        lens_rows = (f'<div style="font-size:14px;margin-bottom:6px;"><b style="color:#B91C5C;">Experimental:</b> phone-camera heart variability is not reliable enough to report yet. Clean 2-minute variability readings: <b>{hv_n}</b>. '
                      f'Average RMSSD <b>{hv_rm/hv_n:.0f} ms</b>, SDNN <b>{hv_sd/hv_n:.0f} ms</b>. '
                      f'Against each person&rsquo;s own first reading: higher (settling) <b>{hv_dir["higher"]}</b>, '
                      f'about the same <b>{hv_dir["same"]}</b>, lower <b>{hv_dir["lower"]}</b>.</div>')
@@ -22075,6 +22077,14 @@ def admin_dashboard():
             for z, a in sorted(zagg.items(), key=lambda x: -(x[1]["sum"]/max(1,x[1]["n"]))))
     else:
         subzone_rows = '<i>No experimental sub-zone data yet. It gathers as people use the camera.</i>'
+    # ---- The study room (Dec 2026): every research check with one next step ----
+    try:
+        study_html = study_board.render_html(
+            study_board.study_checks(m, crisis_referrals.pacific_now().date()),
+            _study_paperwork_load())
+    except Exception as _e:
+        print("[InnerLight] study room failed:", _e)
+        study_html = '<i>The study checks could not be read just now.</i>'
     # ---- Headline KPIs for the rebuilt dashboard hero strip (server-side) ----
     _tot_sessions = sum(max(m[d0].get('sessions', 0), len(m[d0].get('by_session', {}))) for d0 in days) if days else 0
     _tot_messages = sum(m[d0].get('messages', 0) for d0 in days) if days else 0
@@ -23444,7 +23454,7 @@ def admin_dashboard():
     {{ wh["sec-heart"]|safe }}
     <h2 class="ledger" data-sec="sec-heart">Heart signal coverage — research integrity</h2>
     <div class="panel" style="font-size:13.5px;">
-    <div class="hint">Every camera session records a heart value — never blank. Each reading is tagged by how it was obtained, so the data is complete AND honest. Measured = high-confidence true reading; Estimated = best inference from a weaker signal; Baseline-held = last good value briefly held. This is what lets you claim full coverage without overclaiming precision.</div>
+    <div class="hint">Each camera reading is tagged by how it was obtained. Measured = passed the quality check. Estimated = a best guess from a weak signal. Baseline-held = the last good value held for a moment. Only measured readings should be reported as measurements; the others keep the screen steady but are not measurements. All of these are estimates from the camera: a wellness estimate, not a medical reading.</div>
     {{ heart_rows|safe }}
     </div>
     {{ wc.close|safe }}
@@ -23460,7 +23470,7 @@ def admin_dashboard():
     {{ wh["sec-subzones"]|safe }}
     <h2 class="ledger" data-sec="sec-subzones">Experimental biometric sub-zones — the frontier map</h2>
     <div class="panel" id="subzones" style="font-size:13.5px;">
-    <div class="hint">How often each experimental skin zone (near eyes/mouth) agreed with the trusted forehead+cheek reading. Higher % = more trustworthy. This is your own data revealing which frontier zones can be read accurately.</div>
+    <div class="hint"><b>Experimental, not used for any reading.</b> How often each experimental skin zone (near the eyes and mouth) agreed with the forehead and cheek reading. A 2025 review of 70 studies found the forehead and cheeks read the pulse best, and almost no study used the eyes or mouth, where blinking and talking add noise. Keep these zones as a side experiment.</div>
     {{ subzone_rows|safe }}
     </div>
     {{ wc.close|safe }}
@@ -23482,17 +23492,20 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-trackreact"]|safe }}
-    <h2 class="ledger" data-sec="sec-trackreact">Track reactions — the research core (all days shown)</h2>
+    <h2 class="ledger" data-sec="sec-trackreact">Track reactions — face movement during each track (last 14 days)</h2>
+    <div class="hint" style="margin-bottom:8px;">These count face movement in each song's opening minute, against that person's own start: the face eased, did not change, or turned tense. Face movement is not a reliable sign of what someone feels, so read these beside the calm slider, never alone. A track with fewer than 10 plays is too few to judge.</div>
     <div class="tablewrap">
     <table>
-    <tr><th>Track</th><th>Liked (face eased)</th><th>Neutral</th><th>Disliked (face turned)</th></tr>
+    <tr><th>Track</th><th>Face eased</th><th>No change</th><th>Face turned tense</th></tr>
     {{ t_rows|safe }}
     </table>
     </div>
     {{ wc.close|safe }}
 
     {{ wh["sec-scimethod"]|safe }}
-    <h2 class="ledger" id="research" data-sec="sec-scimethod">The scientific method — where this study stands</h2>
+    <h2 class="ledger" id="research" data-sec="sec-scimethod">The study room — where the study stands, and what to do next</h2>
+    {{ study_html|safe }}
+    <details style="margin-top:12px;"><summary style="cursor:pointer;font-weight:700;">The scientific method, step by step</summary>
     <div class="sci-grid">
      <div class="sci"><b>1. Observation (complete)</b><br>Across ~2,500 rideshare trips, agitated passengers reliably settled when calm instrumental music was already playing on entry. Repeated, real-world, years-long observation.</div>
      <div class="sci"><b>2. Question (framed)</b><br>Can adaptive calming sound, delivered during the crisis wait-gap, measurably reduce acute distress?</div>
@@ -23503,6 +23516,24 @@ def admin_dashboard():
      <div class="sci"><b>8. Retest / replication (planned)</b><br>Pilot results, positive or negative, will be re-run before any claim is made. One result is an anecdote; a repeated result is evidence.</div>
      <div class="sci"><b>9. Peer review (sought)</b><br>University research partnership in progress — independent eyes on the method, the data, and the conclusions.</div>
     </div>
+    </details>
+    <script>
+    (function(){
+      var bs = document.querySelectorAll('.sb-pw');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].addEventListener('click', function(){
+          var b = this;
+          var nowDone = b.getAttribute('data-done') !== '1';
+          b.disabled = true;
+          b.textContent = 'Saving';
+          fetch('/api/admin/study/paperwork', {method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({key: b.getAttribute('data-key'), done: nowDone})})
+          .then(function(r){ if (!r.ok) { throw new Error('x'); } location.reload(); })
+          .catch(function(){ b.disabled = false; b.textContent = 'Try again'; });
+        });
+      }
+    })();
+    </script>
     {{ wc.close|safe }}
 
     {{ wh["sec-research-basis"]|safe }}
@@ -23557,6 +23588,17 @@ def admin_dashboard():
      heart-rate variability from 2 minutes of clean signal). Lens three runs as a quiet calm slider in the music
      controls (your choice, option 1, for now): wordless, never asked for, counted only when the person moves
      it. The three-lens reading box shows each lens and whether they agree.</div>
+     <div class="sci" style="grid-column:1/-1;"><b>Checked Dec 16, 2026 — what newer research changes on this board</b><br>
+     <b>Camera pulse:</b> a 2025 study keeps a reading only when at least half the expected beats are found and the signal is clear enough (Physiological Measurement, 2025). Accuracy drops above 80 beats a minute (npj Digital Medicine, Dec 2025), which is common in a crisis.<br>
+     <b>Skin tone:</b> in two recent studies, readings that passed the quality check were about as accurate for darker skin, but far fewer passed (about 25% to 49% for the darkest groups). So the board shows how many readings passed, not only the average.<br>
+     <b>Face zones:</b> a 2025 review of 70 studies found the forehead and cheeks read the pulse best; eye and mouth zones stay a side experiment.<br>
+     <b>Heart variability:</b> it needs about 60 seconds of clean signal, and phone-camera results are still too rough to report (Frontiers in Neuroscience 2020; driving study 2026).<br>
+     <b>Calm slider:</b> sliders track distress well (Behavior Research Methods 2025). A change of about 12 points out of 100 is one a person would likely notice.<br>
+     <b>Before and after:</b> people often calm down on their own after the worst moment (regression to the mean), so a before-and-after change alone cannot show the music helped.<br>
+     <b>Pilot size:</b> about 70 people with a start and end answer is a common pilot target (Teare 2014). Traffic-light checks are set before looking at results (Mellor 2023; Lewis 2021). New reporting guides: CONSORT 2025 and SPIRIT 2025.<br>
+     <b>Music:</b> listening lowers how stressed people say they feel by a modest amount; effects on heart rate are smaller and less certain (eClinicalMedicine, June 2025).<br>
+     <b>Faces:</b> face movement is not a reliable sign of feeling (Barrett et al. 2019). Since Aug 2, 2026, the EU requires telling people when face reading is on.<br>
+     <b>Waiting:</b> about 1 in 5 callers to 988 hang up by one minute of waiting (JAMA Health Forum, Dec 2026), so reaching a person stays the outcome that matters most.</div>
     </div>
     <div class="note"><b style="color:#6a3df0;">Plain reading guide:</b> Sessions = entries that day. Avg time to first sound = tap until
     music (lower is better; phones cannot legally start sound before a tap). Expression shifts = changes in the
@@ -24156,7 +24198,7 @@ def admin_dashboard():
 </script>
 {{ wc.bar|safe }}
 {{ wc.js|safe }}
-</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, lens_rows=lens_rows, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count, wc=_wc, wh=_wh)
+</body></html>""", body=body, bars=bars, t_rows=t_rows, sess_rows=sess_rows, subzone_rows=subzone_rows, heart_rows=heart_rows, lens_rows=lens_rows, study_html=study_html, kpi_cards=kpi_cards, room_rows=room_rows, w_sessions=w_sessions, w_handoffs=w_handoffs, w_messages=w_messages, w_first=w_first, update_log_html=update_log_html, update_log_count=update_log_count, wc=_wc, wh=_wh)
 
 
 # ===========================================================================
@@ -29416,6 +29458,40 @@ def admin_vetting_create():
     _vetting_check_soon(pid)
     return jsonify({"status": "ok", "id": pid, "org": org,
                     "role_label": _PARTNER_ROLE_LABELS.get(role, role)})
+
+# ---- Study room paperwork checklist (founder marks each item done) ----
+_STUDY_PAPERWORK_FILE = os.environ.get(
+    "STUDY_PAPERWORK_FILE", _DATA_DIR + "/innerlight_study_paperwork.json")
+_STUDY_PAPERWORK_LOCK = threading.Lock()
+
+def _study_paperwork_load():
+    try:
+        with open(_STUDY_PAPERWORK_FILE, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+@app.route("/api/admin/study/paperwork", methods=["POST"])
+def admin_study_paperwork():
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    key = str(data.get("key", ""))
+    if key not in {p[0] for p in study_board.PAPERWORK}:
+        return jsonify({"error": "unknown item"}), 400
+    done = bool(data.get("done"))
+    with _STUDY_PAPERWORK_LOCK:
+        d = _study_paperwork_load()
+        if done:
+            d[key] = utc_now()
+        else:
+            d.pop(key, None)
+        tmp = _STUDY_PAPERWORK_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(d, f)
+        os.replace(tmp, _STUDY_PAPERWORK_FILE)
+    return jsonify({"status": "ok", "key": key, "done": done})
 
 @app.route("/api/admin/vetting/decide", methods=["POST"])
 def admin_vetting_decide():
