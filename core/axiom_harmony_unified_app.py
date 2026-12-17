@@ -24865,6 +24865,24 @@ def admin_oncall_set():
                     "available": bool(available), "updated_at": utc_now()})
 
 
+# Support needs the Policy Workbench looks for in what people wrote.
+_POLICY_CLIN = {
+    "crisis / safety": ["suicid","kill myself","end it","hurt myself","harm myself","want to die","not safe"],
+    "anxiety / panic": ["panic","anxious","anxiety","can't breathe","cant breathe","overwhelmed","racing","dread"],
+    "depression / low mood": ["hopeless","worthless","empty","numb","depressed","no point","give up","can't go on"],
+    "grief / loss": ["died","death","lost my","passed away","grief","funeral","miss them"],
+    "trauma": ["abused","assault","attacked","flashback","nightmare","ptsd","trauma"],
+    "substance use": ["drinking","alcohol","relapse","sober","withdrawal","overdose","addicted","using again","getting high","i'm high","im high","was high"],
+    "medication needs": ["medication","meds","prescription","psychiatrist","side effect","refill","off my meds"],
+    "isolation / loneliness": ["alone","lonely","no one","nobody","isolated","by myself"],
+    "sleep": ["can't sleep","cant sleep","insomnia","nightmares","exhausted","no sleep"],
+}
+
+def _policy_clin_word(low, words):
+    """First support word found as a whole word or phrase, so "numb" does not
+    match "number" and "alone" does not match "standalone"."""
+    return _cr.word_hit(low, words)
+
 @app.route("/api/admin/policy/patterns")
 def admin_policy_patterns():
     """Summarize recurring need-patterns across recorded cases + metrics, so the
@@ -24901,24 +24919,14 @@ def admin_policy_patterns():
         pass
     # CLINICAL / SUPPORT patterns — detect need themes across the same cases
     clinical_tally = {}
-    CLIN = {
-        "crisis / safety": ["suicid","kill myself","end it","hurt myself","harm myself","want to die","not safe"],
-        "anxiety / panic": ["panic","anxious","anxiety","can't breathe","cant breathe","overwhelmed","racing","dread"],
-        "depression / low mood": ["hopeless","worthless","empty","numb","depressed","no point","give up","can't go on"],
-        "grief / loss": ["died","death","lost my","passed away","grief","funeral","miss them"],
-        "trauma": ["abused","assault","attacked","flashback","nightmare","ptsd","trauma"],
-        "substance use": ["drinking","alcohol","relapse","sober","withdrawal","overdose","addicted","using again","high"],
-        "medication needs": ["medication","meds","prescription","psychiatrist","side effect","refill","off my meds"],
-        "isolation / loneliness": ["alone","lonely","no one","nobody","isolated","by myself"],
-        "sleep": ["can't sleep","cant sleep","insomnia","nightmares","exhausted","no sleep"],
-    }
+    CLIN = _POLICY_CLIN
     try:
         with _CASES_LOCK:
             cases2 = _cases_load()
         for cs in cases2[-500:]:
             text = (" ".join(t.get("t","") for t in cs.get("turns", []) if t.get("r")=="user")).lower()
             for label, words in CLIN.items():
-                if any(w in text for w in words):
+                if _policy_clin_word(text, words):
                     clinical_tally[label] = clinical_tally.get(label, 0) + 1
     except Exception:
         pass
@@ -24944,6 +24952,112 @@ _POLICY_SYSTEM = (
     "about what the law currently is. Encourage the founder to verify every specific against primary sources."
 )
 
+# ---------------------------------------------------------------------------
+# POLICY RESEARCH WORKBENCH (rebuilt Dec 17 2026, at the founder's request):
+# every issue found in the real cases is its own item. Tapping one opens what
+# the cases show and its own "Start policy research" button. No free-text box.
+# Counts are cases, not mentions: one case counts once per issue. Flags from
+# live sessions are shown separately, because one person can trigger several.
+# ---------------------------------------------------------------------------
+_POLICY_STUDY_COST_USD = 0.06      # best estimate for one study (two readings, sources included)
+_POLICY_RUNNING = set()
+_POLICY_RUNNING_LOCK = threading.Lock()
+
+def _policy_slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")[:40]
+
+def _policy_example(text, needle):
+    """One short line from what a person wrote, with names and places removed,
+    taken from the sentence that raised the issue."""
+    clean = _cr.clean_text(text or "")
+    parts = re.split(r"(?<=[.!?])\s+", clean)
+    hit = next((p for p in parts if needle and needle.lower() in p.lower()), parts[0] if parts else "")
+    hit = hit.strip()
+    return (hit[:217] + "...") if len(hit) > 220 else hit
+
+def _policy_issue_board():
+    try:
+        from legal_guidance_engine import detect_legal_issues as _detect
+    except Exception:
+        _detect = None
+    cases = _cases_dict_load() or {}
+    recent = sorted(cases.items(), key=lambda x: x[1].get("when", ""))[-500:]
+    try:
+        reviews = (CASE_REVIEW._load() or {}).get("reviews", {})
+    except Exception:
+        reviews = {}
+    issues = {}
+    def add(iid, label, kind, cid, text, needle):
+        it = issues.setdefault(iid, {"id": iid, "label": label, "kind": kind, "cases": 0,
+                                     "examples": [], "worth_action": 0, "live_flags": 0, "_seen": set()})
+        if cid in it["_seen"]:
+            return
+        it["_seen"].add(cid)
+        it["cases"] += 1
+        rv = (reviews.get(cid) or {}).get("result") or {}
+        if rv.get("worth_action"):
+            it["worth_action"] += 1
+        if len(it["examples"]) < 3:
+            ex = _policy_example(text, needle)
+            if ex and ex not in it["examples"]:
+                it["examples"].append(ex)
+    for sid, cs in recent:
+        cid = _cr.case_id(sid)
+        texts = [t.get("t", "") for t in cs.get("turns", []) if t.get("r") == "user"]
+        joined = " ".join(texts)
+        if not joined.strip():
+            continue
+        if _detect:
+            for iss in _detect(joined):
+                src = next((t for t in texts if iss.get("matched", "") in t.lower()), joined)
+                add("legal-" + iss["code"], iss["label"], "legal", cid, src, iss.get("matched", ""))
+        low = joined.lower()
+        for label, words in _POLICY_CLIN.items():
+            w = _policy_clin_word(low, words)
+            if w:
+                src = next((t for t in texts if w in t.lower()), joined)
+                add("support-" + _policy_slug(label), label, "support", cid, src, w)
+    # Live-session flags, kept apart from case counts.
+    try:
+        with _METRICS_LOCK:
+            m = _metrics_load()
+        for day, d in m.items():
+            for k, v in (d.get("legal_categories", {}) or {}).items():
+                for it in issues.values():
+                    if it["kind"] == "legal" and it["label"] == k:
+                        it["live_flags"] += int(v or 0)
+    except Exception:
+        pass
+    # Past research on each issue, newest first.
+    log = _study_load()
+    for it in issues.values():
+        it.pop("_seen", None)
+        old_prefix = "Recurring pattern across our cases: " + it["label"] + "."
+        past = [e for e in log if e.get("focus") == "legislative-policy" and
+                (e.get("issue_id") == it["id"] or str(e.get("scenario", "")).startswith(old_prefix))]
+        it["studies"] = [{"when": e.get("when", ""), "text": e.get("walkthrough", ""),
+                          "sources": e.get("sources", []), "check": e.get("check"),
+                          "cornell": e.get("cornell"), "evidence": e.get("evidence")}
+                         for e in reversed(past[-3:])]
+        it["running"] = it["id"] in _POLICY_RUNNING
+    out = sorted(issues.values(), key=lambda i: (-i["cases"], i["label"]))
+    return {"cases_total": len(recent), "issues": out}
+
+@app.route("/api/admin/policy/issues")
+def admin_policy_issues():
+    if not _has_admin_access():
+        return jsonify({"status": "locked"}), 403
+    b = _policy_issue_board()
+    b.update({"status": "ok", "cost_usd": _POLICY_STUDY_COST_USD, "key_set": bool(_study_key())})
+    return jsonify(b)
+
+def _policy_issue_pattern(it, total):
+    kind = "a legal problem" if it["kind"] == "legal" else "a support need"
+    return ("Recurring pattern across InnerLight cases: %s (%s), found in %d of the %d most recent "
+            "de-identified crisis conversations. Study how legislation could better help people facing "
+            "this, and how it could help businesses and organizations act fairly."
+            % (it["label"], kind, it["cases"], total))
+
 @app.route("/api/admin/policy/study", methods=["POST"])
 def admin_policy_study():
     if not _has_admin_access():
@@ -24952,22 +25066,49 @@ def admin_policy_study():
     if not key:
         return jsonify({"status": "error", "text": "The comprehension key is not set on the server."}), 200
     data = request.get_json(silent=True) or {}
-    pattern = str(data.get("pattern", ""))[:2000].strip()
-    if not pattern:
-        return jsonify({"status": "error", "text": "Describe the recurring problem pattern to study."}), 200
+    issue_id = str(data.get("issue_id", ""))[:80].strip()
+    issue = None
+    if issue_id:
+        # One issue from the Workbench list. Only its name, kind and count go
+        # into the study, never what a person wrote.
+        if not data.get("confirm"):
+            return jsonify({"status": "error", "text": "Press the research button to start."}), 400
+        board = _policy_issue_board()
+        issue = next((i for i in board["issues"] if i["id"] == issue_id), None)
+        if not issue:
+            return jsonify({"status": "error", "text": "That issue is no longer in the cases."}), 200
+        pattern = _policy_issue_pattern(issue, board["cases_total"])
+        with _POLICY_RUNNING_LOCK:
+            if issue_id in _POLICY_RUNNING:
+                return jsonify({"status": "error", "text": "Research on this issue is already running."}), 200
+            _POLICY_RUNNING.add(issue_id)
+    else:
+        pattern = str(data.get("pattern", ""))[:2000].strip()
+        if not pattern:
+            return jsonify({"status": "error", "text": "Pick an issue to research."}), 200
     try:
         result = _study_with_sources(
             key, "legislative-policy", _POLICY_SYSTEM,
             "Recurring problem pattern to study for possible legislation: " + pattern,
             pattern, 1400, 80)
         if result.get("status") == "ok":
-            _study_save_entry({"when": time.strftime("%Y-%m-%d %H:%M"), "focus": "legislative-policy",
-                               "scenario": pattern, "walkthrough": result["text"],
-                               "sources": result["sources"], "check": result["check"],
-                               "cornell": result["cornell"], "evidence": result["evidence"]})
+            entry = {"when": time.strftime("%Y-%m-%d %H:%M"), "focus": "legislative-policy",
+                     "scenario": pattern, "walkthrough": result["text"],
+                     "sources": result["sources"], "check": result["check"],
+                     "cornell": result["cornell"], "evidence": result["evidence"]}
+            if issue:
+                entry.update({"issue_id": issue["id"], "issue_label": issue["label"]})
+            _study_save_entry(entry)
+            result["when"] = entry["when"]
         return jsonify(result)
     except Exception as exc:
-        return jsonify({"status": "error", "text": "Policy study call failed: " + str(exc)}), 200
+        print("[policy-research] study failed: " + str(exc)[:300], flush=True)
+        return jsonify({"status": "error", "text": "The research could not be done just now. "
+                        + _cr.plain_problem(exc) + " Nothing was saved, and you can try again later."}), 200
+    finally:
+        if issue_id:
+            with _POLICY_RUNNING_LOCK:
+                _POLICY_RUNNING.discard(issue_id)
 
 
 @app.route("/api/admin/study/history")
@@ -25048,6 +25189,17 @@ def admin_study_page():
  .cr-step{background:#f3f7ff;color:#1d4ed8;border:1px solid #2f6bff;border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;}
  .cr-step.picked{background:#12a86b;border-color:#12a86b;color:#fff;}
  .cr-small{font-size:12px;color:#64748b;}
+ .pw-group{font-weight:700;margin:14px 0 6px;font-size:14px;}
+ .pw-issue{border:1px solid #f3c6dd;border-radius:10px;margin-bottom:8px;background:#fff;}
+ .pw-head{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0;padding:12px 14px;background:none;border:0;border-radius:10px;color:#1e293b;font:inherit;font-size:14.5px;font-weight:700;text-align:left;cursor:pointer;}
+ .pw-head:hover,.pw-head:focus{background:#fff4fa;}
+ .pw-head .pw-name{flex:1;}
+ .pw-head .pw-n{font-size:12px;font-weight:700;color:#fff;background:#e0338f;border-radius:999px;padding:3px 10px;white-space:nowrap;}
+ .pw-issue.support .pw-head .pw-n{background:#0fa3a3;}
+ .pw-head .pw-arrow{color:#94a3b8;font-size:13px;width:14px;}
+ .pw-body{padding:4px 14px 14px;border-top:1px solid #f3e1ec;line-height:1.6;}
+ .pw-go{background:linear-gradient(90deg,#e0338f,#0fa3a3) !important;}
+ .pw-out{margin-top:12px;font-size:14.5px;line-height:1.7;color:#1e293b;}
 </style></head><body>
 <script>
 /* Turn the study engine's Markdown into real formatting. HTML is escaped
@@ -25123,7 +25275,8 @@ Nothing here is ever shown to users. Nothing here is legal or medical advice.</d
 <div id="out"></div></div>
 <div class="card" id="case-review" style="border:2px solid #6c3ef5;">
  <h2 style="margin-top:0;color:#6c3ef5;font-size:17px;">Case review &mdash; every case read for you</h2>
- <div style="font-size:12.5px;color:#475569;margin-bottom:10px;line-height:1.5;">Each real case comes back with a finding, any safety flag, the kinds of outside companies or agencies involved, and next steps you pick from. Names and places are removed before a case is read. Cases that need your own eyes come first.</div>
+ <div style="font-size:13px;color:#1e293b;margin-bottom:6px;line-height:1.55;"><b>What this is for:</b> it reads the real conversations from InnerLight for you, so you can see what happened in each one and decide what to do next, such as which outside companies or agencies to follow up with.</div>
+ <div style="font-size:12.5px;color:#475569;margin-bottom:10px;line-height:1.5;">Each case comes back with what was found, any safety concern, the kinds of companies or agencies involved, and next steps you pick from. Names and places are removed before a case is read. Results show under <b>Results</b> as each case is read, with the ones that need your own eyes first.</div>
  <div id="cr-counts" class="cr-chips">Loading&hellip;</div>
  <div id="cr-run" style="margin:12px 0;"></div>
  <div id="cr-tabs" class="cr-tabs"></div>
@@ -25137,16 +25290,9 @@ Nothing here is ever shown to users. Nothing here is legal or medical advice.</d
 <div class="card" style="border:2px solid #e0338f;">
  <h2 style="margin-top:0;color:#e0338f;font-size:16px;">Policy Research Workbench</h2>
  <div style="font-size:12.5px;color:#64748b;margin-bottom:12px;line-height:1.5;">Your vision: turn the patterns in real cases into the study of how laws could be crafted to genuinely help people &mdash; and help businesses and organizations act fairly. A private learning tool for your pre-law and policy work. Educational only; verify every specific against primary sources.</div>
- <button onclick="loadPolicyPatterns()" style="background:linear-gradient(90deg,#e0338f,#0fa3a3);">Show recurring problem patterns</button>
- <div id="policy-patterns" style="margin-top:14px;font-size:13.5px;color:#334155;"></div>
- <div style="margin-top:16px;">
-   <label>Study how legislation could address a recurring pattern</label>
-   <textarea id="policy-pattern" placeholder="Example: People are repeatedly locked out by landlords who put belongings on the street without a court order, and have nowhere to turn in the first 24 hours..."></textarea>
-   <button onclick="runPolicyStudy()" style="background:linear-gradient(90deg,#e0338f,#0fa3a3);">Study possible legislation</button>
-   <div class="wait" id="policy-wait">Researching how legislation could be crafted&hellip; (uses your comprehension credit)</div>
- </div>
+ <div style="font-size:13px;color:#1e293b;margin-bottom:12px;line-height:1.55;"><b>How to use it:</b> tap any issue below to open it. Each issue shows what the cases say about it and has its own <b>Start policy research</b> button. The research is saved with that issue.</div>
+ <div id="policy-issues" style="font-size:13.5px;color:#334155;">Finding the issues in the cases&hellip;</div>
  <div class="stamp" style="margin-top:14px;">POLICY STUDY &mdash; EDUCATIONAL LEARNING EXERCISE &mdash; NOT LEGAL ADVICE</div>
- <div id="policy-out" style="white-space:pre-wrap;font-size:14.5px;line-height:1.7;color:#1e293b;display:none;"></div>
 </div>
 <div class="card">
  <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Saved studies — your growing casebook</h2>
@@ -25259,51 +25405,97 @@ function studyCase(btn){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 loadCases();
-async function loadPolicyPatterns(){
-  var box = document.getElementById('policy-patterns');
-  if (box) box.innerHTML = 'Reviewing all cases (old and new) for recurring patterns\u2026';
+var PW = {data:null, open:null};
+function pwMoney(x){ x = Number(x||0); var n = Math.round(x*100); return x < 0.01 ? 'less than 1 cent' : (x < 0.995 ? ('about ' + n + (n === 1 ? ' cent' : ' cents')) : ('about $' + x.toFixed(2))); }
+async function loadPolicyIssues(){
+  var box = document.getElementById('policy-issues');
+  if(!box) return;
   try{
-    var r = await fetch('/api/admin/policy/patterns'); var d = await r.json();
-    if (!box) return;
-    var html = '<div style="font-weight:700;margin:6px 0;">Across ' + (d.cases_reviewed||0) + ' recorded cases:</div>';
-    var legal = d.legal_patterns || [];
-    var clin = d.clinical_patterns || [];
-    if (!legal.length && !clin.length){
-      box.innerHTML = 'No recurring patterns yet. As sessions accumulate, the legal and clinical needs people face most will surface here automatically \u2014 your evidence base for policy study.';
-      return;
-    }
-    html += '<div style="display:flex;gap:16px;flex-wrap:wrap;">';
-    function rows(arr, color){ return arr.length ? arr.map(function(p){ return '<div class="pat-row" data-issue="' + p.issue + '" style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ece6fb;cursor:pointer;"><span>' + p.issue + '</span><b style="color:' + color + ';">' + p.count + '</b></div>'; }).join('') : '<div style="color:#94a3b8;">None yet.</div>'; }
-    html += '<div style="flex:1;min-width:220px;"><div style="font-weight:700;color:#e0338f;margin-bottom:4px;">Legal patterns</div>' + rows(legal, '#e0338f') + '</div>';
-    html += '<div style="flex:1;min-width:220px;"><div style="font-weight:700;color:#0fa3a3;margin-bottom:4px;">Clinical / support patterns</div>' + rows(clin, '#0fa3a3') + '</div>';
-    html += '</div><div style="font-size:12px;color:#64748b;margin-top:8px;">Each recurring pattern is a place the system may be failing people. Click any pattern to study how legislation could address it.</div>';
-    box.innerHTML = html;
-    box.querySelectorAll('.pat-row').forEach(function(row){
-      row.addEventListener('click', function(){ studyThisPattern(row.getAttribute('data-issue')); });
+    var r = await fetch('/api/admin/policy/issues', {credentials:'same-origin'}); var d = await r.json();
+    if(!d || d.status !== 'ok'){ box.textContent = 'The Policy Research Workbench is for the founder and admins.'; return; }
+    PW.data = d; drawPolicyIssues();
+  }catch(e){ box.textContent = 'Could not load the issues right now.'; }
+}
+function drawPolicyIssues(){
+  var d = PW.data, box = document.getElementById('policy-issues');
+  var all = d.issues || [];
+  if(!all.length){ box.innerHTML = 'No issues found in the cases yet. As people use InnerLight, the legal problems and support needs they raise show up here, one item each.'; return; }
+  var h = '<div style="font-weight:700;margin:2px 0 4px;">' + all.length + ' issues found in ' + d.cases_total + ' recent cases</div>';
+  [['legal', 'Legal issues', '#e0338f'], ['support', 'Support needs', '#0fa3a3']].forEach(function(g){
+    var items = all.filter(function(i){ return i.kind === g[0]; });
+    if(!items.length) return;
+    h += '<div class="pw-group" style="color:' + g[2] + ';">' + g[1] + '</div>';
+    items.forEach(function(it){
+      var open = PW.open === it.id;
+      h += '<div class="pw-issue ' + it.kind + '" id="pw-' + srcEsc(it.id) + '">'
+        + '<button type="button" class="pw-head" data-id="' + srcEsc(it.id) + '" aria-expanded="' + open + '">'
+        + '<span class="pw-arrow">' + (open ? '&#9660;' : '&#9654;') + '</span>'
+        + '<span class="pw-name">' + srcEsc(it.label) + (it.studies && it.studies.length ? ' <span style="font-size:11.5px;color:#12a86b;font-weight:700;">&#10003; researched</span>' : '') + '</span>'
+        + '<span class="pw-n">' + it.cases + (it.cases === 1 ? ' case' : ' cases') + '</span></button>'
+        + (open ? '<div class="pw-body">' + policyIssueBody(it) + '</div>' : '') + '</div>';
     });
-  }catch(e){ if(box) box.innerHTML = 'Could not load patterns right now.'; }
+  });
+  h += '<div style="font-size:12px;color:#64748b;margin-top:8px;">A case counts once for each issue it raises. Only the newest 500 cases are counted.</div>';
+  box.innerHTML = h;
+  box.querySelectorAll('.pw-head').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-id');
+      PW.open = (PW.open === id) ? null : id;
+      drawPolicyIssues();
+      if(PW.open){ var el = document.getElementById('pw-' + id); if(el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    });
+  });
+  box.querySelectorAll('.pw-go').forEach(function(b){
+    b.addEventListener('click', function(){ startPolicyResearch(b.getAttribute('data-id')); });
+  });
 }
-function studyThisPattern(issue){
-  var ta = document.getElementById('policy-pattern');
-  if (ta){ ta.value = 'Recurring pattern across our cases: ' + issue + '. Study how legislation could better help people facing this, and how it could help businesses and organizations act fairly.'; ta.scrollIntoView({behavior:'smooth', block:'center'}); }
+function policyIssueBody(it){
+  var d = PW.data, h = '';
+  h += '<div style="margin-top:8px;"><b>What the cases show:</b> ' + srcEsc(it.label) + ' came up in ' + it.cases + ' of ' + d.cases_total + ' recent cases.';
+  if(it.worth_action) h += ' Case review marked ' + it.worth_action + (it.worth_action === 1 ? ' of them' : ' of them') + ' worth action.';
+  h += '</div>';
+  if(it.live_flags) h += '<div style="font-size:12.5px;color:#64748b;">It was also flagged ' + it.live_flags + (it.live_flags === 1 ? ' time' : ' times') + ' during live conversations. One person can be flagged more than once, so this is counted apart from the cases.</div>';
+  if(it.examples && it.examples.length){
+    h += '<div style="margin-top:8px;font-weight:700;">In people&rsquo;s own words (names and places removed):</div>';
+    it.examples.forEach(function(q){ h += '<div style="border-left:3px solid #e0338f;padding:3px 9px;margin:5px 0;font-style:italic;color:#334155;">&ldquo;' + srcEsc(q) + '&rdquo;</div>'; });
+  }
+  var running = it.running || PW.busy === it.id;
+  h += '<div style="margin-top:12px;">';
+  if(running){
+    h += '<div style="font-weight:700;color:#6c3ef5;">Researching this issue now&hellip; this usually takes about a minute. You can keep using the page.</div>';
+  } else {
+    h += '<button type="button" class="pw-go" data-id="' + srcEsc(it.id) + '"' + (d.key_set ? '' : ' disabled') + '>' + (it.studies && it.studies.length ? 'Research this issue again' : 'Start policy research on this issue') + '</button>'
+      + '<div style="font-size:12px;color:#64748b;margin-top:6px;">Best estimate: ' + pwMoney(d.cost_usd) + ' each time. Nothing runs until you press the button. Only the issue&rsquo;s name and how often it came up are sent, never what a person wrote.</div>';
+    if(!d.key_set) h += '<div style="font-size:12.5px;color:#9d1457;font-weight:700;">The reading key is not set on the server, so research cannot run yet.</div>';
+  }
+  h += '</div>';
+  if(PW.err && PW.err.id === it.id) h += '<div style="margin-top:8px;color:#9d1457;font-weight:700;">' + srcEsc(PW.err.text) + '</div>';
+  var st = it.studies || [];
+  if(st.length){
+    h += '<div style="margin-top:14px;font-weight:700;color:#4b2bbf;">Research on this issue, ' + srcEsc(st[0].when) + ':</div>'
+      + '<div class="pw-out md-body">' + mdToHtml(st[0].text || '') + renderSources(st[0]) + '</div>';
+    st.slice(1).forEach(function(e){
+      h += '<details style="margin-top:8px;"><summary style="cursor:pointer;color:#0fa3a3;font-weight:700;">Earlier research, ' + srcEsc(e.when) + '</summary><div class="pw-out md-body">' + mdToHtml(e.text || '') + renderSources(e) + '</div></details>';
+    });
+  }
+  return h;
 }
-async function runPolicyStudy(){
-  var pattern = (document.getElementById('policy-pattern')||{}).value || '';
-  var out = document.getElementById('policy-out');
-  var wait = document.getElementById('policy-wait');
-  if (pattern.trim().length < 10){ if(out){ out.style.display='block'; out.textContent='Describe the recurring pattern first (or click a pattern above).'; } return; }
-  if (wait) wait.style.display='block';
-  if (out) out.style.display='none';
+async function startPolicyResearch(id){
+  var it = (PW.data.issues || []).filter(function(i){ return i.id === id; })[0];
+  if(!it) return;
+  var ok = window.confirm('Start policy research on "' + it.label + '"? Best estimate: ' + pwMoney(PW.data.cost_usd) + '.');
+  if(!ok) return;
+  PW.busy = id; PW.err = null; drawPolicyIssues();
   try{
-    var r = await fetch('/api/admin/policy/study', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pattern: pattern})});
+    var r = await fetch('/api/admin/policy/study', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({issue_id: id, confirm: true})});
     var d = await r.json();
-    if (wait) wait.style.display='none';
-    if (out){ out.style.display='block'; out.className='md-body'; out.style.whiteSpace='normal'; out.innerHTML = mdToHtml(d.text || 'No result.') + renderSources(d); }
-    if (typeof loadShelf==='function') loadShelf();
-  }catch(e){ if(wait) wait.style.display='none'; if(out){ out.style.display='block'; out.className=''; out.textContent='Study call failed. Try again.'; } }
+    if(!d || d.status !== 'ok') PW.err = {id: id, text: (d && d.text) || 'The research could not be done just now.'};
+  }catch(e){ PW.err = {id: id, text: 'The research could not be done just now. Nothing was saved, and you can try again later.'}; }
+  PW.busy = null; PW.open = id;
+  await loadPolicyIssues();
+  if(typeof loadShelf === 'function') loadShelf();
 }
-
-loadPolicyPatterns(); // auto-identify recurring patterns on load
+loadPolicyIssues(); // every issue in the cases, one item each
 </script>
 <script>
 async function runStudy(){
@@ -25369,17 +25561,18 @@ window.addEventListener('load', function(){
 </script>
 <script>
 (function(){
-  var CR = {data:null, tab:'look', poll:null};
+  var CR = {data:null, tab:'results', poll:null};
   function esc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
   function money(x){ x = Number(x||0); if(x <= 0) return 'nothing'; if(x < 0.01) return 'less than 1 cent'; var n = Math.round(x*100); return x < 0.995 ? (n + (n === 1 ? ' cent' : ' cents')) : ('$' + x.toFixed(2)); }
   function est(x){ return Number(x||0) < 0.01 ? 'less than 1 cent' : ('about ' + money(x)); }
   function el(id){ return document.getElementById(id); }
   var TABS = [
-    ['look', 'Needs your look'], ['worth', 'Worth action'], ['spot', 'Spot checks'],
-    ['picked', 'Your picks'], ['reviewed', 'All reviewed'], ['waiting', 'Waiting'], ['aside', 'Set aside']
+    ['results', 'Results'], ['look', 'Needs your look'], ['worth', 'Worth action'], ['spot', 'Spot checks'],
+    ['picked', 'Your picks'], ['waiting', 'Waiting'], ['aside', 'Set aside']
   ];
   function inTab(r, t){
     var rv = r.review && r.review.result;
+    if(t === 'results') return !!rv;
     if(t === 'look') return !!(rv && rv.needs_look && rv.needs_look.length && !r.choice);
     if(t === 'worth') return !!(rv && rv.worth_action);
     if(t === 'spot') return !!(rv && rv.spot_check && !r.choice);
@@ -25398,18 +25591,46 @@ window.addEventListener('load', function(){
       '<div class="cr-chip" style="background:#2f6bff;"><b>' + (c.waiting||0) + '</b>waiting</div>' +
       '<div class="cr-chip" style="background:#64748b;"><b>' + (c.set_aside||0) + '</b>set aside</div>';
   }
+  function when(run, key){
+    var ts = run[key + '_ts'];
+    if(ts){ try { return new Date(ts*1000).toLocaleString([], {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){} }
+    return run[key] ? (run[key] + ' server time') : '';
+  }
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+  function summaryBox(run){
+    /* What the last finished run did, in plain words, so a run never ends with nothing to see. */
+    if(!run || !(run.state === 'done' || run.state === 'stopped') || !run.started) return '';
+    var total = run.total || 0, done = run.done || 0, failed = run.failed || 0;
+    var h = '<div style="border:1px solid #d9cdfc;background:#f7f4ff;border-radius:10px;padding:10px 12px;margin-bottom:10px;line-height:1.55;">';
+    h += '<div style="font-weight:700;color:#4b2bbf;">Last review: ' + esc(when(run, 'ended') || when(run, 'started')) + '</div>';
+    if(done){
+      h += '<div>Read ' + done + ' of ' + plural(total || done, 'case', 'cases') + '. ' + plural(run.needs_look || 0, 'needs', 'need') + ' your look, and ' + plural(run.worth || 0, 'is', 'are') + ' marked worth action. Spent: ' + money(run.spent || 0) + '.</div>';
+      h += '<div class="cr-small">The results are under <b>Results</b> below.</div>';
+    } else if(total){
+      h += '<div>No case was read in this run. Spent: ' + money(run.spent || 0) + '.</div>';
+    }
+    var why = String(run.why || ''), prob = String(run.problem || '');
+    if(failed) h += '<div style="color:#9d1457;font-weight:700;margin-top:4px;">' + plural(failed, 'case', 'cases') + ' could not be read' + (prob && why.indexOf(prob) < 0 ? ': ' + esc(prob) : '.') + ' Nothing is charged for a reading that did not happen.</div>';
+    if(run.unreadable) h += '<div class="cr-small">' + plural(run.unreadable, 'reading', 'readings') + ' came back in a form that could not be read, so ' + (run.unreadable === 1 ? 'that case is' : 'those cases are') + ' marked for your look.</div>';
+    if(run.state === 'stopped' && run.why) h += '<div style="color:#4b2bbf;font-weight:700;margin-top:4px;">' + esc(run.why) + '</div>';
+    if(failed || (run.state === 'stopped' && done < total)) h += '<div class="cr-small">The cases that were not read stay under Waiting, and you can start the review again when you are ready.</div>';
+    return h + '</div>';
+  }
   function runBox(d){
     var box = el('cr-run'), run = d.run || {}, c = d.counts || {};
     var stopLine = 'It stops by itself at ' + money(d.run_cap_usd) + ' for one run and ' + money(d.day_cap_usd) + ' for one day. Spent today: ' + money(d.spent_today_usd) + '.';
     if(d.spent_today_usd === 0) stopLine = 'It stops by itself at ' + money(d.run_cap_usd) + ' for one run and ' + money(d.day_cap_usd) + ' for one day. Nothing spent today.';
     var html = '';
     if(run.state === 'running'){
-      html = '<div style="font-weight:700;color:#6c3ef5;">Reviewing now: ' + (run.done||0) + ' done, ' + money(run.spent||0) + ' spent so far.</div>'
+      var read = (run.done||0) + (run.failed||0);
+      html = '<div style="font-weight:700;color:#6c3ef5;">Reading now: ' + read + ' of ' + (run.total || '?') + ' cases done, ' + money(run.spent||0) + ' spent so far.</div>'
+        + '<div class="cr-small">Each result shows under Results as soon as its case is read. This page updates by itself.</div>'
+        + (run.failed ? '<div class="cr-small" style="color:#9d1457;">' + plural(run.failed, 'case', 'cases') + ' could not be read so far' + (run.problem ? ': ' + esc(run.problem) : '.') + '</div>' : '')
         + '<div class="cr-small">' + esc(stopLine) + '</div>'
         + '<button id="cr-stop" style="margin-top:8px;background:#e0338a;">Stop the review</button>';
     } else {
       if(!d.key_set){ html += '<div class="cr-look">The reading key is not set on the server, so reviews cannot run yet.</div>'; }
-      if(run.state === 'stopped' && run.why){ html += '<div class="cr-look" style="background:#fff7d6;color:#7a5a00;">Last run: ' + esc(run.why) + '</div>'; }
+      html += summaryBox(run);
       if(c.waiting){
         html += '<div style="font-weight:700;">' + c.waiting + (c.waiting === 1 ? ' case is' : ' cases are') + ' waiting. Best estimate: ' + est(d.estimate_usd) + ' to review ' + (c.waiting === 1 ? 'it' : 'them all') + '.</div>'
           + '<div class="cr-small">' + esc(stopLine) + ' Nothing runs until you press the button.</div>'
@@ -25437,7 +25658,7 @@ window.addEventListener('load', function(){
       return '<span class="cr-tab' + (CR.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + ' (' + n + ')</span>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#cr-tabs .cr-tab'), function(b){
-      b.onclick = function(){ CR.tab = b.getAttribute('data-tab'); tabs(CR.data); list(CR.data); };
+      b.onclick = function(){ CR.tab = b.getAttribute('data-tab'); CR.chosen = true; tabs(CR.data); list(CR.data); };
     });
   }
   function caseHtml(r, steps){
@@ -25503,9 +25724,14 @@ window.addEventListener('load', function(){
   }
   function list(d){
     var rows = (d.rows||[]).filter(function(r){ return inTab(r, CR.tab); });
+    if(CR.tab === 'results'){
+      /* Cases that need a look first, then worth action, then the rest, newest first within each. */
+      var rank = function(r){ var rv = r.review.result; return (rv.needs_look && rv.needs_look.length && !r.choice) ? 0 : rv.worth_action ? 1 : 2; };
+      rows = rows.slice().sort(function(a, b){ return rank(a) - rank(b) || (a.when < b.when ? 1 : a.when > b.when ? -1 : 0); });
+    }
     var box = el('cr-list');
     if(!rows.length){
-      var empty = {look:'Nothing needs your look right now.', worth:'No reviewed case is marked worth action yet.', spot:'No spot checks waiting.', picked:'You have not picked a next step on any case yet.', reviewed:'No case has been reviewed yet.', waiting:'No cases are waiting.', aside:'No cases were set aside.'};
+      var empty = {results: (d.run && d.run.state === 'running') ? 'The first results show here as soon as the first case is read.' : 'No case has been read yet.', look:'Nothing needs your look right now. Every result is under Results.', worth:'No reviewed case is marked worth action yet.', spot:'No spot checks waiting.', picked:'You have not picked a next step on any case yet.', reviewed:'No case has been reviewed yet.', waiting:'No cases are waiting.', aside:'No cases were set aside.'};
       box.innerHTML = '<div class="cr-small" style="padding:8px 0;">' + (empty[CR.tab] || '') + '</div>';
       return;
     }
@@ -25519,7 +25745,7 @@ window.addEventListener('load', function(){
           if(row && sc){ sc.value = 'Real session, names, places, emails and phone numbers removed: ' + row.convo.slice(0, 2500); }
         }
         fetch('/api/admin/case-review/choose', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({id:id, step:step})})
-          .then(function(){ if(step === 'study_deeper' && el('scenario')){ window.scrollTo({top:0, behavior:'smooth'}); } load(); });
+          .then(function(){ if(step === 'study_deeper' && el('scenario')){ window.scrollTo({top:0, behavior:'smooth'}); } if(step === 'policy_pattern' && el('policy-issues')){ el('policy-issues').scrollIntoView({behavior:'smooth', block:'start'}); } load(); });
       };
     });
     Array.prototype.forEach.call(box.querySelectorAll('.cr-clear'), function(a){
@@ -25533,7 +25759,7 @@ window.addEventListener('load', function(){
       if(!d || d.status !== 'ok'){ el('cr-counts').textContent = 'Case review is for the founder and admins.'; return; }
       CR.data = d;
       var c = d.counts || {};
-      if(CR.tab === 'look' && !c.needs_look && !(d.rows||[]).some(function(r){ return r.review; })) CR.tab = c.waiting ? 'waiting' : 'aside';
+      if(!CR.chosen && CR.tab === 'results' && !(d.rows||[]).some(function(r){ return r.review; }) && !(d.run && d.run.state === 'running')) CR.tab = c.waiting ? 'waiting' : 'aside';
       counts(d); runBox(d); tabs(d); list(d);
     }).catch(function(){ el('cr-counts').textContent = 'Could not load the case review right now.'; });
   }
@@ -25748,19 +25974,33 @@ def _case_review_call(system, prompt, schema):
             "https://api.anthropic.com/v1/messages", data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json", "x-api-key": key,
                      "anthropic-version": "2023-06-01"})
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # Keep the service's own reason, so a failed reading can be
+            # explained in plain words on The Watch and in the server log.
+            try:
+                detail = json.loads(exc.read().decode("utf-8", "replace")).get("error", {})
+                why = "%s: %s" % (detail.get("type", ""), detail.get("message", ""))
+            except Exception:
+                why = ""
+            exc.msg = ("HTTP %s %s" % (exc.code, why)).strip()[:300]
+            raise
     try:
         out = _send(payload)
     except urllib.error.HTTPError as exc:
         if exc.code != 400:
-            raise
+            raise RuntimeError(exc.msg)
         # If the answer form is not accepted, ask for the same fields in plain
         # text instead; the answer is checked field by field either way.
         payload["output_config"] = {"effort": "low"}
         payload["system"] = system + "\n\nAnswer with one JSON object only, with exactly these fields: " + \
             ", ".join(schema["properties"].keys()) + "."
-        out = _send(payload)
+        try:
+            out = _send(payload)
+        except urllib.error.HTTPError as exc2:
+            raise RuntimeError(exc2.msg)
     usage = out.get("usage", {}) or {}
     text = "".join(b.get("text", "") for b in out.get("content", []) if b.get("type") == "text")
     return {"text": text, "stop": out.get("stop_reason"),

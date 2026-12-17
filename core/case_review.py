@@ -52,7 +52,7 @@ THEMES_CARE = {
     "depression / low mood": ["hopeless", "worthless", "empty", "numb", "depressed", "no point", "give up", "can't go on"],
     "grief / loss": ["died", "death", "lost my", "passed away", "grief", "funeral", "miss them"],
     "trauma": ["abused", "assault", "attacked", "flashback", "nightmare", "ptsd", "trauma"],
-    "substance use": ["drinking", "alcohol", "relapse", "sober", "withdrawal", "overdose", "addicted", "using again", "high"],
+    "substance use": ["drinking", "alcohol", "relapse", "sober", "withdrawal", "overdose", "addicted", "using again", "getting high", "i'm high", "im high", "was high"],
     "medication needs": ["medication", "meds", "prescription", "psychiatrist", "side effect", "refill", "off my meds"],
     "isolation / loneliness": ["alone", "lonely", "no one", "nobody", "isolated", "by myself"],
     "sleep": ["can't sleep", "cant sleep", "insomnia", "nightmares", "exhausted", "no sleep"],
@@ -160,9 +160,18 @@ def themes_for(case: Dict[str, Any], detect_legal: Optional[Callable[[str], List
         except Exception:
             pass
     for label, words in THEMES_CARE.items():
-        if any(w in low for w in words):
+        if word_hit(low, words):
             out.append(label)
     return out
+
+
+def word_hit(low: str, words: List[str]) -> Optional[str]:
+    """First word or phrase found whole, so "numb" does not match "number"
+    and "alone" does not match "standalone". Returns it, or None."""
+    for w in words:
+        if re.search(r"(?<![a-z'])" + re.escape(w) + r"(?![a-z])", low):
+            return w
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -492,6 +501,8 @@ class CaseReview:
             if d["run"].get("state") == "running" and not (self.thread and self.thread.is_alive()):
                 d["run"]["state"] = "stopped"
                 d["run"]["why"] = "The site restarted during the run. Press start to finish the rest."
+                d["run"]["ended_ts"] = int(time.time())
+                d["runs"] = (d["runs"] + [dict(d["run"])])[-30:]
                 self._save(d)
         ordered = sorted(cases.items(), key=lambda x: x[1].get("when", ""))
         seen: set = set()
@@ -556,6 +567,15 @@ class CaseReview:
         return True
 
     # -- the run --------------------------------------------------------------
+    # Rebuilt Dec 17 2026. The first run on real cases (Dec 16, about 4:40 PM
+    # Pacific) left the founder with nothing to see: readings went one at a
+    # time, the page opened on "Needs your look" (empty unless a reading
+    # flagged something), and a failed reading left no reason behind. Now
+    # every run keeps a record (how many to read, read, could not be read and
+    # why, spent), writes a line to the server log, reads up to READERS cases
+    # at once, and the page opens on the results.
+    READERS = 4
+
     def start(self, limit: Optional[int] = None) -> Dict[str, Any]:
         with self.lock:
             if self.thread and self.thread.is_alive():
@@ -566,11 +586,14 @@ class CaseReview:
                 return {"status": "stopped", "message": "Today's spending stop of $%.2f has been reached. "
                         "Reviews can run again tomorrow." % self.day_cap}
             d["run"] = {"state": "running", "started": time.strftime("%Y-%m-%d %H:%M"),
-                        "done": 0, "spent": 0.0, "why": ""}
+                        "started_ts": int(time.time()), "total": 0, "done": 0, "failed": 0,
+                        "unreadable": 0, "needs_look": 0, "worth": 0, "spent": 0.0,
+                        "why": "", "problem": ""}
             self._save(d)
             self.stop_flag.clear()
             self.thread = threading.Thread(target=self._run, args=(limit,), daemon=True)
             self.thread.start()
+        _log("start pressed")
         return {"status": "started"}
 
     def stop(self) -> None:
@@ -582,91 +605,143 @@ class CaseReview:
             d["run"]["state"] = state
             d["run"]["why"] = why
             d["run"]["ended"] = time.strftime("%Y-%m-%d %H:%M")
+            d["run"]["ended_ts"] = int(time.time())
             d["runs"] = (d["runs"] + [dict(d["run"])])[-30:]
             self._save(d)
+            r = d["run"]
+        _log("run %s: read %s of %s, could not read %s, spent $%.4f. %s" % (
+            state, r.get("done", 0), r.get("total", 0), r.get("failed", 0), float(r.get("spent", 0.0)), why))
+
+    def _note(self, **kw) -> None:
+        with self.lock:
+            d = self._load()
+            d["run"].update(kw)
+            self._save(d)
+
+    def _read_one(self, c: Dict[str, Any]) -> Tuple[Dict[str, Any], float, str]:
+        """Read one case. Returns (result, cost, stop_reason). Raises on a failed call."""
+        convo = clean_conversation(c)
+        themes = themes_for(c, self.detect_legal)
+        prompt = build_prompt(convo, themes)
+        out = self.call(READ_SYSTEM, prompt, answer_schema())
+        cost = price(int(out.get("in_tokens", 0)), int(out.get("out_tokens", 0)))
+        if out.get("stop") == "refusal":
+            result = {"declined": True, "finding": "The reading engine would not review this case. "
+                      "Please read the conversation yourself.", "safety": "possible",
+                      "confidence": "low", "next_steps": ["study_deeper", "nothing"],
+                      "companies": [], "evidence": [], "routes": [], "worth_action": False,
+                      "unfair_treatment": False, "ended": "unclear", "safety_note": "",
+                      "company_note": "", "partner_types": []}
+        else:
+            ans = parse_answer(out.get("text", ""))
+            if ans is None:
+                result = {"finding": "The reading came back in a form that could not be read. "
+                          "Please read the conversation yourself.", "safety": "possible",
+                          "confidence": "low", "next_steps": ["study_deeper", "nothing"],
+                          "companies": [], "evidence": [], "routes": [], "worth_action": False,
+                          "unfair_treatment": False, "ended": "unclear", "safety_note": "",
+                          "company_note": "", "partner_types": [], "unreadable": True}
+            else:
+                result = tidy_answer(ans, convo)
+        why = needs_look(result)
+        if out.get("stop") == "max_tokens":
+            why.append("The reading ran out of room; check it.")
+        result["needs_look"] = why
+        return result, cost, str(out.get("stop") or "")
 
     def _run(self, limit: Optional[int]) -> None:
+        from concurrent.futures import ThreadPoolExecutor, FIRST_COMPLETED, wait
         try:
             board = self.board(light=True)
             todo = [r for r in board["rows"] if r["status"] == "ready"
                     and (not r["review"] or r["changed_since_review"])]
-            todo.sort(key=lambda r: r["when"])     # oldest first: they drop off soonest
+            todo.sort(key=lambda r: r["when"])     # oldest first
             if limit:
                 todo = todo[:limit]
+            self._note(total=len(todo))
+            _log("run started: %d cases to read" % len(todo))
             if not todo:
                 self._finish("done", "No cases were waiting.")
                 return
             cases = self.load_cases() or {}
             by_id = {case_id(sid): c for sid, c in cases.items()}
             rng = random.Random()
-            run_spent, errors_in_row = 0.0, 0
-            for r in todo:
-                if self.stop_flag.is_set():
-                    self._finish("stopped", "You stopped the run.")
-                    return
-                c = by_id.get(r["id"])
-                if not c:
-                    continue
-                convo = clean_conversation(c)
-                themes = themes_for(c, self.detect_legal)
-                prompt = build_prompt(convo, themes)
-                worst = worst_cost(len(prompt))
-                with self.lock:
-                    d = self._load()
-                    spent_today = float(d["spend"].get(self._day(), 0.0))
-                if run_spent + worst > self.run_cap:
-                    self._finish("stopped", "Stopped by itself at the $%.2f spending stop for one run." % self.run_cap)
-                    return
-                if spent_today + worst > self.day_cap:
-                    self._finish("stopped", "Stopped by itself at today's $%.2f spending stop." % self.day_cap)
-                    return
-                try:
-                    out = self.call(READ_SYSTEM, prompt, answer_schema())
-                    errors_in_row = 0
-                except Exception as exc:
-                    errors_in_row += 1
-                    if errors_in_row >= 3:
-                        self._finish("stopped", "Stopped after three failed readings in a row (%s)." % str(exc)[:160])
-                        return
-                    continue
-                cost = price(int(out.get("in_tokens", 0)), int(out.get("out_tokens", 0)))
-                run_spent += cost
-                if out.get("stop") == "refusal":
-                    result = {"declined": True, "finding": "The reading engine would not review this case. "
-                              "Please read the conversation yourself.", "safety": "possible",
-                              "confidence": "low", "next_steps": ["study_deeper", "nothing"],
-                              "companies": [], "evidence": [], "routes": [], "worth_action": False,
-                              "unfair_treatment": False, "ended": "unclear", "safety_note": "",
-                              "company_note": "", "partner_types": []}
-                else:
-                    ans = parse_answer(out.get("text", ""))
-                    if ans is None:
-                        result = {"finding": "The reading came back in a form that could not be read. "
-                                  "Please read the conversation yourself.", "safety": "possible",
-                                  "confidence": "low", "next_steps": ["study_deeper", "nothing"],
-                                  "companies": [], "evidence": [], "routes": [], "worth_action": False,
-                                  "unfair_treatment": False, "ended": "unclear", "safety_note": "",
-                                  "company_note": "", "partner_types": [], "unreadable": True}
-                    else:
-                        result = tidy_answer(ans, convo)
-                why = needs_look(result)
-                if out.get("stop") == "max_tokens":
-                    why.append("The reading ran out of room; check it.")
-                result["needs_look"] = why
-                result["spot_check"] = (not why) and rng.random() < self.spot_rate
-                with self.lock:
-                    d = self._load()
-                    rv = d["reviews"].setdefault(r["id"], {})
-                    rv.update({"content_key": content_key(c), "result": result,
-                               "when": time.strftime("%Y-%m-%d %H:%M"), "cost": round(cost, 6)})
-                    rv.pop("force", None)
-                    day = self._day()
-                    d["spend"][day] = round(float(d["spend"].get(day, 0.0)) + cost, 6)
-                    d["spend"] = dict(sorted(d["spend"].items())[-60:])
-                    d["run"]["done"] = int(d["run"].get("done", 0)) + 1
-                    d["run"]["spent"] = round(run_spent, 6)
-                    self._save(d)
-            # Make sure at least two cases are spot-checked when many were reviewed.
+            run_spent, reserved, errors_in_row = 0.0, 0.0, 0
+            stop_state, stop_why = "", ""
+            pending = {}
+            queue = list(todo)
+            with ThreadPoolExecutor(max_workers=self.READERS) as pool:
+                while queue or pending:
+                    # Hand out readings while the spending stops allow it.
+                    while queue and len(pending) < self.READERS and not stop_state:
+                        if self.stop_flag.is_set():
+                            stop_state, stop_why = "stopped", "You stopped the run."
+                            break
+                        r = queue[0]
+                        c = by_id.get(r["id"])
+                        if not c:
+                            queue.pop(0)
+                            continue
+                        worst = worst_cost(len(build_prompt(clean_conversation(c), [])) + 2000)
+                        with self.lock:
+                            spent_today = float(self._load()["spend"].get(self._day(), 0.0))
+                        if run_spent + reserved + worst > self.run_cap:
+                            stop_state, stop_why = "stopped", ("Stopped by itself at the $%.2f spending stop "
+                                                               "for one run." % self.run_cap)
+                            break
+                        if spent_today + reserved + worst > self.day_cap:
+                            stop_state, stop_why = "stopped", ("Stopped by itself at today's $%.2f spending "
+                                                               "stop." % self.day_cap)
+                            break
+                        queue.pop(0)
+                        reserved += worst
+                        pending[pool.submit(self._read_one, c)] = (r, c, worst)
+                    if not pending:
+                        break
+                    finished, _ = wait(list(pending), timeout=5, return_when=FIRST_COMPLETED)
+                    for fut in finished:
+                        r, c, worst = pending.pop(fut)
+                        reserved -= worst
+                        try:
+                            result, cost, stop = fut.result()
+                        except Exception as exc:
+                            errors_in_row += 1
+                            problem = plain_problem(exc)
+                            _log("could not read %s: %s" % (r["id"], str(exc)[:300]))
+                            with self.lock:
+                                d = self._load()
+                                d["run"]["failed"] = int(d["run"].get("failed", 0)) + 1
+                                d["run"]["problem"] = problem
+                                self._save(d)
+                            if errors_in_row >= 3 and not stop_state:
+                                stop_state = "stopped"
+                                stop_why = "Stopped after three readings in a row could not be done. " + problem
+                            continue
+                        errors_in_row = 0
+                        run_spent += cost
+                        result["spot_check"] = (not result["needs_look"]) and rng.random() < self.spot_rate
+                        with self.lock:
+                            d = self._load()
+                            rv = d["reviews"].setdefault(r["id"], {})
+                            rv.update({"content_key": content_key(c), "result": result,
+                                       "when": time.strftime("%Y-%m-%d %H:%M"), "cost": round(cost, 6)})
+                            rv.pop("force", None)
+                            day = self._day()
+                            d["spend"][day] = round(float(d["spend"].get(day, 0.0)) + cost, 6)
+                            d["spend"] = dict(sorted(d["spend"].items())[-60:])
+                            run = d["run"]
+                            run["done"] = int(run.get("done", 0)) + 1
+                            run["spent"] = round(run_spent, 6)
+                            if result.get("unreadable"):
+                                run["unreadable"] = int(run.get("unreadable", 0)) + 1
+                            if result["needs_look"]:
+                                run["needs_look"] = int(run.get("needs_look", 0)) + 1
+                            if result.get("worth_action"):
+                                run["worth"] = int(run.get("worth", 0)) + 1
+                            self._save(d)
+                    if stop_state:
+                        queue = []      # let the readings already started finish, then stop
+            # At least two spot checks when many cases were read.
             with self.lock:
                 d = self._load()
                 done_ids = [r["id"] for r in todo if d["reviews"].get(r["id"], {}).get("result")]
@@ -676,6 +751,38 @@ class CaseReview:
                     for i in rng.sample(plain, min(2 - len(have), len(plain))):
                         d["reviews"][i]["result"]["spot_check"] = True
                     self._save(d)
-            self._finish("done", "")
+            if stop_state:
+                self._finish(stop_state, stop_why)
+            else:
+                self._finish("done", "")
         except Exception as exc:
-            self._finish("stopped", "The run stopped because of a problem: %s" % str(exc)[:200])
+            _log("run broke: %s" % str(exc)[:300])
+            self._finish("stopped", "The run stopped because of a problem on the server: %s" % plain_problem(exc))
+
+
+def _log(msg: str) -> None:
+    """One line in the server log, so a run can be traced afterwards. Never
+    holds conversation words."""
+    print("[case-review] " + msg, flush=True)
+
+
+def plain_problem(exc: BaseException) -> str:
+    """A failed reading, said in plain words for the founder."""
+    t = str(exc).lower()
+    if "credit" in t or "billing" in t or "balance" in t:
+        return "The reading account is out of credit."
+    if "401" in t or "authentication" in t or "api key" in t or "x-api-key" in t:
+        return "The reading key was refused."
+    if "403" in t or "permission" in t:
+        return "The reading account does not allow this kind of reading."
+    if "404" in t or "not_found" in t or "model" in t and "not" in t:
+        return "The reading engine named in the settings was not found."
+    if "429" in t or "rate" in t:
+        return "The reading service asked to slow down."
+    if "529" in t or "overloaded" in t or "500" in t or "502" in t or "503" in t:
+        return "The reading service was busy."
+    if "timed out" in t or "timeout" in t:
+        return "A reading took too long and was stopped."
+    if "key is not set" in t:
+        return "The reading key is not set on the server."
+    return "The reading service did not answer as expected."
