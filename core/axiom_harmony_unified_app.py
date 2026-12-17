@@ -33,6 +33,7 @@ from handoff_queue import (
 from human_voice import synthesize as voice_synthesize, voice_provider, list_voices as voice_list, provider_report as voice_report
 from zenisys_lab import ZENISYS_LAB_PAGE
 import watch_shell
+import vetting_checks
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
     get_resolution_tracker
@@ -14819,7 +14820,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v38", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v39", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14833,7 +14834,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16585,7 +16586,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v38")
+    return _info_page("Building in the open", inner, "updates-v39")
 
 
 @app.route("/console")
@@ -22690,14 +22691,15 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-vetting"]|safe }}
-    <h2 class="ledger" id="vetting" data-sec="sec-vetting">Vetting — scrutinize a provider before anyone reaches them</h2>
+    <h2 class="ledger" id="vetting" data-sec="sec-vetting">Vetting — the app checks the official lists, then you decide</h2>
     <div class="panel">
-    <div class="hint">Principle 4, kept: we do not toss a person to just any provider. Enter a provider here, check their credential and record, and categorize them &mdash; nothing is exposed to anyone by this. A new provider starts <b style="color:#6a3df0;">pending</b>. Review, then mark <b style="color:#6a3df0;">Vetted</b> or <b>Rejected</b>. Only after that can you (separately, by choice) promote a vetted provider into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
+    <div class="hint">Principle 4, kept: we do not toss a person to just any provider. When a provider signs up on the Join page, or you add one here, the app checks the official public lists on its own: the national provider registry, the federal exclusion list, California&rsquo;s Medi-Cal suspended list, and the State Bar for attorneys. It checks every provider again each month. A few sites do not allow automatic searching (the license board and the sex offender registry), so the app opens them for you and you tell it what you saw. Nothing here approves, rejects or removes anyone by itself: you decide. Only after you mark someone <b style="color:#6a3df0;">Vetted</b> can you, by choice, promote them into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
+    <div id="vt-summary" style="margin:12px 0 4px;"></div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:14px 0 14px;">
       <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
         <input id="vt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:210px;"></div>
-      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Contact name</div>
-        <input id="vt-contact" placeholder="optional" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:150px;"></div>
+      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Full name</div>
+        <input id="vt-contact" placeholder="first and last name" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:170px;"></div>
       <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Side</div>
         <select id="vt-side" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;">
           <option value="clinical">Clinical</option><option value="legal">Legal</option></select></div>
@@ -22707,6 +22709,8 @@ def admin_dashboard():
         <select id="vt-ctype" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;"></select></div>
       <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Credential ID</div>
         <input id="vt-cid" placeholder="license / NPI / bar #" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:150px;"></div>
+      <div id="vt-npi-wrap"><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">National provider number</div>
+        <input id="vt-npi" placeholder="10 digits, if they have one" inputmode="numeric" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:170px;"></div>
       <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">State</div>
         <input id="vt-cstate" placeholder="e.g. CA" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;width:80px;"></div>
       <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Category</div>
@@ -22718,17 +22722,35 @@ def admin_dashboard():
       <div style="flex-basis:100%;height:0;"></div>
       <div style="flex:1;min-width:260px;"><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Discipline notes (auto-scrubbed of identifiers)</div>
         <textarea id="vt-notes" placeholder="What the license / bar record showed. Any identifiers are scrubbed before saving." style="width:100%;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-height:52px;"></textarea></div>
-      <button id="vt-create" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;">Add for vetting</button>
+      <button id="vt-create" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;">Add and check</button>
     </div>
     <div id="vt-code" style="display:none;background:rgba(47,107,255,.1);border:1px solid rgba(47,107,255,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
     <div id="vt-list"><i style="color:rgba(27,37,89,.45);">Loading the vetting board&hellip;</i></div>
     </div>
+    <style>
+      .vt-card{border:1px solid rgba(47,107,255,.16);border-radius:16px;padding:14px 16px;margin:12px 0;background:#ffffff;}
+      .vt-verdict{border-radius:12px;padding:11px 14px;margin:10px 0 4px;font-size:14.5px;line-height:1.5;color:#1b2559;border-left:5px solid;}
+      .vt-v-stop{background:#FDE8EE;border-color:#C81E4A;} .vt-v-look{background:#FEF3C7;border-color:#F59E0B;}
+      .vt-v-yours{background:#E8F0FF;border-color:#2F6BFF;} .vt-v-clear{background:#E3F7EC;border-color:#138A52;}
+      .vt-v-unknown,.vt-v-none{background:#EEF1F7;border-color:#8A94B3;}
+      .vt-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;flex:0 0 10px;margin-top:6px;}
+      .vt-d-stop{background:#C81E4A;} .vt-d-look{background:#F59E0B;} .vt-d-yours{background:#2F6BFF;} .vt-d-clear{background:#138A52;} .vt-d-unknown{background:#8A94B3;}
+      .vt-check{display:flex;gap:4px;padding:9px 0;border-top:1px solid rgba(47,107,255,.1);font-size:13.5px;line-height:1.5;color:#1b2559;}
+      .vt-btn{border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;cursor:pointer;margin:6px 6px 0 0;border:1px solid rgba(47,107,255,.4);background:rgba(47,107,255,.1);color:#2f4fd0;text-decoration:none;display:inline-block;}
+      .vt-btn.go{background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#fff;border:0;}
+      .vt-btn.red{background:#FDE8EE;color:#A3163C;border-color:#E58AA3;}
+      .vt-btn.quiet{background:rgba(150,150,150,.1);color:rgba(27,37,89,.65);border-color:rgba(150,150,150,.3);}
+      .vt-alert{background:#FDE8EE;border:2px solid #C81E4A;border-radius:14px;padding:13px 16px;margin:8px 0;color:#1b2559;font-size:14.5px;line-height:1.5;}
+      .vt-lists{font-size:12.5px;color:rgba(27,37,89,.6);margin-top:6px;}
+    </style>
     <script>
     (function(){
       var ROLES = [];
       var CTYPES = {clinical: [['License #','License #'],['NPI','NPI (National Provider Identifier)']],
                     legal: [['State bar #','State bar #']]};
-      function esc(s){ return String(s == null ? '' : s).replace(/</g,'&lt;'); }
+      var MANUAL_LINKS = {license: 'Open the license search', nsopw: 'Open the registry search', bar_discipline: 'Open their State Bar page'};
+      var OPEN = {};
+      function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
       function fillRoles(){
         var side = document.getElementById('vt-side').value;
         var sel = document.getElementById('vt-role'); sel.innerHTML = '';
@@ -22739,18 +22761,24 @@ def admin_dashboard():
         (CTYPES[side]||[]).forEach(function(pair){
           var o = document.createElement('option'); o.value = pair[0]; o.textContent = pair[1]; cs.appendChild(o);
         });
+        var nw = document.getElementById('vt-npi-wrap'); if(nw) nw.style.display = side === 'clinical' ? '' : 'none';
       }
       function statusPill(st, sample){
         var col = st === 'vetted' ? 'background:rgba(47,107,255,.18);color:#6a3df0;'
           : st === 'rejected' ? 'background:rgba(150,150,150,.16);color:rgba(27,37,89,.5);'
           : 'background:rgba(224,51,143,.2);color:#2f6bff;';
-        var s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;' + col + '">' + esc(st) + '</span>';
+        var word = st === 'pending' ? 'waiting on you' : st;
+        var s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;' + col + '">' + esc(word) + '</span>';
         if (sample) s = '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(224,51,143,.28);color:#6a3df0;border:1px solid rgba(106,61,240,.6);margin-right:6px;">Sample</span>' + s;
         return s;
       }
+      function when(iso){
+        if(!iso) return '';
+        try{ var d = new Date(iso); return d.toLocaleDateString(undefined, {month:'short', day:'numeric'}) + ' at ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}); }catch(e){ return String(iso).slice(0,10); }
+      }
       // the full step-by-step application from the Join page, folded under one line
       function appHtml(a){
-        if(!a) return '';
+        if(!a || (!a.reach && !a.licenses && !a.story_why)) return '';
         function L(arr){ return (arr && arr.length) ? arr.map(esc).join(', ') : '<i>none given</i>'; }
         function row(t, v){ return '<div style="margin:8px 0 0;"><b style="color:#6a3df0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;">' + t + '</b><div style="font-size:13.5px;line-height:1.55;color:#1b2559;">' + v + '</div></div>'; }
         var lic = a.no_license ? ('No license. ' + esc(a.no_license_why)) : (a.licenses || []).map(function(l){
@@ -22771,6 +22799,37 @@ def admin_dashboard():
           + (a.notes ? row('Anything else', esc(a.notes)) : '')
           + '<div style="height:8px;"></div></details>';
       }
+      function checksHtml(p){
+        var c = p.checks;
+        if(p.is_sample) return '<div class="vt-verdict vt-v-none">Sample record for demonstration. The app does not check samples.</div>';
+        if(!c) return '<div class="vt-verdict vt-v-none">The app is checking the official lists now. Press Check again now if this stays.</div>';
+        var rows = (c.checks || []).map(function(k){
+          var btns = '';
+          if(k.link) btns += '<a class="vt-btn" href="' + esc(k.link) + '" target="_blank" rel="noopener noreferrer">' + esc(MANUAL_LINKS[k.id] || 'Open the official page') + '</a>';
+          if(k.manual && MANUAL_LINKS[k.id]){
+            if(k.status === 'yours'){
+              btns += '<button class="vt-btn" data-vt-manual="' + p.id + '" data-vt-step="' + esc(k.id) + '" data-vt-found="0">I checked: nothing found</button>'
+                + '<button class="vt-btn red" data-vt-manual="' + p.id + '" data-vt-step="' + esc(k.id) + '" data-vt-found="1">I found a problem</button>';
+            } else {
+              btns += '<button class="vt-btn quiet" data-vt-manual="' + p.id + '" data-vt-step="' + esc(k.id) + '" data-vt-undo="1">Undo my answer</button>';
+            }
+          }
+          return '<div class="vt-check"><span class="vt-dot vt-d-' + esc(k.status) + '"></span><div style="flex:1;"><b>' + esc(k.name) + '.</b> ' + esc(k.line)
+            + (btns ? '<div>' + btns + '</div>' : '') + '</div></div>';
+        }).join('');
+        var open = OPEN[p.id] || c.verdict === 'yours' || c.verdict === 'look' || c.verdict === 'stop';
+        return '<div class="vt-verdict vt-v-' + esc(c.verdict) + '">' + esc(c.line) + '</div>'
+          + '<details data-vt-open="' + p.id + '"' + (open ? ' open' : '') + ' style="margin-top:4px;"><summary style="cursor:pointer;font-size:13px;color:#2f6bff;font-weight:700;padding:6px 0;">Every check (last checked ' + esc(when(c.checked_at)) + ')</summary>'
+          + rows + '<div><button class="vt-btn quiet" data-vt-recheck="' + p.id + '">Check again now</button></div></details>';
+      }
+      function rank(p){
+        if(p.is_sample) return 9;
+        var v = p.checks && p.checks.verdict;
+        if(p.status === 'vetted' && v === 'stop') return 0;
+        if(p.status === 'pending') return {stop:1, look:2, yours:3, unknown:4, clear:3}[v] || 4;
+        if(p.status === 'vetted') return 6;
+        return 8;
+      }
       async function loadVetting(){
         try{
           var r = await fetch('/api/admin/vetting/list'); if(!r.ok) return;
@@ -22778,70 +22837,127 @@ def admin_dashboard():
           ROLES = d.roles || [];
           if(!document.getElementById('vt-role').options.length) fillRoles();
           var el = document.getElementById('vt-list'); if(!el) return;
-          var ps = d.providers || [];
-          if(!ps.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No providers yet. Add one above.</i>'; return; }
+          var ps = (d.providers || []).slice().sort(function(a, b){ return rank(a) - rank(b); });
+          var real = ps.filter(function(p){ return !p.is_sample; });
+          var alerts = real.filter(function(p){ return p.status === 'vetted' && p.checks && p.checks.verdict === 'stop'; });
+          var pend = real.filter(function(p){ return p.status === 'pending'; });
+          var nStop = pend.filter(function(p){ return p.checks && p.checks.verdict === 'stop'; }).length;
+          var nLook = pend.filter(function(p){ return p.checks && p.checks.verdict === 'look'; }).length;
+          var nYours = pend.filter(function(p){ return p.checks && p.checks.verdict === 'yours'; }).length;
+          var nClear = pend.filter(function(p){ return p.checks && p.checks.verdict === 'clear'; }).length;
+          var parts = [];
+          if(nStop) parts.push(nStop + ' should not be approved');
+          if(nLook) parts.push(nLook + ' need your look');
+          if(nYours) parts.push(nYours + ' wait on a step only you can do');
+          if(nClear) parts.push(nClear + ' are clear and ready for your decision');
+          var head = pend.length ? (pend.length === 1 ? '1 provider is waiting on you' : pend.length + ' providers are waiting on you') + (parts.length ? ': ' + parts.join(', ') + '.' : '.')
+            : 'Nobody is waiting on you right now.';
+          var lists = d.lists || {};
+          var lineL = Object.keys(lists).map(function(k){
+            var x = lists[k];
+            if(x.error && !x.rows) return x.label + ': not downloaded yet, the app keeps trying';
+            if(!x.rows) return x.label + ': first download starts shortly';
+            return x.label + ': downloaded ' + when(x.downloaded_at) + (x.error ? ' (the last try to refresh it failed; using this copy)' : '');
+          }).join(' &middot; ');
+          var sum = document.getElementById('vt-summary');
+          if(sum) sum.innerHTML = alerts.map(function(p){
+              return '<div class="vt-alert"><b>' + esc(p.org) + (p.contact ? ' (' + esc(p.contact) + ')' : '') + ' is approved, but a check now says do not approve.</b> ' + esc(p.checks.line) + ' Take them off call until you have looked at it. <a class="vt-btn red" href="#" data-jump="vt-p-' + p.id + '">Go to them</a></div>';
+            }).join('')
+            + '<div style="font-size:16px;font-weight:800;color:#1b2559;">' + esc(head) + '</div>'
+            + '<div class="vt-lists">' + (lineL || '') + '. Every provider is checked again each month.</div>';
+          if(!ps.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No providers yet. When someone signs up on the Join page they appear here, already checked.</i>'; return; }
           el.innerHTML = ps.map(function(p){
             var cred = [p.credential_type, p.credential_id, p.credential_state].filter(Boolean).join(' &middot; ');
+            if(p.application && p.application.npi && p.credential_type !== 'NPI') cred += (cred ? ' &middot; ' : '') + 'NPI ' + esc(p.application.npi);
             var cat = [p.category, p.specialty].filter(Boolean).join(' &mdash; ');
-            var disc = p.discipline_checked ? 'discipline checked' : 'discipline not yet checked';
+            var v = p.checks && p.checks.verdict;
             var actions = '';
             if(p.status === 'pending'){
-              actions = '<button data-vt-decide="' + p.id + '" data-vt-to="vetted" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Mark vetted</button>'
-                + '<button data-vt-decide="' + p.id + '" data-vt-to="rejected" style="background:rgba(150,150,150,.12);color:rgba(27,37,89,.6);border:1px solid rgba(150,150,150,.3);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Reject</button>';
+              actions = '<button class="vt-btn go" data-vt-decide="' + p.id + '" data-vt-to="vetted" data-vt-verdict="' + esc(v || '') + '">Mark vetted</button>'
+                + '<button class="vt-btn quiet" data-vt-decide="' + p.id + '" data-vt-to="rejected">Reject</button>';
             } else if(p.status === 'vetted' && !p.is_sample){
-              actions = '<button data-vt-promote="' + p.id + '" data-vt-target="partner" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Promote to partner</button>'
-                + '<button data-vt-promote="' + p.id + '" data-vt-target="oncall" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Light on-call</button>'
-                + '<button data-issue-portal="' + p.id + '" style="background:rgba(90,169,230,.16);color:#a9d3f2;border:1px solid rgba(90,169,230,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:6px;">Issue portal login</button>';
+              actions = '<button class="vt-btn go" data-vt-promote="' + p.id + '" data-vt-target="partner">Promote to partner</button>'
+                + '<button class="vt-btn" data-vt-promote="' + p.id + '" data-vt-target="oncall">Light on-call</button>'
+                + '<button class="vt-btn" data-issue-portal="' + p.id + '">Issue portal login</button>';
             } else if(p.status === 'vetted' && p.is_sample){
-              actions = '<span style="font-size:11px;color:rgba(27,37,89,.4);margin-left:8px;">sample &mdash; not promotable</span>';
+              actions = '<span style="font-size:11px;color:rgba(27,37,89,.4);">sample &mdash; not promotable</span>';
             }
-            return '<div style="padding:12px 0;border-bottom:1px solid rgba(47,107,255,.12);">'
-              + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">'
-              + '<div style="flex:1;min-width:240px;"><b style="color:#1b2559;">' + esc(p.org) + '</b>'
-              + '<span style="color:rgba(27,37,89,.5);font-size:12px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.contact) : '') + '</span>'
+            return '<div class="vt-card" id="vt-p-' + p.id + '">'
+              + '<div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">'
+              + '<div style="flex:1;min-width:240px;"><b style="color:#1b2559;font-size:15.5px;">' + esc(p.contact || p.org) + '</b>'
+              + '<span style="color:rgba(27,37,89,.55);font-size:12.5px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.org) : '') + '</span>'
               + (cred ? '<div style="font-size:12px;color:rgba(27,37,89,.6);margin-top:3px;">' + cred + '</div>' : '')
               + (cat ? '<div style="font-size:12px;color:rgba(106,61,240,.65);margin-top:2px;">' + esc(cat) + '</div>' : '')
-              + '<div style="font-size:11px;color:rgba(27,37,89,.4);margin-top:2px;">' + disc + '</div></div>'
-              + '<div style="text-align:right;">' + statusPill(p.status, p.is_sample) + '<div style="margin-top:8px;">' + actions + '</div></div>'
-              + '</div>' + appHtml(p.application) + '</div>';
+              + '<div style="font-size:11px;color:rgba(27,37,89,.45);margin-top:2px;">Added ' + esc(p.created_at) + (p.decided_at ? ' &middot; decided ' + esc(p.decided_at) : '') + (p.discipline_checked ? ' &middot; discipline checked' : '') + '</div></div>'
+              + '<div style="text-align:right;">' + statusPill(p.status, p.is_sample) + '</div>'
+              + '</div>'
+              + checksHtml(p)
+              + (p.due ? '<div style="font-size:12.5px;color:#1b2559;background:#FEF3C7;border-radius:10px;padding:7px 11px;margin-top:6px;">' + esc(p.due) + '</div>' : '')
+              + (actions ? '<div style="margin-top:6px;">' + actions + '</div>' : '')
+              + appHtml(p.application) + '</div>';
           }).join('');
         }catch(e){}
       }
+      document.addEventListener('toggle', function(ev){
+        var t = ev.target; if(t && t.getAttribute && t.getAttribute('data-vt-open')) OPEN[t.getAttribute('data-vt-open')] = t.open;
+      }, true);
       document.addEventListener('change', function(ev){
         if(ev.target && ev.target.id === 'vt-side') fillRoles();
       });
+      async function post(url, body){
+        var r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+        return r.json();
+      }
       document.addEventListener('click', async function(ev){
         var b = ev.target;
         if(b && b.id === 'vt-create'){
           var org = document.getElementById('vt-org').value.trim();
           var role = document.getElementById('vt-role').value;
-          if(!org){ return; }
-          b.disabled = true;
+          if(!org){ document.getElementById('vt-org').focus(); return; }
+          b.disabled = true; b.textContent = 'Adding and checking...';
           var payload = {org: org, contact: document.getElementById('vt-contact').value.trim(),
             role: role, credential_type: document.getElementById('vt-ctype').value,
             credential_id: document.getElementById('vt-cid').value.trim(),
+            npi: document.getElementById('vt-npi').value.trim(),
             credential_state: document.getElementById('vt-cstate').value.trim(),
             category: document.getElementById('vt-category').value.trim(),
             specialty: document.getElementById('vt-specialty').value.trim(),
             discipline_checked: document.getElementById('vt-disc').checked,
             discipline_notes: document.getElementById('vt-notes').value.trim()};
           try{
-            await fetch('/api/admin/vetting/create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
-            ['vt-org','vt-contact','vt-cid','vt-cstate','vt-category','vt-specialty','vt-notes'].forEach(function(id){ var e0 = document.getElementById(id); if(e0) e0.value = ''; });
+            await post('/api/admin/vetting/create', payload);
+            ['vt-org','vt-contact','vt-cid','vt-npi','vt-cstate','vt-category','vt-specialty','vt-notes'].forEach(function(id){ var e0 = document.getElementById(id); if(e0) e0.value = ''; });
             document.getElementById('vt-disc').checked = false;
           }catch(e){}
-          b.disabled = false; loadVetting(); return;
+          loadVetting();
+          setTimeout(loadVetting, 8000); setTimeout(loadVetting, 25000);
+          b.disabled = false; b.textContent = 'Add and check'; return;
+        }
+        if(b && b.getAttribute && b.getAttribute('data-vt-recheck')){
+          var id0 = b.getAttribute('data-vt-recheck'); OPEN[id0] = true;
+          b.disabled = true; b.textContent = 'Checking the official lists...';
+          try{ await post('/api/admin/vetting/check', {id: parseInt(id0,10)}); }catch(e){}
+          loadVetting(); return;
+        }
+        if(b && b.getAttribute && b.getAttribute('data-vt-manual')){
+          var id1 = b.getAttribute('data-vt-manual'); OPEN[id1] = true;
+          b.disabled = true;
+          try{ await post('/api/admin/vetting/manual', {id: parseInt(id1,10), step: b.getAttribute('data-vt-step'),
+            found: b.getAttribute('data-vt-found') === '1', undo: b.getAttribute('data-vt-undo') === '1'}); }catch(e){}
+          loadVetting(); return;
         }
         if(b && b.getAttribute && b.getAttribute('data-vt-decide')){
+          var to = b.getAttribute('data-vt-to'), vv = b.getAttribute('data-vt-verdict');
+          if(to === 'vetted' && vv === 'stop' && !confirm('The official checks say do not approve this provider. Approve anyway?')) return;
+          if(to === 'vetted' && vv === 'look' && !confirm('One check still needs your look. Approve anyway?')) return;
           b.disabled = true;
-          try{ await fetch('/api/admin/vetting/decide', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: parseInt(b.getAttribute('data-vt-decide'),10), decision: b.getAttribute('data-vt-to')})}); }catch(e){}
+          try{ await post('/api/admin/vetting/decide', {id: parseInt(b.getAttribute('data-vt-decide'),10), decision: to}); }catch(e){}
           loadVetting(); return;
         }
         if(b && b.getAttribute && b.getAttribute('data-vt-promote')){
           b.disabled = true;
           try{
-            var r = await fetch('/api/admin/vetting/promote', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: parseInt(b.getAttribute('data-vt-promote'),10), to: b.getAttribute('data-vt-target')})});
-            var d = await r.json();
+            var d = await post('/api/admin/vetting/promote', {id: parseInt(b.getAttribute('data-vt-promote'),10), to: b.getAttribute('data-vt-target')});
             if(d && d.code){
               var box = document.getElementById('vt-code'); box.style.display = 'block'; box.innerHTML = '';
               var line = document.createElement('div');
@@ -22855,6 +22971,7 @@ def admin_dashboard():
               copyBtn.style.cssText = 'margin-left:16px;background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 16px;font-size:12px;cursor:pointer;';
               copyBtn.addEventListener('click', function(){ try{ navigator.clipboard.writeText(codeEl.textContent); copyBtn.textContent = 'Copied'; }catch(e){} });
               box.appendChild(line); box.appendChild(codeEl); box.appendChild(copyBtn);
+              var det = box.closest ? box.closest('details') : null; if(det) det.open = true;
             }
           }catch(e){}
           b.disabled = false; loadVetting(); return;
@@ -22862,8 +22979,7 @@ def admin_dashboard():
         if(b && b.getAttribute && b.getAttribute('data-issue-portal')){
           b.disabled = true;
           try{
-            var rr = await fetch('/api/admin/provider/issue', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({provider_id: parseInt(b.getAttribute('data-issue-portal'),10)})});
-            var dd = await rr.json();
+            var dd = await post('/api/admin/provider/issue', {provider_id: parseInt(b.getAttribute('data-issue-portal'),10)});
             if(dd && dd.ok){
               var full = location.origin + dd.url;
               prompt('Portal login link for ' + dd.org + ' — copy and send it privately (shown once):', full);
@@ -28228,6 +28344,12 @@ def _vetting_db() -> sqlite3.Connection:
     if "application" not in cols:
         conn.execute("ALTER TABLE vetted_providers ADD COLUMN application TEXT")
         conn.commit()
+    # Automatic checks against official lists (Dec 17 2026): the last result,
+    # and the founder's own answers for the steps only he can do.
+    for col in ("checks", "manual_checks"):
+        if col not in cols:
+            conn.execute("ALTER TABLE vetted_providers ADD COLUMN %s TEXT" % col)
+            conn.commit()
     # Seed the SAMPLE rows exactly once (only if none are present yet).
     have = conn.execute(
         "SELECT COUNT(*) c FROM vetted_providers WHERE is_sample=1").fetchone()
@@ -28274,6 +28396,157 @@ def _vetting_app(row):
     except ValueError:
         return None
 
+def _vetting_json(row, col):
+    try:
+        raw = row[col]
+    except (IndexError, KeyError):
+        return None
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return None
+
+# ---------------------------------------------------------------------------
+# Automatic checks against official lists (Dec 17 2026). See vetting_checks.py
+# for the sources and the research behind them. The checks look up only a
+# provider's own professional details, never anything about a person served.
+# A result never approves, rejects or removes anyone by itself: the founder
+# decides. If someone already approved turns up on an exclusion list at a
+# monthly re-check, the panel says so at the top in plain words.
+# ---------------------------------------------------------------------------
+_VETTING_CHECKER = vetting_checks.VettingChecker(_DATA_DIR)
+_VETTING_BG = {"started": False}
+
+def _vetting_check_one(pid):
+    """Run every check for one provider and save the result. Network calls run
+    outside the database lock."""
+    with _VETTING_LOCK:
+        conn = _vetting_db()
+        try:
+            row = conn.execute("SELECT * FROM vetted_providers WHERE id=?", (pid,)).fetchone()
+        finally:
+            conn.close()
+    if not row or row["is_sample"]:
+        return None
+    result = _VETTING_CHECKER.check({
+        "org": row["org"], "contact": row["contact_name"] or "", "side": row["side"],
+        "credential_type": row["credential_type"] or "", "credential_id": row["credential_id"] or "",
+        "credential_state": row["credential_state"] or "",
+        "application": _vetting_app(row) or {}, "manual": _vetting_json(row, "manual_checks") or {}})
+    before = _vetting_json(row, "checks") or {}
+    # an approved provider who now shows "do not approve" gets a plain warning
+    result["alert"] = bool(row["status"] == "vetted" and result["verdict"] == "stop")
+    if result["alert"] and before.get("verdict") == "stop" and before.get("alert_since"):
+        result["alert_since"] = before["alert_since"]
+    elif result["alert"]:
+        result["alert_since"] = result["checked_at"]
+    with _VETTING_LOCK:
+        conn = _vetting_db()
+        try:
+            conn.execute("UPDATE vetted_providers SET checks=? WHERE id=?",
+                         (json.dumps(result, ensure_ascii=False), pid))
+            conn.commit()
+        finally:
+            conn.close()
+    return result
+
+def _vetting_check_soon(pid):
+    def _go():
+        try:
+            _VETTING_CHECKER.refresh_lists()
+            _vetting_check_one(pid)
+        except Exception as e:
+            print("[InnerLight] vetting check could not finish: %s" % type(e).__name__)
+    threading.Thread(target=_go, daemon=True).start()
+
+def _vetting_background_loop():
+    """Every 6 hours: download the lists again when they are a month old, and
+    re-check every real provider whose last check is 30 days old or more."""
+    time.sleep(90)
+    while True:
+        try:
+            _VETTING_CHECKER.refresh_lists()
+            with _VETTING_LOCK:
+                conn = _vetting_db()
+                try:
+                    rows = conn.execute(
+                        "SELECT id, checks FROM vetted_providers WHERE is_sample=0 "
+                        "AND status IN ('pending','vetted')").fetchall()
+                finally:
+                    conn.close()
+            for r in rows:
+                last = (_vetting_json(r, "checks") or {}).get("checked_at")
+                if vetting_checks.needs_recheck(last):
+                    _vetting_check_one(r["id"])
+                    time.sleep(2)  # gentle on the public sites
+        except Exception as e:
+            print("[InnerLight] vetting re-check round stopped: %s" % type(e).__name__)
+        time.sleep(6 * 3600)
+
+def _vetting_start_background():
+    if _VETTING_BG["started"]:
+        return
+    _VETTING_BG["started"] = True
+    threading.Thread(target=_vetting_background_loop, daemon=True).start()
+
+_vetting_start_background()
+
+@app.route("/api/admin/vetting/check", methods=["POST"])
+def admin_vetting_check():
+    """Founder presses 'Check again now' for one provider."""
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    try:
+        pid = int(data.get("id"))
+    except Exception:
+        return jsonify({"error": "bad id"}), 400
+    _VETTING_CHECKER.refresh_lists()
+    result = _vetting_check_one(pid)
+    if result is None:
+        return jsonify({"error": "not found"}), 404
+    return jsonify({"status": "ok", "checks": result})
+
+_VETTING_MANUAL_STEPS = {"license", "nsopw", "bar_discipline"}
+
+@app.route("/api/admin/vetting/manual", methods=["POST"])
+def admin_vetting_manual():
+    """Founder records what he saw on a site the app is not allowed to search
+    for him (license board, sex offender registry, a bar's discipline page)."""
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    try:
+        pid = int(data.get("id"))
+    except Exception:
+        return jsonify({"error": "bad id"}), 400
+    step = str(data.get("step", ""))
+    if step not in _VETTING_MANUAL_STEPS:
+        return jsonify({"error": "unknown step"}), 400
+    with _VETTING_LOCK:
+        conn = _vetting_db()
+        try:
+            row = conn.execute("SELECT * FROM vetted_providers WHERE id=?", (pid,)).fetchone()
+            if not row or row["is_sample"]:
+                return jsonify({"error": "not found"}), 404
+            manual = _vetting_json(row, "manual_checks") or {}
+            if data.get("undo"):
+                manual.pop(step, None)
+            else:
+                manual[step] = {"found": bool(data.get("found")), "on": utc_now()}
+            extra = ""
+            if step in ("license", "bar_discipline") and not data.get("undo"):
+                extra = ", discipline_checked=1"
+            conn.execute("UPDATE vetted_providers SET manual_checks=?%s WHERE id=?" % extra,
+                         (json.dumps(manual), pid))
+            conn.commit()
+        finally:
+            conn.close()
+    result = _vetting_check_one(pid)
+    return jsonify({"status": "ok", "checks": result})
+
 @app.route("/api/admin/vetting/list")
 def admin_vetting_list():
     if not _has_admin_access():
@@ -28302,8 +28575,13 @@ def admin_vetting_list():
             "status": p["status"], "is_sample": bool(p["is_sample"]),
             "created_at": (p["created_at"] or "")[:10],
             "decided_at": (p["decided_at"] or "")[:10],
-            "application": _vetting_app(p)})
+            "application": _vetting_app(p),
+            "checks": None if p["is_sample"] else _vetting_json(p, "checks"),
+            "due": "" if p["is_sample"] else vetting_checks.due_note(
+                p["created_at"], p["decided_at"], p["status"])})
+    _vetting_start_background()
     return jsonify({"status": "ok", "providers": out,
+                    "lists": _VETTING_CHECKER.list_status(),
                     "roles": [{"side": s, "role": r, "label": lb}
                               for s, r, lb in _PROVIDER_ROLES]})
 
@@ -29111,9 +29389,11 @@ def api_public_join():
                 "VALUES (?,?,?,?,?,?,?,?,?,0,?,'pending',0,?,NULL,?)",
                 (org, contact, side, role, ctype, cid, cstate, "self-submitted",
                  specialty, combined, utc_now(), json.dumps(app_json, ensure_ascii=False)))
+            new_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
             conn.commit()
         finally:
             conn.close()
+    _vetting_check_soon(new_id)
     return jsonify({"ok": True})
 
 @app.route("/api/admin/vetting/create", methods=["POST"])
@@ -29138,6 +29418,10 @@ def admin_vetting_create():
     specialty = _partner_scrub(data.get("specialty", ""), 120).strip()
     disc_checked = 1 if data.get("discipline_checked") else 0
     disc_notes = _partner_scrub(data.get("discipline_notes", ""), 500).strip()
+    # A clinician's national provider number, when given beside a license
+    # number, is kept with the record so both can be checked.
+    npi = re.sub(r"\D", "", str(data.get("npi", "")))[:10]
+    app_extra = json.dumps({"npi": npi}) if len(npi) == 10 else None
     with _VETTING_LOCK:
         conn = _vetting_db()
         try:
@@ -29145,14 +29429,15 @@ def admin_vetting_create():
                 "INSERT INTO vetted_providers (org, contact_name, side, role, "
                 "credential_type, credential_id, credential_state, category, "
                 "specialty, discipline_checked, discipline_notes, status, "
-                "is_sample, created_at, decided_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,'pending',0,?,NULL)",
+                "is_sample, created_at, decided_at, application) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,'pending',0,?,NULL,?)",
                 (org, contact, side, role, ctype, cid, cstate, category,
-                 specialty, disc_checked, disc_notes, utc_now()))
+                 specialty, disc_checked, disc_notes, utc_now(), app_extra))
             pid = cur.lastrowid
             conn.commit()
         finally:
             conn.close()
+    _vetting_check_soon(pid)
     return jsonify({"status": "ok", "id": pid, "org": org,
                     "role_label": _PARTNER_ROLE_LABELS.get(role, role)})
 
