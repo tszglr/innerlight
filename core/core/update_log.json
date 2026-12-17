@@ -1,0 +1,2462 @@
+{
+ "note": "Every update made to the InnerLight site, oldest first. The admin page shows it newest first.",
+ "updates": [
+  {
+   "date": "2026-06-29",
+   "title": "InnerLight's first version uploaded",
+   "kind": "New",
+   "what": "The founder uploaded the first full version of InnerLight: the conversation, safety and handoff programs, the Zenisys sound engines, and the setup that runs the site online.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-29",
+   "title": "Moving background scenes added",
+   "kind": "New",
+   "what": "Six moving background scenes were added (city, clouds, meadow, ocean, rain and stars), and the main site and the spoken voice were updated.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-29",
+   "title": "Main site updated",
+   "kind": "Improved",
+   "what": "The founder uploaded an updated version of the main site. The commit does not record what changed.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-29",
+   "title": "Waiting line for human help added",
+   "kind": "New",
+   "what": "A waiting line was added that holds requests for a human helper in order, and the main site was updated to use it.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-30",
+   "title": "Main site updated",
+   "kind": "Improved",
+   "what": "The founder uploaded an updated version of the main site. The commit does not record what changed.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-30",
+   "title": "Main site expanded",
+   "kind": "Improved",
+   "what": "The founder uploaded new sections for the main site. The commit does not record what they were.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-30",
+   "title": "Main site updated",
+   "kind": "Improved",
+   "what": "The founder uploaded an updated version of the main site. The commit does not record what changed.",
+   "why": ""
+  },
+  {
+   "date": "2026-06-30",
+   "title": "Understanding engine added",
+   "kind": "New",
+   "what": "A program that reads what a person means in their own words was added and connected to the main site.",
+   "why": ""
+  },
+  {
+   "date": "2026-07-01",
+   "title": "First music tracks added",
+   "kind": "New",
+   "what": "The first calming music tracks were added in groups (deep calm, spa, lifting and symphony), and the main site was expanded to play them.",
+   "why": ""
+  },
+  {
+   "date": "2026-07-01",
+   "title": "Six more music tracks uploaded",
+   "kind": "New",
+   "what": "Six more calm, deep calm and lifting music tracks were uploaded.",
+   "why": ""
+  },
+  {
+   "date": "2026-07-02",
+   "title": "Music library updated to a checked set",
+   "what": "The site's music was updated to a checked set of 30 calming tracks arranged in three mood groups, the order of the tracks was corrected, and outdated audio and stray files were removed.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-02",
+   "title": "Gentler start to the music",
+   "what": "When a person arrives, the music now rises softly over ten seconds, and the background pulse sound is slower, quieter, and fades in more gradually.",
+   "why": "So that a person's arrival on the site feels gentle.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-02",
+   "title": "Founder's own photographs used as backgrounds",
+   "what": "The animated backgrounds were replaced with the founder's own photographs, which rotate through seven scenes with a soft fade between them. Location information was removed from the photos.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-02",
+   "title": "Emotion label hidden from view",
+   "what": "The emotion the site detects is no longer shown to the person. It is used quietly, only to guide the choice of sound.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Photo display fixes and founder dashboard",
+   "what": "Photos now display upright and in full, with a soft blurred fill around them. The microphone now stops by itself after 60 seconds of silence, and a founder dashboard showing anonymous usage figures was added.",
+   "why": "The automatic stop protects the budget for turning speech into text.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Song changes when a person reacts against it",
+   "what": "The music now changes the song when a person's face shows they are reacting against it. New research measures were added to the founder dashboard, including changes in expression, scene changes, pauses, and which tracks people disliked.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Research board second version",
+   "what": "The founder's research board now shows a liked, neutral, or disliked result for each track, a bar graph of sessions per day, and a combined table of reactions to each track.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Secure founder sign in and dashboard restyle",
+   "what": "Strengthened protection of the founder's dashboard with a private sign in and sign out. The dashboard was restyled in deep blue and violet, and the guide explaining the research figures was expanded.",
+   "why": "",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Founder's Study learning area added",
+   "what": "A private learning area for the founder was added. It walks through example situations, covering the area of law or care involved, the steps of the process, the paperwork at each level, plain language explanations, two practice outcomes, and a lesson on where to direct the person.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Session by session research and faster sound",
+   "what": "Research figures can now be viewed one session at a time, the site notices when a person looks away, and it measures how long the first sound takes after a tap, with tracks loaded ahead of time. The Founder's Study now saves every study.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Scientific basis for each dashboard measure",
+   "what": "A section was added to the dashboard explaining the research tradition behind each measure, such as matching music to a person's current mood and then guiding it gradually, recording observed emotional expression, and checking findings against more than one source.",
+   "why": "",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Face reading and camera heart rate added",
+   "what": "The site now reads 52 facial movements, including when a person's eyes look away, and estimates heart rate from the camera, compared against each person's own normal level. Scenes now respond to emotion, a calm scale that needs no words was added at arrival and later in the session, sessions are counted from presence, and the sound system warms up at the first tap.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Founder's Study made more reliable",
+   "what": "Study responses were made shorter so they finish within the time allowed, and the page now handles problems calmly, giving plain language advice to try again instead of a technical error message.",
+   "why": "Responses needed to finish within the time limit, and people had been seeing a technical error.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Handoff to a professional redesigned",
+   "what": "The person now chooses their own professional, and the confirmation names that professional and shows the exact summary being shared. A live heart display was added for the person, the pharmacy guide was removed, and each session now becomes an anonymous case, with personal details removed and tagged as legal or medical, for the Founder's Study.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Scrolling, heart reading, and Word Play game",
+   "what": "The page no longer jumps while a person scrolls, and only scrolls by itself when they are at the bottom. Doubled heart readings were corrected and now refresh faster, and a word focus game called Word Play was added as a fourth tab in the calm space, tracked per person.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Live video connection with the founder",
+   "what": "A temporary arrangement was added in which the founder responds directly. Each request opens a private video room, sends an urgent alert to the founder's phone, tells the person honestly who will respond, and appears in a requests panel in the operations room.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "More accurate camera heart reading",
+   "what": "The camera heart reading was rebuilt on a published research method that uses all the color in the skin to cancel out changes in light and movement, replacing an older method that made more errors. Scrolling was fixed so backgrounds stay behind the page, the Enter key now sends messages on phones, and the Share button was renamed Send.",
+   "why": "The older method was prone to errors.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Briefing page for responders",
+   "what": "The alert to a responder now includes the reason for the request and a link to a briefing page showing who is asking and why, before the button to join the video.",
+   "why": "So that the responder never joins without knowing the situation.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Whole page scrolling and help buttons moved",
+   "what": "The conversation no longer sits in its own separate scrolling box, so the whole page scrolls as one. The 988, Provider, Legal, and microphone test buttons moved to a fixed side bar (a bottom strip on phones), and a device check now offers plain language suggestions without installing anything.",
+   "why": "The separate scrolling box was trapping the page's scrolling.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Background photos showing again",
+   "what": "The story screen was made see through and the photos were placed where they can be seen, with a soft layer over them to keep text readable.",
+   "why": "The story screen was covering the scene photos, so the backgrounds appeared blank.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Computer made tones silenced and legal page rebuilt",
+   "what": "All computer generated background tones were turned off so only real music tracks play. The legal page was rebuilt as a library of self help and public legal resources, with a clear statement that it is not legal advice, matching the layout of the care page.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Music ordered by measured calm",
+   "what": "All 30 tracks were analyzed for speed, musical key, brightness, and how busy they sound, and each was given a calm score from 0 to 1. Each music group now plays in order of that score, with the calmest track first for an agitated person and the brightest first for someone feeling low.",
+   "why": "To settle an agitated person or lift a low one, and to build a learned definition of calm for future sound work.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Heart reading from several face areas",
+   "what": "The camera heart reading now uses the forehead and both cheeks, checks that it is reading skin, and only updates when those areas agree. An experimental reading of finer face areas was added for research, with an accuracy map on the founder dashboard.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Heart display no longer appears frozen",
+   "what": "The heart reading now resets when the face is lost, older values are no longer shown as current, honest labels such as settling or reading appear while it works, the display responds faster, and the heart icon pulses at the actual rate.",
+   "why": "So that an outdated value never appears frozen on screen.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Frozen heart reading fixed",
+   "what": "The heart reading now uses only the most recent 14 seconds of data, and falls back to a single face area when needed so the number stays live.",
+   "why": "The reading had been freezing on old data instead of showing the current rhythm.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Generated sound removed and heart display simplified",
+   "what": "The electronic sound generator was turned off completely so only real tracks play. The heart display is larger and shows only the number without clinical instructions, it ignores sudden false spikes, the calm scale popup moved to the side, the voice buttons were combined into one Spoken voice switch, and the compose link was removed.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Help buttons always reachable on phones",
+   "what": "On phones, the provider, lawyer, and 988 buttons now sit in a solid bar at the bottom that always stays on top and within reach, with the scene picker and heart display moved above it. The page leaves room so nothing hides behind the bar, and scrolling recovers on its own when the screen turns or changes size.",
+   "why": "The phone layout had been blocking access to human help.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Faster video connection and music changes",
+   "what": "A fast beat track with vocals was removed, the gentlest measured track now greets arrival, and the volume was set lower with a softer start. Both sides now join the video call right away, with waiting screens and app prompts turned off, names filled in, and a one tap join link in the phone alert.",
+   "why": "So that a person in crisis can connect without delay.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Nineteen new calming music tracks",
+   "what": "Nineteen new tracks were added from a royalty free music library, including deep calm, calm, and uplifting pieces such as river sounds and a singing bowl. Duplicates were removed, all 48 tracks were measured again, and each group was ordered by calm.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Two flagged tracks removed",
+   "what": "A track of plain water hiss and a dramatic documentary style track were removed, leaving 46 tracks.",
+   "why": "",
+   "kind": "Removed"
+  },
+  {
+   "date": "2026-07-03",
+   "title": "Research data kept permanently",
+   "what": "All research data, including measures, cases, studies, and connection records, is now saved on permanent storage that is kept through every site update, with a clear warning if that storage is missing.",
+   "why": "So that research data can never again be lost without notice.",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Scientific method framework in operations room",
+   "what": "The operations room now lays out each step of the scientific method, from observation and a testable question through testing, analysis, repeating the work, and outside review, with an honest note of where InnerLight currently stands at each step.",
+   "why": "",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "About page rewritten",
+   "what": "The About page was rewritten to tell the founder's story and the reasons InnerLight exists.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "About page story expanded",
+   "what": "The About page was expanded to tell more of the founder's story.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Calm space activities reorganized",
+   "what": "Activities were moved off the front screen into an Activities link that opens a full screen with eight research based calming exercises: paced breathing, a five senses grounding exercise, Word Play, shape matching, slow tracing, counting, muscle release, and three good things. A gentle check in after ten minutes now offers conversation, and activity use is measured.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Calm Garden and breathing with live heart rate",
+   "what": "A Calm Garden was added where each completed activity makes a flower bloom with a chime and light. The breathing exercise now shows the person's live heart rate inside the circle and celebrates when it drops, and a display problem with emoji symbols was fixed.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Fixes to music, breathing, and activities",
+   "what": "A track with vocals was removed after measurement, volume was lowered to a level safe for headphones with a mute button and slider, and the breathing circle was rebuilt so instructions and the countdown are always visible. The heart display now shows only confident, current readings, the five senses grounding exercise uses the camera to find real colors in the room, Count the Stars grows harder with success, and Body Release was rewritten in an encouraging coaching style.",
+   "why": "",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Instant video rooms",
+   "what": "Video calls can now use a service that creates rooms instantly, with no sign in, waiting screen, or app prompt, and the earlier video service is used automatically as a backup.",
+   "why": "So that a person in crisis can connect without delay.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Heart reading weighs face areas by clarity",
+   "what": "The heart reading was rebuilt so each face area is scored by how clear its signal is, and clearer areas count more. The whole face was added as a fourth source, and a new check prevents doubled readings.",
+   "why": "Unclear face areas had been freezing the reading instead of fading out.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Three founder photo scenes added",
+   "what": "Three of the founder's photos were added as scenes: lettuce with river stones, an ocean wave with surfers, and a potted pepper plant. They were turned upright, location information was removed, and ten grounding scenes now rotate.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Two founder photo scenes added",
+   "what": "Two of the founder's photos were added, a red pepper ripening in soil and potted sunflowers, bringing the rotation to twelve scenes. A stock photo was declined because it was not the founder's own, a cartoon figure was declined because it was not a real grounding image, and a market photo was held while a cropping choice was made.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Heart reading checks for realistic changes",
+   "what": "The heart reading now predicts the expected rate and trusts new readings only when they are clear and realistic, rejecting impossible jumps, and it waits to settle before showing any number.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Heart reading adjusts for distance",
+   "what": "The site now judges distance from the camera by the size of the face, on phones and computers, gently suggests leaning in when a person is too far, and reads from larger skin areas when the face appears far away.",
+   "why": "So that enough skin is captured for a trustworthy reading.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Heart value recorded in every session",
+   "what": "Every session now records a heart value labeled as measured, estimated, or held at the person's normal level, the on screen display shows a continuous reading, and the operations room shows how complete the heart data is, broken down by those labels.",
+   "why": "To keep a complete set of data without claiming more precision than the readings have.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Heart reading rebuilt from the ground up",
+   "what": "The earlier layered heart reading methods were removed and replaced with a new approach that combines the forehead and cheeks into one strong skin signal and finds the beat by looking for its repeating pattern. It samples at a steady rate, bases its confidence on how clear that pattern is, and always records a value with its label.",
+   "why": "The earlier methods were fragile.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-04",
+   "title": "Founder's Study loading fixed",
+   "what": "A formatting error in the part of the page that shows case conversations was corrected, so cases and saved studies load again.",
+   "why": "A line break in the page's instructions stopped the page from running, leaving the study stuck on Loading.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-05",
+   "title": "Optional memory for returning visitors",
+   "what": "After sharing, a person is gently offered the choice to save a summary, which is locked with a personal return code that only they hold. A Continue your story link lets a returning person enter that code and pick up where they left off.",
+   "why": "So that a person who returns after a provider match that did not fit can continue without starting over.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-05",
+   "title": "About page rewritten with dignity",
+   "what": "The About page was rewritten to tell the founder's story with dignity, focusing on resilience, self advocacy, and purpose.",
+   "why": "To tell the story with dignity.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-05",
+   "title": "Start button working again",
+   "what": "Punctuation in the wording of the returning visitor memory feature was corrected, so the page runs again and the Tap to begin button works.",
+   "why": "Apostrophes in that wording had stopped the whole page from running, so nothing worked.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-06",
+   "title": "Live heart monitor on founder dashboard",
+   "what": "Each active session now sends an anonymous heart reading every few seconds, with no identity or words, and the founder dashboard shows each person's live heart rate, normal level, calm trend, and a moving line chart. Nothing is stored, and a check of the page's instructions now runs before each update.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-06",
+   "title": "Music goes quiet while a person speaks",
+   "what": "The music now fades to silence as soon as the microphone opens, stays off while the person speaks, waits two seconds after they finish, and then gently fades back in. Volume changes are paused while the person is speaking.",
+   "why": "This responded to the first feedback from a user.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-06",
+   "title": "Optional anonymous feedback from users",
+   "what": "People are now gently asked once, at a natural pause, whether the session helped, with an optional space for their own words, and personal details are removed automatically. The founder dashboard shows the share who said it helped, somewhat helped, or did not, along with anonymous quotes.",
+   "why": "To gather human evidence of impact for grant applications.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-06",
+   "title": "Heart reading in low light",
+   "what": "When a face is dark, the site now brightens only the image it analyzes, without changing the person's screen, and adjusts its skin check so darker skin is not wrongly rejected. One gentle, optional suggestion to add light appears only when it stays very dark, and these cases are counted for research.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Research and Methods page added",
+   "what": "A detailed Research and Methods page was added with published research citations for each part of InnerLight, including the music approach, the camera heart reading and why a webcam is used, grounding images, and privacy and encryption, with an honest note that the approach has not yet been proven.",
+   "why": "",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Gentle guidance toward a real person",
+   "what": "The site now suggests a type of provider based on the person's own words without making a diagnosis, and at 20 and 35 minutes it gently offers a path to a real person. The offer can be dismissed and is never pushy, and an error in the page's instructions was fixed.",
+   "why": "To avoid dead ends and to avoid people becoming dependent on the site.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Founding principles written down",
+   "what": "InnerLight's founding principles were recorded, including getting people to help fast instead of keeping them on the site, limits on reconnecting with the same provider, the person being in charge, careful review of providers, protecting the founder's and family's privacy, a plan for earning revenue that was built but left inactive, and independence from outside motives.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Principle on not replacing human care",
+   "what": "A founding principle was added, based on published reporting and research, stating that InnerLight must never act as a replacement for human care, must hand people to humans, must take extra care with young people, must keep its safeguards in long conversations, and must never claim to provide care.",
+   "why": "Research identified people using such tools in place of human care as the leading warning sign.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Guardrail against relying on the site",
+   "what": "The site now gently notices when a person speaks as if it were their only support or a replacement for a person, kindly explains that it is not a person, and offers to help them reach someone who can be there. These moments are counted for research.",
+   "why": "Research identified using such tools in place of human connection as the leading warning sign, including in long conversations.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Principle strengthening protection for young people",
+   "what": "A founding principle was added requiring the strictest safeguards for people under 18, always guiding them to a safe adult, tighter conversation limits, careful confirmation of age before any handoff, and parental permission or confirmed notice before connecting a young person with a provider.",
+   "why": "",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Principle for an adults only pilot",
+   "what": "A founding principle was added limiting the pilot to adults, with people under 18 kindly directed to youth resources rather than turned away, and with several layers of protection expected.",
+   "why": "The legal framework for parental consent and verification had not yet been built.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Adults only pilot put in place",
+   "what": "Visitors now confirm they are 18 or older at entry, with a warm path for people under 18 to a trusted adult, 988, Crisis Text Line, Teen Line, and 911. If signs of a young person appear during a conversation, provider and legal handoffs are locked, and these redirects are counted.",
+   "why": "",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-08",
+   "title": "Protection against misuse and high costs",
+   "what": "Strengthened protection of the site and its services against automated misuse, with usage limits and daily spending caps so costs stay under control. People who reach a limit still see a gentle message pointing to 988, and the founder can review this protection.",
+   "why": "To protect the site from automated misuse and unexpected costs.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Camera privacy shown when asking permission",
+   "what": "The promise that video is analyzed only on the person's own device, never sent or stored, and that the camera can be declined, now appears at the moment the site asks for camera permission, not only on the Research page.",
+   "why": "An outside review recommended it.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Trust fixes for contact, research, and privacy",
+   "what": "A real contact email replaced placeholder details, a full reference list of ten checked sources was added, and claims were softened to say the music approach is still being evaluated and the camera heart reading is experimental, not medical. A formal Privacy Policy was added and linked from the front page, and an optional camera consent box was added at entry.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Research page explains privacy design",
+   "what": "A detailed section was added to the Research page explaining the founder's Axiom Harmony Protocol, the privacy and identity design that keeps identity separate from conversations, uses only cleaned and combined data for learning, and lets a return code retrieve saved records. It also states honestly what the encryption does not yet protect against.",
+   "why": "",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Privacy Policy matches encryption limits",
+   "what": "A plain language note was added to the Privacy Policy explaining that saved memory is protected by encryption tied to the person's return code, that this protection was not yet designed to resist future quantum computers, and that data handled by outside service providers is not fully encrypted from end to end.",
+   "why": "To keep the honest description consistent between the Privacy Policy and the Research page.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Stronger encryption for saved memory",
+   "what": "Saved memory now uses an added layer of encryption designed to resist future quantum computers, while still requiring the person's own return code, and older saved records still open. The Research and Privacy pages were updated to describe this accurately.",
+   "why": "",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Working rules for the build assistant",
+   "what": "Written working rules were added to guide the AI assistant that helps build the site.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Fixes from issues reported in sessions",
+   "what": "Provider suggestions now wait for at least ten real exchanges unless there is a genuine crisis or the person asks, only one voice plays at a time, and the camera can read the heart from farther away without asking people to lean in. The background photo now follows the person's emotional state, music retries on phones that block it, and the microphone shows a clearer message when live speech to text is not set up.",
+   "why": "Issues were reported in sessions, including a provider suggestion appearing too early and voices playing over each other.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Returned the app to its last working version",
+   "what": "The app was returned to its last known working version, and the page content and encryption improvements were set aside to be added back carefully and tested first.",
+   "why": "So that the music, scenes, and microphone would work exactly as they did before.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Combined two copies of the project",
+   "what": "Work saved in the online copy of the project was combined with the local copy so both held the same changes.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-07-10",
+   "title": "Fixed a page freeze at load",
+   "what": "Some timed features were set to start before the parts they depended on had loaded, so they were moved to start only after the whole page is ready.",
+   "why": "These early starts stopped the whole page, so the music, scene changes, buttons, and microphone did not work.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Fixed a second cause of page freezes",
+   "what": "Settings used by the music and other ongoing features were moved to the start of the page instructions so they exist before anything uses them.",
+   "why": "After combining two copies of the code, these settings were used before they were created, which froze the page with no music, scenes, or working buttons.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Music now responds to four signals",
+   "what": "The music that adjusts to how a person is doing now reads four signals together: what the person types, their heart reading, their face, and their voice, with typed words weighted most. The music also responds sooner so the person can hear it answer them, and the combined readings are recorded for research.",
+   "why": "Research showed that adding what a person types raised accuracy and catches feelings the face can hide, while face and voice readings were weak on their own.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Fuller heart reading and unstuck tips",
+   "what": "The heart reader now samples more areas of the face for a fuller reading, especially in low light. The tip asking for more light now goes away when light returns, and the distance tip no longer stays on after a blink.",
+   "why": "The founder asked for a fuller reading, and the tips were getting stuck on screen.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Added a Nearby help finder",
+   "what": "A new Nearby help button lets a person enter their city or ZIP code and see mental health centers, clinics, and social service places near them that they can contact on their own time. National helplines are offered as a backup, and the finder clearly states it is for planning a next step, with 988 and 911 always shown for emergencies.",
+   "why": "To help people find local help in their own community.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Shuffled songs and recorded music reactions",
+   "what": "Songs now play in a different order each visit, with the calmest song still leading gently. Whether a person liked a song is now judged from all four signals during the song, so reactions are recorded and shown on the founder's page.",
+   "why": "The founder's page showed no music reactions because they depended only on facial expression, which rarely registered.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Added real contact details",
+   "what": "The Contact page placeholders were replaced with the founder's real email address and phone number, both as links that can be tapped to email or call.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Conversation now recognizes legal needs",
+   "what": "The conversation now recognizes all major kinds of legal needs, such as housing, employment, family, immigration, and civil rights, along with support needs such as crisis, substance use, and therapy. Legal needs now bring up a clear panel offering legal help options, and the app never diagnoses, it follows the person's own words.",
+   "why": "A person facing eviction had been directed to general and medical help instead of legal help.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Questions stop when a person asks for help",
+   "what": "The app asks questions to understand a person only while they keep sharing. The moment they ask for help, a provider, or an attorney, the questions stop and they are shown provider, legal, and nearby help options right away, and a person who needs both medical and legal help is offered both.",
+   "why": "So that a person who asks for help is not kept answering questions.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Added a policy research workbench",
+   "what": "A private workbench in the Founder's Study gathers repeating legal needs across recorded cases, with personal details removed, and studies how laws at each level of government could be written to help people and organizations in those situations. It is clearly labeled as a learning exercise and not legal advice.",
+   "why": "So the founder can see where laws and systems fail people most often.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Fixed and expanded the policy workbench",
+   "what": "The workbench buttons now work, and pattern finding runs on its own when the page opens, covering both legal and emotional or medical patterns side by side. Clicking a pattern now loads it into the legislation study.",
+   "why": "The buttons did nothing because, due to a typing error, the instructions behind them had never been added.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Turned off the uplifting music lane",
+   "what": "The uplifting music group was turned off completely, and a low mood was sent to gentle calm music instead. The group could be rebuilt later with checked instrumental tracks.",
+   "why": "A track in the uplifting group kept coming back, and the founder wanted it gone.",
+   "kind": "Removed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Restored the uplifting music lane",
+   "what": "The change that turned off the uplifting music group was undone, bringing the group back.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Fixed legal help requests in conversation",
+   "what": "The conversation is now not allowed to make up phone numbers or hotlines, and it no longer suggests a counselor when a person asks for legal help. The help panel now reads whether a person wants legal or medical help, including phrases like \"I don't need a clinician, I need an attorney,\" and leads with the matching option.",
+   "why": "A person who repeatedly asked for an attorney kept receiving a made up phone number and offers of counseling sessions.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Added law school legal resources",
+   "what": "The legal help page gained a section of law school legal clinics and free legal explanations from several well known law schools, offering free information and, in some cases, free representation.",
+   "why": "To broaden and help people check their understanding of their rights.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "First song now chosen at random",
+   "what": "Every calm track now has an equal chance of being the first song a person hears, while music that follows the person's mood still happens later in the visit. The founder's page also gained a log of which songs played and when.",
+   "why": "The same unwanted song was playing first every time.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Added founder music control",
+   "what": "The founder can now listen to any track from the operations page and switch any track off or back on with one click, and the choice stays in place after updates. A music group can never be switched completely silent.",
+   "why": "To give a safe way to find and switch off a track in the uplifting group that kept coming back.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Unblocked scene buttons and face reading",
+   "what": "The heart reading badge was moved to the lower left so all scene buttons can be tapped on computers and phones. The way the signals are combined was corrected so a sad or angry face can now change the music, with smoothing so one passing expression cannot flip it.",
+   "why": "The badge was covering most scene buttons, and a calm heartbeat reading was outweighing the face so facial expressions could never change the music.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Nearby help now shows real facilities",
+   "what": "The Nearby help finder now uses the federal government's own directory of licensed mental health facilities, showing the nearest places with address, phone, and distance. The earlier map search is kept as a backup and now searches more broadly.",
+   "why": "The earlier search often returned nothing, even in areas with many real places to get help.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Principle 11 and California chatbot law compliance",
+   "what": "A new founding principle says the app always stays within the law, and the app was brought in line with California's companion chatbot law: it clearly says it is a computer and not a human, therapist, doctor, or lawyer, shows a notice about minors, and has a new public Safety page explaining its crisis steps in plain words. Each time crisis help is triggered it is counted, with no content kept, and the crisis detector now recognizes many more of the indirect ways people describe thoughts of suicide.",
+   "why": "To follow California's law for companion chatbots, and testing showed the crisis detector was missing phrasings real people use.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Principle 12 asks before judging short messages",
+   "what": "A new principle says a short or unclear message is never dismissed or treated as an emergency without first asking about it. When a message could have a serious double meaning, such as an injury, losing housing, or losing children, the app now asks a caring, specific question to understand, while a clear crisis still brings up crisis help right away.",
+   "why": "Frightened people often share only part of what is happening at first.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Principle 13 keeps a door open always",
+   "what": "A new principle says the app must always lean toward care, because one missed moment can never be undone. Every reply now leaves the conversation open with a follow up, and the 988 Lifeline and Crisis Text Line are now shown with every reply at every level, not only in emergencies.",
+   "why": "It takes only one failure to lose someone, so the app must try every time.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "More accurate heart reading from the camera",
+   "what": "The heart reader now uses a published method that reads the pulse from faint color changes in all three color channels of the skin, which cancels out much of the effect of movement and lighting. It still runs entirely on the person's own device, and nothing is sent anywhere.",
+   "why": "The old method used only one color, which was easily thrown off by movement and lighting and was less fair across skin tones.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Legal help now matches the person's state",
+   "what": "The legal help page now asks which state the person is in and points them to help for that state through national directories that route by state. Law school clinics in the chosen state are listed first.",
+   "why": "Everyone was being shown California help no matter where they lived.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Law school clinics for every state",
+   "what": "Each state and Washington, D.C. now has a law school legal clinic that appears when a person picks their state, and each link was checked to make sure it works. States without a law school are routed to state directories instead.",
+   "why": "Only four states had clinics listed, so people elsewhere saw no clinic in their state.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Help offered now matches what was asked",
+   "what": "The app now decides whether a conversation is legal, emotional or medical, both, or general. A legal matter without signs of emotional distress now gets a legal follow up question instead of a feelings check, and a word matching error that missed the word \"depressed\" was corrected, while a message showing a crisis still brings up crisis help right away.",
+   "why": "Mental health help was being offered for legal matters, which goes against the founder's rule to listen first and never invent an issue.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Added Spanish to visitor screens",
+   "what": "A language switch for English and Spanish was added to the entry screen, and the entry screen and main conversation screen were translated into natural Spanish. Anything not yet translated stays in English so the page never goes blank, and the choice is remembered on the person's own device.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Fixed handoff buttons and text readability",
+   "what": "The buttons that connect a person to legal or medical help now open in the same tab, and the Go back buttons were fixed. The text under the story heading was darkened and given a soft outline so it can be read over any background scene.",
+   "why": "Phones and popup blockers were blocking the buttons, so the page seemed frozen, and the text was too light to read over the scenery.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Three separate studies in the Founder's Study",
+   "what": "The legal, legislative, and medical studies in the Founder's Study now each look only at their own area and reach their own conclusion, starting with a plain statement of how much that area applies. A new button runs all three side by side and saves each one.",
+   "why": "All three choices had been producing the same general overview.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Spoken voices no longer overlap",
+   "what": "All spoken lines now play one at a time in order, older lines are cleared when voice is turned off or a new reply starts, and a safeguard keeps a stalled clip from holding up the rest.",
+   "why": "The prompt about talking to a provider was being spoken over the main reply, so two voices played at once.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Fixed heart data and live session view",
+   "what": "A second way to find the face areas for the heart reading was added for when the main face mapping tool does not load. The live view on the founder's page now shows every active session as soon as it starts, with an honest status such as camera on, text only, or a heart reading.",
+   "why": "When the face mapping tool failed to load, no heart reading was taken, which left both the heart statistics and the live view empty.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-11",
+   "title": "Calming activities made interactive",
+   "what": "Two activities were replaced with a bubble popping game and a light pattern memory game that grows one step at a time. The body release activity now has timed holds with a countdown ring, and word play became a word search with a new grid each time.",
+   "why": "To make the activities engaging and distracting like the breathing circle, since some were reflective rather than distracting.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Warm colors for the founder dashboards",
+   "what": "Both founder dashboards were restyled with warm colors such as espresso, cream, amber, and terracotta, with ocean blue used where green once showed a good result. The visitor side of the app was left unchanged.",
+   "why": "The founder did not want green or purple in the design.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "More natural voices and a voice choice",
+   "what": "The voice picker now lists the most natural voices available in the person's browser, grouped by female and male, so a person can choose the voice that feels safest to them. The voice also speaks a little lower and slows down when the person seems more stirred up.",
+   "why": "The voice picker had been hidden and only checked a paid voice service that was not working, so no one could change voices.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Added a warmer, emotion aware voice service",
+   "what": "A new voice service that responds to emotion was added as the main spoken voice, with a respectful set of warm male and female voices to choose from. If it is not available, the app falls back to the other voices.",
+   "why": "This service is emotion aware and the best fit for a crisis companion.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Rewrote About page and explained encryption",
+   "what": "The About page was rewritten to tell the founder's story professionally, in line with the site's founding principles. The Research page gained a section with a diagram explaining how the founder's encryption design, the Axiom Harmony Protocol, protects stored information, including an honest note on its current limits.",
+   "why": "The earlier About page included personal details that the site's principles say must not be published.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Warm colors across the whole site",
+   "what": "Every green and purple color on the public pages was changed to a matching warm tone while keeping the same lightness, so the pages stay easy to read. The founder's operations dashboard was rebuilt with section navigation, a row of live summary figures at the top, and cleaner cards, with all its data kept.",
+   "why": "Green had been written directly into each public page, so the earlier restyle never reached the pages visitors actually see.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Stopped saving automatic program files",
+   "what": "Files that the computer creates on its own when running the app are no longer saved in the project's history. No app features changed.",
+   "why": "These files were changing on every run and making it look like there were unsaved changes.",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Detailed About and How it works pages",
+   "what": "The About page now explains the gap the app serves, how its parts work, its standards, and invites clinicians, researchers, and partners to help. The How it works page explains the sound, the heart reading, and the encryption in plain language and technical detail, each with an honest note on its limits, in a new warm style.",
+   "why": "The founder found these pages too vague to welcome clinicians or partners.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-13",
+   "title": "Heart rate no longer judges emotion",
+   "what": "A higher heart rate is no longer treated as a sign of distress and no longer affects the music or how the app reads a person. The heart reading is still shown and used for research, and the public pages were updated to say this plainly.",
+   "why": "Heart rate alone does not show how a person feels, since the same rate can come from fear, excitement, or movement.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Voice follows language and Chinese added",
+   "what": "The spoken voice and voice typing now follow the language the person chose, so Spanish is spoken and heard in Spanish. Simplified Chinese was added to the entry and story screens, and an error that stopped the language switch from working in real browsers was corrected.",
+   "why": "The founder asked where the Spanish voices were and whether Chinese could be added, and the voice had been reading Spanish with an English voice.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Information pages in Spanish and Chinese",
+   "what": "The About, How it works, Privacy, Contact, and Safety pages were translated into Spanish and Simplified Chinese, with a language switch on every page and English as the backup. The language chosen on the entry screen now carries over to these pages, and the Research page stays in English for now.",
+   "why": "These pages had been in English only.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Added a personal reading engine and check in",
+   "what": "A new engine named Attunement compares a person to their own calm rather than a general formula, using words, face, and voice, and never heart rate. It learns from a new one tap check in, where a person picks how they feel on a scale from settled to overwhelmed, and everything stays on the person's own device.",
+   "why": "The founder asked for an engine that reads the person instead of using one formula for everyone, which research supports.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Added the Rhythm Anchor",
+   "what": "A steady pulsing light with a gentle word on each beat can be opened with a Focus with me button, and it also appears on its own when a person has gone still after talking. The beat eases toward the person's own tapping pace and is offered in English, Spanish, and Chinese.",
+   "why": "To give a person who has pulled into their own thoughts after the first exchange something steady to hold onto, so the app never goes silent on them.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-14",
+   "title": "Improved the iPhone layout",
+   "what": "On phones, the camera preview is now a neat round circle, the help buttons sit in one even row, the music bar wraps cleanly, a leftover pale green header is now warm ivory, and text sizes and spacing were adjusted.",
+   "why": "The founder reported the site looked unpolished on iPhone compared to a computer.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-15",
+   "title": "Help handoff pages now translated",
+   "what": "The legal, medical, and telehealth handoff pages were translated into Spanish and Simplified Chinese, and the help buttons now carry the person's language to these pages. Phone numbers, organization names, and links stay exactly the same.",
+   "why": "These pages always showed English even when a person had chosen Spanish or Chinese.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-15",
+   "title": "Nearby help finder now translated",
+   "what": "Every label in the Nearby help finder, including the title, search box, buttons, and messages, now appears in Spanish or Simplified Chinese when chosen. Facility names and addresses from the federal directory stay as they are.",
+   "why": "The finder showed English only.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-15",
+   "title": "Random background photo each visit",
+   "what": "Each visit now starts on a random photo from the founder's set of 12, and buttons were added for five photos that could not be reached before. The scene buttons now wrap neatly so all 12 fit, including on phones.",
+   "why": "The same background appeared on every visit, and five photos could not be chosen.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-15",
+   "title": "English is the default on every visit",
+   "what": "A language choice now lasts only for the current visit, and older saved choices are cleared so every device returns to English.",
+   "why": "A language choice was being saved permanently, so one tap while testing left the founder's device showing Chinese.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-16",
+   "title": "Softer, calmer music on arrival",
+   "what": "The first song is now chosen from the calmest and slowest tracks, the default volume was lowered by about half, and the music now starts nearly silent and rises over 16 seconds.",
+   "why": "The music on arrival was often fast, loud, and abrupt.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-16",
+   "title": "Songs shuffled within each music group",
+   "what": "Track ranking was removed, and each music group is now shuffled so every song in it has an equal chance to play first. The softer volume and slow start were kept, and the founder can still switch off any track that does not belong.",
+   "why": "The ranking always picked the same top song, so the same track played on every visit.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-07-16",
+   "title": "Native language spoken voices",
+   "what": "The spoken voice now matches the page language, with native Spanish and Mandarin voices added, and the voice picker lists voices for the current language.",
+   "why": "Everything had been spoken in English, even on Spanish and Chinese pages.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-16",
+   "title": "A visible light that responds to the person",
+   "what": "A soft light now moves with the app's reading of the person in real time, drawing in and warming when they are more stirred up than their usual calm, and opening wide as they settle. It moves only as much as the app is confident, never names an emotion, and stays behind the text.",
+   "why": "The app's response had been so subtle that it felt like nothing was happening.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-18",
+   "title": "Music repairs, new scenes, phone layout",
+   "what": "Twelve music problems were corrected, including music staying lowered after a person tapped Speak, volume controls that did not work, and a single bad track causing lasting silence. New background scenes were made by relighting the founder's own photos at different times of day, and phone screens were arranged so nothing overlaps.",
+   "why": "The music could stop and stay silent, and on phones many items were covering each other.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-22",
+   "title": "Principle 14 removes requests of the person",
+   "what": "A new founding principle was added that the app should never ask more of a person than they can bear. Requests to move closer or add light were removed, check ins now come rarely and never while the person is typing or speaking, and a microphone problem no longer gives the person steps to follow.",
+   "why": "People who come to the app in crisis have no room left for extra requests.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-22",
+   "title": "New arrival screen and The Watch dashboard",
+   "what": "The welcome screen now opens on a full photo from the founder's garden chosen by time of day, with a greeting that appears word by word in the visitor's language, and all required notices kept in a quiet panel. The admin dashboard was redesigned as The Watch, showing each active session as a soft glowing light sized by time spent, never by emotion or identity.",
+   "why": "The founder felt the site worked but lacked a sense of arrival, and the provider side felt plain.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-23",
+   "title": "Better search and link previews",
+   "what": "Pages now have proper titles and descriptions, shared links show a photo and an honest description, and search engines are given a list of the public pages while private areas are kept out of search results.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-23",
+   "title": "No repeated stock lines in conversation",
+   "what": "The app no longer adds prewritten lines to replies, asks only one question at a time, and says so honestly if the connection fails instead of showing filler. The conversation instructions now forbid stock comfort phrases and ask for warmth that is specific to each person.",
+   "why": "The same prewritten line was being added after every reply, and people in pain recognize a script.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-23",
+   "title": "Resources, stories, updates, and accessibility",
+   "what": "New Resources, Stories, and Updates pages were added in three languages, with clearly labeled example walkthroughs and no made up testimonials, and the About page gained a section for partners. The site was improved for screen readers, keyboard use, and color contrast, and it gained an app icon for adding to a phone's home screen.",
+   "why": "To act on an outside review of the site, keeping to the founding principles.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-27",
+   "title": "Provider buttons only when someone is available",
+   "what": "A provider button now appears only when a real person is marked as available, with the founder controlling who shows. When no one is available, the page says so plainly and offers always staffed help such as 988 and 211, plus a way to leave word for the next available person.",
+   "why": "The founder did not want people to click for a provider and find no one there.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-28",
+   "title": "The founder's handoff page design",
+   "what": "Both handoff pages now follow a design the founder made himself, with the privacy promise as the heading, a single button to meet the available person, a line to return to the conversation, and 988 shown calmly on every screen. All earlier features of these pages were kept.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-28",
+   "title": "Principle 15 adds the founding blessing",
+   "what": "A new principle holds that every person is the best there is, the best there was, and the best there ever could be, whatever their pain or trouble. It guides how the conversation sees each person, appears as a quiet send off when someone reaches toward human help, and is stated on the About page in three languages.",
+   "why": "So every person knows their trouble is never their identity.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-28",
+   "title": "Credited the origin of the blessing",
+   "what": "The founding principle and the About page now credit Bret \"The Hitman\" Hart, whose saying inspired the blessing, in all three languages.",
+   "why": "Using the words without credit would go against the honesty the program is built on.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-28",
+   "title": "Principle 16 and a real Save button",
+   "what": "A Save button is now always shown in three languages and gives the private return code when there is enough story to save. A new principle says the app must never make up a feature, number, organization, or fact, and the conversation is now given a list of the app's real features to stay within.",
+   "why": "When asked how to save a conversation, the app described a save button that did not exist.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Drafted Principle 17 on site protection",
+   "what": "A draft principle was written saying the founder's encryption design should be strengthened with each update and the site should defend itself firmly within the law, never attacking anyone in return. No features changed. (Held for founder approval at the time.)",
+   "why": "",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Principle 17 finalized and protection strengthened",
+   "what": "Principle 17 was finalized, and the protection of the site and its stored data was strengthened, with older saved records still readable. Crisis pages were kept fast and are never slowed by these protections.",
+   "why": "The founder set a standing rule that every update should strengthen the site's protection, always within the law.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Nationwide legal wording on the safety page",
+   "what": "The safety page, in English and Spanish, now says InnerLight follows the federal and state laws that apply where it serves, names California's chatbot law as one standard it already follows, and says stricter laws always take priority. It also says each new state's rules are studied before InnerLight operates there.",
+   "why": "The old wording read as if California were the only law that applied, and InnerLight cannot claim compliance with state laws it has not checked.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Separate partner portal for providers and attorneys",
+   "what": "Professionals who receive people from InnerLight now have their own separate sign in area where they can see how many people were sent to them, confirm when someone arrives, and send suggestions to the founder. The portal is kept fully apart from the founder's side and never shows any user's conversations or personal details.",
+   "why": "The founder asked for a place for partner professionals that gives them no access to any user's private information.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Provider vetting and a founder demonstration mode",
+   "what": "The founder can now record and check a provider's credentials and discipline history before approving them, and can turn on a clearly labeled demonstration mode that shows sample providers so the full handoff can be shown to an audience. Real visitors never see the sample providers, and a demonstration never sends a real request to anyone.",
+   "why": "Providers need to be properly vetted, and the founder needed a way to show the network working without misleading any real person.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-07-29",
+   "title": "Founder's Study shows formatted text",
+   "what": "The founder's research study page now shows bold text, headings and lists as real formatting instead of printing raw symbols such as asterisks on screen. The change covers all four places where study results appear.",
+   "why": "Study results were showing raw formatting symbols and looked broken.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-11",
+   "title": "Five new languages and restored footer translations",
+   "what": "InnerLight added Hindi, Punjabi, Bengali, Tagalog and Tongan across the main screens, the language pickers and voice input, with English shown wherever a page was not yet translated. Footer link translations that had never reached the live site were also restored.",
+   "why": "The footer translations existed on the development copy but had never been published, so they were missing from the live site.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-11",
+   "title": "Arrival greeting translated into all languages",
+   "what": "The time of day welcome banner, \"You made it here\", is now translated into all five newly added languages, pending review by native speakers. Behind the scenes, the site's text was also updated so it keeps working with future versions of the programming language it is built in, and the automatic checks now test exactly what visitors' browsers receive.",
+   "why": "The greeting existed only in English, Spanish and Chinese, so speakers of the new languages saw English.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Companion replies stay in the chosen language",
+   "what": "The AI companion now always answers in the language the person chose, while keeping emergency numbers such as 988 and 911 the same. Sixty seven on screen messages were translated into all eight languages, and if a legal guidance card cannot be translated it is held back rather than shown in English.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "New principle that InnerLight grows with AI",
+   "what": "A new principle was added to InnerLight's founding rules stating that as AI improves, InnerLight will apply newer research and ideas to every part of the system, checked against the founding rules before release.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Founding principles consolidated from 18 to 15",
+   "what": "The founder consolidated InnerLight's founding principles from 18 to 15 by joining related principles, such as those about young people and those about providers, without removing any of their substance. A separate record documents where every part moved.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Voice, translation and safety checks improved",
+   "what": "If a device has no voice for the chosen language, InnerLight now stays silent instead of speaking in the wrong language, and translated legal and handoff text is checked by a second independent review before it is shown. Voice readings now use real measurements of tone and steadiness, and safety signals such as a crisis or a young person's age can now be recognized in any supported language.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Research page expanded and feeling prompts follow language changes",
+   "what": "The research page gained four new sections citing the studies behind crisis response, translation checking, voice measurement and safety signals in any language. The feeling check in and calm scale now switch immediately when a person changes language.",
+   "why": "",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Warmer, more accurate companion replies",
+   "what": "The companion now knows the person's real local date and time, speaks with plain warmth instead of clinical summaries, and recognizes when the hardship belongs to a loved one rather than the person speaking. When someone is in acute pain, legal information waits until the moment settles, and the companion no longer asks a question in every reply.",
+   "why": "A test conversation run by the founder showed the companion getting dates wrong, sounding clinical, confusing whose hardship it was, and asking too many questions.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Saved conversations resume as real conversations",
+   "what": "Saved conversations now come back turn by turn, with the person's words and the companion's replies in place, so the companion can continue the same conversation with full memory. Demonstration mode also gained a visible exit link so no one can be left viewing sample providers.",
+   "why": "Resumed conversations used to appear as a single block of text, and there was no way to leave demonstration mode.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Crisis screens fully translated for every language",
+   "what": "Every crisis and handoff card, including the 988 and 911 buttons, consent prompts and legal, clinical and community cards, is now translated instantly on the device in all eight languages. Replies were also allowed to run longer so answers in scripts such as Punjabi and Bengali are not cut off mid sentence.",
+   "why": "A test in Punjabi showed English appearing at the moment of highest risk, and a reply being cut off mid word.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Background photos fill the whole screen",
+   "what": "Background photographs now fill the screen edge to edge as one continuous picture, and the blurred side bands around them were removed. This also makes scene changes smoother on older phones.",
+   "why": "The blurred edges made it look as if parts of the pictures were being hidden, which hurt trust.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Automatic checks run before every release",
+   "what": "A full set of automatic checks now runs every time the site is published, and if any check fails, the previous working version stays live.",
+   "why": "Publishing had been a manual step, and this makes releases both automatic and protected against broken changes.",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Companion guides people through the wait",
+   "what": "The companion now leads people through the wait for a human helper with a rotating rhythm of comfort, calming sensory activities, shared stories, gentle light moments and check ins, offering one optional invitation at a time. Word games are held back during acute distress, and the research page gained a section explaining the evidence.",
+   "why": "The wait for a human helper can be 15 to 60 minutes, and calming alone holds a person for only a few minutes.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Funding engine built and kept switched off",
+   "what": "A plan for how InnerLight can be funded was built into the system and kept switched off until the founder chooses to turn it on, with clear rules against ads, selling data, charging people in crisis or paying for priority. Testing confirms that turning it on cannot change anything a person in crisis experiences.",
+   "why": "InnerLight's founding rules required a funding engine to be built and ready, and none existed yet.",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Nationwide legal approach at every level",
+   "what": "InnerLight's founding rules now state that it follows federal law and the laws of all fifty states, Washington DC and the territories, using the strictest applicable standard. The companion now names the state when citing state law and asks which state the person is in when it matters, and the safety page states this nationwide approach.",
+   "why": "No single state's law should ever be presented as everyone's law.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Funding engine redesigned around verified outcomes",
+   "what": "The funding plan was rebuilt around one idea, that InnerLight is paid only by institutions such as health plans, hospitals and counties when a person verifiably reaches the right human help, and never by the person. It includes six funding paths based on research, plus optional pay it forward gifts that are never requested during a crisis.",
+   "why": "The founder rejected the earlier conventional design and asked for an approach unique to InnerLight.",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-08-12",
+   "title": "Broken help links repaired with automatic backups",
+   "what": "Broken legal aid links were replaced with working federal legal help pages, and each kind of help, legal aid, treatment and domestic violence support, now has an ordered list of backup websites. The site checks which one is open and sends the person to the first working one.",
+   "why": "The founder reported the legal aid link landing on a broken page.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Reaching help no longer requires an app",
+   "what": "The 211 option now opens the 211 website directly, with the phone number still shown, and the crisis card gained an option to chat online with 988 without making a call. Both are translated into all eight languages.",
+   "why": "Tapping the 211 number made the phone ask which app to use, which put a barrier in front of a person at the worst moment.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Public questions and answers page",
+   "what": "A new public page answers fifteen common questions, including what InnerLight is and is not, that it is always free, where a person's words go, why it never contacts anyone behind a person's back, language support and who is behind it. It is linked in the footer of every page.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Three African languages and stronger data protection",
+   "what": "The companion now speaks Swahili, Amharic and Hausa, including on every crisis screen, and the questions page now explains clearly the limited situations where information may have to be shared under the law. Protection of saved conversations was also strengthened.",
+   "why": "The earlier answer about police did not state the legal limits plainly enough.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Terms of Service published",
+   "what": "A Terms of Service page with sixteen sections was published, where each section states the full term and then the same promise in everyday words. It is linked across the site and was marked for review by an attorney.",
+   "why": "InnerLight did not yet have Terms of Service, which the founder's review had identified as the most urgent missing document.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Principle updated and Terms linked everywhere",
+   "what": "The founder updated one of InnerLight's founding principles so it keeps treating every loss as unacceptable while staying realistic, so that the weight of the stakes never stops the work. The Terms of Service link now appears in the footer of every information page in all eight languages.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Every page translates itself into every language",
+   "what": "When someone visits an information page in a language it does not yet have, the page shows in English right away, translates itself in the background with a quality check, and is then available in that language for every later visitor. The research page can now be translated as well.",
+   "why": "The information pages existed in only three languages, and some newer languages could not be served at all.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Pages translated ahead of time on startup",
+   "what": "Each time the site starts, it now translates all eleven information pages ahead of time instead of waiting for a visitor, beginning with Swahili, Amharic and Hausa as the founder set.",
+   "why": "",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-13",
+   "title": "Launch page completed in Swahili, Amharic and Hausa",
+   "what": "Every message on the launch page, including the calm scale, save flow, microphone messages, greetings and footer links, was written out in Swahili, Amharic and Hausa. A new automatic check makes sure every language carries the same set of messages as English.",
+   "why": "The launch page was less translated in the African languages than in the others.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Emergency dispatch readiness, kept switched off",
+   "what": "InnerLight now has a prepared, switched off system that could let a person choose to send help to their location, ready to turn on if a law or contract ever requires it. Calling 988 or 911 stays available to everyone at all times, and the new option only appears when it is actually available.",
+   "why": "Current laws require crisis referral, and the founder wants InnerLight ready the day emergency dispatch is required.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Long pages now translate completely",
+   "what": "Long information pages are now translated in sections and only published when every section succeeds, so a partly translated page is never shown. Startup translation was also made more reliable, with a second attempt for any page that fails.",
+   "why": "Long pages were being cut off during translation and stayed in English, which affected Amharic the most.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Page translation keeps every part of the page",
+   "what": "A correction to the section by section translation ensures that every page comes back together exactly as the original, with nothing dropped. The release process was also tightened so a failing check stops a release.",
+   "why": "Four pages were still failing the completeness check after the previous change.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Focus with me translated and language checks widened",
+   "what": "The Focus with me breathing tool is now fully translated in Swahili, Amharic and Hausa, and an automatic check now confirms every language list in the app is complete before any release. That check found and fixed two more gaps in the African languages, including twenty five crisis card messages.",
+   "why": "The founder found Focus with me showing in English on non English pages.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Language switcher available at all times",
+   "what": "A globe button now stays at the top of the conversation screen and lists all eleven languages, each written in its own native name. Choosing one switches the screen and the companion's next reply without restarting or losing anything.",
+   "why": "A person who picked the wrong language had no way out without restarting the page.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Focus with me label follows language changes",
+   "what": "The Focus with me button and its open screen now update to the new language every time a person switches languages.",
+   "why": "The label stayed in the language it was first shown in, even after the person switched.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-15",
+   "title": "Language button moved to the top left",
+   "what": "The language button now sits in the clear top left area of the screen, away from the camera circle and title, and stays visible even while prompts are open.",
+   "why": "In the top right corner the button was covering words.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-16",
+   "title": "Activities page calmer and warmer",
+   "what": "The Focus with me prompt can no longer start while the activities page is open, and the activities page now uses warm, bright colors in place of the dark navy panel.",
+   "why": "During the breathing exercise, the person's stillness was mistaken for absence and the prompt started on its own.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-16",
+   "title": "Grounding exercise rebuilt and six activities added",
+   "what": "The grounding exercise where a person finds things they can see, touch, hear, smell and taste was rebuilt so the person taps a light for each one. Six new research based activities were added, including a calming double breath, a self hug, a cool water reset, pushing against a wall, a categories game and counting down by sevens, with a new research page section explaining the evidence.",
+   "why": "The grounding exercise had stopped working, with its title invisible on the new background.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-17",
+   "title": "Support continues after the handoff",
+   "what": "Every provider now states how soon they can see someone, the fastest available option is shown first, and when the next appointment is more than 72 hours away the companion stays with the person until they are seen. The companion tells people honestly about long waits and can help look for a faster option, and the questions page explains this.",
+   "why": "Research shows long waits after a referral lead to missed appointments and worse outcomes, so a handoff into a long wait would be a dead end.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Two founder night photographs added",
+   "what": "Two of the founder's night photographs, a pine under the stars and the moon through haze, were added as background scenes and paired with the calmest music. They arrived at lower resolution and were enlarged, so they can be swapped for full resolution originals later.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's pumpkin photograph added",
+   "what": "The founder's photograph of a pumpkin on the vine was added as a background scene, sized to fill the screen sharply and paired with uplifting music.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Two more founder photographs added",
+   "what": "Two of the founder's photographs, a tree canopy against a blue sky and a pumpkin in the garden bed, were added as background scenes and paired with uplifting music. A third photograph did not upload correctly and was awaiting a new copy.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's strawberry photograph added",
+   "what": "The founder's strawberry photograph was added as a background scene and paired with uplifting music alongside the other garden scenes. Two other photographs did not upload correctly and were awaiting new copies.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's bougainvillea photograph added",
+   "what": "The founder's photograph of crimson bougainvillea in full sun was added as a background scene and paired with uplifting music.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's tree trunks and palm photograph added",
+   "what": "The founder's photograph of tree trunks and palm fronds was added as a background scene, framed on the nature side so it shows the trees rather than a utility pole and wires.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's peach tree photograph added",
+   "what": "The founder's photograph of ripening peaches on the tree was added as a background scene and paired with uplifting music alongside the other harvest scenes.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's chili pepper photograph added",
+   "what": "The founder's photograph of red chili peppers among green leaves was added as a background scene and paired with uplifting music alongside the other harvest scenes.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's rosemary in the mist photograph added",
+   "what": "The founder's photograph of rosemary being watered, with the spray caught in sunlight, was added as a background scene and paired with calm music.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Founder's lavender photograph added",
+   "what": "The founder's photograph of lavender seen through water drops was added as a background scene and paired with calm music.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Four fixes from the founder's testing",
+   "what": "The microphone button now shows its proper label, the Send button is hidden on computers where pressing Enter sends, and a person's message and a soft listening sign now appear the moment they press Enter. Background photographs now show whole instead of zoomed in, and two close up photographs the founder chose not to keep were removed.",
+   "why": "The founder found a broken label, a delay that made people think nothing was sent, and photos so zoomed in that the subject was lost.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Nearby help shows full facility details",
+   "what": "Each facility in the nearby help list can now be tapped to show its website, intake and 24 hour hotline numbers, payment and insurance details, languages and services, with buttons to call, visit the website or get directions. The how are you feeling prompt can no longer appear on top of an open panel.",
+   "why": "The federal treatment record carried much more useful detail than was being shown, and the founder asked for it during live testing.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "Public pages brought up to date",
+   "what": "The public updates page, Terms of Service, questions page and research page were updated to reflect the week's work, and the founder's styled copy of the founding principles was refreshed with the latest amendments.",
+   "why": "The founder's review found that several public pages had fallen behind the work already done.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Security panel explains itself in plain language",
+   "what": "The security panel on the founder's page now explains, in plain language, each protection in place, what it guards against and what harm it prevents, and each recent event can be opened for a full explanation.",
+   "why": "The founder asked that the security panel explain itself instead of showing unexplained terms.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Founder's page now shows live activity",
+   "what": "The founder's monitoring page now shows live sessions and readings while the app is in use, because the site can handle the founder's page and conversations at the same time and keeps live information in one shared place. Status stamps were added so an empty view and a broken view can be told apart.",
+   "why": "The founder's page showed nothing while the app was in use on another device.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Release checks adapt to the hosting service",
+   "what": "The automatic release checks now skip one check that needs a tool the hosting service does not have, with a clear notice, while every other check still runs.",
+   "why": "That missing tool caused releases to fail and blocked the site from being updated.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Hosting settings returned to a safe setup",
+   "what": "The site's hosting settings were returned to the working original setup, sized for the server's memory, while keeping the improvement that lets the founder's page load during conversations.",
+   "why": "The previous settings change broke the service and could use more memory than the server has.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Live presence shows up right away",
+   "what": "A person's presence now appears on the founder's page within seconds of entering, briefly locking a phone screen no longer removes them, and their exit clears promptly.",
+   "why": "The founder timed it and found that presence took minutes to appear and showed zero while the founder was using the app.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Phones always load the newest version",
+   "what": "Pages are no longer stored on the device between visits, so a phone always loads the current version of the site, and there is now a way to confirm which version a device is running.",
+   "why": "The founder's phone had been running a weeks old copy of the page against the new site, which caused several problems at once.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Music plays every track before repeating",
+   "what": "Music now plays every track once in a shuffled order before any track repeats, a fault that could replay one song endlessly was repaired, and after about 24 minutes the music gently shifts toward calmer tracks unless the person recently changed it. The changes are based on research about music and calm. (Held for founder approval at the time.)",
+   "why": "Music was getting stuck replaying one song and repeating in a fixed cycle.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-24",
+   "title": "Music follows the conversation and new sound room",
+   "what": "Each companion reply now gently steers the background music to match the conversation, with a soft generated sound layer beneath it, and the person's own music choices always come first. The founder's page also gained a sound lab room for exploring the sound plans and each track's calm qualities. (Held for founder approval at the time.)",
+   "why": "The founder asked that adaptive sound, the core purpose of the sound system, actually work.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-25",
+   "title": "Russian added and translations saved permanently",
+   "what": "Russian was added as the twelfth language across every screen and crisis message, and page translations are now saved permanently with the site so they are ready for the very first visitor. A check now lists any page and language pair still missing. (Held for founder approval at the time.)",
+   "why": "Translations had been stored in a temporary place that was erased on every update, so the first visitor after each update saw English.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-08-25",
+   "title": "Russian on every information page",
+   "what": "Russian now appears in the language picker and in the page labels and footer on every information page, and an automatic check now stops any future language from being only partly added.",
+   "why": "Russian had appeared only on the landing page.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-25",
+   "title": "Release checks made strict and labels completed",
+   "what": "Swahili, Amharic and Hausa information pages now have their own translated back links and footer labels, and the release checks were corrected so any failing step now stops a release.",
+   "why": "Those pages had shown English labels from the start, and a failing middle check could previously be missed.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-26",
+   "title": "Voice input rebuilt with backup options",
+   "what": "Voice input now uses the browser's own speech recognition first, a backup speech service second, and a plain notice third, and it checks that words are actually coming through so it can switch if not. The Send button now appears only while using the microphone and works the same as pressing Enter.",
+   "why": "The microphone was capturing nothing and showing no words.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-08-26",
+   "title": "Holding people whose loved one is in crisis",
+   "what": "When a person shares that someone they love is in crisis, the companion now first responds with care in words, without referral buttons, and offers help only after the person feels met. A counselor button can now appear only when a provider is actually on call, while 988 and 911 remain available at all times.",
+   "why": "A founder test showed a referral button offered at a moment of grief, which then led to a page saying no providers were available.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-28",
+   "title": "Sound lab becomes its own room",
+   "what": "The sound lab on the founder's page became its own separate room with a night studio design, where the founder can explore emotional states, hear and adjust sound live, and view each track's calm qualities.",
+   "why": "The earlier version embedded inside the founder's page was blocked from showing.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-08-30",
+   "title": "Honest calming science and the Calm Ritual",
+   "what": "Based on research showing that openly described calming rituals reduce distress even when people know how they work, the companion now shares true evidence about activities and avoids discouraging wording. A new Calm Ritual activity was added, and the research page gained a section with the citations.",
+   "why": "The founder directed research into using expectation science to help people stay calm while waiting for human help.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-08-30",
+   "title": "Whole life questions and your own prescription",
+   "what": "In steadier moments, never during acute crisis or fresh grief, the companion may gently ask about the wider parts of a person's life, starting with who is in their corner, and may invite them to write one line about a change they want and take one step toward it. The research page gained a section citing the studies behind this and stating which ideas were not adopted.",
+   "why": "The founder studied a whole health approach and directed that its evidence based parts be adopted.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-08-31",
+   "title": "Security review and locked software versions",
+   "what": "A written security review was added that compares the site against the known methods of organized ransomware groups, and the outside software the site relies on was locked to the exact versions already running. This strengthened protection of the site and its data.",
+   "why": "The founder asked whether the site was protected against this kind of group, and locking the versions keeps a tampered future software release from entering the site unnoticed.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-31",
+   "title": "Evidence records and attorney package for attacks",
+   "what": "A system was added that keeps a record of attacks and attempted attacks on the site in a form that shows if any record was ever changed, and prepares that evidence, from the site's own records and public information only, as a package for an attorney to review.",
+   "why": "The founder directed that every attack and attempted attack be documented to a standard that could support a report to authorities or a lawsuit.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-31",
+   "title": "Automatic record of time spent on attacks",
+   "what": "The site now records on its own the time spent investigating attacks and the number of times its defenses responded, and adds these totals to the attorney package.",
+   "why": "Response costs can count toward a lawsuit under federal computer fraud law only if they were recorded at the time, so nothing should depend on memory.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-08-31",
+   "title": "Attorney package now a printable document",
+   "what": "The attorney package now opens as a formatted, printable document with sections for the incident summary, evidence integrity, each attacker, loss records, the laws that apply, and actions requested of counsel.",
+   "why": "When the founder prepared the package, it came out as raw computer data instead of a readable legal document.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-01",
+   "title": "Proving Ground simulation room for research",
+   "what": "A separate simulation room was built where the founder can show the site running at full activity with made up visitors, adjust research settings, run a comparison test between two sound approaches, and export the results. The simulation is kept fully apart from real records.",
+   "why": "The founder wanted a way to show investors, students and policy researchers the site working at full capacity.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-09-01",
+   "title": "Simulation now shown on the real dashboard",
+   "what": "Turning on simulation mode now fills the founder's actual admin dashboard with made up activity, using the same panels and buttons, with a clear banner and a one tap exit. Real data returns as soon as it is switched off.",
+   "why": "The founder found that a separate simulation screen did not teach the real room.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-01",
+   "title": "Simulation numbers now move in real time",
+   "what": "In simulation mode, the dashboard totals now climb live, simulated visitors are connected to human helpers throughout, those connections show as a second light, and visitors can be tapped to see their details. The results report now comes as a Word document, and text that was hard to read on light boxes was darkened.",
+   "why": "The founder's screenshots showed the simulation looked frozen.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-02",
+   "title": "Every dashboard panel filled during simulation",
+   "what": "Simulation mode now fills every dashboard panel with made up data clearly marked as simulated, the visitor display was limited to a readable number and color coded, free public crisis lines (988, 911, 211) were kept always visible, and a floral color scheme was added to the Study page. A fault that made the admin page show raw data was also corrected.",
+   "why": "The founder's screenshots showed most panels stayed empty in simulation and the visitor display was unreadable.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-02",
+   "title": "Admin dashboard rearranged to the founder's layout",
+   "what": "The admin dashboard was reorganized to the founder's plan, with related panels side by side, security and music tools gathered into folders that open and close, and a slow color shift so the page is not one flat shade. A map panel that had stayed empty now fills in from real camera use.",
+   "why": "The founder gave a full plan for the layout from top to bottom.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-02",
+   "title": "Six color themes added to the admin dashboard",
+   "what": "A theme picker was added to the admin dashboard with six color schemes (Ember, Rose, Forest, Ocean, Dusk and Sand) and an option to rotate them automatically every three minutes.",
+   "why": "The founder wanted a real change of color, not the earlier slow shift.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-02",
+   "title": "Simulation report rebuilt as a full research paper",
+   "what": "The simulation report is now a full research paper with an abstract, methods, results with standard statistical tests, limitations, ethics and references. The simulation was also changed so people respond differently and some do not settle, which gives honest results.",
+   "why": "The earlier report showed every simulated person settling in the same time, which was not realistic, and its counts stopped at 1,000.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-09-02",
+   "title": "Charts and full measures added to research report",
+   "what": "Seven charts were added to the research report, along with a section listing every measure the admin dashboard tracks over 14 days. A fault that stopped the report from opening was corrected.",
+   "why": "The founder said a research paper needs graphs and all of the numbers the dashboard shows.",
+   "kind": "Research"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Three long standing chat problems fixed",
+   "what": "The first message no longer shows an interrupted error, spoken words now appear as text on Windows browsers, and a moving \"Reflecting\" sign shows while a reply is being prepared. A round send arrow was also added inside the message box.",
+   "why": "The founder had reported these problems for weeks.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Chat screen rebuilt like a modern chat app",
+   "what": "The conversation now shows past messages at the top and one message box at the bottom for every turn, spoken words go straight into that box, and extra help options moved into a More button. Turning speech into text through an outside service is now the default on every device.",
+   "why": "The founder wanted to end the confusion of several separate boxes and have the screen work like a modern chat.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Camera preview fixed in place with hide option",
+   "what": "The round camera preview now stays in one corner instead of following the page while scrolling, and a button lets a person hide it, leaving a green dot that shows the camera is still on.",
+   "why": "The moving preview made the page stutter while people were typing, tapping or talking.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Color theme picker removed from admin dashboard",
+   "what": "The color theme picker and its automatic rotation were removed from the admin dashboard, keeping the warm color scheme.",
+   "why": "Clicking a theme changed only a few colors, so it felt broken, and the founder said to fix it or remove it.",
+   "kind": "Removed"
+  },
+  {
+   "date": "2026-09-03",
+   "title": "Public sign up page for care providers",
+   "what": "Providers, lawyers and legal aid offices can now apply on a public join page, and their applications go into the founder's existing review list as pending. A \"For providers\" link was added to the site footer.",
+   "why": "There was no way for a provider to submit themselves, because the form existed only inside the admin area.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-04",
+   "title": "Team access links for the admin dashboard",
+   "what": "The founder can now give other people time limited, view only access to the admin dashboard and the Study page through links that expire and can be withdrawn at any time. Only the founder can make changes.",
+   "why": "This lets the founder add people without sharing the admin password.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-04",
+   "title": "Provider portal with ratings and session notes",
+   "what": "Approved providers now have their own page where they can mark themselves online or offline, log sessions with private and billing notes, and see a summary of their work. Visitors can rate providers anonymously, and the founder sees providers sorted by rating without any details of who was seen or what was said.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-04",
+   "title": "Provider lists shown under each on call role",
+   "what": "Each role on the on call board now lists every approved provider with an online or offline light, star rating, and number of people seen, and shows whether they have a portal login. A button on each approved provider lets the founder issue their portal login.",
+   "why": "The founder wanted to see the actual providers in each role, not only an on and off switch.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-04",
+   "title": "Progress notes for the provider platform",
+   "what": "The founder's work list was updated to show that stages one through four and stage six of the provider platform were complete, with stage five waiting on how providers are assigned.",
+   "why": "",
+   "kind": "Behind the scenes"
+  },
+  {
+   "date": "2026-09-04",
+   "title": "Two ways to connect people with providers",
+   "what": "People can now be connected to an available provider either automatically, through fair random rotation, or by choosing from the approved providers who are online. The founder can switch between these on the admin dashboard, and the automatic way never matches a provider to what a person wrote.",
+   "why": "Matching a provider to a person's words would amount to a clinical judgment, and the site gives guidance, not diagnosis.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music studio rebuilt as a playable instrument",
+   "what": "The music lab page, which showed raw data and a few sliders, was replaced with a studio of six instrument pads, mood buttons that keep the music calming, tempo and echo controls, and recording that can be saved as an audio file.",
+   "why": "The founder rejected the old page because it was a testing panel, not a studio.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music lab rebuilt with layering and recording",
+   "what": "The music lab was rebuilt with instrument buttons that can be layered, mood buttons that set a calming key and pace, controls for brightness, volume, warmth and tempo, and recording that can be saved. The raw data display was removed.",
+   "why": "The founder rejected the old lab because it was a testing panel, not a place to create music.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music studio adds piano keyboard and composing help",
+   "what": "The studio now has recorded piano and guitar sounds, an on screen piano labeled with computer keyboard letters, a guided melody lesson, and recording. A music theory tool, not an AI that invents audio, builds a fuller arrangement of chords, bass and harmony around what the founder plays, in four styles.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Bass guitar and drums added to music studio",
+   "what": "The studio gained a bass guitar, a drum kit with five drums, and five beat patterns tied to a tempo control, and the arrangement tool now adds a bass line and drum beat to saved songs.",
+   "why": "The founder asked for bass guitar and the full drum set with beats and tempo.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Chord library and teacher for five music styles",
+   "what": "A library of chords and chord patterns for Gospel, Jazz, R&B, Rock and Anthem styles was added, playable in any key, and a teacher lights the keys in order so hands can learn each pattern. No copyrighted recordings are used.",
+   "why": "The founder wanted to learn chords from favorite music without using copyrighted audio.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music studio now plays several notes together",
+   "what": "Notes now sound for as long as a key is held, so several keys pressed together form a chord, on a keyboard, with a mouse, or on a touch screen.",
+   "why": "The founder said pressing more than one key must act like a real instrument.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music studio loading freeze fixed",
+   "what": "Every instrument now makes sound right away, and the recorded piano loads in the background without holding up the page. Guitar and bass sound links that no longer worked were removed.",
+   "why": "The page froze on \"Loading\" with no sound because some online sound files no longer existed.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music studio display and keyboard errors fixed",
+   "what": "Symbols that showed as broken code text were turned into real characters, which lets the page's program run fully, and the black piano keys were placed correctly on the keyboard.",
+   "why": "The founder's PDF showed broken text, and that error stopped the page partway, so there was no sound and only part of the keyboard appeared.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Silent first key press fixed in music studio",
+   "what": "Each key press now makes sure sound has started before playing, so the first press works, the piano status no longer stays on \"Loading\", and the black keys sit in the right place.",
+   "why": "The founder's second PDF showed keys still silent, because a key could be pressed before sound had finished starting.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music studio rewritten from the ground up",
+   "what": "The studio was rewritten using the standard approach for web pianos, with a \"Tap to start\" screen that turns sound on, a correctly drawn keyboard, several keys playing together, and the chords, drums, recording and arrangement tools carried over.",
+   "why": "Browsers block all sound until a person taps, and the earlier repairs kept getting this wrong.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Start screen no longer blocks the music studio",
+   "what": "The \"Tap to start\" screen now disappears the moment it is tapped, and the studio stays usable even if sound setup fails.",
+   "why": "The founder's PDF showed the start screen would not close, so nothing underneath could be clicked.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Start screen closes even when the page errors",
+   "what": "The \"Tap to start\" screen now closes through instructions written into the page itself, so it works even if the rest of the studio's program fails to load.",
+   "why": "The founder's tap was not being recognized, because an error stopped the page's program before it could respond.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Studio sound now reaches the speakers reliably",
+   "what": "The studio now sends sound straight to the speakers and adds the echo effect only if it sets up correctly, so a failed effect no longer leaves the piano silent.",
+   "why": "The founder's PDF showed a message that audio did not start, which came from the echo effect failing to set up.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Studio sound works without the outside sound library",
+   "what": "When the outside sound library cannot load, the studio now uses the sound system built into every browser, so the piano, chords and progressions still play. Drums and the arrangement tool still need the outside library.",
+   "why": "The founder's network or browser was blocking the outside sound library, so there was no sound at all.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Richer piano sound and a three octave keyboard",
+   "what": "Each note now layers several tones and fades like a struck string so it sounds like an electric piano, each instrument has its own sound, and the keyboard now covers three full octaves with every key playable.",
+   "why": "This lets a person learn on all the keys like a real piano, not only eight.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Two rows of typing keys and note names",
+   "what": "Two rows of the computer keyboard now play two octaves of the piano, every key shows its note name (such as C or B flat) with the typing letter as a corner tag, and octave shift moved to the minus and plus keys.",
+   "why": "The founder said only a few keys played by typing and wanted each key to show its note name.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Melody lessons now random and scored",
+   "what": "The melody lesson now picks one of six calming tunes at random, lights and plays one note at a time, waits for the player, says whether each note was right, and gives a score at the end.",
+   "why": "The founder said the lesson was hard, always the same tune, and never said whether it was played correctly.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Photos show true colors and the intro varies",
+   "what": "The dark brown fill and heavy shade behind the founder's photos were removed so the photos fill the frame in their true colors, and the opening photo is now chosen at random from the founder's brightest photos for each time of day.",
+   "why": "The photos looked brown and blended into the background, and the intro showed the same photo every time.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "New link preview image",
+   "what": "The image shown when the site is bookmarked or shared as a link, and behind the sign in screen, was changed from a sunset to a bright sunflower photo.",
+   "why": "The founder noted the preview image never changed from the old sunset.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Music now follows typed words without the camera",
+   "what": "The music now changes with the tone of what a person types, even with the camera off, and tall photos now show in full instead of being cropped too closely.",
+   "why": "With the camera off the music never changed, because the page did not recognize the mood words the server was sending.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Encouraging replies now lead to uplifting music",
+   "what": "A word matching error was corrected so that encouraging replies now switch the music to the lifting track instead of the deep calm track.",
+   "why": "The word \"encouragement\" contains the letters \"rage\", so it was being read as distress.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-09",
+   "title": "Follow up messages work again",
+   "what": "The message box now stays visible after the first reply, with a \"Keep going...\" prompt, so a conversation can continue.",
+   "why": "The founder showed that no follow up could be typed, because leftover code from the older design hid the message box after the first reply.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-13",
+   "title": "Admin sign in address no longer shows an error",
+   "what": "Visiting the admin sign in address directly now leads to the sign in page instead of showing an error.",
+   "why": "The founder saw an error page at that address.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-13",
+   "title": "Admin sign in restored",
+   "what": "A setup error that had disconnected the admin sign in from its page since the team access work was corrected, so the founder can sign in again.",
+   "why": "Signing in to the admin dashboard was causing an error page.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-17",
+   "title": "Readable word search and fewer activities",
+   "what": "The word search letters were changed to dark ink on white squares, and the activities menu now shows only Word search and Bubble pop.",
+   "why": "The founder said the letters blended into the light background and could not be read, and asked to keep only those two activities.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-09-17",
+   "title": "Feelings check in popups removed",
+   "what": "The check in card, the feelings scale and the feedback card that appeared on their own were deleted entirely. The 988 and 911 options and the Save button were kept.",
+   "why": "The founder asked repeatedly and firmly that these popups be gone, not only turned down.",
+   "kind": "Removed"
+  },
+  {
+   "date": "2026-09-18",
+   "title": "Calming sound cue and calming options in chat",
+   "what": "A soft, unchanging tone now plays at moments of calm so it can become a settling cue over a session, and when distress is present the conversation offers three calming tools picked at random from twelve, no more than about once every three minutes. The tools are named only by what they do, so the offer never reads as a diagnosis.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-09-18",
+   "title": "Automatic focus screen removed and input centered",
+   "what": "The pulsing focus screen that appeared on its own after a while no longer appears automatically, though its button still works when tapped, and the message box is now centered on the page.",
+   "why": "The founder asked that the self appearing screen be gone for good and that the input bar be centered.",
+   "kind": "Removed"
+  },
+  {
+   "date": "2026-10-02",
+   "title": "Admin dashboard shows live visitor activity again",
+   "what": "A naming error was corrected so the site again sends its live presence signal, which lets the admin dashboard show people who are using the site.",
+   "why": "The dashboard showed no activity even when many people were using the site.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-10-02",
+   "title": "Admin history now kept through site updates",
+   "what": "Permanent storage was added at the hosting service so the dashboard's 14 day history, the list of people who asked for a human, crisis referral counts and feedback are kept when the site is updated.",
+   "why": "Without it, this history was erased every time the founder updated the site.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-10-02",
+   "title": "Temporary admin access with undo, and help requests logged",
+   "what": "The founder can now give someone temporary admin access that ends on a set date and can be withdrawn at any time, and every change they make is recorded and can be undone by the founder. Every time a person reaches for a human helper is now recorded and shown, not only completed requests.",
+   "why": "The list of people who asked for a human showed only completed requests, so it looked stuck in July while the top count included everyone who reached for help.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Message count now shown on admin dashboard",
+   "what": "The site now counts each message sent, without recording what it says, so the admin dashboard shows the real number.",
+   "why": "The dashboard always showed zero messages because the count was never being sent.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Study and policy research tools setting corrected",
+   "what": "The setting that names which AI service the study and policy research tools use was corrected.",
+   "why": "The earlier setting was not valid, so every request from these tools would have failed.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Feedback link added below the message box",
+   "what": "A \"Share feedback\" link now sits under the message box and opens an anonymous form only when tapped, with a choice of this helped, somewhat or not really, plus space to write.",
+   "why": "After the feedback popup was removed, there was no way for a person to leave feedback.",
+   "kind": "New"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Chat replies made safe when main service is off",
+   "what": "The setting for the chat's main understanding service was corrected, and the backup reply system was changed so it no longer mistakes everyday words for drug use, no longer asks leading questions, and no longer repeats a person's words back. The main service still needed to be turned on in the hosting settings at the time.",
+   "why": "The chat was giving wrong and harmful replies, such as reading \"using AI\" as drug use, because the main service was not answering and the backup system was taking over.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Backup replies now match whole words only",
+   "what": "The backup reply system now matches feeling words only as whole words, so \"accused\" is no longer read as \"used\" and \"closest\" is no longer read as \"lost\".",
+   "why": "This was producing replies about the wrong feeling, such as telling a person accused of using AI that they felt used.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Camera guided music made reliable",
+   "what": "The face reading tool is now served from the site itself instead of outside sources, the music now keeps adapting after the first songs play, and the admin dashboard shows for each person the reading that is guiding the music.",
+   "why": "The music did not change with the camera on, because some networks block the outside sources, and the adapting stopped once the first songs ended.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Help requests listed newest first",
+   "what": "The list of people who asked for a human now shows completed requests and today's reaches together, newest first, with the six most recent in full and older ones folded into a tappable index.",
+   "why": "The list looked stuck in July even on busy days, because today's activity showed only as a separate count.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Every help request recorded as an accomplishment",
+   "what": "The list of people who asked for a human is now one newest first column where every entry, whether a reach or a full handoff, is marked completed and says what was accomplished. All wording about not finishing was removed.",
+   "why": "The founder holds that reaching the point of wanting a human is an accomplishment, and that a conversation is never incomplete.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "Immediate 988 on crisis, person kept in room",
+   "what": "When a person types words of crisis, 988 call and text options now appear in the conversation at once, before any reply, and a person in crisis is never moved out of the holding room, with any provider page opening in a separate tab.",
+   "why": "A person in crisis was moved out of the holding room when providers were turned on, and the 988 response appeared only after the reply arrived.",
+   "kind": "Safety"
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Full list of help requests, newest first",
+   "what": "The list of people who asked for a human now shows every stored request newest first, not only the last 14 days, and shows the date of the newest entry at the top.",
+   "why": "Requests older than 14 days were hidden, which left older completed requests at the top.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Under construction page added",
+   "what": "While the site was being redesigned, every public page showed a calm under construction message that kept 988 (call or text), the Crisis Text Line and 911 in plain view. The founder's admin pages stayed open.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Day and evening looks for the public page",
+   "what": "The public page now has a daytime look (Still Water) and an evening look (Lantern at Night), chosen by the time of day with a sun and moon button to switch. The 988 button is fixed at the top right, help buttons are always shown, and the fonts are now served from the site itself.",
+   "why": "",
+   "kind": "New"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Axiom Harmony Protocol sign up fix",
+   "what": "The founder's encryption system, the Axiom Harmony Protocol (AHP), now accepts more precise sign up times and builds its keys on one world time standard, while records locked before the fix still open. These encryption files run separately from the live website, so the website itself did not change.",
+   "why": "So that every computer builds the same key for the same person.",
+   "kind": "Fixed"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Founder's own photos come to life on arrival",
+   "what": "The welcome and story screens now bring the founder's own photos to life with motion, such as rippling water, swaying leaves, drifting clouds, passing light and twinkling stars, without removing or replacing any photo. The greeting and the \"Tap to begin\" panel were moved so more of each photo shows, and the wave photo joined the morning and afternoon welcome photos.",
+   "why": "Before, the photos were still and the \"Tap to begin\" panel covered much of each one.",
+   "kind": "Improved"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Under construction page taken down",
+   "what": "The real site shows again for everyone, and the under construction page is kept so it can be turned back on later.",
+   "why": "The founder asked for this.",
+   "kind": "Removed"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Nothing covers the words while scrolling",
+   "kind": "Fixed",
+   "what": "The story screen now has a solid strip at the top that holds the language, look and 988 buttons and a small camera circle. The words start below it, and Focus with me now sits in the page instead of floating over it.",
+   "why": "The founder saw buttons and the camera picture covering the words while scrolling."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Update log added to the admin page",
+   "kind": "New",
+   "what": "The admin page now has an update log that lists every change made to the site since June 29, 2026, newest first, with what changed and why.",
+   "why": "So investors and anyone interested can see every update made to the site and why."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Only the real things in each photo move",
+   "kind": "Improved",
+   "what": "The photos now move piece by piece: each petal, each fruit, the outer leaves, the stars and the light, instead of the whole photo waving.",
+   "why": "So the photos look alive in a natural way."
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Founder's phone number taken off the Contact page",
+   "kind": "Fixed",
+   "what": "The Contact page no longer shows a personal phone number, in every language. The contact email is now toshay@duck.com until a business phone is set up.",
+   "why": "The founder's personal number was public, and people were calling it."
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "Improved",
+   "title": "Every piece of every photo moves on its own, like real wind",
+   "what": "Every one of the 22 photos now moves piece by piece: each leaf, petal, seed, blade of grass, ripple and cloud has its own rhythm, set by its size, and gusts of wind sweep across each photo instead of hitting everything at once. Peppers, chilis and peaches never bend; each swings stiffly from its stem. Each cluster of bougainvillea flowers moves as one stiff piece, like real paper-thin flowers.",
+   "why": "The founder asked that every element of every photo move on its own, naturally, with nothing frozen and nothing moving in unison."
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "Improved",
+   "title": "Updates page now shows the most important changes, month by month",
+   "what": "The public Updates page now opens with the most important updates for December, November, October and September, keeps the earlier July and August stories, and then lists every update ever made to the site, grouped by month, newest first.",
+   "why": "The founder asked that the Updates page show every month's most important changes, not stop at August."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Bottom-of-page pages rebuilt, plus Ukrainian and Bosnian",
+   "kind": "Improved",
+   "what": "About, How it works, How a visit goes, Real help, Safety, FAQ, Contact, Research and Join now share the day and evening looks with the founder's own photos at the top. About tells how the founder wrote the earliest code and directed every decision, shows his photos, and says he studies Justice Studies with a minor in Legal Studies. The Research page now names the two parts of the Axiom Harmony Protocol, AHP InnerLight on this website and AHP Omega for E.D.E.N., and describes how each one locks records. Ukrainian and Bosnian were added, and the welcome line now says nothing you share is shown to anyone without your permission.",
+   "why": "The founder asked for warmer, clearer pages with technical detail, every word available in more languages, and the Research page brought up to date with AHP InnerLight and AHP Omega."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Terms of Service Version 2.0 posted as a draft",
+   "kind": "Improved",
+   "what": "The Terms of Service page now shows Version 2.0, written in a formal legal style with a plain-words summary after each section. Disputes go to the regular courts of Santa Clara County, with small claims court always open, and notices go by email to toshay@duck.com. It says InnerLight is for adults 18 and older. It is marked as a draft for review by a licensed attorney, and Version 1.0 still applies until Version 2.0 takes effect.",
+   "why": "The founder asked for Terms that limit liability in a legal style, chose regular courts over arbitration, and asked that only his email be listed for now."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Research page: the AHP section stays inside the page",
+   "kind": "Fixed",
+   "what": "On the Research page, the technical part of section 7b and the sections after it had slipped outside the white page area. They now sit inside it like the rest of the page.",
+   "why": "A stray line of page code closed the page area too early, right after the AHP diagram."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Pitch deck available as a direct PDF link",
+   "kind": "New",
+   "what": "The founder's InnerLight pitch deck can now be opened at getinnerlight.com/innerlight-pitch-deck.pdf. It is not linked from any page or menu, and it is kept out of search results.",
+   "why": "Investor forms ask for a direct link to a PDF file."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Founder page redone: open, bright boxes that open to lists, no brown",
+   "kind": "Improved",
+   "what": "The founder page now opens to a short home screen: a hello, the count of new sign-ups, four big boxes (People, Live, Safety, Research), and a More box for Sound, Money, and Site & team. Each box opens to a simple list, and each item opens one section on its own screen with a Back link. Explanations fold under About this section. All brown colors were replaced with bright blues, violets, pinks, teal and green.",
+   "why": "Toshay asked for the founder page to be boxed and sectioned instead of one long scroll, with no brown of any kind: \"It must be brighter colors more engaging, more popping more vibrant.\" After the second preview he said \"still tooo much scrolling\" and then \"the entire founders page still seems to stuffy\", so it was opened up with fewer things on each screen."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Sign-up page redone: friendly steps, more detailed questions",
+   "kind": "site",
+   "what": "The provider sign-up form on /join is now 7 short steps with a progress bar: About you, Licenses, Training, Experience, Your story, Availability and Review. Each license or bar admission has its own box, training is tap-to-pick with room for other certificates, experience has its own step, and applicants answer story questions in their own words. A Review step shows every answer with Change buttons. The founder Vetting card now shows the full application under Read their application.",
+   "why": "Toshay asked: \"make it user freindly for ther person to try and sign up but make them answer more detailed questions\" and to make it easier to understand where to put licenses, certifications and experience."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "About page: the founder's story rewritten, no AI program names anywhere on the site",
+   "kind": "Improved",
+   "what": "The About page section is now titled Built by Toshay, with the help of AI. It says he had already written a good deal of code on his own before he ever used an AI tool, and that the design, direction and responsibility stay with him. No AI program or company is named anywhere on the public site now: the How it works, FAQ and Research pages describe an outside AI provider and an outside transcription service instead of naming them.",
+   "why": "The founder said the old wording made him look dependent on one AI program and as if he started with very little code, when he had written a good deal of code before using any AI tool. He asked that no program ever be named."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "About page: how the founder's coding began",
+   "kind": "Improved",
+   "what": "The About page section is now titled Built by Toshay, with the help of AI tools. It tells that his coding started in a Python programming class at Mission College, where his final project was the first code of his own birth detection system, and that he had written a good deal of code before he used any AI tool. It says he has since used several AI tools for help, review and rewrites, with the design, direction and responsibility always his. No AI program is named.",
+   "why": "The founder shared how his coding really began and asked that the story show that the direction is his, without naming any AI program."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "About page: the founder's story, told as the inventor's",
+   "kind": "Improved",
+   "what": "The About page section is now titled Invented and built by Toshay. It tells how his coding began with the first code of his birth detection system in a Python class at Mission College, how he went on to design the Axiom Harmony Protocol (AHP) and E.D.E.N., and the countless hours he has spent over years writing, testing and rewriting the code himself.",
+   "why": "The founder said the story still made him sound like less than the inventor and did not reflect the years he spent at the screen writing and rewriting the code himself."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Updates page now shows the work behind the scenes, 2023 to 2026",
+   "kind": "Improved",
+   "what": "The Updates page has a new section, The work behind the scenes, 2023 to 2026, listed oldest first: the founder's 2023 and 2024 roadmap steps, the first text model and dashboard in March 2025, the 27 prototypes and demos saved on April 2, 2026, the website's first setup on June 29, 2026, the July advising and roadmap, and the founder's August goal.",
+   "why": "The founder pointed out that the Updates page only went back to when the website went live, not the years of work done behind the scenes."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Return codes are no longer stored as plain text",
+   "kind": "Improved",
+   "what": "The return code a person gets to come back to their story is no longer written into the story file. The file now keeps only a one-way scrambled stand-in for each code, which cannot be turned back into the code. Each story is locked by the Axiom Harmony Protocol (AHP) with its own secret and a server pepper, both kept only in the server's private settings, never in the file. Stories saved before this change are moved over once, and each one is checked to open again before its old entry is removed, so nobody loses a story and everyone keeps their same code. New codes are now picked with the computer's secure random source. This takes full effect once the two new server settings are added.",
+   "why": "The founder did not want return codes sitting in plain text next to the stories they open, and asked for the strongest current way to protect them."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Sign-up page menu: extra Thank you button removed",
+   "kind": "Fixed",
+   "what": "The On this page menu at the top of the provider sign-up page no longer shows a Thank you button. The thank-you message still appears after someone sends an application.",
+   "why": "The menu was picking up the hidden thank-you message as if it were a section of the page. The founder asked for it to be removed."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Return-code protection switched on",
+   "kind": "Improved",
+   "what": "The two private server settings for the Axiom Harmony Protocol (AHP) are now in place, so every story saved from now on is stored under a scrambled stand-in for its return code, never the code itself. Stories saved earlier are now moved over to the same protection as soon as the site starts, instead of waiting for someone to save or return. Every story is checked to open again before its old entry is removed.",
+   "why": "The founder asked for the return-code protection to be switched on and for the stories already saved to be moved over."
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Emergency dispatch button can never lead nowhere",
+   "kind": "Fixed",
+   "what": "The \"Send emergency help to my location\" button on the crisis card now appears only when a dispatch partner's key is on file AND the call to that partner is built and tested. A key alone no longer shows it. The founder's Exigent card now lists the free doors that work today (988 call and text, 911, 211, Crisis Text Line) and shows each dispatch partner as waiting on approval, key on file, or ready.",
+   "why": "A button with no one behind it is forbidden on InnerLight. Before this, a partner key alone would have shown the button while the dispatch call behind it was still unbuilt."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Zenisys rebuild, part one: the music and the words",
+   "kind": "Improved",
+   "what": "The Zenisys Sound System engines were rebuilt. The feelings reader now reads whole words and phrases, notices \"not\", \"no longer\" and words that make a feeling stronger or softer, and reads the same way in the browser as on the server, so a word like \"scared\" is no longer found inside \"unscared\" and a word inside another word no longer counts. After the first track, which stays fully random, the shuffle leans gently toward the calmer tracks in the calm and deep calm groups. No feelings popup or check-in was added.",
+   "why": "The founder asked for a total rebuild of the Zenisys Sound System, built on what already exists."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Three-lens calm reading: the body lens is running",
+   "kind": "New",
+   "what": "The camera heart reading now spaces its samples evenly in time, checks how clean each reading is before trusting it, and, after two minutes of clean signal, reads heart-rate variability (the small changes in time between beats that rise as a body settles). That change is compared only with the same person's own first clean reading. A clear, measured heart rate now joins the face and the words in the personal calm read, and the music changes lanes only after the same wish has held for 20 seconds and at least 30 seconds after the last change. The founder's page shows the body, face and words lenses side by side and whether they agree. Nothing is stored about who a person is. The self-report lens waits on the founder's choice.",
+   "why": "The founder said the three-lens calm measurement must be built: the body (heart), what the camera sees, and the person's own report."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Help cards no longer stop the page when you are at the bottom",
+   "kind": "Fixed",
+   "what": "When a person was already at the bottom of the conversation, the step that scrolls a new card into view (the warm handoff card and the closing card) called itself over and over until the browser stopped it with an error. It now scrolls the card into view once. The card and its buttons were already on screen, so no help was hidden, but the error could stop what came after it.",
+   "why": "Found while testing the Zenisys rebuild. A help card must never stop the page."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Three-lens calm reading: the self-report lens, a quiet calm slider",
+   "kind": "New",
+   "what": "A small slider now sits in the music controls, between a calm face and a tense face, with no words on screen. Nothing asks a person to use it and it never pops up. When a person moves it themselves, that rating becomes the third lens of the calm reading for the next 5 minutes, next to the body (heart) and the face, and the founder page counts where the slider came to rest, anonymously. Its spoken name for screen readers is in all 14 site languages. The Research page now describes it.",
+   "why": "The founder chose this way to add the self-report lens for now, keeping his rule that removed every feelings popup."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Voice choice fixed, natural human voices restored",
+   "kind": "Fixed",
+   "what": "Choosing a different spoken voice kept the same voice, and none sounded human. The outside natural-voice service the site tried first was shut down by its company on November 13, 2026, so every spoken line fell back to one voice on the person's device, whatever was chosen. That service is removed. The site now uses the newer natural-voice service whose key was already set up, with its newest conversation model (13 of the 14 site languages; Tongan stays on the device voice). The voice list offers those warm voices only while the service is really working, warmest first, women and men. Each spoken line is erased from that service's history right after it is made. A voice picked on the person's own device is now used exactly as picked, the choice is heard right away, robotic novelty voices are left out of the list, and the choice lasts for that visit only.",
+   "why": "The founder found that changing the voice did not change it and that the voices did not sound warm or human."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Zenisys music player rebuilt: a new song every press, every song reachable, louder on computers",
+   "kind": "Fixed",
+   "what": "The old music player replayed the same song when Change music was pressed the first time, and again after every chat reply, so one song seemed to play over and over. Presses during a song blend were also ignored, and on computers the music stayed quiet. The new player keeps a shuffled round of every song, so each press brings a different song right away and no song repeats until the round is done. A press in the middle of a blend is never lost. The volume slider now runs the full range, from silence at 0 to full at 100, with a safety limiter so nothing jumps too loud. The song name now shows its number, and a new menu lets a person choose: follow me, Calm, Deep calm, Lifting, or every song. It works the same on computers and on iPhone.",
+   "why": "The founder heard one song over and over, Change music did not change it, and the volume barely rose on his desktop. The cause was found in the live site's own records of his visit and fixed."
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Zenisys makes new music live, with real recorded instruments",
+   "kind": "New",
+   "what": "A new choice in the music menu, New music, made live, has Zenisys write brand-new music while it plays: never a recording on repeat, a new piece every time. It plays real recorded instruments (grand piano, concert harp, vibraphone, hand chimes, quiet pipe organ, bowed psaltery, singing wine glasses, kalimba, a mark tree (shimmering chimes) and an ocean drum that sounds like soft waves), each tuned and level-matched, with a room-like echo. The pieces follow real music rules: a key and mode, chords that move and come home, melodies that mostly move by step, and a breath at the end of each phrase. They follow the person the same way the songs do: Deep calm pieces when someone needs settling, Lifting pieces when they are ready to rise. Change music starts a new piece at once, blended, and a new piece begins by itself when one ends. The person's song keeps playing until the instruments are ready, and if a browser cannot play them, the songs carry on. The choice is remembered on that device. The instrument recordings are free for any use (public domain, Versilian Community Sample Library). Shown in all 14 site languages.",
+   "why": "The founder asked that Zenisys generate new music with real music tones and instrument sounds."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Zenisys writes new calm music in 13 styles and blends it with the songs",
+   "kind": "New",
+   "what": "Zenisys now writes a new piece of calm music between the founder's songs. It is prepared while the song plays, in a key that fits the song (the key and beat of all 45 songs were measured from the sound itself), never faster than the song, and it rises softly over the song's last 8 seconds. There are 13 styles: Symphony, Spa and Pops (which take turns in the Calm lane), Gospel calm, Quiet storm R&B, Neo-soul, K-ballad, Lo-fi, Bossa and bolero, Afro-soul calm, Acoustic country, Ambient and Rest area. The instruments grew to 35 real recordings: violins, violas, cellos, double basses, solo violin and cello, flute, clarinet, oboe, bassoon, French horn, muted trumpet, trombone, alto, tenor and soprano saxophones, nylon, steel and electric guitars, electric bass, electric piano, glockenspiel, a soft drum and a shaker, alongside the first set. Fixed calm rules that nothing can switch off: each piece starts near the person's heart rate (never above 84, or 78 with no reading) and slows, never faster than 92 beats a minute, no sudden loud notes, no more than 4 new sounds a second, no hard drums or cymbals, no step up into a brighter key, and a safety ceiling on loudness. New pieces sit a little softer than the songs. Every piece is saved as a small recipe (no names or words) so it can be played again note for note. Styles follow a feel only; no real song is copied.",
+   "why": "The founder asked that Zenisys combine his songs with live music that follows each person, in the spirit of the Pops, Symphony and Spa channels, with a full range of instruments, and that no music ever provoke anyone."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Make it mine: every visitor can shape the music",
+   "kind": "New",
+   "what": "A new Make it mine button on the music bar opens a small panel, in all 14 site languages, where a person picks the kind of new music (the classical mix or any of the 13 styles), the speed (slower, as it is, or a little quicker, always inside the calm rules), how songs and new music mix (usual, songs only, mostly songs, half and half, or new music only), and up to 6 of 9 instrument groups to leave out. It lists the last 8 pieces made for that person, each with Play again. Choices stay in the person's own browser.",
+   "why": "The founder asked that visitors have some control over instruments, speed and style, and that each person can have their own music."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Founder Soundboard for the whole sound",
+   "kind": "New",
+   "what": "The founder page has a new Soundboard, reachable only by the founder, with dials for each part of the music (tune, second voice, chords, rolling notes, bass, soft drum), room echo, brightness, fullness, a tempo nudge, how many songs play before each new piece, and the nature sound levels. Any instrument can be left out, the three Calm channels can be chosen, and the settings can be saved for every visitor. It also lists every piece made for anyone, with Play again and a star to keep a favorite.",
+   "why": "The founder asked for a soundboard on The Watch to adjust every part of the sound, and for every made piece to be saved and retrievable."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Each welcome photo plays the real sound of its place",
+   "kind": "New",
+   "what": "From the first tap anywhere, each welcome photo plays a soft, real nature recording that matches it: garden birds and light wind for the garden photos, the Pacific Ocean for the wave photo, birds and wind with the far-off Pacific for the peaches photo, wind in the treetops, evening birds, night crickets, soft rain and still morning air. The sound changes gently with the photo and steps back under the music. A leaf button turns it off, and it mutes with the music. On iPhone, sound can only begin after the first touch, which is Apple's rule for every website. Recordings are free to use; credits are kept with the files.",
+   "why": "The founder asked for natural sound matching each photo from the first tap, with no voices."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Spoken lines are now really erased from the voice service",
+   "kind": "Fixed",
+   "what": "The natural-voice service saves each spoken line a moment after it sends the sound back, so the erase the site sent right away arrived too early and the line stayed. Now the site keeps a short waiting list of each line's number only, never its words, on its lasting disk, and keeps trying: after 3 seconds, 10 seconds, 30 seconds, 90 seconds and 5 minutes, then every 15 minutes for up to a day. A line is crossed off only after the service confirms it is gone, and the list survives a restart of the site. A voice key the service refuses is now set aside at once, so no one hears a pause before the device voice. Voice names now show only calm, plain describing words.",
+   "why": "The founder's site promises that each spoken line is erased. Checking the live site showed the service was still keeping them."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Crisis Test Lab: test people go through the real InnerLight, live, marked TEST",
+   "kind": "New",
+   "what": "A new Crisis Test Lab on the founder's Watch sends scripted test people through the real InnerLight, the way a real person would use it: the real conversation, the real check-ins, the real page for choosing a professional and the real request for a person, which makes a real private video room. The first round has 25 test people in hard situations, covering every kind of professional on the site: crisis counselor, therapist, psychiatrist, nurse practitioner, housing, family, criminal and civil attorneys, and legal aid. While they run, each one shows as a light on The Watch marked TEST, and every conversation, reading and provider step is kept in the Test Lab for review. Test people are kept apart from everything real: they never reach a real provider, 988, 911 or emergency dispatch, never change the real on-call board that real visitors see, and are never counted in the real case files, crisis counts, partner counts or visit numbers. A test request reaches the founder's phone only if he chooses that, and then it is marked TEST.",
+   "why": "The founder asked to see, live, exactly how a person in crisis gets from the first words to a real professional, and whether that path holds, before real people depend on it."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: clear reasons when they fail, and no wasted repeats",
+   "kind": "fix",
+   "what": "When a page cannot be translated, the site now records the exact reason the translation service gave, instead of a bare \"Bad Request\". If the reason is the service account itself (credit used up, a spending limit, or a key that stopped working), page translation pauses for 15 minutes instead of retrying hundreds of times. Parts of a page that already translated and passed the quality check are kept, so a long page that stopped partway never pays again for the parts it finished. Chat replies still always try first.",
+   "why": "Since the evening of Dec 14, pages in the 13 other languages stopped translating and the logs only said \"Bad Request\". Every word on InnerLight must be translated, so the real cause has to be visible and fixed fast, and money should not be spent on calls that cannot succeed."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch's legal, legislative and medical studies now pull real, current sources",
+   "kind": "Improved",
+   "what": "Every study in the Founder's Study (legal, legislative and medical, and the Policy Research Workbench) now gathers real sources before it is written: the official current federal regulations (eCFR), new and proposed federal rules (Federal Register), plain-language health topics from MedlinePlus.gov (National Library of Medicine), the abstracts of published medical research reviews and guidelines (PubMed), and official drug labels (FDA) when a medicine is named, with brand names matched to their generic names through RxNorm. Each sentence that uses a source is tied to the exact words of that source, and those words are shown under each source on the page, so every claim can be checked against what the source really says. Each federal law and regulation links to Cornell's Legal Information Institute to read it. A source check then lists any law, case or bill the study named that was not in the pulled sources. Medical studies are also checked for diagnosing words; InnerLight never diagnoses, and medical sources only inform. Searches use general topics only, never names or personal details. Case law (CourtListener), with a check of every case citation against real court records, federal bills and the U.S. Code (GovInfo), and bills in all 50 states (Open States) are built in and switch on when their free keys are added. A new Research library card shows which sources are on. The Study page colors are now bright violet, teal, magenta and blue.",
+   "why": "The founder asked for top-of-the-line legal and medical research in The Watch: case law, medical law and legislation pulled from trusted sources, so studies give the right information and train InnerLight without ever diagnosing."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch: Crisis Test Lab and Zenisys up front",
+   "kind": "improvement",
+   "what": "The first screen of The Watch now opens with two big tiles at the top: Crisis Test Lab and Zenisys. Each one opens with a single tap and has one plain line saying what it is. Everything else on The Watch stays where it was.",
+   "why": "Both were buried several taps deep. The Crisis Test Lab and Zenisys are two of the most important parts of InnerLight, so they belong first, where the founder sees them right away."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "More voices to choose from: women and men in equal number, from many backgrounds and accents",
+   "kind": "New",
+   "what": "The voice choice now offers many more natural, human voices, with women and men in equal number. In English there are voices grouped by accent, so a person can pick one that feels familiar, including African American voices and English spoken with Spanish, Mexican, Chinese, Indian, Nigerian, Filipino, British and many other accents. Every site language except Tongan now has its own native voices, four women and four men, spread across that language's regions. Every voice is a real person's recorded voice, chosen for a calm, warm, clear sound. Voices made for characters, comedy, impressions or exaggerated accents are left out, and so are voices that cost extra or could be withdrawn on short notice. No voice is ever picked for a person by their language, name or looks: the person always chooses. The list refreshes itself each week. A new Voices room on the founder's Watch lets the founder hear every voice and hide any that do not fit. Tongan keeps the device's own voice, because no natural Tongan voice exists yet.",
+   "why": "The founder asked for voices that make people from many backgrounds comfortable, without stereotyping anyone, with more women and more men, and with native voices in every language the site offers. Research with real listeners found that a familiar accent builds trust, that a forced or exaggerated accent feels like mockery, and that people want to choose for themselves."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Welcome photo, language names, and photos that fill a phone",
+   "kind": "improvement",
+   "what": "The founder's trees are now the welcome photo at every hour, and the story screen opens on the same trees. The language names at the top are now white with a soft shade behind them so they are easy to read on any photo. Twelve close-up garden photos (the peppers, chilis, sunflowers, rosemary, lettuce, peaches and more) got a new breeze: every leaf, pepper and stem in a photo now moves together in one gentle wind, so nothing sits frozen beside something moving. A new photo of meadow grasses joins the story screen and moves with the same breeze. On phones, the story-screen photos now fill the whole screen, centered on the part that matters, and the heavy wash over the photos is gone; only a light shade stays behind the title.",
+   "why": "Toshay chose the trees as the permanent opening photo, asked for language names that stand out with a soft shade, and pointed out that the background photos were hidden behind a wash and that one pepper moved while the pepper beside it stayed still."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Voice choices: a woman and a man in every accent, and voices for every language",
+   "kind": "fix",
+   "what": "Every accent group in the voice choice now has women and men in equal number; a group that had only a woman or only a man is left out until a match is found. Bosnian, Amharic and other languages with few or no native voices in the voice library now borrow the nearest voices (for Bosnian, voices from Croatia; for Hausa, voices from Nigeria), and those voices still speak the person's own language. Voice names now show a first name only, never a title like \"Dr\" or \"Mr\", so no one thinks a doctor or professional is speaking, and names that describe looks are not shown. The voice list was rebuilt at once with these rules.",
+   "why": "The first live check of the new voices found 4 languages with no native voices of their own, a few accents with only a woman or only a man, and some voice names that began with \"Dr\". The founder asked for balance between women and men and for voices in every site language, and a crisis site must never suggest that a professional is speaking when one is not."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Voice choices: only native speakers listed under a language's name",
+   "kind": "fix",
+   "what": "A voice listed under a language or place, such as Croatian for Bosnian, is now always a person whose own language that is. Before this, a few voices of speakers from elsewhere who can also speak that language were listed under its name. The voice list was rebuilt at once.",
+   "why": "A live check found an American and an Indian voice listed under Croatian in the Bosnian voices. A person choosing a voice must be able to trust what the label says."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: every finished part is saved for good, and pages finish by themselves",
+   "kind": "fix",
+   "what": "Each part of a page that has been translated and passed the quality check is now saved on the server's lasting disk, by language, so restarts and new updates never erase it and the same words are never paid for twice. Pages are now split at points set by their own words, so when a new update is added to the Updates page, about 2 of its 51 parts need translating instead of nearly all of them. A part that fails the quality check waits 30 minutes before it is tried again, instead of being tried on every visit. After a restart, the site now always finishes translating every page in all 13 languages, Spanish and Chinese included; before, a note left by the previous server could stop it. If the translation account has a problem, it waits and then carries on by itself.",
+   "why": "Pages in the 13 other languages stopped translating on Dec 14 because the translation account ran out of credit. Much of that credit went to translating the whole, long Updates page again in every language after each new update. Every word on InnerLight must be translated, without wasting money."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch rebuilt from the ground up",
+   "kind": "improvement",
+   "what": "The Watch has a new layout, built from scratch. A bar at the bottom is always there with five buttons: Today, Test Lab, Zenisys, Find and All tools, so the Crisis Test Lab and Zenisys are one tap away from any screen. Today opens with what needs the founder first (new sign-ups, partner suggestions, people who asked for a human), then two big cards for the Crisis Test Lab and Zenisys, a few key numbers and the founder's pinned tools. All tools lists every part of The Watch on one page in nine plain groups, each tool under its usual name with one line saying what it does. Find lets the founder type any word, and close spelling still works. Every tool has a Back button and a Pin to Today button. Help is in the same spot on every screen. The text is bigger and darker, and there is no brown anywhere. The address getinnerlight.com/watch now opens The Watch too. Every tool keeps working exactly as before; only the layout around it changed.",
+   "why": "The founder found the old layout confusing: the Crisis Test Lab and Zenisys were buried behind several taps, and he asked for The Watch to be rebuilt from the ground up and made easy to use. Research on phone apps and on easy-to-use design found that a bar that never goes away, fewer levels, plain words, a search box that forgives spelling, and big buttons make tools faster to find, so the layout was replaced rather than patched. The tools inside already worked, so they were kept."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "\"Make it mine\" music panel rebuilt from the ground up",
+   "kind": "improvement",
+   "what": "The visitor music panel now asks three plain questions (what should play, what kind of new music, how fast), with a one-line explanation on each choice. Choices wait until you tap one big Play my music button, which saves them on your device and starts a new piece right away with your speed and sounds. A message says what happened, with Undo. Start over puts the music back to normal, also with Undo. Extra choices (turning off a sound, playing again a piece made for you) sit behind More choices. The music menu and the panel now share one setting, choices stay after a reload, buttons are larger, the music bar's brown colors were replaced, and the new words are in all 13 other languages.",
+   "why": "The founder found that the old panel had no clear way to save or play the choices, and research showed that mixing silent saving with a save button confuses people, so it was rebuilt rather than patched."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Founder sound studio rebuilt: sound check, song lesson with stars, 9-channel soundboard",
+   "kind": "improvement",
+   "what": "The founder's Zenisys studio was rebuilt from the ground up. A light at the top shows in plain words whether sound is really playing, read from a real meter, with a test chime and an always-visible Restart sound button; a helper checks every second and rebuilds the sound if it stalls. A 7-step lesson walks through making a calm song and gives up to 5 stars, with a Try this fix button for each part. The soundboard now has 9 channels plus a master, each with plain-named dials, Silence and Only this buttons, a fader and a meter, with Undo and Redo. Every button has a plain sentence under it. Sending the sound to all visitors asks twice, says what changes, and keeps the last 5 sounds so the founder can go back.",
+   "why": "The founder pressed play in the studio and heard nothing, found no tutorial, and felt afraid to open the other buttons. Research found that a browser can pause or silence sound without any error a page can see, so the studio now shows the real state and gives a one-tap restart."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Conversations: replies come from the main conversation service again, and the Test Lab is easier and stops when you say stop",
+   "kind": "fix",
+   "what": "Every chat reply had been coming from the backup system, because the main conversation service used up its space for each reply before it wrote a word. Short replies now leave that space for the words, and if a reply ever comes back empty, the server log now says why. The Crisis Test Lab page was rebuilt as one plain screen: a ready check that tests a real reply before a test starts, one Start button, and plain results. The Stop button now stops every test person within a second, sends nothing more, and turns solid pink to show it was pressed. Opened conversations stay open until you close them.",
+   "why": "A crisis test of 25 pretend people showed that InnerLight's replies were coming from the weaker backup system, and the founder found that the Test Lab's conversations closed by themselves and its Stop button did nothing he could see. People in crisis must get InnerLight's real replies, and a test must stop the moment it is told to."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: no hidden extra work, and room to finish every part",
+   "kind": "fix",
+   "what": "Page translations now ask for the translation alone, with no hidden thinking first, and leave enough room for the longest part of a page to finish. Short translations of buttons and labels work the same way and get more time to answer.",
+   "why": "The translation requests were quietly paying for thinking that nobody reads, and that thinking used up room meant for the words. In languages whose letters take more space, such as Punjabi, Bengali and Amharic, a part of a page could stop half-written, be thrown away, and be paid for again on the next try. Now each part is paid for once and finishes."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Zenisys studio: a full-size soundboard, a working 20-second example, and 31 instruments",
+   "kind": "Improved",
+   "what": "The Zenisys soundboard now fills the page with every channel in view, so there is no sideways scrolling, and on a phone the channels sit in two rows of five. Tapping a channel opens it large, with bigger dials, plain readouts, minus and plus buttons, and a live picture of the sound, so every dial shows what it is doing. The 20-second example now waits for the instruments to load, then plays the full 20 seconds and shows how much time is left. The song lesson now offers 31 instruments to choose from, and each one plays a few notes when tapped.",
+   "why": "The founder found that the 20-second example made no sound, that the board needed sideways scrolling to reach some dials, and that some dials seemed to do nothing. The example's clock had been starting before the instruments loaded, the board had fixed widths, and some dials worked at pitches that phone speakers barely play. The studio needs to be clear, calm and complete for the people who use it."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Watch: the five buttons now show on a computer screen too",
+   "kind": "fix",
+   "what": "On a computer, the five buttons of The Watch (Today, Test Lab, Zenisys, Find and All tools) now stand in a strip down the left side of the screen and stay there while the page scrolls. On a phone they stay in the bar at the bottom, as before. The buttons, their order and their colors are the same on both. Help now says where to find them on each.",
+   "why": "After The Watch was rebuilt, a check on a wide computer screen found that the bar of buttons had slipped to the very end of the page, out of sight. Research on screen design found that phones work best with buttons along the bottom, while wider screens work best with the same buttons in a strip down the side that is always in view."
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Translations: every finished part shows now, and a part that falls short gets one careful repair",
+   "kind": "Improved",
+   "what": "Pages in other languages are now put together part by part. Every part that passes the 0.8 quality bar shows in the visitor's language right away, and only a part that has not passed yet stays in English, instead of the whole page staying in English. When a part falls just short, the quality check now writes down exactly what is wrong, and the part is repaired once from those notes and checked again against the same 0.8 bar. Each part gets two rounds, half an hour apart, and then rests until its English changes, so no language is paid for again and again. The founder room now has a Translations page that shows, for every language, which pages are whole and which still have English parts.",
+   "why": "A look at the server's records found that the quality check was turning down a few parts of many pages, often at 0.62 to 0.72, and that one turned-down part kept a whole page in English. Tongan parts scored far lower and were tried again on every start-up with no end. Research on translation checking found that a check which names the exact problems, followed by one repair pass, recovers most near misses, that more repair rounds add little, and that languages with very little written material online need a human reader rather than endless machine tries. The old way of handling turned-down parts was rebuilt rather than patched, because the all-or-nothing page was the root of the problem."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Reaching a real person: a real phone call and an emergency alert, with honest progress on the page",
+   "kind": "Rebuilt",
+   "what": "When someone asks for a professional, InnerLight is now built to reach the founder two ways at once, and it starts as soon as the two services are connected: an emergency Pushover alert that keeps sounding until it is acknowledged, and a real phone call that reads out a short code. A request only counts as seen when a person proves it, by pressing Acknowledge or by typing the code on the call. The page the person is on now shows what is really happening, step by step: sent, ringing, seen, and in the video room, with a word they share with the responder so they know they reached the right person. If no one has answered after two minutes, it says so plainly and reminds them that 988 and 911 are always there if they choose. The founder's phone and video signs now turn green only after a test he confirms himself. The professional pages were recolored in brighter blues and violets. No words a person types are ever sent in these alerts.",
+   "why": "The founder found that the sign saying his phone was ready was wrong: the phone never rang. The old alert was a single push notice whose failures were hidden, and the ready sign only checked a setting. Research on crisis lines and alerting found that a promise of help must be honest, that waiting with no news makes people leave, and that an alert is only real once someone confirms it."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Crisis Test Lab: 10 people a round, written feedback on every chat, and a spending stop",
+   "kind": "Rebuilt",
+   "what": "Each practice round now has 10 pretend people: 8 short chats and 2 long stays of up to an hour, from someone who does not want to talk to anyone, a teenager, someone afraid of the police, and others. After the round, every chat gets written feedback the way a crisis-line supervisor gives it: what went well, missed chances, anything that could hurt, the turning point with a better reply, how well InnerLight kept moving the person toward a real human, and ideas. Every line is checked against an answer key of crisis levels, which the founder approves. A new check sends every practice line through the real crisis-level steps without writing replies, for about one cent. Before a round starts, the page shows the best estimate of the cost, and the founder picks a spending limit from $1 to $5. The round stops itself before it would pass that limit, with room kept for the feedback.",
+   "why": "The founder asked to see real feedback and ideas from every practice chat, to test people who stay a long time and avoid other people, to review the crisis level of every line, and to keep a round's cost well under $5. Research on reviewing crisis chats found that general reviews are too lenient, so the feedback follows the strict standard used to train crisis-line counselors, and that the moment a chat turns matters most."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Page translations paused to save AI credit",
+   "kind": "Behind the scenes",
+   "what": "The site no longer sends pages or parts of pages for translation, so no AI credit is spent on it. Every page and part already translated keeps showing in its language, and nothing was deleted. When a person in crisis is handed to live help, that message is still put into their language.",
+   "why": "To keep AI spending as low as possible for now. Translation can be switched back on later, and it picks up where it stopped."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "The Watch: every At a glance number now opens what it counts",
+   "kind": "Improved",
+   "what": "On the founder's Today page, each of the six At a glance numbers is now a button. Live right now opens Live sessions. The other five each open that number day by day for the last 14 days, with links to the tools that hold the full detail. Three wrong numbers were also fixed: the Sessions per day graph no longer turns into heart rows, the Daily ledger's heart column shows the real average instead of 0, and the graph now counts sessions the same way as the tile.",
+   "why": "So every number can be checked in one tap, on a phone or a computer."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "While translations are paused, pages keep every part already translated",
+   "kind": "Fixed",
+   "what": "While page translation is paused, a page in another language is still put together from the parts that were already translated and saved, at no AI cost. Only a part that is new since the pause shows in English until translation is switched back on.",
+   "why": "A check right after the pause found that the Updates page, which gets a new entry with almost every change, had gone back to all English in every language, even though nearly all of its parts were already translated and saved."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "The Watch: Case review reads every real case for the founder",
+   "kind": "New",
+   "what": "A new Case review in the Founder's Study reads each recorded case from real visits and gives a plain finding, any safety concern, the kinds of outside companies or agencies involved, where that kind of problem can usually be taken, and next steps for the founder to pick from. Empty visits, one-line visits, test visits and repeats are set aside first, at no cost. Names and places are removed before a case is read, on top of the emails, phone numbers, handles and long numbers already removed. Cases with a safety concern, unfair treatment, or an unsure reading come first under Needs your look, and a few others are picked at random for spot checks. Today shows how many cases need a look. Reviews run only when the founder presses the button, and each run stops by itself before it could pass $1, with a limit of $2 a day. The recurring patterns in the Policy Research Workbench now count the recorded cases too; before this, they were missing from that count. Two lines were reworded to match what really happens: the note above the cases in the Founder's Study, and the Quality review line on the page that connects a person to care, in English, Spanish and Chinese. They now say that emails, phone numbers, handles and long numbers are removed when a session is saved, and that names and places are removed before any automatic review.",
+   "why": "The founder had 129 recorded cases to review one at a time by hand. Research on reading conversations showed that a fixed list of choices, a human look at anything unsure or about safety, random spot checks, and visible supporting quotes keep reviews accurate while saving time. Research on privacy showed that removing names needs its own step, so that step comes before any reading. The two older lines said names were removed when a session is saved, which was not the case."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "AHP early warning: the founder sees attacks coming before they reach InnerLight",
+   "kind": "New",
+   "what": "The Axiom Harmony Protocol (AHP) now has an early warning indicator. Every few hours it reads free, current cyber security sources: the US government's list of weaknesses attackers are using right now, known weaknesses in the exact software versions InnerLight runs, the chance each weakness is attacked in the next 30 days, reported break-ins at services InnerLight signs in to, official advisories, and Axios news headlines about hacking and theft. It ties each warning to what InnerLight actually runs and uses and sets a level from 1 (Calm) to 4 (Severe). As the level rises, the guard tightens on its own in steps that undo themselves when things calm down: checks come more often, the sign-up, feedback, provider feedback and facility search limits drop, the founder's sign-in gets shorter, and at Severe temporary admin links pause and the founder's phone gets one notice. Bigger steps, like updating a package or changing a password, are listed on a new founder page, Early warning, with exactly what to do, and wait for the founder. Crisis chat, check-in, connecting to a real person, voice, music and saved memories are never slowed or blocked at any level. AHP's lock is unchanged.",
+   "why": "The founder asked for AHP to prepare before an attack instead of after one, using real-time information such as Axios news. Research on current methods shaped it: decisions follow the method the US government's cyber security agency now asks agencies to use, attack chances come from a worldwide scoring system, surges are measured against the usual pace so normal ups and downs do not raise the level, and people stay in charge of every big step. Every source is free."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "AHP Omega: a tool that backs up and re-locks older records, and a Windows fix",
+   "kind": "New",
+   "what": "The AHP Omega folder now has relock_omega_records.py, a program the founder runs on his own computer. It finds records that Omega locked before the December 11 fix, makes a checked backup copy of every file that will change, locks each older record again with the UTC key, opens it to confirm the text is exactly the same, and reads the saved file back, putting the file back from the backup if anything does not match. Nothing changes until he types RELOCK, and his birth input is typed hidden and never shown or saved. Omega itself was also fixed so that on a Windows computer without the tzdata time zone package, a record that does not open now just reports that it did not open instead of stopping the program. The live website does not use Omega, so visitors see no change.",
+   "why": "The founder chose to re-lock his older Omega records so they open on the first try. Research on current methods shaped it: old keys are kept only for opening, never for locking, as the US standards agency describes; moving data to a new key means reading it and writing it again; each file is saved in a way that survives a crash or a busy file on Windows; every new record is checked before it is trusted; and a record that two keys would open differently is left alone."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Every part of InnerLight as its own program: the first 8 programs",
+   "kind": "New",
+   "what": "A new programs folder now holds the first 8 parts of InnerLight as programs that each run on their own: AHP (the Axiom Harmony Protocol lock), the storage home, the founder sign-in and access links, the Shield, test-person marking, the founder phone alert, Exigent and Dispatch. A front hall program shows they can also run together as one site. Each program has its own checks, and each is checked against the live site in both directions; all 41 of 41 checks pass. The live site does not use these programs yet, so visitors see no change, and Exigent and Dispatch stay switched off.",
+   "why": "The founder asked for every part of InnerLight to be its own program that can run without the others, all on one live site. Research on how large programs are safely split shaped it: each part is built beside the live site and switched on one at a time later; each part's rules are copied exactly from the live files and checked against them; deliberate small changes were made to prove the checks catch them; and border rules stop one part from quietly reaching into another."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "E.D.E.N.: the founder's June 2026 backup records open again",
+   "kind": "Fixed",
+   "what": "The founder's eden_module.py, the Enhanced Deterministic Encryption Nexus (E.D.E.N.) file, is now in the AHP Omega folder with one fix. His June 2026 backup records begin with his birth input, and the time in it has colons, so the file used to cut those records in the wrong place and could not open them. It now finds where the record really begins, so they open with the right birth input. Records in the current EDEN:v1 form open as before. The live website does not use this file, so visitors see no change.",
+   "why": "The founder chose to have his June 2026 backup records open again. Research on the record form shaped the fix: the characters used for locked records never include the \">\" mark, and neither does the birth input, so the \">:\" mark is a safe place to split. The fix was checked against records his own files made, on a Pacific clock and a UTC clock, and a wrong birth input is still refused."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "AHP now writes the language other systems use to connect to it",
+   "kind": "New",
+   "what": "A new AHP Integration Language folder lets the Axiom Harmony Protocol (AHP) create the way every other system connects to it. Each partner system gets its own signed charter, and the charter and the encryption keys generate that partner's whole vocabulary: every label and every greeting step is a sayable word made from the keys, and the words change again for each session, each direction and every 64 messages. The greeting joins a post-quantum lock with a classic one, and older systems get a classic doorway that closes by itself on a date set in their charter. AHP also writes each partner a ready-made kit: the charter, connectors in Python and JavaScript that check their own code before they run, a description automated systems can read, a list of every encryption method used, sample messages and a guide. All 33 of 33 checks pass. The live website does not use this folder yet, so visitors see no change.",
+   "why": "The founder asked for AHP's encryption to generate the integration language itself. Research on the newest work shaped it: mixing a fingerprint of the whole greeting into the keys so no one can force a weaker lock; pairing post-quantum and classic locks so both would have to break; changing message words that turn strangers away before anything is opened, kept on top of proven locks and never in place of them; harmless random extras so partners cannot hard-code a shape; a separate key and commitment value for every message; and sample messages that must be refused. Thousands of randomly damaged messages were thrown at it, which found and fixed one way it could stop instead of refusing politely. An outside security review is still needed before it protects real people's data."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Phone alert: the founder can test Pushover now, before the phone call is set up",
+   "kind": "Improved",
+   "what": "The Crisis Test Lab page now shows a Send a test to my phone button when only one of the two ways is set up. The test sends one alert marked TEST to the founder's phone and nothing else. The page shows whether the alert reached him and whether he pressed Acknowledge. The phone sign still stays not ready until both the Pushover alert and the phone call are set up and he confirms a test of both.",
+   "why": "The founder set up Pushover and asked for a test. The button only appeared once both ways were set up, so there was no way to test the first one. A sign that turns green only after proof was kept, because a person in crisis must never be told someone was reached when no one was."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Zenisys: a new Make a song creator, with gentle care toward a real person",
+   "kind": "New",
+   "what": "Visitors can now make their own short, calm song. They pick a feeling, a lead instrument, a second instrument that blends with it, how the two play together, and how rich the chords are. More fine-tuning opens with one tap: length, pace, tone, fullness, chord spacing and the second voice's volume. A blend meter shows how well the two instruments sit together and offers one-tap fixes. After a person makes a song and plays it one time, a gentle note invites them to talk with a real person: Call 988, Text 988, Chat with 988, text someone they trust, or keep talking with InnerLight. Each new song brings that note sooner and a little stronger, always with love. After 15 minutes of song making, the song fades out slowly and song making rests. Make it mine and the founder's studio are unchanged. Every new word is in all 14 languages.",
+   "why": "The founder asked for a creator detailed enough to calm a person for a few minutes, that always redirects them gently toward real human help, within 15 minutes and after their first song. Research on safety planning, required breaks, caring words and instrument blending shaped every part. It runs in the visitor's own browser at no cost."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Case review always shows its results, and the Policy Research Workbench has one button per issue",
+   "kind": "Improved",
+   "what": "Case review now opens on a new Results list that shows every case as soon as it is read, with the cases that need the founder's own eyes first. It says at the top what it is for, shows \"Reading case X of Y\" while it works, and ends with a short summary: when it finished, how many cases were read, how many need a look or are worth action, what it spent, and, if any case could not be read, the reason in plain words. It now reads four cases at a time, so 100 cases take a few minutes instead of a quarter of an hour, and the $1 and $2 self-stops still hold. The Policy Research Workbench no longer has a box to type into. Every legal issue and support need found in the cases is its own item: tapping it shows how many cases raised it, a few lines in people's own words with names and places removed, and its own Start policy research button with a best estimate of the cost. Research is saved with its issue.",
+   "why": "The founder pressed the review on Dec 16 and saw no results, because finished readings went to a list that did not open first and a run left no record of what it did. He also asked for every Workbench issue to be clickable with its own research button. Research on screens for long background jobs shaped it: show progress as \"X of Y\", show each result as it arrives, end with a summary that counts what worked and what failed, and give failures a specific reason. Research on step-by-step screens shaped the Workbench: the list is the way in, one issue opens at a time and keeps its place, and counts are kept honest by counting each case once and keeping live-session flags apart."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Phone alert test: a clear check mark when Pushover reaches the founder, and the page refreshes itself",
+   "kind": "Improved",
+   "what": "After a phone test, the Crisis Test Lab page now shows one line for each way of reaching the founder. Pushover gets a green check and the time once he presses Acknowledge, and the phone call shows as not set up yet. The button changes to Send another test. The page checks again by itself when he comes back to it from the Pushover app. Each step of an alert (sent, acknowledged, confirmed, or not working) is now also written to the server's own record, with no words from any visitor, so a missed acknowledgment can be traced. The overall phone sign still stays not ready until both ways are confirmed.",
+   "why": "The founder pressed Acknowledge on two test alerts, and the page still looked like it was asking for a test. The result showed only as a small gray line under the same button, the page did not check again when he returned from the Pushover app, and the server kept no record of the steps that could be looked at without his sign-in."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Phone alert: Pushover alone now shows the green ready sign",
+   "kind": "Changed",
+   "what": "The founder chose to be reached by Pushover alone. The phone sign on the Crisis Test Lab page now turns green once a Pushover test alert reaches the founder and he presses Acknowledge, and it stays green for 24 hours after that confirmed test. The \"Phone call: not set up yet\" line is gone from the page, and no phone call is placed for tests or for real requests. The phone call code is kept in place, switched off, so it can be turned back on later if the founder asks.",
+   "why": "On Dec 16 the founder decided to use Pushover alone instead of also setting up a paid phone call service. The sign still only turns green from proof: a real test alert that reached his phone and that he confirmed."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: Court records search, its own room for CourtListener",
+   "kind": "Added",
+   "what": "The Watch has a new room, Court records search, under Research in All tools. It searches real court opinions (case law), federal court filings and dockets, and recordings of oral arguments, straight from CourtListener, a free legal research project of Free Law Project. Case law can be searched by meaning, so a plain-words question finds cases written in other words, and words in quotes must appear exactly. Results show the case name, court, date, official citations, how many later cases cite it, and the matching words highlighted. An opinion can be read in the room with a find box, opened on CourtListener, or sent to the Founder's Study with one tap. Court, date range and order can be chosen, and unpublished opinions can be included. The Study, its citation check and this room now share one connection to CourtListener, with one gentle speed limit and a ten-minute memory of recent searches, so the account is never overused. The key stays on the server and is never shown on any page.",
+   "why": "The founder asked for CourtListener to have its own search panel in The Watch, apart from the citation check, so he can look up court records directly."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: Vetting now checks the official public lists by itself, and again every month",
+   "kind": "Improved",
+   "what": "When a provider signs up on the Join page, or the founder adds one, The Watch now checks the official public lists on its own: the national provider number registry, the federal list of people barred from Medicare and Medicaid, California's Medi-Cal suspended list, and the State Bar of California for attorneys. It checks every provider again each month and downloads each list again when it is a month old. Each provider gets one plain line, such as \"Safe to approve\", \"Needs your look\" or \"Do not approve\", with every check listed under it. Two sites do not allow automatic searching, the license board and the national sex offender registry, so The Watch opens them for the founder and records what he saw with one tap. If someone already approved later appears on an exclusion list, a red notice says so at the top. Nothing approves, rejects or removes a provider by itself: the founder decides. The checks look up only a provider's own professional details, never anything about a person InnerLight serves. Every earlier field, button and the full sign-up application stay.",
+   "why": "Vetting used to rest on a box the founder ticked by hand, and the checking itself had not changed since September. Credentialing practice now checks the official lists automatically and then every month, and a name-only match must be confirmed before anyone acts on it, so the panel says when a match may be a different person."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: Security rebuilt as its own room that watches for much more and shows all the evidence",
+   "kind": "Improved",
+   "what": "Security now opens its own room in The Watch, built in the same easy style as the Crisis Test Lab. At the top it says plainly whether anything needs the founder, and if so what to do. Every attempt is grouped into a case (one address over one stretch of time) that says what happened, what it means, what InnerLight already did, and what the founder should do, which is usually nothing. Tapping a case shows every record: the time in Pacific and UTC, what was asked for and what that file is, the answer given, the address, the program name and the seal. Each case has a button to look up who owns the address in public records, a text copy of the evidence, and Mark as looked at. The room now also writes down what the shield used to miss: robots hunting for secret password files, AI tool settings, code history, cloud keys, backups and hosting settings; many made-up page names from one address in a minute; commands hidden in a web address; unusual request kinds and known attack programs; robots pretending to be search engines; speed limits and daily spending limits reached; and sign-ins to The Watch, the partner door and team links, with a note when the founder signs in from a device not seen before. Addresses are now read from the protected header the hosting network sets, so a robot cannot pick its own address. The evidence file holds about 40,000 records, and older records are saved in compressed archives instead of being deleted. Matters that need the founder also show on Today under Needs you. The attorney package, investigation clock and the lessons on each defense are all kept. Nothing here ever slows or refuses a person on the crisis pages.",
+   "why": "The founder found the security section limited, hard to read, not looking for everything and not showing all the evidence, and it had not been updated since he first built it. The server's own records from Dec 16 showed robots asking for more than 100 secret files within a few seconds and two waves hunting AI tool settings and cloud keys, and none of it reached The Watch because only the decoy doors were counted. Research shaped the rebuild: 2026 internet-wide scan reports on robots hunting AI tool settings and cloud keys; the OWASP Top 10 (2025) guidance to record good and failed sign-ins and every blocked attempt, with alert levels and steps for each; MITRE ATT&CK's description of word-list scanning; Google's guide to checking whether a visitor is really Googlebot; the hosting network's guidance on reading a visitor's true address; and research on security warnings that work for owners who are not technical: say what it means, say whether any action is needed, and say so plainly when none is."
+  }
+ ]
+}
