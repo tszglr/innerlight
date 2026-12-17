@@ -125,14 +125,14 @@ MAINTENANCE_PAGE = """<!doctype html>
   <meta name="robots" content="noindex">
   <title>InnerLight is under construction</title>
   <style>
-    :root { --page:#faf5ec; --ink:#2a1e14; --muted:#74624d; --panel:#ffffff;
-            --line:#ece0d0; --accent:#b24a2a; --gold:#b7791f; --help:#e8534e; }
+    :root { --page:#f1f6f3; --ink:#14231f; --muted:#1f5f57; --panel:#ffffff;
+            --line:#eaf2ee; --accent:#6c4bd8; --gold:#6c4bd8; --help:#e8534e; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
            padding:24px; background:var(--page); color:var(--ink);
            font-family:Arial, sans-serif; line-height:1.55; }
     main { max-width:560px; width:100%; background:var(--panel); border:1px solid var(--line);
-           border-radius:20px; padding:34px 28px; box-shadow:0 10px 30px rgba(42,30,20,0.08);
+           border-radius:20px; padding:34px 28px; box-shadow:0 10px 30px rgba(15,22,38,0.08);
            text-align:center; }
     .brand { font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif;
              font-size:40px; margin:0; letter-spacing:.01em; }
@@ -539,7 +539,7 @@ PUBLIC_PAGE = """
   <meta name="creator" content="Toshay S. Zeigler">
   <meta name="company" content="God's Love for Us LLC">
   <meta name="zenisys-feel-lex" content="{{ feel_lex }}">
-  <meta name="theme-color" content="#2a1e14">
+  <meta name="theme-color" content="#14231f">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/scenes/app_icon_192.png">
   <link rel="apple-touch-icon" href="/scenes/app_icon_192.png">
@@ -557,21 +557,21 @@ PUBLIC_PAGE = """
   <!-- Creator imprint: God's Love for Us LLC, Axiom Harmony Protocol, InnerLight, VEIL, EDEN, and the Zenisys Sound System are created by Toshay S. Zeigler. -->
   <style>
   @keyframes listenpulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.3);} }
-    :root { --page:#faf5ec; --ink:#2a1e14; --muted:#74624d; --panel:#ffffff; --line:#ece0d0; --teal:#b24a2a; --leaf:#c56a2c; --coral:#c85c54; --gold:#b7791f; }
+    :root { --page:#f1f6f3; --ink:#14231f; --muted:#1f5f57; --panel:#ffffff; --line:#eaf2ee; --teal:#6c4bd8; --leaf:#6c4bd8; --coral:#c85c54; --gold:#6c4bd8; }
     /* Screen-reader-only text: visually hidden, fully announced */
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
       clip:rect(0 0 0 0); white-space:nowrap; border:0; }
     /* A warm, clearly visible keyboard focus ring (never the default blue) */
-    :focus-visible { outline:3px solid #b7791f; outline-offset:2px;
+    :focus-visible { outline:3px solid #6c4bd8; outline-offset:2px;
       box-shadow:0 0 0 6px rgba(255,217,160,0.5); border-radius:6px; }
     #welcome-gate :focus-visible, #il-anchor :focus-visible, #activities-overlay :focus-visible {
-      outline-color:#ffd9a0; box-shadow:0 0 0 6px rgba(42,30,20,0.6); }
-    .story-input:focus-visible { outline:none; border-color:#b27849;
-      box-shadow:0 0 0 3px rgba(183,121,31,0.5); }
+      outline-color:#ffd9a0; box-shadow:0 0 0 6px rgba(15,22,38,0.6); }
+    .story-input:focus-visible { outline:none; border-color:#1f5f57;
+      box-shadow:0 0 0 3px rgba(108,75,216,0.5); }
     * { box-sizing:border-box; }
     body { margin:0; font-family: Arial, sans-serif; background:var(--page); color:var(--ink); line-height:1.5; }
     a { color:var(--teal); text-decoration:none; }
-    header { position:sticky; top:0; z-index:5; background:rgba(250,245,236,.96); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    header { position:sticky; top:0; z-index:5; background:rgba(241,246,243,.96); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:18px; }
     .brand { font-weight:700; color:var(--ink); }
     .brand small { display:block; color:var(--muted); font-weight:400; }
     nav { display:flex; gap:14px; flex-wrap:wrap; font-size:14px; }
@@ -583,19 +583,19 @@ PUBLIC_PAGE = """
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:10px 16px; border:1px solid var(--teal); background:var(--teal); color:white; border-radius:4px; font-weight:700; cursor:pointer; }
     .button.secondary { background:white; color:var(--teal); }
     .sound-scene { position:absolute; inset:0; opacity:.58; pointer-events:none; }
-    .bar { position:absolute; bottom:0; width:18px; border:1px solid rgba(178,74,42,.25); background:#f0e4da; animation:pulse 4s ease-in-out infinite; }
+    .bar { position:absolute; bottom:0; width:18px; border:1px solid rgba(108,75,216,.25); background:#eaf2ee; animation:pulse 4s ease-in-out infinite; }
     .bar:nth-child(1) { left:6%; height:28%; animation-delay:.1s; }
-    .bar:nth-child(2) { left:13%; height:52%; animation-delay:.5s; background:#f5f0ec; }
+    .bar:nth-child(2) { left:13%; height:52%; animation-delay:.5s; background:#f1f6f3; }
     .bar:nth-child(3) { left:22%; height:36%; animation-delay:.2s; background:#f7e1de; }
     .bar:nth-child(4) { left:33%; height:66%; animation-delay:.8s; }
-    .bar:nth-child(5) { left:45%; height:42%; animation-delay:.4s; background:#f3ead3; }
-    .bar:nth-child(6) { left:58%; height:74%; animation-delay:.9s; background:#efe8e2; }
+    .bar:nth-child(5) { left:45%; height:42%; animation-delay:.4s; background:#eaf2ee; }
+    .bar:nth-child(6) { left:58%; height:74%; animation-delay:.9s; background:#eaf2ee; }
     .bar:nth-child(7) { left:70%; height:48%; animation-delay:.3s; background:#f7e1de; }
     .bar:nth-child(8) { left:83%; height:61%; animation-delay:.7s; }
-    .bar:nth-child(9) { left:93%; height:33%; animation-delay:.2s; background:#f5f0ec; }
+    .bar:nth-child(9) { left:93%; height:33%; animation-delay:.2s; background:#f1f6f3; }
     @keyframes pulse { 0%,100% { transform:scaleY(.82); } 50% { transform:scaleY(1.08); } }
     .band { padding:54px 24px; }
-    .band.alt { background:#f7f3ef; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .band.alt { background:#f1f6f3; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     .wrap { max-width:1040px; margin:0 auto; }
     .section-title { font-size:32px; margin:0 0 12px; }
     .section-copy { color:var(--muted); max-width:760px; margin:0 0 24px; }
@@ -619,7 +619,7 @@ PUBLIC_PAGE = """
     .sound-panel { margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:6px; background:#fcfaf9; }
     .emotion-panel { margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:6px; background:#fffdf7; }
     .inline-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
-    .video-preview { width:100%; max-height:190px; margin-top:8px; border:1px solid var(--line); border-radius:6px; background:#f4f1ee; object-fit:cover; }
+    .video-preview { width:100%; max-height:190px; margin-top:8px; border:1px solid var(--line); border-radius:6px; background:#f1f6f3; object-fit:cover; }
     .emotion-status { color:var(--muted); font-size:13px; margin-top:8px; }
     .sound-status { color:var(--muted); font-size:13px; margin-top:8px; }
     /* ============ CINEMATIC ARRIVAL — "Garden at Dusk" welcome gate ============
@@ -627,10 +627,10 @@ PUBLIC_PAGE = """
        screen; a serif greeting arrives word by word; the disclosures rest in one
        quiet translucent panel low on the screen. Warm by day, deep blue by night. */
     #welcome-gate { position:fixed; inset:0; z-index:50; overflow-y:auto; -webkit-overflow-scrolling:touch;
-      background:#170c03; color:#faf1e0; text-align:center;
+      background:#14231f; color:#faf1e0; text-align:center;
       --g-scrim:36,19,7; --g-glow:255,190,110; --g-core:255,204,130;
-      --g-cream:#faf1e0; --g-cream-soft:rgba(250,240,222,.86); --g-ink:rgba(28,14,4,.55);
-      --g-panel:rgba(38,21,9,.62); --g-line:rgba(255,220,170,.28);
+      --g-cream:#faf1e0; --g-cream-soft:rgba(250,240,222,.86); --g-ink:rgba(15,22,38,.55);
+      --g-panel:rgba(15,22,38,.62); --g-line:rgba(255,220,170,.28);
       --gp-x:32%; --gp-y:76%; --gp-size:78vmin; --gp-alpha:.55; --g-pos:50% 45%;
       font-family:Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif; }
     #welcome-gate[data-time="night"] { background:#070b14;
@@ -707,8 +707,8 @@ PUBLIC_PAGE = """
       margin:0 0 14px; text-shadow:0 1px 10px var(--g-ink); }
     .gate-button { display:inline-block; border:1px solid rgba(255,232,196,.55); border-radius:999px;
       padding:15px 52px; font-size:17px; font-weight:600; letter-spacing:.04em; cursor:pointer;
-      font-family:inherit; color:#2b1608;
-      background:linear-gradient(180deg, #ffd9a0, #e8ab63);
+      font-family:inherit; color:#14231f;
+      background:linear-gradient(180deg, #ffd9a0, #7fcbbb);
       box-shadow:0 10px 40px rgba(var(--g-scrim),.5), 0 0 52px rgba(var(--g-glow),.38);
       transition:transform .3s ease, box-shadow .6s ease; }
     .gate-button:hover { transform:translateY(-2px);
@@ -765,11 +765,11 @@ PUBLIC_PAGE = """
       width:70vmax; height:70vmax; border-radius:50%;
       transform:translate(-50%,-50%) scale(1); opacity:0; will-change:transform,opacity,filter;
       background:radial-gradient(circle at center,
-        rgba(255,216,164,0.55) 0%, rgba(255,192,126,0.20) 40%, rgba(255,192,126,0) 70%); }
+        rgba(255,216,164,0.55) 0%, rgba(207,224,217,0.20) 40%, rgba(207,224,217,0) 70%); }
     #il-presence .il-vignette { position:absolute; inset:0; opacity:0; will-change:opacity;
-      background:radial-gradient(circle at 50% 46%, rgba(60,40,25,0) 42%, rgba(52,34,20,0.30) 100%); }
+      background:radial-gradient(circle at 50% 46%, rgba(15,22,38,0) 42%, rgba(15,22,38,0.30) 100%); }
     #il-presence-word { position:fixed; left:0; right:0; bottom:120px; text-align:center;
-      z-index:3; pointer-events:none; font-size:15.5px; letter-spacing:.3px; color:#6a402b;
+      z-index:3; pointer-events:none; font-size:15.5px; letter-spacing:.3px; color:#1d4a44;
       font-weight:500; text-shadow:0 1px 3px rgba(255,255,255,0.9); opacity:0;
       transition:opacity 1.8s ease; }
     .scene-picker { position:fixed; bottom:14px; right:14px; z-index:20; display:flex; gap:6px; flex-wrap:wrap;
@@ -788,7 +788,7 @@ PUBLIC_PAGE = """
       z-index:40; will-change:transform; transform:translateZ(0); transition:none; padding:0; }
     .story-video-bar.pinned #visual-preview, .story-video-bar.pinned #preview-hide { position:relative; }
     .story-video-bar.pinned { display:inline-block; }
-    .story-video-bar.pinned .story-video { width:96px; height:96px; border-radius:50%; border:3px solid #ddd1c8;
+    .story-video-bar.pinned .story-video { width:96px; height:96px; border-radius:50%; border:3px solid #cfe0d9;
       box-shadow:0 4px 16px rgba(0,0,0,.18); }
     @media (max-width:640px){ .story-video-bar.pinned { top:70px; right:12px; }
       .story-video-bar.pinned .story-video { width:72px; height:72px; } }
@@ -798,8 +798,8 @@ PUBLIC_PAGE = """
     #conversation-thread { background:rgba(255,255,255,0.55); backdrop-filter:blur(3px);
       border-radius:18px; padding:4px 16px; scroll-behavior:smooth; }
     #conversation-thread:empty { background:none; padding:0; }
-    .story-video { width:300px; height:300px; max-width:78vw; max-height:78vw; object-fit:cover; border-radius:28px; border:3px solid #ddd1c8;
-      margin:0 auto 8px; display:block; background:#f0ece8; box-shadow:0 8px 30px rgba(0,0,0,0.18);
+    .story-video { width:300px; height:300px; max-width:78vw; max-height:78vw; object-fit:cover; border-radius:28px; border:3px solid #cfe0d9;
+      margin:0 auto 8px; display:block; background:#eaf2ee; box-shadow:0 8px 30px rgba(0,0,0,0.18);
       transition:width 0.4s ease, height 0.4s ease, border-radius 0.4s ease, box-shadow 0.4s ease, margin 0.4s ease; }
     .story-video-bar.floating .story-video { width:110px; height:110px; border-radius:50%;
       border-width:3px; margin:0; box-shadow:0 6px 22px rgba(0,0,0,0.28); }
@@ -807,16 +807,16 @@ PUBLIC_PAGE = """
       .story-video-bar.floating { top:70px; right:12px; } }
     /* Readable over ANY background scene: strong color + a white legibility
        halo so the text is clear on dark moons and bright gardens alike. */
-    .story-title { font-size:26px; font-weight:700; margin:0 0 6px; color:#302018;
+    .story-title { font-size:26px; font-weight:700; margin:0 0 6px; color:#14231f;
       text-shadow:0 1px 2px rgba(255,255,255,0.95), 0 2px 12px rgba(255,255,255,0.7), 0 0 2px rgba(255,255,255,0.9); }
-    .story-sub { color:#422b20; font-size:14.5px; font-weight:600; margin:0 0 22px;
+    .story-sub { color:#14231f; font-size:14.5px; font-weight:600; margin:0 0 22px;
       text-shadow:0 1px 2px rgba(255,255,255,0.95), 0 1px 8px rgba(255,255,255,0.65); }
     .story-sub a { color:#1d5f7e; }
     .story-input { width:100%; min-height:130px; box-sizing:border-box; padding:18px; border-radius:16px;
-      border:1px solid #ddd1c8; background:#ffffff; color:#4a372d; font-size:16px; line-height:1.6; resize:vertical;
+      border:1px solid #cfe0d9; background:#ffffff; color:#1d4a44; font-size:16px; line-height:1.6; resize:vertical;
       font-family:inherit; }
-    .story-input::placeholder { color:#8a6a48; }
-    .story-input:focus { outline:none; border-color:#b27849; box-shadow:0 0 0 3px rgba(91,160,138,.15); }
+    .story-input::placeholder { color:#1f5f57; }
+    .story-input:focus { outline:none; border-color:#1f5f57; box-shadow:0 0 0 3px rgba(91,160,138,.15); }
     .story-actions { display:flex; gap:12px; justify-content:center; margin:18px 0 10px; }
     /* Enter sends. The Send button stays hidden unless a device has no reliable
        Enter (touch keyboards that insert newlines) or the person taps into the box
@@ -827,33 +827,33 @@ PUBLIC_PAGE = """
        Typists use Enter, everywhere. */
     .story-send { display:none; }
     body.mic-live .story-send { display:inline-block; }
-    .story-arrow { background:#b27849; color:#fff; border:0; border-radius:50%; width:44px; height:44px;
-      font-size:20px; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(120,70,30,.3); transition:background .15s; }
-    .story-arrow:hover { background:#9e6a40; }
+    .story-arrow { background:#1f5f57; color:#fff; border:0; border-radius:50%; width:44px; height:44px;
+      font-size:20px; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(29,74,68,.3); transition:background .15s; }
+    .story-arrow:hover { background:#1f5f57; }
     .story-arrow:active { transform:translateY(1px); }
     /* ===== CHAT LAYOUT: history above, one composer below (like a modern chat) ===== */
     .il-history { display:flex; flex-direction:column; gap:2px; max-height:52vh; overflow-y:auto;
       padding:6px 2px 10px; margin:6px 0 12px; scroll-behavior:smooth; }
-    .il-composer { display:flex; align-items:flex-end; gap:8px; background:#fff; border:1.5px solid #e0d3c6;
-      border-radius:22px; padding:8px 10px; box-shadow:0 4px 18px rgba(120,80,40,.10); position:sticky; bottom:8px; }
+    .il-composer { display:flex; align-items:flex-end; gap:8px; background:#fff; border:1.5px solid #cfe0d9;
+      border-radius:22px; padding:8px 10px; box-shadow:0 4px 18px rgba(29,74,68,.10); position:sticky; bottom:8px; }
     .il-input { flex:1; border:0 !important; outline:none; resize:none; background:transparent; font-size:16px;
-      line-height:1.4; max-height:140px; min-height:26px; padding:8px 6px; color:#302018; box-shadow:none !important; }
+      line-height:1.4; max-height:140px; min-height:26px; padding:8px 6px; color:#14231f; box-shadow:none !important; }
     .il-mic, .il-arrow, .il-more { flex:0 0 auto; border:0; border-radius:50%; width:42px; height:42px; cursor:pointer;
       font-size:18px; line-height:1; transition:background .15s, transform .1s; }
-    .il-mic { background:#f0e6dc; color:#8a5a30; }
-    .il-mic:hover { background:#e6d8ca; }
+    .il-mic { background:#eaf2ee; color:#1f5f57; }
+    .il-mic:hover { background:#cfe0d9; }
     .il-mic.live { background:#e05a5a; color:#fff; animation:listenpulse 1.1s ease-in-out infinite; }
-    .il-arrow { background:#b27849; color:#fff; box-shadow:0 2px 8px rgba(120,70,30,.3); }
-    .il-arrow:hover { background:#9e6a40; }
+    .il-arrow { background:#1f5f57; color:#fff; box-shadow:0 2px 8px rgba(29,74,68,.3); }
+    .il-arrow:hover { background:#1f5f57; }
     .il-arrow:active { transform:translateY(1px); }
-    .il-more { background:#f0e6dc; color:#8a5a30; }
-    .il-more:hover { background:#e6d8ca; }
+    .il-more { background:#eaf2ee; color:#1f5f57; }
+    .il-more:hover { background:#cfe0d9; }
     #more-menu { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0 4px; }
     /* the old separate mic transcript panel is retired in chat layout */
     #live-transcript { display:none !important; }
-    .story-send { background:#b27849; color:#fff; border:0; border-radius:999px; padding:13px 40px; font-size:15px;
+    .story-send { background:#1f5f57; color:#fff; border:0; border-radius:999px; padding:13px 40px; font-size:15px;
       font-weight:600; cursor:pointer; }
-    .story-send:hover { background:#9e6a40; }
+    .story-send:hover { background:#1f5f57; }
     .help-rail-placeholder {}
     #help-rail { position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:90;
       display:flex; flex-direction:column; gap:8px; }
@@ -935,7 +935,7 @@ PUBLIC_PAGE = """
        floaters rest so nothing sits on the notice (they return on dismiss). */
     body:has(#readiness-bar) :is(#il-anchor-pill, .story-video-bar.floating, .story-video-bar.pinned) {
       opacity:0 !important; pointer-events:none !important; }
-    .story-mic { background:#fff; color:#99673e; border:1px solid #ddd1c8; border-radius:999px; padding:13px 22px;
+    .story-mic { background:#fff; color:#1f5f57; border:1px solid #cfe0d9; border-radius:999px; padding:13px 22px;
       font-size:14px; cursor:pointer; }
     .music-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; color:#3730a3; font-size:13px; }
     .music-mine { max-width:600px; margin:12px auto 4px; background:linear-gradient(180deg,#ecfeff 0,#ffffff 120px); border:1.5px solid #c7d2fe; border-radius:20px; padding:18px 18px 14px; text-align:left;
@@ -1008,12 +1008,12 @@ PUBLIC_PAGE = """
     .music-change.mine-open { background:linear-gradient(135deg,#fdf2f8,#ecfeff); border-color:#f9a8d4; color:#9d174d; font-weight:700; }
     .music-change { background:#fff; border:1px solid #c7d2fe; color:#0e7490; border-radius:999px; padding:6px 16px;
       font-size:12px; cursor:pointer; }
-    .emotion-badge { display:inline-block; background:#f3ede9; color:#6c412c; font-size:12px; padding:4px 12px;
+    .emotion-badge { display:inline-block; background:#eaf2ee; color:#1d4a44; font-size:12px; padding:4px 12px;
       border-radius:999px; margin-top:10px; font-weight:500; }
-    .care-result .detail-band { background:#faf7f5; border:1px solid #e6ded8; border-radius:12px; padding:16px; margin:14px 0; }
-    .zen-alts .zen-track, .zen-alts .music-change { background:#fff; border:1px solid #ddd1c8; color:#775031;
+    .care-result .detail-band { background:#f1f6f3; border:1px solid #eaf2ee; border-radius:12px; padding:16px; margin:14px 0; }
+    .zen-alts .zen-track, .zen-alts .music-change { background:#fff; border:1px solid #cfe0d9; color:#1f5f57;
       border-radius:999px; padding:7px 16px; font-size:12px; cursor:pointer; }
-    .zen-alts .zen-track:hover { background:#f3ede9; }
+    .zen-alts .zen-track:hover { background:#eaf2ee; }
     .question-list li { margin-bottom:8px; color:var(--ink); }
     .detail-band { border-top:1px solid var(--line); margin-top:14px; padding-top:12px; }
     .pill { display:inline-block; margin:3px 6px 3px 0; padding:4px 8px; border-radius:4px; border:1px solid var(--line); background:#fcfaf9; color:var(--muted); font-size:12px; }
@@ -1068,8 +1068,8 @@ PUBLIC_PAGE = """
     /* ---- Day: Still Water ---- */
     html[data-il-theme="day"] {
       --il-page:#F3F6F2; --il-ink:#14231F; --il-muted:#435650; --il-panel:#FFFFFF; --il-line:#D3DED8;
-      --il-primary:#1F5F57; --il-on-primary:#FFFFFF; --il-accent:#7A4B21; --il-soft:#E4ECE7;
-      --il-cta:#E9DCC4; --il-on-cta:#14231F; --il-glass:rgba(14,34,30,.78); --il-glass-line:rgba(241,245,242,.22);
+      --il-primary:#1F5F57; --il-on-primary:#FFFFFF; --il-accent:#5B3CC4; --il-soft:#E4ECE7;
+      --il-cta:#CFE6DE; --il-on-cta:#14231F; --il-glass:rgba(14,34,30,.78); --il-glass-line:rgba(241,245,242,.22);
       --il-glass-text:#F1F5F2; --il-glass-muted:#D2E0DA; --il-danger:#A3372F; --il-on-danger:#FFFFFF;
       --il-veil:linear-gradient(180deg, rgba(243,246,242,.62) 0%, rgba(243,246,242,.34) 13%, rgba(243,246,242,0) 26%, rgba(243,246,242,0) 100%);
       --il-halo:0 1px 2px rgba(255,255,255,.95), 0 2px 12px rgba(255,255,255,.7);
@@ -1078,10 +1078,10 @@ PUBLIC_PAGE = """
     }
     /* ---- Evening: Lantern at Night ---- */
     html[data-il-theme="evening"] {
-      --il-page:#0F1626; --il-ink:#F3EEE4; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
-      --il-primary:#F2B65A; --il-on-primary:#1A1405; --il-accent:#B9B4E8; --il-soft:#1E2944;
-      --il-cta:#F2B65A; --il-on-cta:#1A1405; --il-glass:rgba(12,18,34,.80); --il-glass-line:rgba(243,238,228,.20);
-      --il-glass-text:#F3EEE4; --il-glass-muted:#D2D4E4; --il-danger:#F09A8F; --il-on-danger:#1A0B08;
+      --il-page:#0F1626; --il-ink:#EAF2EE; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
+      --il-primary:#F2B65A; --il-on-primary:#0F1626; --il-accent:#B9B4E8; --il-soft:#1E2944;
+      --il-cta:#F2B65A; --il-on-cta:#0F1626; --il-glass:rgba(12,18,34,.80); --il-glass-line:rgba(234,242,238,.20);
+      --il-glass-text:#EAF2EE; --il-glass-muted:#D2D4E4; --il-danger:#F09A8F; --il-on-danger:#0F1626;
       --il-veil:linear-gradient(180deg, rgba(15,22,38,.66) 0%, rgba(15,22,38,.36) 13%, rgba(15,22,38,0) 26%, rgba(15,22,38,0) 100%);
       --il-halo:0 1px 2px rgba(8,12,24,.9), 0 2px 12px rgba(8,12,24,.7);
       --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
@@ -1141,7 +1141,7 @@ PUBLIC_PAGE = """
     /* Messages keep a light reading card in both looks, so every message
        (including the help cards that carry their own colors) stays easy to read. */
     html[data-il-theme] #conversation-thread:not(:empty) { background:rgba(255,255,255,.92); color:#14231F; }
-    html[data-il-theme="evening"] #conversation-thread:not(:empty) { background:#F7F3EC; }
+    html[data-il-theme="evening"] #conversation-thread:not(:empty) { background:#F1F6F3; }
     html[data-il-theme] .il-composer { background:var(--il-panel); border-color:var(--il-line); }
     html[data-il-theme] .il-input { color:var(--il-ink); font-family:var(--il-sans); }
     html[data-il-theme] .il-input::placeholder { color:var(--il-muted); opacity:1; }
@@ -1199,7 +1199,7 @@ PUBLIC_PAGE = """
     #il-topband { display:none; }
     body.il-story #il-topband { display:block; position:fixed; left:0; right:0; top:0; z-index:8990;
       height:calc(env(safe-area-inset-top, 0px) + 60px); pointer-events:none;
-      background:var(--il-page, #f7f3ec); border-bottom:1px solid var(--il-line, rgba(0,0,0,.08));
+      background:var(--il-page, #f1f6f3); border-bottom:1px solid var(--il-line, rgba(0,0,0,.08));
       box-shadow:0 2px 10px rgba(0,0,0,.06); }
     body.il-story .story-screen { padding-top:calc(env(safe-area-inset-top, 0px) + 74px) !important; }
     html:has(body.il-story) { scroll-padding-top:calc(env(safe-area-inset-top, 0px) + 70px); }
@@ -1307,7 +1307,7 @@ PUBLIC_PAGE = """
             <a href="/privacy" data-i18n="glink.privacy">Your privacy</a><span>&middot;</span>
             <a href="/updates" data-i18n="glink.updates">Updates</a><span>&middot;</span>
             <a href="/contact" data-i18n="glink.contact">Contact</a><span>&middot;</span>
-            <a href="/join" style="color:#b8783a;font-weight:600;">For providers &rarr; Join</a>
+            <a href="/join" style="color:#6c4bd8;font-weight:600;">For providers &rarr; Join</a>
           </div>
         </div>
       </div>
@@ -1325,8 +1325,8 @@ PUBLIC_PAGE = """
         "gate.begin": "Toca para comenzar",
         "gate.nature": "Sonidos de la naturaleza",
         "gate.startnote": "La m&uacute;sica suave y tu c&aacute;mara comienzan con calma cuando tocas.",
-        "gate.camera": "<b style='color:#99673e;'>Sobre tu c&aacute;mara:</b> tu video se analiza <b>en tu propio dispositivo</b> &mdash; solo para leer con suavidad tu expresi&oacute;n y tu ritmo card&iacute;aco. El video en s&iacute; <b>nunca se nos env&iacute;a ni se guarda en ning&uacute;n lugar</b>. Nada sale de tu dispositivo. Puedes rechazar la c&aacute;mara y usar todo lo dem&aacute;s.",
-        "gate.ainotice": "<b style='color:#99673e;'>Ten en cuenta:</b> InnerLight es un <b>programa de inteligencia artificial</b> &mdash; una computadora, no una persona. No es un terapeuta, m&eacute;dico ni abogado, y puede no ser apropiado para algunos menores. En una emergencia, llama o env&iacute;a un mensaje al <b>988</b>, o llama al <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>C&oacute;mo respondemos en una crisis</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>Sobre tu c&aacute;mara:</b> tu video se analiza <b>en tu propio dispositivo</b> &mdash; solo para leer con suavidad tu expresi&oacute;n y tu ritmo card&iacute;aco. El video en s&iacute; <b>nunca se nos env&iacute;a ni se guarda en ning&uacute;n lugar</b>. Nada sale de tu dispositivo. Puedes rechazar la c&aacute;mara y usar todo lo dem&aacute;s.",
+        "gate.ainotice": "<b style='color:#1f5f57;'>Ten en cuenta:</b> InnerLight es un <b>programa de inteligencia artificial</b> &mdash; una computadora, no una persona. No es un terapeuta, m&eacute;dico ni abogado, y puede no ser apropiado para algunos menores. En una emergencia, llama o env&iacute;a un mensaje al <b>988</b>, o llama al <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>C&oacute;mo respondemos en una crisis</a>",
         "gate.adult": "Al continuar, confirmas que tienes 18 a&ntilde;os o m&aacute;s. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>&iquest;Menor de 18? Tambi&eacute;n tenemos ayuda real para ti.</a>",
         "story.title": "Cu&eacute;ntame tu historia.",
         "story.sub": "T&oacute;mate tu tiempo. Di lo que sientas verdadero. Te escucho.",
@@ -1578,8 +1578,8 @@ PUBLIC_PAGE = """
         "gate.begin": "轻触开始",
         "gate.nature": "大自然的声音",
         "gate.startnote": "轻触后，柔和的音乐和你的摄像头会缓缓开启。",
-        "gate.camera": "<b style='color:#99673e;'>关于你的摄像头：</b>你的视频只在<b>你自己的设备上</b>分析——只用来轻轻读取你的表情和心率。视频本身<b>绝不会发送给我们，也不会保存在任何地方</b>。没有任何内容离开你的设备。你可以拒绝使用摄像头，并继续使用其他所有功能。",
-        "gate.ainotice": "<b style='color:#99673e;'>请注意：</b>InnerLight 是一个<b>人工智能程序</b>——一台计算机，不是真人。它不是心理治疗师、医生或律师，可能不适合部分未成年人。如遇紧急情况，请拨打或发短信至 <b>988</b>，或拨打 <b>911</b>。<a href='/safety' style='color:#2e6e8e;'>我们如何应对危机</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>关于你的摄像头：</b>你的视频只在<b>你自己的设备上</b>分析——只用来轻轻读取你的表情和心率。视频本身<b>绝不会发送给我们，也不会保存在任何地方</b>。没有任何内容离开你的设备。你可以拒绝使用摄像头，并继续使用其他所有功能。",
+        "gate.ainotice": "<b style='color:#1f5f57;'>请注意：</b>InnerLight 是一个<b>人工智能程序</b>——一台计算机，不是真人。它不是心理治疗师、医生或律师，可能不适合部分未成年人。如遇紧急情况，请拨打或发短信至 <b>988</b>，或拨打 <b>911</b>。<a href='/safety' style='color:#2e6e8e;'>我们如何应对危机</a>",
         "gate.adult": "继续即表示你确认自己已年满 18 岁。<a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>未满 18 岁？我们同样为你准备了真正的帮助。</a>",
         "story.title": "把你的故事告诉我。",
         "story.sub": "慢慢来。说出你真实的感受。我在倾听。",
@@ -1831,8 +1831,8 @@ PUBLIC_PAGE = """
         "gate.begin": "शुरू करने के लिए टैप करें",
         "gate.nature": "प्रकृति की आवाज़ें",
         "gate.startnote": "टैप करते ही हल्का संगीत और आपका कैमरा धीरे-धीरे शुरू होते हैं।",
-        "gate.camera": "<b style='color:#99673e;'>आपके कैमरे के बारे में:</b> आपका वीडियो <b>आपके अपने डिवाइस पर ही</b> विश्लेषित होता है &mdash; केवल आपके हाव-भाव और हृदय-गति के संकेत धीरे से पढ़ने के लिए। वीडियो स्वयं <b>कभी हमें नहीं भेजा जाता और कहीं भी सहेजा नहीं जाता</b>। कुछ भी आपके डिवाइस से बाहर नहीं जाता। आप कैमरा मना कर सकते हैं और बाकी सब कुछ फिर भी इस्तेमाल कर सकते हैं।",
-        "gate.ainotice": "<b style='color:#99673e;'>कृपया जान लें:</b> InnerLight एक <b>आर्टिफ़िशियल इंटेलिजेंस प्रोग्राम</b> है &mdash; एक कंप्यूटर, कोई इंसान नहीं। यह कोई थेरेपिस्ट, डॉक्टर या वकील नहीं है, और कुछ नाबालिगों के लिए उपयुक्त नहीं हो सकता। आपात स्थिति में <b>988</b> पर कॉल या संदेश करें, या <b>911</b> पर कॉल करें। <a href='/safety' style='color:#2e6e8e;'>संकट में हम कैसे जवाब देते हैं</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>आपके कैमरे के बारे में:</b> आपका वीडियो <b>आपके अपने डिवाइस पर ही</b> विश्लेषित होता है &mdash; केवल आपके हाव-भाव और हृदय-गति के संकेत धीरे से पढ़ने के लिए। वीडियो स्वयं <b>कभी हमें नहीं भेजा जाता और कहीं भी सहेजा नहीं जाता</b>। कुछ भी आपके डिवाइस से बाहर नहीं जाता। आप कैमरा मना कर सकते हैं और बाकी सब कुछ फिर भी इस्तेमाल कर सकते हैं।",
+        "gate.ainotice": "<b style='color:#1f5f57;'>कृपया जान लें:</b> InnerLight एक <b>आर्टिफ़िशियल इंटेलिजेंस प्रोग्राम</b> है &mdash; एक कंप्यूटर, कोई इंसान नहीं। यह कोई थेरेपिस्ट, डॉक्टर या वकील नहीं है, और कुछ नाबालिगों के लिए उपयुक्त नहीं हो सकता। आपात स्थिति में <b>988</b> पर कॉल या संदेश करें, या <b>911</b> पर कॉल करें। <a href='/safety' style='color:#2e6e8e;'>संकट में हम कैसे जवाब देते हैं</a>",
         "gate.adult": "आगे बढ़ने पर आप पुष्टि करते हैं कि आपकी आयु 18 वर्ष या उससे अधिक है। <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>18 से कम उम्र? आपके लिए भी सच्ची मदद मौजूद है।</a>",
         "story.title": "मुझे अपनी बात बताइए।",
         "story.sub": "अपना समय लीजिए। जो सच लगे, वही कहिए। मैं सुनने के लिए यहीं हूँ।",
@@ -2084,8 +2084,8 @@ PUBLIC_PAGE = """
         "gate.begin": "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ",
         "gate.nature": "ਕੁਦਰਤ ਦੀਆਂ ਆਵਾਜ਼ਾਂ",
         "gate.startnote": "ਟੈਪ ਕਰਦਿਆਂ ਹੀ ਹੌਲੀ ਸੰਗੀਤ ਅਤੇ ਤੁਹਾਡਾ ਕੈਮਰਾ ਹੌਲੀ-ਹੌਲੀ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ।",
-        "gate.camera": "<b style='color:#99673e;'>ਤੁਹਾਡੇ ਕੈਮਰੇ ਬਾਰੇ:</b> ਤੁਹਾਡੀ ਵੀਡੀਓ <b>ਤੁਹਾਡੀ ਆਪਣੀ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ</b> ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ &mdash; ਸਿਰਫ਼ ਤੁਹਾਡੇ ਹਾਵ-ਭਾਵ ਅਤੇ ਦਿਲ ਦੀ ਧੜਕਣ ਦੇ ਸੰਕੇਤ ਹੌਲੀ ਜਿਹੇ ਪੜ੍ਹਨ ਲਈ। ਵੀਡੀਓ ਆਪ <b>ਕਦੇ ਵੀ ਸਾਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ ਅਤੇ ਕਿਤੇ ਵੀ ਸਾਂਭੀ ਨਹੀਂ ਜਾਂਦੀ</b>। ਕੁਝ ਵੀ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ। ਤੁਸੀਂ ਕੈਮਰੇ ਤੋਂ ਇਨਕਾਰ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਬਾਕੀ ਸਭ ਕੁਝ ਫਿਰ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ।",
-        "gate.ainotice": "<b style='color:#99673e;'>ਕਿਰਪਾ ਕਰਕੇ ਜਾਣ ਲਵੋ:</b> InnerLight ਇੱਕ <b>ਆਰਟੀਫ਼ੀਸ਼ੀਅਲ ਇੰਟੈਲੀਜੈਂਸ ਪ੍ਰੋਗਰਾਮ</b> ਹੈ &mdash; ਇੱਕ ਕੰਪਿਊਟਰ, ਕੋਈ ਇਨਸਾਨ ਨਹੀਂ। ਇਹ ਕੋਈ ਥੈਰੇਪਿਸਟ, ਡਾਕਟਰ ਜਾਂ ਵਕੀਲ ਨਹੀਂ ਹੈ, ਅਤੇ ਕੁਝ ਨਾਬਾਲਗਾਂ ਲਈ ਢੁਕਵਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਐਮਰਜੈਂਸੀ ਵਿੱਚ <b>988</b> ਉੱਤੇ ਕਾਲ ਜਾਂ ਸੁਨੇਹਾ ਭੇਜੋ, ਜਾਂ <b>911</b> ਉੱਤੇ ਕਾਲ ਕਰੋ। <a href='/safety' style='color:#2e6e8e;'>ਸੰਕਟ ਵਿੱਚ ਅਸੀਂ ਕਿਵੇਂ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>ਤੁਹਾਡੇ ਕੈਮਰੇ ਬਾਰੇ:</b> ਤੁਹਾਡੀ ਵੀਡੀਓ <b>ਤੁਹਾਡੀ ਆਪਣੀ ਡਿਵਾਈਸ ਉੱਤੇ ਹੀ</b> ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ &mdash; ਸਿਰਫ਼ ਤੁਹਾਡੇ ਹਾਵ-ਭਾਵ ਅਤੇ ਦਿਲ ਦੀ ਧੜਕਣ ਦੇ ਸੰਕੇਤ ਹੌਲੀ ਜਿਹੇ ਪੜ੍ਹਨ ਲਈ। ਵੀਡੀਓ ਆਪ <b>ਕਦੇ ਵੀ ਸਾਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ ਅਤੇ ਕਿਤੇ ਵੀ ਸਾਂਭੀ ਨਹੀਂ ਜਾਂਦੀ</b>। ਕੁਝ ਵੀ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ। ਤੁਸੀਂ ਕੈਮਰੇ ਤੋਂ ਇਨਕਾਰ ਕਰ ਸਕਦੇ ਹੋ ਅਤੇ ਬਾਕੀ ਸਭ ਕੁਝ ਫਿਰ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ।",
+        "gate.ainotice": "<b style='color:#1f5f57;'>ਕਿਰਪਾ ਕਰਕੇ ਜਾਣ ਲਵੋ:</b> InnerLight ਇੱਕ <b>ਆਰਟੀਫ਼ੀਸ਼ੀਅਲ ਇੰਟੈਲੀਜੈਂਸ ਪ੍ਰੋਗਰਾਮ</b> ਹੈ &mdash; ਇੱਕ ਕੰਪਿਊਟਰ, ਕੋਈ ਇਨਸਾਨ ਨਹੀਂ। ਇਹ ਕੋਈ ਥੈਰੇਪਿਸਟ, ਡਾਕਟਰ ਜਾਂ ਵਕੀਲ ਨਹੀਂ ਹੈ, ਅਤੇ ਕੁਝ ਨਾਬਾਲਗਾਂ ਲਈ ਢੁਕਵਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਐਮਰਜੈਂਸੀ ਵਿੱਚ <b>988</b> ਉੱਤੇ ਕਾਲ ਜਾਂ ਸੁਨੇਹਾ ਭੇਜੋ, ਜਾਂ <b>911</b> ਉੱਤੇ ਕਾਲ ਕਰੋ। <a href='/safety' style='color:#2e6e8e;'>ਸੰਕਟ ਵਿੱਚ ਅਸੀਂ ਕਿਵੇਂ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ</a>",
         "gate.adult": "ਅੱਗੇ ਵਧਣ ਨਾਲ ਤੁਸੀਂ ਪੁਸ਼ਟੀ ਕਰਦੇ ਹੋ ਕਿ ਤੁਹਾਡੀ ਉਮਰ 18 ਸਾਲ ਜਾਂ ਵੱਧ ਹੈ। <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>18 ਤੋਂ ਘੱਟ? ਤੁਹਾਡੇ ਲਈ ਵੀ ਸੱਚੀ ਮਦਦ ਹੈ।</a>",
         "story.title": "ਮੈਨੂੰ ਆਪਣੀ ਗੱਲ ਦੱਸੋ।",
         "story.sub": "ਆਪਣਾ ਸਮਾਂ ਲਵੋ। ਜੋ ਸੱਚ ਲੱਗੇ, ਉਹੀ ਕਹੋ। ਮੈਂ ਸੁਣਨ ਲਈ ਇੱਥੇ ਹਾਂ।",
@@ -2337,8 +2337,8 @@ PUBLIC_PAGE = """
         "gate.begin": "শুরু করতে ট্যাপ করুন",
         "gate.nature": "প্রকৃতির শব্দ",
         "gate.startnote": "ট্যাপ করলেই মৃদু সংগীত আর আপনার ক্যামেরা ধীরে ধীরে চালু হয়।",
-        "gate.camera": "<b style='color:#99673e;'>আপনার ক্যামেরা সম্পর্কে:</b> আপনার ভিডিও <b>আপনার নিজের ডিভাইসেই</b> বিশ্লেষণ করা হয় &mdash; শুধু আপনার মুখের ভাব ও হৃদস্পন্দনের সংকেত আলতোভাবে পড়ার জন্য। ভিডিওটি নিজে <b>কখনো আমাদের কাছে পাঠানো হয় না, কোথাও সংরক্ষণও করা হয় না</b>। কিছুই আপনার ডিভাইসের বাইরে যায় না। আপনি ক্যামেরা প্রত্যাখ্যান করেও বাকি সবকিছু ব্যবহার করতে পারেন।",
-        "gate.ainotice": "<b style='color:#99673e;'>দয়া করে জেনে রাখুন:</b> InnerLight একটি <b>কৃত্রিম বুদ্ধিমত্তা প্রোগ্রাম</b> &mdash; একটি কম্পিউটার, কোনো মানুষ নয়। এটি কোনো থেরাপিস্ট, ডাক্তার বা আইনজীবী নয়, এবং কিছু অপ্রাপ্তবয়স্কের জন্য উপযুক্ত না-ও হতে পারে। জরুরি অবস্থায় <b>988</b> নম্বরে কল বা টেক্সট করুন, অথবা <b>911</b> নম্বরে কল করুন। <a href='/safety' style='color:#2e6e8e;'>সংকটে আমরা কীভাবে সাড়া দিই</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>আপনার ক্যামেরা সম্পর্কে:</b> আপনার ভিডিও <b>আপনার নিজের ডিভাইসেই</b> বিশ্লেষণ করা হয় &mdash; শুধু আপনার মুখের ভাব ও হৃদস্পন্দনের সংকেত আলতোভাবে পড়ার জন্য। ভিডিওটি নিজে <b>কখনো আমাদের কাছে পাঠানো হয় না, কোথাও সংরক্ষণও করা হয় না</b>। কিছুই আপনার ডিভাইসের বাইরে যায় না। আপনি ক্যামেরা প্রত্যাখ্যান করেও বাকি সবকিছু ব্যবহার করতে পারেন।",
+        "gate.ainotice": "<b style='color:#1f5f57;'>দয়া করে জেনে রাখুন:</b> InnerLight একটি <b>কৃত্রিম বুদ্ধিমত্তা প্রোগ্রাম</b> &mdash; একটি কম্পিউটার, কোনো মানুষ নয়। এটি কোনো থেরাপিস্ট, ডাক্তার বা আইনজীবী নয়, এবং কিছু অপ্রাপ্তবয়স্কের জন্য উপযুক্ত না-ও হতে পারে। জরুরি অবস্থায় <b>988</b> নম্বরে কল বা টেক্সট করুন, অথবা <b>911</b> নম্বরে কল করুন। <a href='/safety' style='color:#2e6e8e;'>সংকটে আমরা কীভাবে সাড়া দিই</a>",
         "gate.adult": "এগিয়ে গেলে আপনি নিশ্চিত করছেন যে আপনার বয়স ১৮ বা তার বেশি। <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>বয়স ১৮-র কম? আপনার জন্যও সত্যিকারের সাহায্য আছে।</a>",
         "story.title": "আমাকে আপনার কথা বলুন।",
         "story.sub": "সময় নিন। যা সত্যি মনে হয়, তাই বলুন। আমি শোনার জন্য এখানে আছি।",
@@ -2590,8 +2590,8 @@ PUBLIC_PAGE = """
         "gate.begin": "I-tap para magsimula",
         "gate.nature": "Mga tunog ng kalikasan",
         "gate.startnote": "Marahang magsisimula ang mahinang musika at ang iyong camera kapag nag-tap ka.",
-        "gate.camera": "<b style='color:#99673e;'>Tungkol sa iyong camera:</b> sinusuri ang iyong video <b>sa sarili mong device</b> &mdash; para lamang mahinahong mabasa ang iyong ekspresyon at senyales ng tibok ng puso. Ang video mismo ay <b>hindi kailanman ipinapadala sa amin o iniimbak saanman</b>. Walang umaalis sa iyong device. Maaari mong tanggihan ang camera at magagamit mo pa rin ang lahat ng iba pa.",
-        "gate.ainotice": "<b style='color:#99673e;'>Pakitandaan:</b> ang InnerLight ay isang <b>artificial intelligence program</b> &mdash; isang computer, hindi tao. Hindi ito therapist, doktor, o abogado, at maaaring hindi angkop para sa ilang menor de edad. Sa emergency, tumawag o mag-text sa <b>988</b>, o tumawag sa <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Paano kami tumutugon sa krisis</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>Tungkol sa iyong camera:</b> sinusuri ang iyong video <b>sa sarili mong device</b> &mdash; para lamang mahinahong mabasa ang iyong ekspresyon at senyales ng tibok ng puso. Ang video mismo ay <b>hindi kailanman ipinapadala sa amin o iniimbak saanman</b>. Walang umaalis sa iyong device. Maaari mong tanggihan ang camera at magagamit mo pa rin ang lahat ng iba pa.",
+        "gate.ainotice": "<b style='color:#1f5f57;'>Pakitandaan:</b> ang InnerLight ay isang <b>artificial intelligence program</b> &mdash; isang computer, hindi tao. Hindi ito therapist, doktor, o abogado, at maaaring hindi angkop para sa ilang menor de edad. Sa emergency, tumawag o mag-text sa <b>988</b>, o tumawag sa <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Paano kami tumutugon sa krisis</a>",
         "gate.adult": "Sa pagpapatuloy, kinukumpirma mong ikaw ay 18 taong gulang o mas matanda. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Wala pang 18? May totoong tulong din kami para sa iyo.</a>",
         "story.title": "Ikuwento mo sa akin ang nangyayari.",
         "story.sub": "Huwag magmadali. Sabihin ang totoo sa iyong loob. Nakikinig ako.",
@@ -2843,8 +2843,8 @@ PUBLIC_PAGE = """
         "gate.begin": "Lomiʻi ke kamata",
         "gate.nature": "Ngaahi longoaʻa ʻo e natula",
         "gate.startnote": "ʻE kamata māmālie ʻa e hiva vaivai mo hoʻo mea faitā (camera) ʻi hoʻo lomiʻi.",
-        "gate.camera": "<b style='color:#99673e;'>Fekauʻaki mo hoʻo mea faitā:</b> ʻoku sivisiviʻi hoʻo vitiō <b>ʻi hoʻo meʻangāue pē ʻaʻau</b> &mdash; ke lau māmālie pē ʻa e ngaahi fakaʻilonga ʻo ho fofonga mo e tā ʻo ho mafu. Ko e vitiō tonu <b>ʻoku ʻikai ʻaupito ʻoatu kiate kimautolu pe tauhi ʻi ha feituʻu</b>. ʻOku ʻikai mavahe ha meʻa mei hoʻo meʻangāue. ʻE lava ke ke fakafisi ʻa e mea faitā kae kei ngāueʻaki ʻa e meʻa kotoa pē.",
-        "gate.ainotice": "<b style='color:#99673e;'>Kātaki ʻo ʻilo:</b> ko e InnerLight ko ha <b>polokalama ʻatamai fakaʻilekitulōnika (AI)</b> &mdash; ko ha komipiuta, ʻoku ʻikai ko ha tangata. ʻOku ʻikai ko ha toketā fakaʻatamai, toketā, pe loea, pea ʻe ʻikai ngalingali feʻunga ia ki he kau taʻu siʻi ʻe niʻihi. ʻI ha faingataʻa fakavavevave, telefoni pe fai ha pōpoaki ki he <b>988</b>, pe telefoni ki he <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Ko e founga ʻemau tali ʻi ha faingataʻa</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>Fekauʻaki mo hoʻo mea faitā:</b> ʻoku sivisiviʻi hoʻo vitiō <b>ʻi hoʻo meʻangāue pē ʻaʻau</b> &mdash; ke lau māmālie pē ʻa e ngaahi fakaʻilonga ʻo ho fofonga mo e tā ʻo ho mafu. Ko e vitiō tonu <b>ʻoku ʻikai ʻaupito ʻoatu kiate kimautolu pe tauhi ʻi ha feituʻu</b>. ʻOku ʻikai mavahe ha meʻa mei hoʻo meʻangāue. ʻE lava ke ke fakafisi ʻa e mea faitā kae kei ngāueʻaki ʻa e meʻa kotoa pē.",
+        "gate.ainotice": "<b style='color:#1f5f57;'>Kātaki ʻo ʻilo:</b> ko e InnerLight ko ha <b>polokalama ʻatamai fakaʻilekitulōnika (AI)</b> &mdash; ko ha komipiuta, ʻoku ʻikai ko ha tangata. ʻOku ʻikai ko ha toketā fakaʻatamai, toketā, pe loea, pea ʻe ʻikai ngalingali feʻunga ia ki he kau taʻu siʻi ʻe niʻihi. ʻI ha faingataʻa fakavavevave, telefoni pe fai ha pōpoaki ki he <b>988</b>, pe telefoni ki he <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Ko e founga ʻemau tali ʻi ha faingataʻa</a>",
         "gate.adult": "ʻI hoʻo hokohoko atu ʻokú ke fakapapauʻi kuó ke taʻu 18 pe lahi ange. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Siʻi hifo he taʻu 18? ʻOku ʻi ai foki mo ha tokoni moʻoni maʻau.</a>",
         "story.title": "Talamai hoʻo talanoa.",
         "story.sub": "Fai māmālie pē. Lea ʻaki ʻa e meʻa ʻoku moʻoni kiate koe. ʻOku ou ʻi heni ke fanongo.",
@@ -3855,8 +3855,8 @@ PUBLIC_PAGE = """
         "gate.begin": "Коснитесь, чтобы начать",
         "gate.nature": "Звуки природы",
         "gate.startnote": "Мягкая музыка и ваша камера спокойно включатся после касания.",
-        "gate.camera": "<b style='color:#99673e;'>О вашей камере:</b> видео анализируется <b>на вашем собственном устройстве</b> — только чтобы мягко читать выражение лица и сердечный ритм. Само видео <b>никогда не отправляется нам и нигде не сохраняется</b>. Ничто не покидает ваше устройство. Вы можете отказаться от камеры и пользоваться всем остальным.",
-        "gate.ainotice": "<b style='color:#99673e;'>Обратите внимание:</b> InnerLight — это <b>программа искусственного интеллекта</b>, компьютер, а не человек. Это не психотерапевт, не врач и не юрист, и программа может не подходить некоторым несовершеннолетним. В экстренной ситуации позвоните или напишите на <b>988</b> или позвоните <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Как мы действуем в кризис</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>О вашей камере:</b> видео анализируется <b>на вашем собственном устройстве</b> — только чтобы мягко читать выражение лица и сердечный ритм. Само видео <b>никогда не отправляется нам и нигде не сохраняется</b>. Ничто не покидает ваше устройство. Вы можете отказаться от камеры и пользоваться всем остальным.",
+        "gate.ainotice": "<b style='color:#1f5f57;'>Обратите внимание:</b> InnerLight — это <b>программа искусственного интеллекта</b>, компьютер, а не человек. Это не психотерапевт, не врач и не юрист, и программа может не подходить некоторым несовершеннолетним. В экстренной ситуации позвоните или напишите на <b>988</b> или позвоните <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Как мы действуем в кризис</a>",
         "gate.adult": "Продолжая, вы подтверждаете, что вам 18 лет или больше. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Младше 18? Для вас тоже есть настоящая помощь.</a>",
         "story.title": "Расскажите мне свою историю.",
         "story.sub": "Не торопитесь. Говорите то, что чувствуете. Я слушаю.",
@@ -4108,8 +4108,8 @@ PUBLIC_PAGE = """
         "gate.begin": "Торкніться, щоб почати",
         "gate.nature": "Звуки природи",
         "gate.startnote": "Ніжна музика і ваша камера спокійно ввімкнуться після дотику.",
-        "gate.camera": "<b style='color:#99673e;'>Про вашу камеру:</b> відео аналізується <b>на вашому власному пристрої</b> — лише щоб лагідно читати вираз обличчя і серцевий ритм. Саме відео <b>ніколи не надсилається нам і ніде не зберігається</b>. Ніщо не залишає ваш пристрій. Ви можете відмовитися від камери й користуватися всім іншим.",
-        "gate.ainotice": "<b style='color:#99673e;'>Зверніть увагу:</b> InnerLight — це <b>програма штучного інтелекту</b>, комп'ютер, а не людина. Це не психотерапевт, не лікар і не юрист, і програма може не підходити деяким неповнолітнім. У надзвичайній ситуації зателефонуйте або напишіть на <b>988</b> чи зателефонуйте <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Як ми діємо під час кризи</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>Про вашу камеру:</b> відео аналізується <b>на вашому власному пристрої</b> — лише щоб лагідно читати вираз обличчя і серцевий ритм. Саме відео <b>ніколи не надсилається нам і ніде не зберігається</b>. Ніщо не залишає ваш пристрій. Ви можете відмовитися від камери й користуватися всім іншим.",
+        "gate.ainotice": "<b style='color:#1f5f57;'>Зверніть увагу:</b> InnerLight — це <b>програма штучного інтелекту</b>, комп'ютер, а не людина. Це не психотерапевт, не лікар і не юрист, і програма може не підходити деяким неповнолітнім. У надзвичайній ситуації зателефонуйте або напишіть на <b>988</b> чи зателефонуйте <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Як ми діємо під час кризи</a>",
         "gate.adult": "Продовжуючи, ви підтверджуєте, що вам 18 років або більше. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Вам менше 18? Для вас теж є справжня допомога.</a>",
         "story.title": "Розкажіть мені свою історію.",
         "story.sub": "Не поспішайте. Говоріть те, що відчуваєте. Я слухаю.",
@@ -4361,8 +4361,8 @@ PUBLIC_PAGE = """
         "gate.begin": "Dodirnite da počnete",
         "gate.nature": "Zvuci prirode",
         "gate.startnote": "Nježna muzika i vaša kamera mirno će se uključiti nakon dodira.",
-        "gate.camera": "<b style='color:#99673e;'>O vašoj kameri:</b> video se analizira <b>na vašem vlastitom uređaju</b> — samo da bi se nježno čitali izraz lica i otkucaji srca. Sam video <b>nikada nam se ne šalje i nigdje se ne čuva</b>. Ništa ne napušta vaš uređaj. Možete odbiti kameru i koristiti sve ostalo.",
-        "gate.ainotice": "<b style='color:#99673e;'>Imajte na umu:</b> InnerLight je <b>program vještačke inteligencije</b>, računar, a ne osoba. Nije psihoterapeut, ljekar ni advokat, i možda nije prikladan za neke maloljetnike. U hitnom slučaju nazovite ili pošaljite poruku na <b>988</b> ili nazovite <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Kako postupamo u krizi</a>",
+        "gate.camera": "<b style='color:#1f5f57;'>O vašoj kameri:</b> video se analizira <b>na vašem vlastitom uređaju</b> — samo da bi se nježno čitali izraz lica i otkucaji srca. Sam video <b>nikada nam se ne šalje i nigdje se ne čuva</b>. Ništa ne napušta vaš uređaj. Možete odbiti kameru i koristiti sve ostalo.",
+        "gate.ainotice": "<b style='color:#1f5f57;'>Imajte na umu:</b> InnerLight je <b>program vještačke inteligencije</b>, računar, a ne osoba. Nije psihoterapeut, ljekar ni advokat, i možda nije prikladan za neke maloljetnike. U hitnom slučaju nazovite ili pošaljite poruku na <b>988</b> ili nazovite <b>911</b>. <a href='/safety' style='color:#2e6e8e;'>Kako postupamo u krizi</a>",
         "gate.adult": "Nastavkom potvrđujete da imate 18 ili više godina. <a href='#' onclick='showMinorBridge();return false;' style='color:#2e6e8e;'>Mlađi ste od 18? I za vas postoji prava pomoć.</a>",
         "story.title": "Ispričajte mi svoju priču.",
         "story.sub": "Ne žurite. Recite ono što osjećate. Slušam.",
@@ -4714,8 +4714,8 @@ PUBLIC_PAGE = """
           var b = document.createElement('button');
           b.textContent = NATIVE_NAMES[code];
           b.setAttribute('data-langbtn-menu', code);
-          b.style.cssText = 'display:block;width:100%;text-align:left;background:none;border:none;color:#f5ead8;padding:9px 12px;font-size:15px;cursor:pointer;border-radius:9px;';
-          b.onmouseenter = function(){ b.style.background = 'rgba(245,234,216,0.12)'; };
+          b.style.cssText = 'display:block;width:100%;text-align:left;background:none;border:none;color:#eaf2ee;padding:9px 12px;font-size:15px;cursor:pointer;border-radius:9px;';
+          b.onmouseenter = function(){ b.style.background = 'rgba(234,242,238,0.12)'; };
           b.onmouseleave = function(){ b.style.background = 'none'; };
           b.onclick = function(){ setLang(code); };
           mn.appendChild(b);
@@ -6830,9 +6830,9 @@ PUBLIC_PAGE = """
            cannot read. -->
       <div id="lang-pill-wrap" style="position:fixed;top:calc(10px + env(safe-area-inset-top, 0px));left:12px;z-index:9000;">
         <button id="lang-pill" onclick="toggleLangMenu()" aria-label="Language"
-          style="display:flex;align-items:center;gap:6px;background:rgba(20,14,9,0.55);color:#f5ead8;border:1px solid rgba(245,234,216,0.35);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;backdrop-filter:blur(6px);">
+          style="display:flex;align-items:center;gap:6px;background:rgba(15,22,38,0.55);color:#eaf2ee;border:1px solid rgba(234,242,238,0.35);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;backdrop-filter:blur(6px);">
           &#127760; <span id="lang-pill-name">English</span></button>
-        <div id="lang-menu" style="display:none;position:absolute;left:0;top:40px;background:rgba(24,17,11,0.96);border:1px solid rgba(245,234,216,0.28);border-radius:14px;padding:8px;min-width:190px;max-height:62vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,0.45);"></div>
+        <div id="lang-menu" style="display:none;position:absolute;left:0;top:40px;background:rgba(15,22,38,0.96);border:1px solid rgba(234,242,238,0.28);border-radius:14px;padding:8px;min-width:190px;max-height:62vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,0.45);"></div>
       </div>
       <!-- REALISM LEADS: real video background plays first. Animated canvas is fallback only. -->
       <div id="calm-photo-a" aria-hidden="true" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease;overflow:hidden;">
@@ -6870,12 +6870,12 @@ PUBLIC_PAGE = """
       </div>
       <div class="story-video-bar">
         <video id="visual-preview" class="story-video" autoplay muted playsinline aria-hidden="true"></video>
-        <button type="button" id="preview-hide" onclick="togglePreview()" title="Hide my preview" aria-label="Hide my camera preview" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(40,25,15,.75);color:#fff;font-size:13px;line-height:1;cursor:pointer;z-index:2;">&times;</button>
+        <button type="button" id="preview-hide" onclick="togglePreview()" title="Hide my preview" aria-label="Hide my camera preview" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,22,38,.75);color:#fff;font-size:13px;line-height:1;cursor:pointer;z-index:2;">&times;</button>
         <span id="preview-seen" style="display:none;align-items:center;gap:6px;background:rgba(30,100,60,.92);color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;" onclick="togglePreview()" title="Show my preview"><span style="width:8px;height:8px;border-radius:50%;background:#7ee8a0;display:inline-block;"></span>We can see you</span>
       </div>
       <div class="story-wrap">
         <h2 class="story-title" data-i18n="story.title" style="font-size:20px;margin-bottom:2px;">Tell me your story.</h2>
-        <p style="font-size:12px;color:#6a402b;font-weight:500;margin:2px 0 10px;text-shadow:0 1px 2px rgba(255,255,255,0.9);"><span data-i18n="story.ainote">InnerLight is an AI program &mdash; not a human, and not a therapist, doctor, or lawyer.</span> <a href="/safety" style="color:#1d5f7e;" data-i18n="story.safetylink">Safety &amp; crisis protocol</a> &middot; <a href="#" onclick="openResume();return false;" style="color:#2e6e8e;" data-i18n="story.resume">Continue your story</a></p>
+        <p style="font-size:12px;color:#1d4a44;font-weight:500;margin:2px 0 10px;text-shadow:0 1px 2px rgba(255,255,255,0.9);"><span data-i18n="story.ainote">InnerLight is an AI program &mdash; not a human, and not a therapist, doctor, or lawyer.</span> <a href="/safety" style="color:#1d5f7e;" data-i18n="story.safetylink">Safety &amp; crisis protocol</a> &middot; <a href="#" onclick="openResume();return false;" style="color:#2e6e8e;" data-i18n="story.resume">Continue your story</a></p>
 
         <!-- CHAT LAYOUT: history above (scrollable), one composer below -->
         <div id="conversation-thread" role="log" aria-live="polite" class="il-history"></div>
@@ -6896,7 +6896,7 @@ PUBLIC_PAGE = """
           <button type="button" class="rail-btn" onclick="testMic()" data-i18n="rail.testmic">Test mic</button>
         </div>
         <div class="music-bar">
-          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #ddd1c8;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="60" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span class="zen-calm" style="white-space:nowrap;margin-right:8px;"><span aria-hidden="true" style="font-size:15px;">&#128524;</span><input type="range" id="calm-slider" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level" style="width:84px;vertical-align:middle;margin:0 4px;accent-color:#14b8a6;"><span aria-hidden="true" style="font-size:15px;">&#128547;</span></span><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
+          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #cfe0d9;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="60" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span class="zen-calm" style="white-space:nowrap;margin-right:8px;"><span aria-hidden="true" style="font-size:15px;">&#128524;</span><input type="range" id="calm-slider" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level" style="width:84px;vertical-align:middle;margin:0 4px;accent-color:#14b8a6;"><span aria-hidden="true" style="font-size:15px;">&#128547;</span></span><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
           <button class="music-change" type="button" onclick="changeMusic()" data-i18n="music.change">Change music</button>
           <select id="music-style" class="music-change" onchange="setMusicStyle(this.value)" aria-label="Music style" data-i18n-aria="music.style" style="max-width:9.5em;">
             <option value="auto" data-i18n="music.lane.auto">Music: follows me</option>
@@ -6915,25 +6915,47 @@ PUBLIC_PAGE = """
         <div id="music-mine" class="music-mine" hidden></div>
         <div id="music-create" class="music-mine cr-panel" hidden></div>
         <!-- CLEAR, ALWAYS-VISIBLE FEEDBACK DOOR (opens only on tap; never a popup) -->
-        <div style="text-align:center;margin:10px 0 2px;">
-          <button type="button" onclick="openFeedback()" aria-label="Share feedback" style="background:none;border:0;color:#a56a3a;font-size:13.5px;cursor:pointer;text-decoration:underline;">&#128172; Share feedback</button>
+        <style id="fb-look">
+          /* Feedback box in the site's own colors (no brown): sea-green by day,
+             soft lavender in the evening look. */
+          #feedback-card, #fb-door { --fb-ink:#14231F; --fb-muted:#435650; --fb-panel:#FFFFFF; --fb-line:#C9D8D1; --fb-chip:#EEF4F1;
+            --fb-go:#1F5F57; --fb-on-go:#FFFFFF; --fb-link:#1F5F57; }
+          html[data-il-theme="evening"] #feedback-card, html[data-il-theme="evening"] #fb-door {
+            --fb-ink:#EAF2EE; --fb-muted:#C2C4D6; --fb-panel:#18223A; --fb-line:#36436A; --fb-chip:#1E2944;
+            --fb-go:#B9B4E8; --fb-on-go:#0F1626; --fb-link:#C9C5F0; }
+          #fb-door button { background:none; border:0; color:var(--fb-link); font-size:13.5px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+          #feedback-card { display:none; margin:12px auto 4px; max-width:560px; background:var(--fb-panel); border:1.5px solid var(--fb-line);
+            border-radius:18px; padding:18px; box-shadow:0 6px 24px rgba(20,35,31,.12); text-align:left; color:var(--fb-ink); }
+          #feedback-card .fb-title { font-size:16px; color:var(--fb-ink); font-weight:700; margin-bottom:3px; }
+          #feedback-card .fb-sub { font-size:13px; color:var(--fb-muted); margin-bottom:12px; }
+          #feedback-card .fb-help { flex:1 1 0; min-width:90px; background:var(--fb-chip); border:1.5px solid var(--fb-line); color:var(--fb-ink);
+            border-radius:999px; padding:9px 10px; font-size:13px; cursor:pointer; }
+          #feedback-card .fb-help.on { background:var(--fb-go); color:var(--fb-on-go); border-color:var(--fb-go); }
+          #feedback-card textarea { width:100%; border:1.5px solid var(--fb-line); border-radius:12px; padding:10px; font-size:15px;
+            color:var(--fb-ink); background:var(--fb-panel); resize:vertical; box-sizing:border-box; }
+          #feedback-card .fb-close { background:none; border:1px solid var(--fb-line); color:var(--fb-ink); border-radius:999px; padding:9px 18px; font-size:14px; cursor:pointer; }
+          #feedback-card .fb-send { background:var(--fb-go); border:0; color:var(--fb-on-go); border-radius:999px; padding:9px 22px; font-size:14px; font-weight:700; cursor:pointer; }
+          #fb-thanks { display:none; text-align:center; font-size:15px; color:var(--fb-ink); padding:10px 4px; }
+        </style>
+        <div id="fb-door" style="text-align:center;margin:10px 0 2px;">
+          <button type="button" onclick="openFeedback()" aria-label="Share feedback">&#128172; Share feedback</button>
         </div>
-        <div id="feedback-card" style="display:none;margin:12px auto 4px;max-width:560px;background:#fff;border:1.5px solid #e0d3c6;border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(120,80,40,.12);text-align:left;">
-          <div style="font-size:16px;color:#4a362c;font-weight:700;margin-bottom:3px;">Share feedback</div>
-          <div style="font-size:13px;color:#8a6a4c;margin-bottom:12px;">Anonymous &mdash; no name, no account. Your words help make InnerLight better for the next person.</div>
+        <div id="feedback-card">
+          <div class="fb-title">Share feedback</div>
+          <div class="fb-sub">Anonymous &mdash; no name, no account. Your words help make InnerLight better for the next person.</div>
           <div id="fb-form">
             <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-              <button type="button" class="fb-help" data-help="yes" style="flex:1 1 0;min-width:90px;background:#f7f3ef;border:1.5px solid #e0d3c6;color:#4a372d;border-radius:999px;padding:9px 10px;font-size:13px;cursor:pointer;">This helped</button>
-              <button type="button" class="fb-help" data-help="somewhat" style="flex:1 1 0;min-width:90px;background:#f7f3ef;border:1.5px solid #e0d3c6;color:#4a372d;border-radius:999px;padding:9px 10px;font-size:13px;cursor:pointer;">Somewhat</button>
-              <button type="button" class="fb-help" data-help="no" style="flex:1 1 0;min-width:90px;background:#f7f3ef;border:1.5px solid #e0d3c6;color:#4a372d;border-radius:999px;padding:9px 10px;font-size:13px;cursor:pointer;">Not really</button>
+              <button type="button" class="fb-help" data-help="yes" aria-pressed="false">This helped</button>
+              <button type="button" class="fb-help" data-help="somewhat" aria-pressed="false">Somewhat</button>
+              <button type="button" class="fb-help" data-help="no" aria-pressed="false">Not really</button>
             </div>
-            <textarea id="fb-words" rows="3" placeholder="Anything you want us to know &mdash; what helped, what was missing&hellip;" style="width:100%;border:1.5px solid #e0d3c6;border-radius:12px;padding:10px;font-size:15px;color:#4a372d;resize:vertical;box-sizing:border-box;"></textarea>
+            <textarea id="fb-words" rows="3" placeholder="Anything you want us to know &mdash; what helped, what was missing&hellip;"></textarea>
             <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
-              <button type="button" onclick="closeFeedback()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;">Close</button>
-              <button type="button" onclick="sendFeedbackNow()" style="background:#c56a2c;border:0;color:#fff;border-radius:999px;padding:9px 22px;font-size:14px;font-weight:700;cursor:pointer;">Send</button>
+              <button type="button" class="fb-close" onclick="closeFeedback()">Close</button>
+              <button type="button" class="fb-send" onclick="sendFeedbackNow()">Send</button>
             </div>
           </div>
-          <div id="fb-thanks" style="display:none;text-align:center;font-size:15px;color:#6a402c;padding:10px 4px;"></div>
+          <div id="fb-thanks"></div>
         </div>
         <script>
         (function(){
@@ -6942,8 +6964,8 @@ PUBLIC_PAGE = """
             document.querySelectorAll('#feedback-card .fb-help').forEach(function(b){
               b.addEventListener('click', function(){
                 window._fbHelp = b.getAttribute('data-help');
-                document.querySelectorAll('#feedback-card .fb-help').forEach(function(x){ x.style.background='#f7f3ef'; x.style.color='#4a372d'; x.style.borderColor='#e0d3c6'; });
-                b.style.background='#c56a2c'; b.style.color='#fff'; b.style.borderColor='#c56a2c';
+                document.querySelectorAll('#feedback-card .fb-help').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); });
+                b.classList.add('on'); b.setAttribute('aria-pressed','true');
               });
             });
           }
@@ -6953,6 +6975,7 @@ PUBLIC_PAGE = """
             try{ var mm=document.getElementById('more-menu'); if(mm) mm.style.display='none'; }catch(e){}
             var f=document.getElementById('fb-form'), t=document.getElementById('fb-thanks');
             if(f) f.style.display='block'; if(t) t.style.display='none';
+            document.querySelectorAll('#feedback-card .fb-help').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); }); window._fbHelp='';
             c.style.display='block';
             try{ c.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
           };
@@ -6994,7 +7017,7 @@ PUBLIC_PAGE = """
           <div style="margin-top:10px;">
             <div style="font-size:11px;color:#6e8ba3;margin-bottom:4px;">Microphone level</div>
             <div style="height:8px;background:rgba(90,130,160,0.18);border-radius:6px;overflow:hidden;">
-              <div id="mic-level-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#6fb3d4,#a56a3a);border-radius:6px;transition:width 0.06s linear;"></div>
+              <div id="mic-level-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#6fb3d4,#1f5f57);border-radius:6px;transition:width 0.06s linear;"></div>
             </div>
           </div>
         </div>
@@ -7193,7 +7216,7 @@ function gardenBar(){
     g.style.cssText = 'min-height:44px;margin:6px 0 12px;padding:8px 12px;border-radius:14px;'
       + 'background:linear-gradient(180deg, rgba(40,70,50,0.35), rgba(20,40,30,0.5));'
       + 'border:1px solid rgba(125,211,168,0.25);font-size:24px;letter-spacing:4px;line-height:1.5;';
-    g.innerHTML = '<span style="font-size:11.5px;color:#d7b79c;display:block;letter-spacing:0.4px;">Your calm garden — each success grows it</span><span id="garden-row"></span>';
+    g.innerHTML = '<span style="font-size:11.5px;color:#7fcbbb;display:block;letter-spacing:0.4px;">Your calm garden — each success grows it</span><span id="garden-row"></span>';
     const menu = actOverlay.querySelector('#act-menu');
     menu.parentNode.insertBefore(g, menu);
   }
@@ -7258,7 +7281,7 @@ function burstAt(el){
       const p = document.createElement('div');
       const a = Math.random()*6.28, d = 26+Math.random()*30;
       p.style.cssText = 'position:fixed;width:6px;height:6px;border-radius:50%;z-index:90;pointer-events:none;'
-        + 'background:#e6d2c1;box-shadow:0 0 8px #e6d2c1;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;'
+        + 'background:#cfe0d9;box-shadow:0 0 8px #cfe0d9;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;'
         + 'transition:all 0.9s ease-out;opacity:1;';
       document.body.appendChild(p);
       requestAnimationFrame(()=>{ p.style.left=(r.left+r.width/2+Math.cos(a)*d)+'px';
@@ -7277,14 +7300,14 @@ function openActivities(){
   actOpenedAt = Date.now(); actReengaged=false;
   actOverlay = document.createElement('div');
   actOverlay.id='activities-overlay';
-  actOverlay.style.cssText='position:fixed;inset:0;z-index:80;background:linear-gradient(180deg,#fff7ea 0%,#ffe9cf 55%,#ffdcb8 100%);overflow-y:auto;padding:22px 16px 90px;';
+  actOverlay.style.cssText='position:fixed;inset:0;z-index:80;background:linear-gradient(180deg,#fff7ea 0%,#ffe9cf 55%,#eaf2ee 100%);overflow-y:auto;padding:22px 16px 90px;';
   actOverlay.innerHTML = `
-   <div style="max-width:640px;margin:0 auto;font-family:Arial;color:#4a362c;">
+   <div style="max-width:640px;margin:0 auto;font-family:Arial;color:#1d4a44;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <h2 style="margin:0;font-size:20px;color:#5a3d22;">Calming activities</h2>
-      <button onclick="closeActivities()" style="background:#fff;color:#7a5230;border:1px solid #e0b98a;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;">Back</button>
+      <h2 style="margin:0;font-size:20px;color:#1d4a44;">Calming activities</h2>
+      <button onclick="closeActivities()" style="background:#fff;color:#1f5f57;border:1px solid #7fcbbb;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;">Back</button>
     </div>
-    <div style="font-size:12.5px;color:#8a6a4c;margin-bottom:14px;">Small things that help a racing mind. Your music keeps playing. Pick anything.</div>
+    <div style="font-size:12.5px;color:#1f5f57;margin-bottom:14px;">Small things that help a racing mind. Your music keeps playing. Pick anything.</div>
     <div id="act-menu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;"></div>
     <div id="act-stage" style="margin-top:16px;"></div>
    </div>`;
@@ -7295,18 +7318,18 @@ function openActivities(){
     ['bubbles','Bubble pop','Pop the drifting lights'],
   ];
   const menu = actOverlay.querySelector('#act-menu');
-  menu.innerHTML = acts.map(a=>`<button onclick="startAct('${a[0]}')" style="text-align:left;background:rgba(255,255,255,0.75);border:1px solid #ecc9a0;border-radius:14px;padding:13px;cursor:pointer;color:#4a362c;box-shadow:0 2px 10px rgba(180,120,60,0.10);">
-     <b style="font-size:14.5px;">${a[1]}</b><span style="display:block;font-size:11.5px;color:#8a6a4c;margin-top:3px;">${a[2]}</span></button>`).join('');
+  menu.innerHTML = acts.map(a=>`<button onclick="startAct('${a[0]}')" style="text-align:left;background:rgba(255,255,255,0.75);border:1px solid #cfe0d9;border-radius:14px;padding:13px;cursor:pointer;color:#1d4a44;box-shadow:0 2px 10px rgba(108,75,216,0.10);">
+     <b style="font-size:14.5px;">${a[1]}</b><span style="display:block;font-size:11.5px;color:#1f5f57;margin-top:3px;">${a[2]}</span></button>`).join('');
   // gentle re-engagement after 10 minutes of play
   actTimers.push(setInterval(()=>{
     if (!actOverlay || actOverlay.style.display==='none' || actReengaged) return;
     if (Date.now()-actOpenedAt > 10*60*1000){
       actReengaged = true; metric('reengage_prompt');
       const bar = document.createElement('div');
-      bar.style.cssText='position:sticky;bottom:0;margin-top:18px;background:#fff1dc;color:#4a362c;border:1px solid #ecc9a0;border-radius:14px;padding:14px 16px;font-size:14px;text-align:center;box-shadow:0 -2px 12px rgba(180,120,60,0.12);';
+      bar.style.cssText='position:sticky;bottom:0;margin-top:18px;background:#fff1dc;color:#1d4a44;border:1px solid #cfe0d9;border-radius:14px;padding:14px 16px;font-size:14px;text-align:center;box-shadow:0 -2px 12px rgba(108,75,216,0.12);';
       bar.innerHTML = (gardenBlooms>0 ? 'Look at what you grew \u2014 '+gardenBlooms+' blooms. ' : '') + `I'm still right here with you. Want to talk for a moment?
-        <div style="margin-top:10px;"><button onclick="closeActivities();document.getElementById('message')&&document.getElementById('message').focus({preventScroll:true});" style="background:#b8783a;color:#fff;border:0;border-radius:999px;padding:9px 20px;margin:0 6px;cursor:pointer;">Let's talk</button>
-        <button onclick="this.closest('div').parentNode.remove();actOpenedAt=Date.now();actReengaged=false;" style="background:#fff;color:#7a5230;border:1px solid #d9a86f;border-radius:999px;padding:9px 20px;margin:0 6px;cursor:pointer;">Keep playing</button></div>`;
+        <div style="margin-top:10px;"><button onclick="closeActivities();document.getElementById('message')&&document.getElementById('message').focus({preventScroll:true});" style="background:#6c4bd8;color:#fff;border:0;border-radius:999px;padding:9px 20px;margin:0 6px;cursor:pointer;">Let's talk</button>
+        <button onclick="this.closest('div').parentNode.remove();actOpenedAt=Date.now();actReengaged=false;" style="background:#fff;color:#1f5f57;border:1px solid #7fcbbb;border-radius:999px;padding:9px 20px;margin:0 6px;cursor:pointer;">Keep playing</button></div>`;
       actOverlay.firstElementChild.appendChild(bar);
     }
   },20000));
@@ -7320,7 +7343,7 @@ function startAct(name){
   if (name==='breathe'){
     st.innerHTML = `<div style="text-align:center;padding:6px;">
       <div id="br-word" style="font-size:26px;color:#fff;font-weight:700;min-height:34px;">Breathe in&hellip;</div>
-      <div id="br-count" style="font-size:44px;color:#d3a47d;font-weight:700;min-height:52px;">5</div>
+      <div id="br-count" style="font-size:44px;color:#7fcbbb;font-weight:700;min-height:52px;">5</div>
       <div style="position:relative;width:150px;height:150px;margin:6px auto 10px;overflow:visible;">
         <div id="br-aura" style="position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(207,233,255,0.35);"></div>
         <div id="br-circle" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#6fb3d4,#2a5a7a);transition:transform 4.6s ease-in-out;display:flex;align-items:center;justify-content:center;flex-direction:column;">
@@ -7359,7 +7382,7 @@ function startAct(name){
         const msg = st.querySelector('#br-msg');
         if (msg && brStartBpm - bpm >= 5){
           msg.textContent = brStartBpm + ' \u2192 ' + bpm + ' \u2014 your heart is listening. Keep going.';
-          msg.style.color = '#d3a47d';
+          msg.style.color = '#7fcbbb';
         }
       }
     }, 1500));
@@ -7399,10 +7422,10 @@ function startAct(name){
       [1,'thing you can TASTE','Even just the inside of your own breath.']];
     let i=0;
     st.innerHTML=`<div style="text-align:center;padding:14px;">
-      <div id="g-title" style="font-size:22px;color:#5a3d22;font-weight:700;"></div>
-      <div id="g-sub" style="font-size:14px;color:#7a5a3c;margin:10px 0 16px;line-height:1.6;"></div>
+      <div id="g-title" style="font-size:22px;color:#1d4a44;font-weight:700;"></div>
+      <div id="g-sub" style="font-size:14px;color:#1f5f57;margin:10px 0 16px;line-height:1.6;"></div>
       <div id="g-dots" style="display:flex;justify-content:center;gap:14px;margin:8px 0 18px;flex-wrap:wrap;"></div>
-      <div id="g-hint" style="font-size:12.5px;color:#a0805e;min-height:18px;">tap a light each time you find one</div></div>`;
+      <div id="g-hint" style="font-size:12.5px;color:#1f5f57;min-height:18px;">tap a light each time you find one</div></div>`;
     const render=()=>{
       const [count,label,sub]=steps[i];
       st.querySelector('#g-title').textContent = count+' '+label;
@@ -7412,9 +7435,9 @@ function startAct(name){
       for(let k=0;k<count;k++){
         const d=document.createElement('button');
         d.setAttribute('aria-label','found one');
-        d.style.cssText='width:44px;height:44px;border-radius:50%;border:2px solid #e0b98a;background:#fff;cursor:pointer;transition:all .35s;box-shadow:0 2px 8px rgba(180,120,60,0.15);';
+        d.style.cssText='width:44px;height:44px;border-radius:50%;border:2px solid #7fcbbb;background:#fff;cursor:pointer;transition:all .35s;box-shadow:0 2px 8px rgba(108,75,216,0.15);';
         d.onclick=()=>{ if(d.dataset.on) return; d.dataset.on='1'; found++; bloom();
-          d.style.background='radial-gradient(circle,#ffd27a,#e89a3c)'; d.style.borderColor='#e89a3c'; d.style.transform='scale(1.15)';
+          d.style.background='radial-gradient(circle,#ffd27a,#4e7f77)'; d.style.borderColor='#4e7f77'; d.style.transform='scale(1.15)';
           if(found>=count){ st.querySelector('#g-hint').textContent = i<steps.length-1 ? 'beautiful \u2014 next sense in a moment' : 'you are here. this moment is safe enough to stand in.';
             actTimers.push(setTimeout(()=>{ i++; if(i>=steps.length){ startAct('menuDone'); } else render(); }, 1400)); }
         };
@@ -7430,11 +7453,11 @@ function startAct(name){
     // lowering anxiety. Fastest single-breath reset known.
     let round=0; const total=5;
     st.innerHTML=`<div style="text-align:center;padding:14px;">
-      <div id="sg-word" style="font-size:24px;color:#5a3d22;font-weight:700;min-height:32px;">Breathe in through your nose</div>
-      <div id="sg-sub" style="font-size:13.5px;color:#7a5a3c;margin:8px 0 14px;">then a second short sip of air on top &mdash; then a long, slow exhale through the mouth</div>
+      <div id="sg-word" style="font-size:24px;color:#1d4a44;font-weight:700;min-height:32px;">Breathe in through your nose</div>
+      <div id="sg-sub" style="font-size:13.5px;color:#1f5f57;margin:8px 0 14px;">then a second short sip of air on top &mdash; then a long, slow exhale through the mouth</div>
       <div style="position:relative;width:150px;height:150px;margin:6px auto 12px;">
-        <div id="sg-circle" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffd7a3,#e89a3c);transition:transform 2.6s ease-in-out;box-shadow:0 6px 24px rgba(232,154,60,0.35);"></div></div>
-      <div id="sg-round" style="font-size:13px;color:#a0805e;">round 1 of ${total}</div></div>`;
+        <div id="sg-circle" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffd7a3,#4e7f77);transition:transform 2.6s ease-in-out;box-shadow:0 6px 24px rgba(78,127,119,0.35);"></div></div>
+      <div id="sg-round" style="font-size:13px;color:#1f5f57;">round 1 of ${total}</div></div>`;
     const c=st.querySelector('#sg-circle'), w=st.querySelector('#sg-word'), r=st.querySelector('#sg-round');
     const cycle=()=>{
       w.textContent='Breathe in through your nose'; c.style.transition='transform 2.4s ease-in-out'; c.style.transform='scale(1.25)';
@@ -7450,14 +7473,14 @@ function startAct(name){
     // Slow alternating taps, left-right, with the breath.
     let taps=0; const total=24; let side=0;
     st.innerHTML=`<div style="text-align:center;padding:14px;">
-      <div style="font-size:19px;color:#5a3d22;font-weight:700;">Cross your arms over your chest.</div>
-      <div style="font-size:13.5px;color:#7a5a3c;margin:8px 0 14px;line-height:1.55;">Fingertips just under your collarbones. Tap gently with the lights &mdash; left, right, left, right &mdash; slow as a heartbeat. Breathe low.</div>
+      <div style="font-size:19px;color:#1d4a44;font-weight:700;">Cross your arms over your chest.</div>
+      <div style="font-size:13.5px;color:#1f5f57;margin:8px 0 14px;line-height:1.55;">Fingertips just under your collarbones. Tap gently with the lights &mdash; left, right, left, right &mdash; slow as a heartbeat. Breathe low.</div>
       <div style="display:flex;justify-content:center;gap:34px;margin:10px 0 14px;">
-        <div id="bf-l" style="width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #e0b98a;transition:all .25s;"></div>
-        <div id="bf-r" style="width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #e0b98a;transition:all .25s;"></div></div>
-      <div id="bf-hint" style="font-size:12.5px;color:#a0805e;">follow the light with your fingertips</div></div>`;
+        <div id="bf-l" style="width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #7fcbbb;transition:all .25s;"></div>
+        <div id="bf-r" style="width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid #7fcbbb;transition:all .25s;"></div></div>
+      <div id="bf-hint" style="font-size:12.5px;color:#1f5f57;">follow the light with your fingertips</div></div>`;
     const L=st.querySelector('#bf-l'), R=st.querySelector('#bf-r');
-    const on=(el)=>{ el.style.background='radial-gradient(circle,#ffd27a,#e89a3c)'; el.style.transform='scale(1.15)'; };
+    const on=(el)=>{ el.style.background='radial-gradient(circle,#ffd27a,#4e7f77)'; el.style.transform='scale(1.15)'; };
     const off=(el)=>{ el.style.background='#fff'; el.style.transform='scale(1)'; };
     actTimers.push(setInterval(()=>{ side=1-side; if(side){ on(L); off(R);} else { on(R); off(L);} taps++;
       if(taps%8===0) bloom();
@@ -7476,9 +7499,9 @@ function startAct(name){
       ['Let it out and breathe low.','Slow exhale. Your heart is already easing \u2014 this is a reflex, not willpower.'],
       ['One more time if you like.','Then come back. I am right here.']];
     let i=0;
-    st.innerHTML=`<div style="text-align:center;padding:14px;"><div id="cw-title" style="font-size:21px;color:#5a3d22;font-weight:700;"></div>
-      <div id="cw-sub" style="font-size:14px;color:#7a5a3c;margin:10px 0 16px;line-height:1.6;"></div>
-      <button id="cw-next" style="background:#b8783a;color:#fff;border:0;border-radius:999px;padding:11px 28px;font-size:15px;font-weight:700;cursor:pointer;">Next</button></div>`;
+    st.innerHTML=`<div style="text-align:center;padding:14px;"><div id="cw-title" style="font-size:21px;color:#1d4a44;font-weight:700;"></div>
+      <div id="cw-sub" style="font-size:14px;color:#1f5f57;margin:10px 0 16px;line-height:1.6;"></div>
+      <button id="cw-next" style="background:#6c4bd8;color:#fff;border:0;border-radius:999px;padding:11px 28px;font-size:15px;font-weight:700;cursor:pointer;">Next</button></div>`;
     const show=()=>{ st.querySelector('#cw-title').textContent=steps[i][0]; st.querySelector('#cw-sub').textContent=steps[i][1];
       if(i===steps.length-1) st.querySelector('#cw-next').textContent='Finish'; };
     st.querySelector('#cw-next').onclick=()=>{ bloom(); i++; if(i>=steps.length){ startAct('menuDone'); return;} show(); };
@@ -7489,10 +7512,10 @@ function startAct(name){
     // holds), a felt sense of one's own strength. Timed holds with rests.
     let round=0; const total=3;
     st.innerHTML=`<div style="text-align:center;padding:14px;">
-      <div id="pw-word" style="font-size:21px;color:#5a3d22;font-weight:700;min-height:30px;">Stand facing a wall.</div>
-      <div style="font-size:13.5px;color:#7a5a3c;margin:8px 0 12px;line-height:1.55;">Both palms flat. When the bar fills, push like you mean it &mdash; arms, shoulders, core. Then let go completely.</div>
-      <div style="height:14px;background:#fff;border:1px solid #e0b98a;border-radius:999px;overflow:hidden;margin:6px auto 12px;max-width:320px;"><div id="pw-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#ffd27a,#e89a3c);transition:width .2s;"></div></div>
-      <div id="pw-hint" style="font-size:12.5px;color:#a0805e;">get set&hellip;</div></div>`;
+      <div id="pw-word" style="font-size:21px;color:#1d4a44;font-weight:700;min-height:30px;">Stand facing a wall.</div>
+      <div style="font-size:13.5px;color:#1f5f57;margin:8px 0 12px;line-height:1.55;">Both palms flat. When the bar fills, push like you mean it &mdash; arms, shoulders, core. Then let go completely.</div>
+      <div style="height:14px;background:#fff;border:1px solid #7fcbbb;border-radius:999px;overflow:hidden;margin:6px auto 12px;max-width:320px;"><div id="pw-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#ffd27a,#4e7f77);transition:width .2s;"></div></div>
+      <div id="pw-hint" style="font-size:12.5px;color:#1f5f57;">get set&hellip;</div></div>`;
     const bar=st.querySelector('#pw-bar'), w=st.querySelector('#pw-word'), h=st.querySelector('#pw-hint');
     const go=()=>{
       let t=0; w.textContent='PUSH.'; h.textContent='hold\u2026';
@@ -7509,15 +7532,15 @@ function startAct(name){
     const cats=['animals','fruits','cities you have heard of','things that are blue','songs you know','things in a kitchen','words that start with S','things that are soft','things you can drink','places you would like to see'];
     let ci=Math.floor(Math.random()*cats.length), count=0;
     st.innerHTML=`<div style="text-align:center;padding:14px;">
-      <div id="cg-cat" style="font-size:21px;color:#5a3d22;font-weight:700;"></div>
-      <div style="font-size:13px;color:#7a5a3c;margin:6px 0 12px;">name as many as you can &mdash; there are no wrong answers</div>
-      <input id="cg-in" autocomplete="off" style="width:min(320px,86%);padding:11px 14px;border-radius:12px;border:1px solid #e0b98a;font-size:16px;color:#4a362c;background:#fff;" placeholder="type one and press Enter">
+      <div id="cg-cat" style="font-size:21px;color:#1d4a44;font-weight:700;"></div>
+      <div style="font-size:13px;color:#1f5f57;margin:6px 0 12px;">name as many as you can &mdash; there are no wrong answers</div>
+      <input id="cg-in" autocomplete="off" style="width:min(320px,86%);padding:11px 14px;border-radius:12px;border:1px solid #7fcbbb;font-size:16px;color:#1d4a44;background:#fff;" placeholder="type one and press Enter">
       <div id="cg-list" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;"></div>
-      <button id="cg-next" style="background:#fff;color:#7a5230;border:1px solid #d9a86f;border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;">new category</button></div>`;
+      <button id="cg-next" style="background:#fff;color:#1f5f57;border:1px solid #7fcbbb;border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;">new category</button></div>`;
     const cat=st.querySelector('#cg-cat'), inp=st.querySelector('#cg-in'), list=st.querySelector('#cg-list');
     const setCat=()=>{ cat.textContent='Name '+cats[ci]; list.innerHTML=''; count=0; inp.value=''; inp.focus({preventScroll:true}); };
     inp.onkeydown=(e)=>{ if(e.key==='Enter' && inp.value.trim()){ const chip=document.createElement('span'); chip.textContent=inp.value.trim();
-      chip.style.cssText='background:#fff1dc;border:1px solid #ecc9a0;border-radius:999px;padding:6px 12px;font-size:13.5px;color:#5a3d22;'; list.appendChild(chip); inp.value=''; count++; if(count%5===0) bloom(); } };
+      chip.style.cssText='background:#fff1dc;border:1px solid #cfe0d9;border-radius:999px;padding:6px 12px;font-size:13.5px;color:#1d4a44;'; list.appendChild(chip); inp.value=''; count++; if(count%5===0) bloom(); } };
     st.querySelector('#cg-next').onclick=()=>{ ci=(ci+1)%cats.length; setCat(); };
     setCat();
     inp.onblur=()=>{}; // typing here never triggers the anchor (activities guard)
@@ -7527,11 +7550,11 @@ function startAct(name){
     // spinning thoughts (working memory occupies the loop). No penalties.
     let cur=Math.floor(Math.random()*40)+160, right=0;
     st.innerHTML=`<div style="text-align:center;padding:14px;">
-      <div style="font-size:15px;color:#7a5a3c;">Count down by sevens</div>
-      <div id="s7-num" style="font-size:44px;color:#5a3d22;font-weight:700;margin:6px 0;"></div>
-      <div style="font-size:13px;color:#7a5a3c;margin-bottom:10px;">what comes next?</div>
-      <input id="s7-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="width:120px;padding:11px 14px;border-radius:12px;border:1px solid #e0b98a;font-size:22px;text-align:center;color:#4a362c;background:#fff;">
-      <div id="s7-hint" style="font-size:12.5px;color:#a0805e;min-height:18px;margin-top:8px;">press Enter</div></div>`;
+      <div style="font-size:15px;color:#1f5f57;">Count down by sevens</div>
+      <div id="s7-num" style="font-size:44px;color:#1d4a44;font-weight:700;margin:6px 0;"></div>
+      <div style="font-size:13px;color:#1f5f57;margin-bottom:10px;">what comes next?</div>
+      <input id="s7-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="width:120px;padding:11px 14px;border-radius:12px;border:1px solid #7fcbbb;font-size:22px;text-align:center;color:#1d4a44;background:#fff;">
+      <div id="s7-hint" style="font-size:12.5px;color:#1f5f57;min-height:18px;margin-top:8px;">press Enter</div></div>`;
     const num=st.querySelector('#s7-num'), inp=st.querySelector('#s7-in'), h=st.querySelector('#s7-hint');
     num.textContent=cur; inp.focus({preventScroll:true});
     inp.onkeydown=(e)=>{ if(e.key!=='Enter') return; const v=parseInt(inp.value,10); if(isNaN(v)) return;
@@ -7545,13 +7568,13 @@ function startAct(name){
     // purpose measurably lower distress.
     let round=0; const total=3;
     st.innerHTML=`<div style="text-align:center;padding:14px;max-width:430px;margin:0 auto;">
-      <div style="font-size:13px;color:#7a5a3c;line-height:1.6;background:#fff7ea;border:1px solid #ecc9a0;border-radius:12px;padding:10px 14px;margin-bottom:14px;">There is nothing magic in this &mdash; and that is the point. Studies show that doing a small ritual <b>on purpose</b> measurably lowers distress, even when you know that is how it works. Your own intention is the active ingredient.</div>
-      <div id="rt-step" style="font-size:20px;color:#5a3d22;font-weight:700;min-height:56px;">Place a hand over your heart.</div>
-      <div id="rt-sub" style="font-size:14px;color:#7a5a3c;margin:8px 0 14px;min-height:40px;">Feel the warmth of your own hand. That warmth is yours.</div>
+      <div style="font-size:13px;color:#1f5f57;line-height:1.6;background:#fff7ea;border:1px solid #cfe0d9;border-radius:12px;padding:10px 14px;margin-bottom:14px;">There is nothing magic in this &mdash; and that is the point. Studies show that doing a small ritual <b>on purpose</b> measurably lowers distress, even when you know that is how it works. Your own intention is the active ingredient.</div>
+      <div id="rt-step" style="font-size:20px;color:#1d4a44;font-weight:700;min-height:56px;">Place a hand over your heart.</div>
+      <div id="rt-sub" style="font-size:14px;color:#1f5f57;margin:8px 0 14px;min-height:40px;">Feel the warmth of your own hand. That warmth is yours.</div>
       <div style="position:relative;width:120px;height:120px;margin:4px auto 12px;">
-        <div id="rt-glow" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffd7a3,#e89a3c);opacity:.55;transition:all 3s ease-in-out;"></div></div>
-      <button id="rt-next" style="background:#b8783a;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:15px;font-weight:700;cursor:pointer;">I'm ready</button>
-      <div id="rt-round" style="font-size:12.5px;color:#a0805e;margin-top:8px;">round 1 of ${total}</div></div>`;
+        <div id="rt-glow" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffd7a3,#4e7f77);opacity:.55;transition:all 3s ease-in-out;"></div></div>
+      <button id="rt-next" style="background:#6c4bd8;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:15px;font-weight:700;cursor:pointer;">I'm ready</button>
+      <div id="rt-round" style="font-size:12.5px;color:#1f5f57;margin-top:8px;">round 1 of ${total}</div></div>`;
     const stepEl=st.querySelector('#rt-step'), subEl=st.querySelector('#rt-sub'),
           glow=st.querySelector('#rt-glow'), btn=st.querySelector('#rt-next'), rd=st.querySelector('#rt-round');
     const seq=[
@@ -7606,18 +7629,18 @@ function startAct(name){
     let puzzle=wsBuild(), found=[], selA=null;
     function wsRender(){
       st.innerHTML='<div style="text-align:center;">'
-        +'<div id="ws-p" style="font-size:13px;color:#6a4a30;margin-bottom:8px;">Find the hidden calm words. Tap the FIRST letter, then the LAST letter of a word.</div>'
+        +'<div id="ws-p" style="font-size:13px;color:#1d4a44;margin-bottom:8px;">Find the hidden calm words. Tap the FIRST letter, then the LAST letter of a word.</div>'
         +'<div id="ws-words" style="font-size:13px;margin-bottom:10px;"></div>'
         +'<div id="ws-grid" style="display:inline-grid;grid-template-columns:repeat('+N+',1fr);gap:3px;"></div></div>';
       st.querySelector('#ws-words').innerHTML=puzzle.words.map(function(w){
         const done=found.indexOf(w)>=0;
-        return '<span style="display:inline-block;margin:2px 7px;letter-spacing:1px;'+(done?'color:#b0895f;text-decoration:line-through;':'color:#5a3d22;font-weight:600;')+'">'+w+'</span>';
+        return '<span style="display:inline-block;margin:2px 7px;letter-spacing:1px;'+(done?'color:#4e7f77;text-decoration:line-through;':'color:#1d4a44;font-weight:600;')+'">'+w+'</span>';
       }).join('');
       let html='';
       for(let r=0;r<N;r++){ for(let c=0;c<N;c++){
         const lit=found.some(function(w){ const p=puzzle.placed.find(function(x){return x.word===w;}); return p&&p.cells.some(function(cell){return cell[0]===r&&cell[1]===c;}); });
-        html+='<button data-r="'+r+'" data-c="'+c+'" style="width:30px;height:30px;font-size:14px;border-radius:6px;border:1px solid #e0cdb4;cursor:pointer;'
-          +(lit?'background:rgba(125,211,168,0.55);color:#0c3a24;font-weight:800;':'background:#ffffff;color:#3a2c22;font-weight:700;')+'">'+puzzle.grid[r][c]+'</button>';
+        html+='<button data-r="'+r+'" data-c="'+c+'" style="width:30px;height:30px;font-size:14px;border-radius:6px;border:1px solid #cfe0d9;cursor:pointer;'
+          +(lit?'background:rgba(125,211,168,0.55);color:#0c3a24;font-weight:800;':'background:#ffffff;color:#14231f;font-weight:700;')+'">'+puzzle.grid[r][c]+'</button>';
       } }
       const g=st.querySelector('#ws-grid'); g.innerHTML=html;
       g.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ wsClick(+b.dataset.r,+b.dataset.c,b); }); });
@@ -7636,7 +7659,7 @@ function startAct(name){
       if(match){
         found.push(match); metric('wordplay'); if(typeof bloom==='function') bloom();
         if(found.length>=puzzle.words.length){
-          wsRender(); const p=st.querySelector('#ws-p'); if(p){ p.textContent='All found — beautifully done. A fresh grid…'; p.style.color='#d3a47d'; }
+          wsRender(); const p=st.querySelector('#ws-p'); if(p){ p.textContent='All found — beautifully done. A fresh grid…'; p.style.color='#7fcbbb'; }
           actTimers.push(setTimeout(function(){ puzzle=wsBuild(); found=[]; selA=null; wsRender(); }, 1800));
           return;
         }
@@ -7648,7 +7671,7 @@ function startAct(name){
   if (name==='shapes'){
     st.innerHTML=`<div style="text-align:center;"><div id="sh-prompt" style="font-size:15px;color:#cfe3f2;margin:8px 0 12px;"></div>
       <div id="sh-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:0 auto;"></div></div>`;
-    const SH=['\u25CF','\u25A0','\u25B2','\u2666','\u2605','\u2B22']; const CO=['#d3a47d','#6fb3d4','#d4a86f','#d4ab8a'];
+    const SH=['\u25CF','\u25A0','\u25B2','\u2666','\u2605','\u2B22']; const CO=['#7fcbbb','#6fb3d4','#7fcbbb','#7fcbbb'];
     const round=()=>{ const tS=SH[Math.floor(Math.random()*SH.length)], tC=CO[Math.floor(Math.random()*CO.length)];
       st.querySelector('#sh-prompt').innerHTML='Find: <span style="color:'+tC+';font-size:26px;">'+tS+'</span>';
       const cells=[{s:tS,c:tC}]; while(cells.length<8){ const s2=SH[Math.floor(Math.random()*SH.length)], c2=CO[Math.floor(Math.random()*CO.length)];
@@ -7663,9 +7686,9 @@ function startAct(name){
     // and genuinely absorbing. No score to fear, just a quiet tally.
     st.innerHTML=`<div style="text-align:center;"><div id="bb-p" style="font-size:13px;color:#9db8cf;margin-bottom:8px;">Tap the drifting lights to pop them. No rush, no wrong move.</div>
       <div id="bb-field" style="position:relative;height:320px;border-radius:14px;background:radial-gradient(circle at 50% 40%, #16314a, #0c1322);overflow:hidden;touch-action:manipulation;"></div>
-      <div id="bb-count" style="margin-top:8px;font-size:13px;color:#d3a47d;min-height:18px;"></div></div>`;
+      <div id="bb-count" style="margin-top:8px;font-size:13px;color:#7fcbbb;min-height:18px;"></div></div>`;
     const field=st.querySelector('#bb-field'); let popped=0;
-    const colors=['#d3a47d','#6fb3d4','#d4a86f','#d4ab8a','#cfe9ff'];
+    const colors=['#7fcbbb','#6fb3d4','#7fcbbb','#7fcbbb','#cfe9ff'];
     const spawn=()=>{ if(!field.isConnected) return;
       const b=document.createElement('div');
       const size=26+Math.random()*36, col=colors[Math.floor(Math.random()*colors.length)];
@@ -7721,15 +7744,15 @@ function startAct(name){
       <div id="rl-t" style="font-size:23px;color:#fff;font-weight:700;"></div>
       <div id="rl-s" style="font-size:14px;color:#b9d0e2;margin:8px 0 14px;line-height:1.5;"></div>
       <div style="position:relative;width:150px;height:150px;margin:0 auto 14px;">
-        <div id="rl-ring" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#d4a86f,#7a5230);transition:transform 0.9s ease;display:flex;align-items:center;justify-content:center;">
+        <div id="rl-ring" style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#7fcbbb,#1f5f57);transition:transform 0.9s ease;display:flex;align-items:center;justify-content:center;">
           <span id="rl-num" style="font-size:42px;color:#fff;font-weight:700;">&nbsp;</span></div>
       </div>
       <button id="rl-go" style="background:#6fb3d4;color:#0c1322;border:0;border-radius:999px;padding:12px 30px;font-size:15px;font-weight:700;cursor:pointer;">Squeeze &amp; hold</button>
-      <div id="rl-msg" style="margin-top:12px;color:#d3a47d;font-size:14px;min-height:18px;"></div></div>`;
+      <div id="rl-msg" style="margin-top:12px;color:#7fcbbb;font-size:14px;min-height:18px;"></div></div>`;
     const T=st.querySelector('#rl-t'),S=st.querySelector('#rl-s'),ring=st.querySelector('#rl-ring'),
           num=st.querySelector('#rl-num'),go=st.querySelector('#rl-go'),msg=st.querySelector('#rl-msg');
     const show=()=>{ T.textContent=groups[i][0]; S.textContent=groups[i][1]; msg.textContent='';
-      msg.style.color='#d3a47d'; num.innerHTML='&nbsp;'; ring.style.transform='scale(1)';
+      msg.style.color='#7fcbbb'; num.innerHTML='&nbsp;'; ring.style.transform='scale(1)';
       go.textContent='Squeeze & hold'; go.disabled=false; go.style.opacity='1'; };
     const run=()=>{ go.disabled=true; go.style.opacity='0.5'; let t=5;
       ring.style.transform='scale(1.14)'; num.textContent=t; msg.textContent='Squeeze...';
@@ -7738,7 +7761,7 @@ function startAct(name){
         else { clearInterval(iv); num.innerHTML='&nbsp;'; ring.style.transform='scale(0.78)';
           msg.textContent='...and let it ALL go. ' + cheer[i%cheer.length]; if(typeof bloom==='function') bloom();
           actTimers.push(setTimeout(()=>{ i++;
-            if(i>=groups.length){ st.innerHTML='<div style="text-align:center;padding:20px;color:#d3a47d;font-size:16px;line-height:1.6;">Every part of you just let go a little.<br>Well done. Pick another, or press Back.</div>'; return; }
+            if(i>=groups.length){ st.innerHTML='<div style="text-align:center;padding:20px;color:#7fcbbb;font-size:16px;line-height:1.6;">Every part of you just let go a little.<br>Well done. Pick another, or press Back.</div>'; return; }
             show();
           }, 1700));
         }
@@ -7754,8 +7777,8 @@ function startAct(name){
     st.innerHTML=`<div style="text-align:center;">
       <div id="sq-p" style="font-size:14px;color:#cfe3f2;margin-bottom:12px;">Watch the lights glow in order, then tap them back the same way.</div>
       <div id="sq-grid" style="display:grid;grid-template-columns:repeat(2,112px);gap:12px;justify-content:center;"></div>
-      <div id="sq-msg" style="margin-top:14px;font-size:14px;color:#d3a47d;min-height:20px;"></div></div>`;
-    const cols=['#d3a47d','#6fb3d4','#d4a86f','#d4ab8a'];
+      <div id="sq-msg" style="margin-top:14px;font-size:14px;color:#7fcbbb;min-height:20px;"></div></div>`;
+    const cols=['#7fcbbb','#6fb3d4','#7fcbbb','#7fcbbb'];
     const grid=st.querySelector('#sq-grid'), msg=st.querySelector('#sq-msg');
     const dim=(c)=>c+'44';
     const pads=cols.map((c,idx)=>{ const p=document.createElement('button');
@@ -7778,7 +7801,7 @@ function startAct(name){
     nextRound();
   }
   if (name==='menuDone'){
-    st.innerHTML=`<div style="text-align:center;padding:20px;color:#d3a47d;font-size:16px;">Well done. Pick another, or press Back when you're ready.</div>`;
+    st.innerHTML=`<div style="text-align:center;padding:20px;color:#7fcbbb;font-size:16px;">Well done. Pick another, or press Back when you're ready.</div>`;
   }
 }
 
@@ -7813,7 +7836,7 @@ function wordsRound(){
 }
 function wordsPick(btn){
   if (btn.dataset.w === wordsTarget){
-    btn.style.background = 'rgba(90,180,130,0.55)'; btn.style.borderColor = '#d3a47d';
+    btn.style.background = 'rgba(90,180,130,0.55)'; btn.style.borderColor = '#7fcbbb';
     metric('wordplay'); if (typeof bloom==='function') bloom();
     setTimeout(wordsRound, 900);
   } else {
@@ -8455,7 +8478,7 @@ function checkMinorSignals(text){
     const thread = document.getElementById('conversation-thread');
     if (thread){
       const div = document.createElement('div');
-      div.style.cssText = 'background:rgba(46,110,142,0.1);border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#4a362c;line-height:1.55;';
+      div.style.cssText = 'background:rgba(46,110,142,0.1);border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#1d4a44;line-height:1.55;';
       div.textContent = _ilux('mb.note');
       thread.appendChild(div);
     }
@@ -8485,7 +8508,7 @@ function gentlyRedirectFromSubstitution(){
   const thread = document.getElementById('conversation-thread');
   if (!thread) return;
   const div = document.createElement('div');
-  div.style.cssText = 'background:rgba(46,110,142,0.1);border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#4a362c;line-height:1.55;';
+  div.style.cssText = 'background:rgba(46,110,142,0.1);border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#1d4a44;line-height:1.55;';
   div.innerHTML = _ilux('sub.note');
   thread.appendChild(div);
   try { metric('substitution_redirect'); } catch(e){}
@@ -8508,11 +8531,11 @@ function showGentleBridge(message){
   const b = document.createElement('div');
   b.id = 'gentle-bridge';
   b.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:74;'
-    + 'background:rgba(255,255,255,0.98);border:1px solid #e0d7cf;border-radius:16px;padding:16px 18px;'
+    + 'background:rgba(255,255,255,0.98);border:1px solid #cfe0d9;border-radius:16px;padding:16px 18px;'
     + 'box-shadow:0 12px 34px rgba(20,40,30,0.22);font-family:Arial;max-width:360px;width:92%;text-align:center;';
-  b.innerHTML = '<div style="font-size:14px;color:#4a362c;line-height:1.5;margin-bottom:12px;">' + message + '</div>'
+  b.innerHTML = '<div style="font-size:14px;color:#1d4a44;line-height:1.5;margin-bottom:12px;">' + message + '</div>'
     + '<button onclick="bridgeConnect()" style="background:#2e6e8e;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer;margin:3px;">'+_ilux('gb.connect')+'</button>'
-    + '<button onclick="closeGentleBridge()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer;margin:3px;">'+_ilux('gb.keep')+'</button>';
+    + '<button onclick="closeGentleBridge()" style="background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer;margin:3px;">'+_ilux('gb.keep')+'</button>';
   document.body.appendChild(b);
 }
 function bridgeConnect(){ try{ openHelp('telehealth'); }catch(e){} closeGentleBridge(); }
@@ -8568,7 +8591,7 @@ function applyProviderSuggestion(){
     if (!s) return;
     const tip = document.getElementById('pro-suggestion');
     if (tip){ tip.style.display='block'; tip.innerHTML = s.why +
-      ' <span style="color:#736049;">You can choose any option below \u2014 this is only a suggestion.</span>'; }
+      ' <span style="color:#1f5f57;">You can choose any option below \u2014 this is only a suggestion.</span>'; }
     document.querySelectorAll('.pro-btn').forEach(function(b){
       if (b.getAttribute('data-pro') === s.pro){ b.classList.add('suggested'); }
     });
@@ -8578,8 +8601,8 @@ function applyProviderSuggestion(){
       if (thread && !document.getElementById('legal-nudge')){
         const div = document.createElement('div');
         div.id = 'legal-nudge';
-        div.style.cssText = 'background:#f8f5f2;border:1px solid #dcc0a9;border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#754f30;line-height:1.55;';
-        div.innerHTML = s.why + '<br><button onclick="openLegalHelp()" style="margin-top:10px;background:#d4782d;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;">See legal help options</button>';
+        div.style.cssText = 'background:#f1f6f3;border:1px solid #cfe0d9;border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#1f5f57;line-height:1.55;';
+        div.innerHTML = s.why + '<br><button onclick="openLegalHelp()" style="margin-top:10px;background:#6c4bd8;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;">See legal help options</button>';
         thread.appendChild(div);
         try { metric('legal_surfaced', s.category || ''); } catch(e){}
       }
@@ -8610,12 +8633,12 @@ function ilShowInstant988(){
     if(document.getElementById('instant-988')) return;   // already showing — don't stack
     var d = document.createElement('div');
     d.id = 'instant-988';
-    d.style.cssText = 'background:#fff4ef;border:1px solid #e3b7a3;border-radius:14px;padding:15px;color:#4a372d;font-size:15px;margin:12px 0;line-height:1.55;';
+    d.style.cssText = 'background:#fff4ef;border:1px solid #cfe0d9;border-radius:14px;padding:15px;color:#1d4a44;font-size:15px;margin:12px 0;line-height:1.55;';
     d.innerHTML = '<b>You matter, and help is here right now.</b><br>'
       + (_ilux('s988') || 'If you need immediate support, you can reach the 988 Suicide and Crisis Lifeline anytime by calling or texting 988. I am staying right here with you.')
       + '<div style="margin-top:11px;">'
-      + '<a href="tel:988" style="display:inline-block;background:#c56a2c;color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px 6px 3px 0;">Call 988 now</a>'
-      + '<a href="sms:988" style="display:inline-block;background:#fff;color:#c56a2c;border:1px solid #e3b7a3;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px;">Text 988</a>'
+      + '<a href="tel:988" style="display:inline-block;background:#6c4bd8;color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px 6px 3px 0;">Call 988 now</a>'
+      + '<a href="sms:988" style="display:inline-block;background:#fff;color:#6c4bd8;border:1px solid #cfe0d9;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px;">Text 988</a>'
       + '</div>';
     thread.appendChild(d);
     try { if (nearBottom(document.body)) window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'}); } catch(e){}
@@ -8669,7 +8692,7 @@ function handleHelpRequestIfAny(text){
       const div = document.createElement('div');
       div.id = 'route-now';
       div.style.cssText = 'background:rgba(46,110,142,0.12);border-radius:12px;padding:13px 15px;margin:10px 0;font-size:14px;color:#234;line-height:1.55;';
-      const legalBtn = '<button onclick="openLegalHelp()" style="background:#d4782d;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;margin:3px;">Connect me to legal help</button>';
+      const legalBtn = '<button onclick="openLegalHelp()" style="background:#6c4bd8;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;margin:3px;">Connect me to legal help</button>';
       const provBtn = '<button onclick="routeProvider()" style="background:#2e6e8e;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;margin:3px;">Talk to a counselor</button>';
       const nearBtn = '<button onclick="openFacilities()" style="background:#fff;color:#2e6e8e;border:1px solid #2e6e8e;border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer;margin:3px;">Find nearby help</button>';
       let lead, buttons;
@@ -8781,9 +8804,9 @@ function openFacilities(){
     + '<div style="display:flex;justify-content:space-between;align-items:center;">'
     + '<h3 style="margin:0;color:#1e3a5c;">'+_ilfac("title")+'</h3>'
     + '<button onclick="closeFacilities()" style="background:rgba(0,0,0,0.06);border:0;border-radius:999px;padding:6px 14px;cursor:pointer;">'+_ilfac("close")+'</button></div>'
-    + '<p style="font-size:13px;color:#736049;line-height:1.5;">'+_ilfac("intro")+'</p>'
+    + '<p style="font-size:13px;color:#1f5f57;line-height:1.5;">'+_ilfac("intro")+'</p>'
     + '<div style="display:flex;gap:8px;">'
-    + '<input id="fac-place" placeholder="'+_ilfac("ph")+'" style="flex:1;padding:11px;border:1px solid #ddd1c8;border-radius:10px;font-size:15px;">'
+    + '<input id="fac-place" placeholder="'+_ilfac("ph")+'" style="flex:1;padding:11px;border:1px solid #cfe0d9;border-radius:10px;font-size:15px;">'
     + '<button onclick="doFacilities()" style="background:#2e6e8e;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;">'+_ilfac("search")+'</button></div>'
     + '<div id="fac-results" style="margin-top:14px;"></div>'
     + '<p style="font-size:12px;color:#94a3b8;margin-top:14px;border-top:1px solid #eef2f8;padding-top:10px;">'+_ilfac("foot")+'</p>'
@@ -8796,7 +8819,7 @@ async function doFacilities(){
   const place=(document.getElementById('fac-place')||{}).value||'';
   const box=document.getElementById('fac-results');
   if (place.trim().length<2){ if(box) box.innerHTML='<span style="color:#c0564e;font-size:13px;">'+_ilfac("enter")+'</span>'; return; }
-  if (box) box.innerHTML='<span style="color:#736049;font-size:14px;">'+_ilfac("looking")+'</span>';
+  if (box) box.innerHTML='<span style="color:#1f5f57;font-size:14px;">'+_ilfac("looking")+'</span>';
   try {
     const r=await fetch('/api/facilities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({place:place})});
     const d=await r.json();
@@ -8813,14 +8836,14 @@ async function doFacilities(){
       var lbl = {type:'Type', setting:'Setting', care:'Care offered', payment:'Payment accepted', assistance:'Payment help', languages:'Languages', emergency:'Emergency services', ages:'Ages', programs:'Programs'};
       var det = f.details || {};
       var detHtml = Object.keys(lbl).filter(function(k){ return det[k]; }).map(function(k){
-        return '<div style="margin:6px 0;"><span style="color:#8a6a4c;font-size:12px;text-transform:uppercase;letter-spacing:.04em;">'+lbl[k]+'</span><br><span style="font-size:13.5px;color:#4a372d;line-height:1.5;">'+escapeHtml(det[k])+'</span></div>';
+        return '<div style="margin:6px 0;"><span style="color:#1f5f57;font-size:12px;text-transform:uppercase;letter-spacing:.04em;">'+lbl[k]+'</span><br><span style="font-size:13.5px;color:#1d4a44;line-height:1.5;">'+escapeHtml(det[k])+'</span></div>';
       }).join('');
       var maps = (f.lat && f.lon) ? 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(f.lat+','+f.lon)
                                   : 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((f.name||'')+' '+(f.address||''));
       var doors = ''
-        + (tel ? '<a href="tel:'+tel+'" style="display:inline-block;margin:6px 6px 0 0;background:#b8783a;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;font-weight:700;">Call</a>' : '')
-        + (f.website ? '<a href="'+escapeHtml(f.website)+'" target="_blank" rel="noopener" style="display:inline-block;margin:6px 6px 0 0;background:#fff;color:#7a5230;border:1px solid #d9a86f;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;font-weight:700;">Website</a>' : '')
-        + '<a href="'+maps+'" target="_blank" rel="noopener" style="display:inline-block;margin:6px 6px 0 0;background:#fff;color:#7a5230;border:1px solid #d9a86f;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;font-weight:700;">Directions</a>'
+        + (tel ? '<a href="tel:'+tel+'" style="display:inline-block;margin:6px 6px 0 0;background:#6c4bd8;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;font-weight:700;">Call</a>' : '')
+        + (f.website ? '<a href="'+escapeHtml(f.website)+'" target="_blank" rel="noopener" style="display:inline-block;margin:6px 6px 0 0;background:#fff;color:#1f5f57;border:1px solid #7fcbbb;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;font-weight:700;">Website</a>' : '')
+        + '<a href="'+maps+'" target="_blank" rel="noopener" style="display:inline-block;margin:6px 6px 0 0;background:#fff;color:#1f5f57;border:1px solid #7fcbbb;border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;font-weight:700;">Directions</a>'
         + (f.intake && f.intake!==f.phone ? '<div style="font-size:12.5px;color:#64748b;margin-top:6px;">Intake: <a href="tel:'+f.intake.replace(/[^0-9+]/g,'')+'" style="color:#2e6e8e;">'+f.intake+'</a></div>' : '')
         + (f.hotline ? '<div style="font-size:12.5px;color:#64748b;">24-hour line: <a href="tel:'+f.hotline.replace(/[^0-9+]/g,'')+'" style="color:#2e6e8e;">'+f.hotline+'</a></div>' : '');
       return '<div class="fac-card" data-idx="'+idx+'" role="button" tabindex="0" style="border:1px solid #e2e8f0;border-radius:12px;padding:11px 13px;margin:8px 0;cursor:pointer;background:#fff;">'
@@ -8828,8 +8851,8 @@ async function doFacilities(){
         +   '<div><b style="color:#1e3a5c;font-size:14.5px;">'+escapeHtml(f.name)+'</b>'
         +   (f.address?'<div style="font-size:12.5px;color:#64748b;">'+escapeHtml(f.address)+'</div>':'')
         +   (f.phone?'<div style="font-size:13px;color:#2e6e8e;margin-top:3px;">'+escapeHtml(f.phone)+'</div>':'') + '</div>'
-        +   '<span class="fac-chev" style="color:#a08a72;font-size:18px;line-height:1;">&#8250;</span></div>'
-        + '<div class="fac-detail" style="display:none;margin-top:8px;border-top:1px dashed #e7dccc;padding-top:8px;">'+doors+detHtml+'</div>'
+        +   '<span class="fac-chev" style="color:#4e7f77;font-size:18px;line-height:1;">&#8250;</span></div>'
+        + '<div class="fac-detail" style="display:none;margin-top:8px;border-top:1px dashed #cfe0d9;padding-top:8px;">'+doors+detHtml+'</div>'
         + '</div>';
     }).join('') + '<div style="font-size:12px;color:#94a3b8;margin-top:6px;">'+_ilfac("confirm")+'</div>';
     // Tap a facility to open its full details. Doors (call/website/directions)
@@ -8866,7 +8889,7 @@ async function submitFeedback(){
       body: JSON.stringify({helped: helped, feeling: feeling, words: words})});
   } catch(e){}
   const card = document.getElementById('fb-card');
-  if (card) card.innerHTML = '<div style="text-align:center;font-size:14px;color:#6a402c;padding:6px;">'+_ilux('fb.thanks')+' <button onclick="closeFb()" style="margin-left:8px;background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:6px 14px;cursor:pointer;">'+_ilux('fb.close')+'</button></div>';
+  if (card) card.innerHTML = '<div style="text-align:center;font-size:14px;color:#1d4a44;padding:6px;">'+_ilux('fb.thanks')+' <button onclick="closeFb()" style="margin-left:8px;background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:6px 14px;cursor:pointer;">'+_ilux('fb.close')+'</button></div>';
 }
 
 // ---- LIVE BIOMETRIC PING: anonymous, every 4s, for the founder's live monitor.
@@ -9340,7 +9363,7 @@ var _IL_CT = {
 function _ilct(k){ var lg=(window._ilLang||'en'); return (_IL_CT[lg]||_IL_CT.en)[k]; }
 function showCheckin(){}  /* popup removed entirely per founder */
 function ilCheckinPick(v){ try{ if(window.ATT) ATT.report(v); }catch(e){}
-  var w=document.getElementById('il-checkin'); if(w){ w.innerHTML='<div style="font-size:15px;color:#2b2620;padding:6px 4px;">'+_ilct('thanks')+'</div>';
+  var w=document.getElementById('il-checkin'); if(w){ w.innerHTML='<div style="font-size:15px;color:#14231f;padding:6px 4px;">'+_ilct('thanks')+'</div>';
     setTimeout(function(){ try{ w.remove(); }catch(e){} }, 1100); } _ilCheckinLast=Date.now(); }
 function closeCheckin(){ var w=document.getElementById('il-checkin'); if(w){ try{ w.remove(); }catch(e){} } _ilCheckinLast=Date.now(); }
 window.ilCheckinPick=ilCheckinPick; window.closeCheckin=closeCheckin; window.showCheckin=showCheckin;
@@ -9408,14 +9431,14 @@ function showAnchor(){ if(document.getElementById('il-anchor')) return; _ilAncho
   var A=_IL_AN[(window._ilLang||'en')]||_IL_AN.en;
   var ov=document.createElement('div'); ov.id='il-anchor';
   ov.style.cssText='position:fixed;inset:0;z-index:9500;opacity:0;transition:opacity 1.2s ease;overflow:hidden;'
-    +'background:radial-gradient(60% 60% at 50% 42%,#2a1d12 0%,#1c140d 55%,#140e09 100%);'
+    +'background:radial-gradient(60% 60% at 50% 42%,#14231f 0%,#14231f 55%,#14231f 100%);'
     +'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;';
   ov.innerHTML='<canvas id="il-anchor-c" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>'
     +'<div id="il-anchor-w" style="position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center;'
-    +'font-size:28px;color:#f3e9dc;opacity:0;pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.6);"></div>'
-    +'<div id="il-anchor-hint" style="position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:13px;color:#a8917c;pointer-events:none;">'+A.hint+'</div>'
+    +'font-size:28px;color:#eaf2ee;opacity:0;pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.6);"></div>'
+    +'<div id="il-anchor-hint" style="position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:13px;color:#4e7f77;pointer-events:none;">'+A.hint+'</div>'
     +'<button id="il-anchor-x" style="position:absolute;left:50%;bottom:34px;transform:translateX(-50%);'
-    +'background:rgba(28,20,13,.7);border:1px solid rgba(240,176,112,.3);color:#d7c3ad;border-radius:999px;'
+    +'background:rgba(15,22,38,.7);border:1px solid rgba(127,203,187,.3);color:#cfe0d9;border-radius:999px;'
     +'padding:9px 18px;font-size:13px;cursor:pointer;">'+A.close+'</button>';
   document.body.appendChild(ov);
   document.getElementById('il-anchor-x').addEventListener('click', function(ev){ ev.stopPropagation(); hideAnchor(); });
@@ -9457,12 +9480,12 @@ function ilAnchorRun(ov, A){
     var cx=W/2, cy=H*0.42; ctx.clearRect(0,0,W,H);
     for(var i=rings.length-1;i>=0;i--){ var age=(now-rings[i].born)/cycle; if(age>1.1){rings.splice(i,1);continue;}
       var rr=60+age*Math.min(W,H)*0.55, op=Math.max(0,(1-age))*(rings[i].strong?0.5:0.28);
-      ctx.beginPath();ctx.arc(cx,cy,rr,0,2*Math.PI);ctx.strokeStyle='rgba(240,176,112,'+op.toFixed(3)+')';
+      ctx.beginPath();ctx.arc(cx,cy,rr,0,2*Math.PI);ctx.strokeStyle='rgba(127,203,187,'+op.toFixed(3)+')';
       ctx.lineWidth=rings[i].strong?2.5:1.5;ctx.stroke(); }
     var R=64+swell*52+flash*14, g=ctx.createRadialGradient(cx,cy,4,cx,cy,R*1.9);
     g.addColorStop(0,'rgba(255,236,205,'+Math.min(1,0.85+0.15*swell+flash*0.1).toFixed(3)+')');
-    g.addColorStop(0.35,'rgba(240,176,112,'+(0.75*(0.6+0.4*swell)).toFixed(3)+')');
-    g.addColorStop(1,'rgba(217,138,78,0)');
+    g.addColorStop(0.35,'rgba(127,203,187,'+(0.75*(0.6+0.4*swell)).toFixed(3)+')');
+    g.addColorStop(1,'rgba(78,127,119,0)');
     ctx.beginPath();ctx.arc(cx,cy,R*1.9,0,2*Math.PI);ctx.fillStyle=g;ctx.fill();
     ctx.beginPath();ctx.arc(cx,cy,R*0.5,0,2*Math.PI);ctx.fillStyle='rgba(255,240,215,'+(0.5+0.4*swell).toFixed(3)+')';ctx.fill();
     flash*=0.9; if(flash<0.01) flash=0;
@@ -9472,8 +9495,8 @@ function ilAnchorRun(ov, A){
 }
 function ilAddAnchorPill(){ if(document.getElementById('il-anchor-pill')) return;
   var b=document.createElement('button'); b.id='il-anchor-pill'; b.textContent='◎ '+_ilan('pill');
-  b.style.cssText='position:fixed;left:22px;bottom:96px;z-index:8000;background:rgba(42,29,18,.62);'
-    +'border:1px solid rgba(240,176,112,.3);color:#e8d8c4;border-radius:999px;padding:9px 14px;font-size:12.5px;'
+  b.style.cssText='position:fixed;left:22px;bottom:96px;z-index:8000;background:rgba(15,22,38,.62);'
+    +'border:1px solid rgba(127,203,187,.3);color:#cfe0d9;border-radius:999px;padding:9px 14px;font-size:12.5px;'
     +'cursor:pointer;backdrop-filter:blur(6px);';
   b.addEventListener('click', function(){ showAnchor(); });
   // In the page under the AI note (scrolls with the page), never floating over words.
@@ -10923,9 +10946,9 @@ function showReadiness(notes){
   const bar = document.createElement('div');
   bar.id = 'readiness-bar';
   bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:70;background:#fffbeb;border-bottom:1px solid #fcd34d;'
-    + 'color:#92400e;font-family:Arial;font-size:13px;padding:10px 16px;text-align:center;';
+    + 'color:#1d4a44;font-family:Arial;font-size:13px;padding:10px 16px;text-align:center;';
   bar.innerHTML = 'For the smoothest experience: ' + notes.join(' &nbsp;•&nbsp; ')
-    + ' <button onclick="this.parentNode.remove()" style="margin-left:10px;background:#92400e;color:#fff;border:0;border-radius:6px;padding:4px 12px;cursor:pointer;">Got it</button>';
+    + ' <button onclick="this.parentNode.remove()" style="margin-left:10px;background:#1d4a44;color:#fff;border:0;border-radius:6px;padding:4px 12px;cursor:pointer;">Got it</button>';
   document.body.appendChild(bar);
 }
 setTimeout(runReadinessCheck, 2500);
@@ -12809,15 +12832,15 @@ function openSaveNow(){
   var bar = document.createElement('div');
   bar.id = 'save-offer';
   bar.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:75;'
-    + 'background:rgba(255,255,255,0.97);border:1px solid #e0d7cf;border-radius:16px;padding:14px 18px;'
+    + 'background:rgba(255,255,255,0.97);border:1px solid #cfe0d9;border-radius:16px;padding:14px 18px;'
     + 'box-shadow:0 10px 30px rgba(20,40,30,0.2);font-family:Arial;max-width:340px;text-align:center;';
   if (story.length < 40){
-    bar.innerHTML = '<div style="font-size:14px;color:#4a362c;margin-bottom:10px;">'+_ilux('sv.min')+'</div>'
-      + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;">'+_ilux('mb.ok')+'</button>';
+    bar.innerHTML = '<div style="font-size:14px;color:#1d4a44;margin-bottom:10px;">'+_ilux('sv.min')+'</div>'
+      + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;">'+_ilux('mb.ok')+'</button>';
   } else {
-    bar.innerHTML = '<div style="font-size:14px;color:#4a362c;margin-bottom:10px;">'+_ilux('sv.q')+'</div>'
+    bar.innerHTML = '<div style="font-size:14px;color:#1d4a44;margin-bottom:10px;">'+_ilux('sv.q')+'</div>'
       + '<button onclick="doSaveStory()" style="background:#2e6e8e;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;margin:0 5px;">'+_ilux('sv.btn')+'</button>'
-      + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;margin:0 5px;">'+_ilux('sv.notnow')+'</button>';
+      + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;margin:0 5px;">'+_ilux('sv.notnow')+'</button>';
   }
   document.body.appendChild(bar);
 }
@@ -12829,11 +12852,11 @@ function maybeOfferSave(){
   const bar = document.createElement('div');
   bar.id = 'save-offer';
   bar.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:75;'
-    + 'background:rgba(255,255,255,0.97);border:1px solid #e0d7cf;border-radius:16px;padding:14px 18px;'
+    + 'background:rgba(255,255,255,0.97);border:1px solid #cfe0d9;border-radius:16px;padding:14px 18px;'
     + 'box-shadow:0 10px 30px rgba(20,40,30,0.2);font-family:Arial;max-width:340px;text-align:center;';
-  bar.innerHTML = '<div style="font-size:14px;color:#4a362c;margin-bottom:10px;">'+_ilux('sv.auto')+'</div>'
+  bar.innerHTML = '<div style="font-size:14px;color:#1d4a44;margin-bottom:10px;">'+_ilux('sv.auto')+'</div>'
     + '<button onclick="doSaveStory()" style="background:#2e6e8e;color:#fff;border:0;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;margin:0 5px;">'+_ilux('sv.btn')+'</button>'
-    + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;margin:0 5px;">'+_ilux('sv.notnow')+'</button>';
+    + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;margin:0 5px;">'+_ilux('sv.notnow')+'</button>';
   document.body.appendChild(bar);
 }
 async function doSaveStory(){
@@ -12844,11 +12867,11 @@ async function doSaveStory(){
       body: JSON.stringify({summary: story, conversation: (typeof conversationLog!=='undefined'?conversationLog.slice(-80):[])})});
     const d = await r.json();
     if (d.status === 'ok'){
-      if (offer) offer.innerHTML = '<div style="font-size:14px;color:#4a362c;margin-bottom:8px;">'+_ilux('sv.saved')+'</div>'
+      if (offer) offer.innerHTML = '<div style="font-size:14px;color:#1d4a44;margin-bottom:8px;">'+_ilux('sv.saved')+'</div>'
         + '<div style="font-size:22px;font-weight:800;letter-spacing:1px;color:#1e3a5c;margin:6px 0;">' + d.code + '</div>'
-        + '<div style="font-size:12px;color:#736049;margin-bottom:10px;">'+_ilux('sv.code')+'</div>'
+        + '<div style="font-size:12px;color:#1f5f57;margin-bottom:10px;">'+_ilux('sv.code')+'</div>'
         + '<button onclick="copyReturnCode(this)" data-code="' + d.code + '" style="background:#2e6e8e;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-size:13px;cursor:pointer;margin:0 5px;">'+_ilux('sv.copy')+'</button>'
-        + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;margin:0 5px;">'+_ilux('sv.done')+'</button>';
+        + '<button onclick="dismissSaveOffer()" style="background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;margin:0 5px;">'+_ilux('sv.done')+'</button>';
     } else if (offer){ offer.querySelector('div').textContent = _ilux('sv.empty'); }
   } catch(e){ if (offer) offer.querySelector('div').textContent = _ilux('sv.err'); }
 }
@@ -12858,11 +12881,11 @@ function openResume(){
   box.style.cssText = 'position:fixed;inset:0;z-index:95;background:rgba(10,18,30,0.75);display:flex;align-items:center;justify-content:center;padding:20px;';
   box.innerHTML = '<div style="background:#fff;border-radius:18px;padding:26px;max-width:360px;width:100%;font-family:Arial;text-align:center;">'
     + '<h3 style="margin:0 0 6px;color:#1e3a5c;">Continue your story</h3>'
-    + '<p style="font-size:13px;color:#736049;margin:0 0 16px;">Enter the return code you saved last time.</p>'
-    + '<input id="resume-code" aria-label="Your return code" placeholder="e.g. CALM-4821-MOON" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd1c8;border-radius:10px;font-size:16px;text-align:center;text-transform:uppercase;">'
+    + '<p style="font-size:13px;color:#1f5f57;margin:0 0 16px;">Enter the return code you saved last time.</p>'
+    + '<input id="resume-code" aria-label="Your return code" placeholder="e.g. CALM-4821-MOON" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfe0d9;border-radius:10px;font-size:16px;text-align:center;text-transform:uppercase;">'
     + '<div id="resume-msg" style="font-size:13px;color:#c0564e;min-height:18px;margin:8px 0;"></div>'
     + '<button onclick="doResume()" style="background:#2e6e8e;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:15px;font-weight:700;cursor:pointer;">Continue</button> '
-    + '<button onclick="closeResumeBox()" style="background:none;border:1px solid #ddd1c8;color:#99673e;border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;">Cancel</button>'
+    + '<button onclick="closeResumeBox()" style="background:none;border:1px solid #cfe0d9;color:#1f5f57;border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;">Cancel</button>'
     + '</div>';
   document.body.appendChild(box);
   setTimeout(()=>{ const el=document.getElementById('resume-code'); if(el) el.focus(); }, 100);
@@ -12885,7 +12908,7 @@ async function doResume(){
           const sub = document.querySelector('.story-sub'); if (sub) sub.style.display = 'none';
         } catch(e){}
         const head = document.createElement('div');
-        head.style.cssText = 'background:rgba(46,110,142,0.1);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14px;color:#4a362c;';
+        head.style.cssText = 'background:rgba(46,110,142,0.1);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14px;color:#1d4a44;';
         head.innerHTML = '<b>Welcome back.</b> Here\u2019s where you left off, so you don\u2019t have to start over:';
         thread.appendChild(head);
         const turns = Array.isArray(d.conversation) ? d.conversation : [];
@@ -12897,9 +12920,9 @@ async function doResume(){
             const t = turns[i];
             const b = document.createElement('div');
             if (t.role === 'user'){
-              b.style.cssText = 'text-align:right;background:rgba(46,110,142,0.10);border-radius:14px;padding:12px 14px;margin:10px 0 10px 18%;font-size:15px;color:#2b2620;line-height:1.6;white-space:pre-wrap;';
+              b.style.cssText = 'text-align:right;background:rgba(46,110,142,0.10);border-radius:14px;padding:12px 14px;margin:10px 0 10px 18%;font-size:15px;color:#14231f;line-height:1.6;white-space:pre-wrap;';
             } else {
-              b.style.cssText = 'text-align:left;background:#fff;border:1px solid #eee2d6;border-radius:14px;padding:12px 16px;margin:10px 18% 10px 0;font-size:15px;color:#3a2f26;line-height:1.6;white-space:pre-wrap;';
+              b.style.cssText = 'text-align:left;background:#fff;border:1px solid #eaf2ee;border-radius:14px;padding:12px 16px;margin:10px 18% 10px 0;font-size:15px;color:#14231f;line-height:1.6;white-space:pre-wrap;';
             }
             b.textContent = String(t.text||'');
             thread.appendChild(b);
@@ -12907,7 +12930,7 @@ async function doResume(){
         } else {
           // Older saves hold only a flat summary — show it readably.
           const div = document.createElement('div');
-          div.style.cssText = 'background:#fff;border:1px solid #eee2d6;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:14px;color:#4a362c;line-height:1.65;white-space:pre-wrap;';
+          div.style.cssText = 'background:#fff;border:1px solid #eaf2ee;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:14px;color:#1d4a44;line-height:1.65;white-space:pre-wrap;';
           div.textContent = (d.summary||'');
           thread.appendChild(div);
         }
@@ -12944,11 +12967,11 @@ async function sendCheckin() {
       const _um = document.createElement('div');
       _um.className = 'user-turn';
       _um.style.cssText = 'text-align:right;margin:8px 0;';
-      _um.innerHTML = '<p style="display:inline-block;background:#f3ede9;color:#4a372d;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:left;">' + escapeHtml(msgVal) + '</p>';
+      _um.innerHTML = '<p style="display:inline-block;background:#eaf2ee;color:#1d4a44;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:left;">' + escapeHtml(msgVal) + '</p>';
       _thread0.appendChild(_um);
       const _lp = document.createElement('div');
       _lp.id = 'listening-pulse';
-      _lp.style.cssText = 'margin:6px 0 4px;color:#8a6a4c;font-size:14px;font-style:italic;';
+      _lp.style.cssText = 'margin:6px 0 4px;color:#1f5f57;font-size:14px;font-style:italic;';
       _lp.innerHTML = '<span style="display:inline-block;">Reflecting<span class="il-dots"></span></span>';
       // animate three dots so the wait never feels dead
       try {
@@ -13023,7 +13046,7 @@ async function sendCheckin() {
   const warmReply = data.response || _ilux('interrupted');
   if (data && data.needs_immediate_support) { window._crisisActive = true; try { ilShowInstant988(); } catch(e){} }
   const safetyBlock = data.needs_immediate_support
-    ? '<p style="background:#f7f3f0;border:1px solid #ddd1c8;border-radius:12px;padding:14px;color:#4a372d;font-size:15px;margin:14px 0;">'+_ilux('s988')+'</p>'
+    ? '<p style="background:#f1f6f3;border:1px solid #cfe0d9;border-radius:12px;padding:14px;color:#1d4a44;font-size:15px;margin:14px 0;">'+_ilux('s988')+'</p>'
     : '';
   // Hide the initial "Tell me your story" area
   const title = document.querySelector('.story-title'); if (title) title.style.display = 'none';
@@ -13043,30 +13066,30 @@ async function sendCheckin() {
 function appendLegalGuidance(thread, lg) {
   if (!lg || !lg.issue_detected) return;
   const el = document.createElement('div');
-  el.style.cssText = 'text-align:left;background:#f8f5f2;border:1px solid #e6d8cc;border-radius:14px;padding:18px;margin:14px 0;';
+  el.style.cssText = 'text-align:left;background:#f1f6f3;border:1px solid #cfe0d9;border-radius:14px;padding:18px;margin:14px 0;';
   const rights = (lg.your_rights || []).slice(0,3).map(r => '<li style="margin:4px 0;">' + escapeHtml(r) + '</li>').join('');
   const askAtty = (lg.questions_for_attorney || []).slice(0,3).map(q => '<li style="margin:4px 0;">' + escapeHtml(q) + '</li>').join('');
   const freeHelp = (lg.free_legal_help || []).slice(0,3).map(h => '<li style="margin:4px 0;">' + escapeHtml(h) + '</li>').join('');
   const steps = (lg.steps_you_can_take_now || []).slice(0,3).map(s => '<li style="margin:4px 0;">' + escapeHtml(s) + '</li>').join('');
   el.innerHTML = `
-    <p style="font-size:15px;color:#6a402c;font-weight:600;margin:0 0 8px;">${_ilux('lg.based').replace('{issue}', escapeHtml(lg.issue_detected))}</p>
+    <p style="font-size:15px;color:#1d4a44;font-weight:600;margin:0 0 8px;">${_ilux('lg.based').replace('{issue}', escapeHtml(lg.issue_detected))}</p>
     <details style="margin:8px 0;" open>
-      <summary style="font-size:13px;font-weight:600;color:#815734;cursor:pointer;">${_ilux('lg.rights')}</summary>
-      <ul style="font-size:14px;color:#4a372d;padding-left:20px;margin:6px 0;">${rights}</ul>
+      <summary style="font-size:13px;font-weight:600;color:#1f5f57;cursor:pointer;">${_ilux('lg.rights')}</summary>
+      <ul style="font-size:14px;color:#1d4a44;padding-left:20px;margin:6px 0;">${rights}</ul>
     </details>
     <details style="margin:8px 0;">
-      <summary style="font-size:13px;font-weight:600;color:#815734;cursor:pointer;">${_ilux('lg.ask')}</summary>
-      <ul style="font-size:14px;color:#4a372d;padding-left:20px;margin:6px 0;">${askAtty}</ul>
+      <summary style="font-size:13px;font-weight:600;color:#1f5f57;cursor:pointer;">${_ilux('lg.ask')}</summary>
+      <ul style="font-size:14px;color:#1d4a44;padding-left:20px;margin:6px 0;">${askAtty}</ul>
     </details>
     <details style="margin:8px 0;">
-      <summary style="font-size:13px;font-weight:600;color:#815734;cursor:pointer;">${_ilux('lg.free')}</summary>
-      <ul style="font-size:14px;color:#4a372d;padding-left:20px;margin:6px 0;">${freeHelp}</ul>
+      <summary style="font-size:13px;font-weight:600;color:#1f5f57;cursor:pointer;">${_ilux('lg.free')}</summary>
+      <ul style="font-size:14px;color:#1d4a44;padding-left:20px;margin:6px 0;">${freeHelp}</ul>
     </details>
     <details style="margin:8px 0;">
-      <summary style="font-size:13px;font-weight:600;color:#815734;cursor:pointer;">${_ilux('lg.steps')}</summary>
-      <ul style="font-size:14px;color:#4a372d;padding-left:20px;margin:6px 0;">${steps}</ul>
+      <summary style="font-size:13px;font-weight:600;color:#1f5f57;cursor:pointer;">${_ilux('lg.steps')}</summary>
+      <ul style="font-size:14px;color:#1d4a44;padding-left:20px;margin:6px 0;">${steps}</ul>
     </details>
-    <p style="font-size:11px;color:#bb8559;margin:10px 0 0;line-height:1.5;">${escapeHtml(lg.disclaimer || '')}</p>
+    <p style="font-size:11px;color:#4e7f77;margin:10px 0 0;line-height:1.5;">${escapeHtml(lg.disclaimer || '')}</p>
   `;
   thread.appendChild(el);
 }
@@ -13084,10 +13107,10 @@ function appendHandoff(thread, handoff, data) {
   const el = document.createElement('div');
   el.className = 'handoff-card';
   const colors = {
-    crisis: {bg:'#f7f3f0', border:'#b27849', accent:'#6b412c'},
-    legal: {bg:'#f8f5f2', border:'#dcc0a9', accent:'#d4782d'},
+    crisis: {bg:'#f1f6f3', border:'#1f5f57', accent:'#1d4a44'},
+    legal: {bg:'#f1f6f3', border:'#cfe0d9', accent:'#6c4bd8'},
     telehealth: {bg:'#eff6ff', border:'#60a5fa', accent:'#1d4ed8'},
-    community: {bg:'#fef9ec', border:'#f0c14b', accent:'#a16207'}
+    community: {bg:'#fef9ec', border:'#f0c14b', accent:'#6c4bd8'}
   };
   const c = colors[handoff.type] || colors.telehealth;
   el.style.cssText = 'text-align:left;background:'+c.bg+';border:1px solid '+c.border+';border-left:4px solid '+c.border+';border-radius:14px;padding:18px;margin:16px 0;';
@@ -13099,7 +13122,7 @@ function appendHandoff(thread, handoff, data) {
   const emergencyStyle = 'background:#fff;color:#b91c1c;border:1px solid #fca5a5;border-radius:10px;padding:12px 18px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0;';
   el.innerHTML = `
     <p style="font-size:15px;font-weight:600;color:${c.accent};margin:0 0 6px;">${escapeHtml(_ilho(handoff.label))}</p>
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#6b412c;margin:10px 0;cursor:pointer;">
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#1d4a44;margin:10px 0;cursor:pointer;">
       <input type="checkbox" id="consent-${handoff.type}" style="margin-top:3px;">
       <span>${escapeHtml(_ilho(handoff.context_prompt || 'Share my context so I do not have to repeat myself.'))}</span>
     </label>
@@ -13168,14 +13191,14 @@ function showWarmHandoff(thread, warm, resolution, action, value) {
   const oldReply = thread.querySelector('.reply-box');
   if (oldReply) oldReply.remove();
   const el = document.createElement('div');
-  el.style.cssText = 'text-align:left;background:linear-gradient(135deg,#b27849,#9e6a40);color:#fff;border-radius:16px;padding:24px;margin:18px 0;';
+  el.style.cssText = 'text-align:left;background:linear-gradient(135deg,#1f5f57,#1f5f57);color:#fff;border-radius:16px;padding:24px;margin:18px 0;';
   // Show the warm handoff parts in sequence, gently
   const partsHtml = (warm.parts || []).map(p =>
     `<p style="font-size:16px;line-height:1.75;margin:0 0 12px;">${escapeHtml(p)}</p>`).join('');
   el.innerHTML = `
     ${partsHtml}
     <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-      <button id="bridge-go" style="background:#fff;color:#6b412c;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:700;cursor:pointer;">${_ilux('wh.connect')}</button>
+      <button id="bridge-go" style="background:#fff;color:#1d4a44;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:700;cursor:pointer;">${_ilux('wh.connect')}</button>
       <span style="font-size:13px;opacity:0.9;">${_ilux('wh.norush')}</span>
     </div>
     <button onclick="restartConversation()" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:9px 20px;font-size:13px;cursor:pointer;margin-top:14px;">${_ilux('wh.more')}</button>
@@ -13226,7 +13249,7 @@ function showExit(thread, exitMsg, resolution) {
   const oldReply = thread.querySelector('.reply-box');
   if (oldReply) oldReply.remove();
   const el = document.createElement('div');
-  el.style.cssText = 'text-align:center;background:linear-gradient(135deg,#b27849,#9e6a40);color:#fff;border-radius:14px;padding:22px;margin:18px 0;';
+  el.style.cssText = 'text-align:center;background:linear-gradient(135deg,#1f5f57,#1f5f57);color:#fff;border-radius:14px;padding:22px;margin:18px 0;';
   el.innerHTML = `
     <p style="font-size:16px;line-height:1.7;margin:0;">${escapeHtml(exitMsg.message)}</p>
     <button onclick="restartConversation()" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:999px;padding:10px 22px;font-size:13px;cursor:pointer;margin-top:16px;">${_ilux('wh.more')}</button>
@@ -13247,12 +13270,12 @@ function appendExchange(thread, reply, question, safetyHtml) {
   if (oldReply) oldReply.remove();
   // Append the AI's response
   const exchange = document.createElement('div');
-  exchange.style.cssText = 'text-align:left;padding:16px 0;border-bottom:1px solid #f0ece8;';
+  exchange.style.cssText = 'text-align:left;padding:16px 0;border-bottom:1px solid #eaf2ee;';
   const questionHtml = (question && question.trim())
-    ? `<p style="font-size:16px;line-height:1.7;color:#4a372d;margin:14px 0 0;font-weight:500;">${escapeHtml(question)}</p>`
+    ? `<p style="font-size:16px;line-height:1.7;color:#1d4a44;margin:14px 0 0;font-weight:500;">${escapeHtml(question)}</p>`
     : '';
   exchange.innerHTML = `
-    <p style="font-size:16px;line-height:1.7;color:#4a372d;margin:0 0 8px;">${escapeHtml(reply)}</p>
+    <p style="font-size:16px;line-height:1.7;color:#1d4a44;margin:0 0 8px;">${escapeHtml(reply)}</p>
     ${safetyHtml || ''}
     ${questionHtml}
   `;
@@ -13301,20 +13324,20 @@ function ilMaybeOfferCalm(thread){
   box.className='il-calm-offer';
   box.style.cssText='text-align:left;padding:6px 0 14px;';
   var head=document.createElement('div');
-  head.style.cssText='font-size:13.5px;color:#8a6a4c;margin:0 0 8px;';
+  head.style.cssText='font-size:13.5px;color:#1f5f57;margin:0 0 8px;';
   head.textContent='Only if you want \u2014 no right choice, and you can keep talking anytime:';
   box.appendChild(head);
   var rowd=document.createElement('div');
   rowd.style.cssText='display:flex;flex-wrap:wrap;gap:8px;';
   three.forEach(function(a){
     var b=document.createElement('button');
-    b.style.cssText='background:rgba(255,255,255,0.85);border:1px solid #ecc9a0;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#5a3d22;cursor:pointer;';
+    b.style.cssText='background:rgba(255,255,255,0.85);border:1px solid #cfe0d9;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#1d4a44;cursor:pointer;';
     b.textContent=a[1];
     b.addEventListener('click', function(){ try{ openActivities(); setTimeout(function(){ try{ startAct(a[0]); }catch(e){} }, 120); }catch(e){} });
     rowd.appendChild(b);
   });
   var more=document.createElement('button');
-  more.style.cssText='background:none;border:1px dashed #d9b98f;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#8a6a4c;cursor:pointer;';
+  more.style.cssText='background:none;border:1px dashed #7fcbbb;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#1f5f57;cursor:pointer;';
   more.textContent='show three others';
   more.addEventListener('click', function(){ box.remove(); ilShowThreeMore(); });
   rowd.appendChild(more);
@@ -13369,7 +13392,7 @@ async function continueConversation() {
   const thread = document.getElementById('conversation-thread');
   const userMsg = document.createElement('div');
   userMsg.style.cssText = 'text-align:right;padding:10px 0;';
-  userMsg.innerHTML = `<p style="display:inline-block;background:#f3ede9;color:#4a372d;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:left;">${escapeHtml(userAnswer)}</p>`;
+  userMsg.innerHTML = `<p style="display:inline-block;background:#eaf2ee;color:#1d4a44;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:left;">${escapeHtml(userAnswer)}</p>`;
   // Remove the reply box before appending user message
   const oldReply = thread.querySelector('.reply-box');
   if (oldReply) oldReply.remove();
@@ -13402,7 +13425,7 @@ async function continueConversation() {
   logTurn('innerlight', reply);
   if (data && data.needs_immediate_support) { window._crisisActive = true; try { ilShowInstant988(); } catch(e){} }
   const safety = data.needs_immediate_support
-    ? '<p style="background:#f7f3f0;border:1px solid #ddd1c8;border-radius:12px;padding:14px;color:#4a372d;font-size:15px;margin:14px 0;">'+_ilux('s988')+'</p>'
+    ? '<p style="background:#f1f6f3;border:1px solid #cfe0d9;border-radius:12px;padding:14px;color:#1d4a44;font-size:15px;margin:14px 0;">'+_ilux('s988')+'</p>'
     : '';
   appendExchange(thread, reply, nextQ, safety);
   // Show legal guidance if detected in this turn
@@ -14713,8 +14736,8 @@ def manifest_json():
         "description": "A calm, private place to wait, with a gentle bridge to real human help.",
         "start_url": "/",
         "display": "standalone",
-        "background_color": "#faf5ec",
-        "theme_color": "#2a1e14",
+        "background_color": "#f1f6f3",
+        "theme_color": "#14231f",
         "icons": [
             {"src": "/scenes/app_icon_192.png", "sizes": "192x192",
              "type": "image/png", "purpose": "any"},
@@ -14823,7 +14846,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v44", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v45", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14837,7 +14860,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -15081,20 +15104,20 @@ function ilLookLabel(){
     --il-shade:linear-gradient(180deg, rgba(243,246,242,0) 45%, rgba(243,246,242,.9) 100%);
     --il-serif:"IL Serif", Georgia, "Times New Roman", serif;
     --il-sans:"IL Atkinson", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --paper:#FFFFFF; --head:#1F5F57; --mark:#B7792F;
+    --paper:#FFFFFF; --head:#1F5F57; --mark:#6C4BD8;
   }
   html[data-il-theme="evening"] {
-    --il-page:#0F1626; --il-ink:#F3EEE4; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
-    --il-primary:#F2B65A; --il-on-primary:#1A1405; --il-soft:#1E2944; --il-danger:#F09A8F; --il-on-danger:#1A0B08;
+    --il-page:#0F1626; --il-ink:#EAF2EE; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
+    --il-primary:#F2B65A; --il-on-primary:#0F1626; --il-soft:#1E2944; --il-danger:#F09A8F; --il-on-danger:#0F1626;
     --il-shade:linear-gradient(180deg, rgba(15,22,38,.25) 0%, rgba(15,22,38,.35) 45%, rgba(15,22,38,.95) 100%);
     --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
     --il-sans:"IL Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --paper:#F7F3EC; --head:#2B3A63; --mark:#C98A2E;
+    --paper:#F1F6F3; --head:#2B3A63; --mark:#6C4BD8;
   }
   /* Older page parts use these names; inside the light reading card they keep working in both looks. */
   :root { --ink:#1E2420; --body:#33403B; --muted:#5A6661; --blue:var(--head); --blue-d:var(--head);
           --amber:var(--mark); --amber-d:var(--mark); --line:#DCE3DE; }
-  :focus-visible { outline:3px solid #b7791f; outline-offset:2px; border-radius:4px; box-shadow:0 0 0 6px rgba(255,217,160,0.5); }
+  :focus-visible { outline:3px solid #6c4bd8; outline-offset:2px; border-radius:4px; box-shadow:0 0 0 6px rgba(255,217,160,0.5); }
   body.il-info { font-family:var(--il-sans); background:var(--il-page); color:var(--il-ink); line-height:1.7;
     min-height:100vh; -webkit-font-smoothing:antialiased; padding-top:calc(60px + env(safe-area-inset-top, 0px)); }
   /* Top strip: solid, never over the words. */
@@ -15131,12 +15154,12 @@ function ilLookLabel(){
   .il-paper ul, .il-paper ol { margin:0 0 15px 22px; } .il-paper li { font-size:16px; color:var(--body); margin-bottom:8px; }
   .il-paper a { color:var(--head); text-underline-offset:2px; }
   .cite { font-size:12.5px; color:#4a6472; margin:2px 0 10px; padding-left:12px; border-left:2px solid var(--line); }
-  .soft { background:#F4F1EA; border:1px solid var(--line); border-left:4px solid var(--mark); border-radius:0 14px 14px 0; padding:16px 18px; margin:22px 0; }
+  .soft { background:#F1F6F3; border:1px solid var(--line); border-left:4px solid var(--mark); border-radius:0 14px 14px 0; padding:16px 18px; margin:22px 0; }
   .soft p { margin:0; }
   .card { background:#F7F9F7; border:1px solid var(--line); border-radius:16px; padding:18px 18px; margin:16px 0; }
   .tech { background:#EEF3F1; border:1px solid #D5E2DC; border-radius:12px; padding:14px 16px; margin:14px 0; font-size:14.5px; color:#2E4540; line-height:1.65; }
   .tech b { color:var(--head); }
-  .plain { background:#F4EFE4; border-left:3px solid #B89A6A; border-radius:0 10px 10px 0; padding:10px 14px; font-size:14.5px; margin:0 0 15px; }
+  .plain { background:#EAF2EE; border-left:3px solid #4E7F77; border-radius:0 10px 10px 0; padding:10px 14px; font-size:14.5px; margin:0 0 15px; }
   details.il-fold { border:1px solid var(--line); border-radius:14px; margin:10px 0; background:#FBFCFB; }
   details.il-fold > summary { cursor:pointer; padding:13px 16px; font-weight:700; color:var(--ink); list-style:none; }
   details.il-fold > summary::-webkit-details-marker { display:none; }
@@ -15163,7 +15186,7 @@ function ilLookLabel(){
   .il-up-why { color:var(--muted) !important; font-size:14.5px !important; }
   .il-up-meta { font-size:13px; color:var(--muted); }
   .il-up-kind { display:inline-block; padding:1px 9px; border-radius:999px; font-weight:700; font-size:12px; margin-right:4px; background:#E8EEF0; color:#2E4540; }
-  .il-k-new { background:#DCEFE6; color:#1F5F57; } .il-k-fixed { background:#F6E4D2; color:#7A4B21; } .il-k-improved { background:#E3E6F4; color:#2B3A63; }
+  .il-k-new { background:#DCEFE6; color:#1F5F57; } .il-k-fixed { background:#EAF2EE; color:#5B3CC4; } .il-k-improved { background:#E3E6F4; color:#2B3A63; }
   .il-up-count { font-size:15.5px; }
   .il-month > summary { font-family:var(--il-serif); font-size:17px; }
   .il-btns { margin-top:12px !important; display:flex; flex-wrap:wrap; gap:8px; }
@@ -16589,7 +16612,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v44")
+    return _info_page("Building in the open", inner, "updates-v45")
 
 
 @app.route("/console")
@@ -19785,9 +19808,9 @@ def team_access(code):
     scope = _grant_check(code)
     if not scope:
         return ("<div style='font-family:Georgia,serif;max-width:520px;margin:80px auto;"
-                "text-align:center;color:#5a3d22;'><h2>This access link is not valid.</h2>"
+                "text-align:center;color:#1d4a44;'><h2>This access link is not valid.</h2>"
                 "<p>It may have expired or been revoked. Please ask the InnerLight team "
-                "for a new one.</p><p><a href='/' style='color:#b8783a;'>Back to InnerLight</a></p></div>"), 403
+                "for a new one.</p><p><a href='/' style='color:#6c4bd8;'>Back to InnerLight</a></p></div>"), 403
     session["team_scope"] = scope
     try:
         _security_log("team-sign-in:" + str(scope)[:20], extra=(_grant_label(code) or "")[:60])
@@ -27983,30 +28006,30 @@ PARTNER_LOGIN_PAGE = """
 <meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- :root{--cream:#FAF5EC;--amber:#C56A2C;--amber-deep:#a9531f;--ink:#3a2c1e;
+ :root{--cream:#F1F6F3;--amber:#6C4BD8;--amber-deep:#6c4bd8;--ink:#14231f;
        --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;}
  *{box-sizing:border-box;}
  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
       font-family:var(--serif);color:var(--ink);
       background:radial-gradient(900px 620px at 50% -12%, #fff8ec, transparent 62%), var(--cream);}
- .card{background:#fffdf8;border:1px solid rgba(197,106,44,.22);border-radius:20px;padding:42px 38px;width:380px;
-       box-shadow:0 26px 64px -34px rgba(120,70,20,.5);}
+ .card{background:#fffdf8;border:1px solid rgba(108,75,216,.22);border-radius:20px;padding:42px 38px;width:380px;
+       box-shadow:0 26px 64px -34px rgba(29,74,68,.5);}
  .brand{display:flex;align-items:center;margin-bottom:6px;}
  .flame{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:12px;
-        box-shadow:0 0 15px 4px rgba(197,106,44,.4);}
+        box-shadow:0 0 15px 4px rgba(108,75,216,.4);}
  .brand span{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber-deep);}
- h1{font-size:23px;font-weight:400;margin:14px 0 6px;color:#2a2016;}
- .sub{font-size:13.5px;color:#7a6650;margin-bottom:20px;font-style:italic;line-height:1.55;}
- label{display:block;font-size:12.5px;color:#6a563e;margin:16px 0 6px;letter-spacing:.03em;}
- input{width:100%;padding:12px 13px;border:1px solid rgba(197,106,44,.32);border-radius:11px;
+ h1{font-size:23px;font-weight:400;margin:14px 0 6px;color:#14231f;}
+ .sub{font-size:13.5px;color:#1f5f57;margin-bottom:20px;font-style:italic;line-height:1.55;}
+ label{display:block;font-size:12.5px;color:#1f5f57;margin:16px 0 6px;letter-spacing:.03em;}
+ input{width:100%;padding:12px 13px;border:1px solid rgba(108,75,216,.32);border-radius:11px;
        font-size:15px;font-family:var(--serif);background:#fffef9;color:var(--ink);}
  input:focus{outline:2px solid var(--amber);border-color:var(--amber);}
  button{margin-top:24px;width:100%;padding:13px;border:0;border-radius:11px;font-size:15px;font-weight:600;
-        color:#fff8ec;background:linear-gradient(90deg,#C56A2C,#a9531f);cursor:pointer;
+        color:#fff8ec;background:linear-gradient(90deg,#6C4BD8,#6c4bd8);cursor:pointer;
         font-family:var(--serif);letter-spacing:.03em;}
- .err{background:#fbeee4;color:#a9531f;border:1px solid rgba(197,106,44,.35);border-radius:9px;padding:10px 13px;
+ .err{background:#fbeee4;color:#6c4bd8;border:1px solid rgba(108,75,216,.35);border-radius:9px;padding:10px 13px;
       font-size:13px;margin-bottom:8px;display:{{ 'block' if err else 'none' }};}
- .foot{margin-top:22px;font-size:11.5px;color:#9a8770;line-height:1.6;border-top:1px solid rgba(197,106,44,.14);padding-top:16px;}
+ .foot{margin-top:22px;font-size:11.5px;color:#4e7f77;line-height:1.6;border-top:1px solid rgba(108,75,216,.14);padding-top:16px;}
 </style></head><body>
 <form class="card" method="POST" action="/partner/login">
   <div class="brand"><span class="flame"></span><span>InnerLight</span></div>
@@ -28030,7 +28053,7 @@ PARTNER_PORTAL_PAGE = """
 <meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- :root{--cream:#FAF5EC;--amber:#C56A2C;--amber-deep:#a9531f;--ink:#3a2c1e;--soft:#7a6650;
+ :root{--cream:#F1F6F3;--amber:#6C4BD8;--amber-deep:#6c4bd8;--ink:#14231f;--soft:#1f5f57;
        --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;}
  *{box-sizing:border-box;}
  body{margin:0;font-family:var(--serif);color:var(--ink);
@@ -28039,36 +28062,36 @@ PARTNER_PORTAL_PAGE = """
  header{display:flex;justify-content:space-between;align-items:baseline;padding:34px 4px 10px;}
  .brand{display:flex;align-items:center;}
  .flame{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:12px;
-        box-shadow:0 0 15px 4px rgba(197,106,44,.4);}
+        box-shadow:0 0 15px 4px rgba(108,75,216,.4);}
  .brand b{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-deep);font-weight:600;}
  .who{text-align:right;font-size:13px;color:var(--soft);}
  .who a{color:var(--amber-deep);text-decoration:none;font-size:12px;}
- h1{font-size:27px;font-weight:400;margin:18px 4px 4px;color:#2a2016;}
+ h1{font-size:27px;font-weight:400;margin:18px 4px 4px;color:#14231f;}
  .lead{font-size:15px;color:var(--soft);margin:0 4px 20px;font-style:italic;line-height:1.5;}
- .card{background:#fffdf8;border:1px solid rgba(197,106,44,.2);border-radius:18px;padding:24px 26px;margin:18px 0;
-       box-shadow:0 18px 48px -34px rgba(120,70,20,.4);}
- .card h2{font-size:18px;font-weight:400;margin:0 0 4px;color:#2a2016;}
+ .card{background:#fffdf8;border:1px solid rgba(108,75,216,.2);border-radius:18px;padding:24px 26px;margin:18px 0;
+       box-shadow:0 18px 48px -34px rgba(29,74,68,.4);}
+ .card h2{font-size:18px;font-weight:400;margin:0 0 4px;color:#14231f;}
  .card .note{font-size:13px;color:var(--soft);margin-bottom:14px;line-height:1.5;}
- .record{font-size:20px;line-height:1.6;color:#2a2016;font-style:italic;}
+ .record{font-size:20px;line-height:1.6;color:#14231f;font-style:italic;}
  .record b{font-style:normal;color:var(--amber-deep);font-weight:600;}
  .subrec{font-size:14px;color:var(--soft);margin-top:8px;}
  .nums{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;}
- .num{flex:1;min-width:130px;background:rgba(197,106,44,.07);border-radius:12px;padding:14px;text-align:center;}
+ .num{flex:1;min-width:130px;background:rgba(108,75,216,.07);border-radius:12px;padding:14px;text-align:center;}
  .num b{display:block;font-size:30px;color:var(--amber-deep);font-weight:600;}
  .num span{font-size:12px;color:var(--soft);letter-spacing:.03em;}
- .btn{background:linear-gradient(90deg,#C56A2C,#a9531f);color:#fff8ec;border:0;border-radius:11px;
+ .btn{background:linear-gradient(90deg,#6C4BD8,#6c4bd8);color:#fff8ec;border:0;border-radius:11px;
       padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--serif);letter-spacing:.02em;}
- label{display:block;font-size:12.5px;color:#6a563e;margin:6px 0 6px;letter-spacing:.02em;}
- textarea{width:100%;min-height:96px;padding:12px;border:1px solid rgba(197,106,44,.3);border-radius:11px;
+ label{display:block;font-size:12.5px;color:#1f5f57;margin:6px 0 6px;letter-spacing:.02em;}
+ textarea{width:100%;min-height:96px;padding:12px;border:1px solid rgba(108,75,216,.3);border-radius:11px;
           font-size:15px;font-family:var(--serif);background:#fffef9;color:var(--ink);}
  textarea:focus{outline:2px solid var(--amber);border-color:var(--amber);}
- .guard{background:rgba(197,106,44,.06);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;
+ .guard{background:rgba(108,75,216,.06);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;
         padding:10px 14px;font-size:12.5px;color:var(--soft);line-height:1.55;margin-top:12px;}
  .ok{font-size:13px;color:var(--amber-deep);margin-top:8px;min-height:16px;}
  .past{margin-top:14px;}
- .past .item{border-top:1px solid rgba(197,106,44,.14);padding:9px 0;font-size:14px;color:#4a3a2a;white-space:pre-wrap;}
- .past .item .when{display:block;font-size:11px;color:#a08a70;margin-top:3px;font-style:italic;}
- .boundary{background:#fffdf8;border:1px dashed rgba(197,106,44,.4);border-radius:16px;padding:20px 24px;margin-top:22px;}
+ .past .item{border-top:1px solid rgba(108,75,216,.14);padding:9px 0;font-size:14px;color:#1d4a44;white-space:pre-wrap;}
+ .past .item .when{display:block;font-size:11px;color:#4e7f77;margin-top:3px;font-style:italic;}
+ .boundary{background:#fffdf8;border:1px dashed rgba(108,75,216,.4);border-radius:16px;padding:20px 24px;margin-top:22px;}
  .boundary h3{font-size:15px;font-weight:600;color:var(--amber-deep);margin:0 0 8px;letter-spacing:.04em;}
  .boundary p{font-size:13px;color:var(--soft);line-height:1.6;margin:0;}
 </style></head><body>
@@ -28755,7 +28778,7 @@ PROVIDER_PORTAL_PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InnerLight &mdash; Provider Portal</title>
 <style>
- *{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;color:#2a1e14;background:linear-gradient(160deg,#0f1a24,#16232f);min-height:100vh;}
+ *{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;color:#14231f;background:linear-gradient(160deg,#0f1a24,#16232f);min-height:100vh;}
  .wrap{max-width:680px;margin:0 auto;padding:34px 18px 70px;}
  .top{display:flex;justify-content:space-between;align-items:center;color:#dce8f2;}
  h1{font-size:22px;margin:0;color:#e8f0f8;} .org{color:#9fb8cc;font-size:14px;}
@@ -28766,12 +28789,12 @@ PROVIDER_PORTAL_PAGE = r"""<!doctype html>
  .sw.on{background:#1c9e63;} .sw .dot{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s;}
  .sw.on .dot{left:33px;}
  .stat{display:inline-block;font-size:15px;} .big{font-size:30px;font-weight:700;color:#1d4e6f;}
- label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#8a6a4c;margin:12px 0 4px;}
- input,textarea{width:100%;border:1.5px solid #dcd0c4;border-radius:9px;padding:10px;font-family:inherit;font-size:15px;}
+ label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#1f5f57;margin:12px 0 4px;}
+ input,textarea{width:100%;border:1.5px solid #cfe0d9;border-radius:9px;padding:10px;font-family:inherit;font-size:15px;}
  textarea{resize:vertical;min-height:60px;}
  button{background:#1d4e6f;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:12px;}
- .score{font-size:15px;color:#1d4e6f;} .muted{color:#8a6a4c;font-size:13px;}
- .flag{background:#fff4e6;border:1px solid #e8c99a;border-radius:10px;padding:12px;font-size:12.5px;color:#7a5a2c;margin-top:8px;}
+ .score{font-size:15px;color:#1d4e6f;} .muted{color:#1f5f57;font-size:13px;}
+ .flag{background:#fff4e6;border:1px solid #cfe0d9;border-radius:10px;padding:12px;font-size:12.5px;color:#1f5f57;margin-top:8px;}
 </style></head><body>
 <div class="wrap">
   <div class="top"><div><h1>Provider Portal</h1><div class="org">{{ prov['org'] }} &middot; {{ prov['role'].replace('_',' ') }}</div></div></div>
@@ -28910,7 +28933,7 @@ def provider_login(code):
         finally:
             conn.close()
     if not acct:
-        return ("<div style='font-family:Georgia,serif;max-width:520px;margin:80px auto;text-align:center;color:#5a3d22;'>"
+        return ("<div style='font-family:Georgia,serif;max-width:520px;margin:80px auto;text-align:center;color:#1d4a44;'>"
                 "<h2>This provider link is not valid.</h2><p>Please contact the InnerLight team.</p></div>"), 403
     session["provider_pid"] = acct["provider_id"]
     session.permanent = False
@@ -29766,11 +29789,11 @@ def demo_link(token):
         return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
                 "<meta name=viewport content='width=device-width,initial-scale=1'>"
                 "<title>InnerLight</title></head>"
-                "<body style='font-family:Arial;background:#faf5ec;color:#2a1e14;"
+                "<body style='font-family:Arial;background:#f1f6f3;color:#14231f;"
                 "padding:12vh 8vw;text-align:center;'>"
                 "<h2 style='font-family:Georgia,serif;font-weight:400;'>"
                 "This demonstration link is not valid.</h2>"
-                "<p style='color:#99673e;'>If you came here for support, InnerLight "
+                "<p style='color:#1f5f57;'>If you came here for support, InnerLight "
                 "is right here.</p>"
                 "<p><a href='/' style='color:#33567c;'>Go to InnerLight</a></p>"
                 "</body></html>"), 404
@@ -29846,3 +29869,15 @@ try:
     _register_watch_security(app, globals())
 except Exception as _wse:
     print("[watch-security] not loaded:", str(_wse)[:200])
+
+try:
+    from action_first import register_action_first as _register_action_first
+    _register_action_first(app, globals())
+except Exception as _afe:
+    print("[action-first] not loaded:", str(_afe)[:200])
+
+try:
+    from palette_guard import register_palette_guard as _register_palette_guard
+    _register_palette_guard(app, globals())
+except Exception as _pge:
+    print("[palette-guard] not loaded:", str(_pge)[:200])

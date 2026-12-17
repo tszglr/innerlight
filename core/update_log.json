@@ -2492,6 +2492,13 @@
    "kind": "Improved",
    "what": "The feedback section used to show a percent and a list of quotes. It now opens with one line that says whether anything needs the founder. Notes with words that can mean serious distress are shown first, each with a Mark read button, and the line stays red until they are read. Everyone who said it did not help comes next, in their own words. The rest are grouped into plain themes, things to fix first (waiting, hard to use, wanting a real person, camera and privacy, language) and then things that are working (feeling calmer, not feeling alone, reaching someone afterward, music), each with a suggested next step. Under 20 responses it shows counts instead of percents. Feedback stays anonymous; only a short key is kept when a note is marked read, never its words. The People who asked for a human list now shows Pacific times instead of the server's clock.",
    "why": "Feedback is where a person in danger might write something, and it should never sit unread under a percent. Research on using patient feedback says to group comments into themes, show what to act on, and keep every comment readable, because a word list alone misses context."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Action buttons stay in reach on every public page, and no more brown anywhere on the public site",
+   "kind": "Improved",
+   "what": "Every public page now keeps its main buttons within reach. When a page's buttons scroll out of sight, a small Actions bar appears at the top of the screen with the same buttons. On a form, the bar takes you to the form instead of sending it, so you still check what you typed. Every brown, tan, rust and burnt-orange color on the public pages is gone. The Share feedback box, the links, the main button on the welcome screen, the microphone level bar, the mute button, the partner and provider sign-in pages, the app icon color, the beige “In plain words” and note boxes on the information pages, and the diagrams on the Research and How it works pages now use the site's own sea-greens, violet and mint by day, and the night-blue, lavender and lantern gold in the evening. A palette guard now checks every public page as it is sent, so a brown color cannot come back. Toshay's photos are untouched.",
+   "why": "Toshay set the rule that the first thing on every screen says what it is about, and that action buttons sit at the top or stay in reach instead of at the very bottom, across the whole site. He also set the rule on December 12 that brown in any version is no longer a color on InnerLight, and that the colors must be brighter, more engaging and more vibrant. The Actions bar sits at the top so it never covers 988, the Crisis Text Line or the phone's own buttons."
   }
  ]
 }
