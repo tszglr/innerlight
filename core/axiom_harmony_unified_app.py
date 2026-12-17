@@ -34,6 +34,7 @@ from human_voice import synthesize as voice_synthesize, voice_provider, list_voi
 from zenisys_lab import ZENISYS_LAB_PAGE
 import watch_shell
 import vetting_checks
+import crisis_referrals
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
     get_resolution_tracker
@@ -14820,7 +14821,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v40", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v41", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14834,7 +14835,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16586,7 +16587,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v40")
+    return _info_page("Building in the open", inner, "updates-v41")
 
 
 @app.route("/console")
@@ -23241,25 +23242,85 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-referrals"]|safe }}
-    <h2 class="ledger" data-sec="sec-referrals">Crisis referrals — the count for the state report</h2>
+    <h2 class="ledger" data-sec="sec-referrals">Crisis referrals — the count, the laws, and the report draft</h2>
     <div class="panel">
-    <div class="hint">Each time the crisis protocol activates and 988 is put in front of a person, it is counted here — counts only, never content. This is the number for the state Office of Suicide Prevention report (due each July starting 2027).</div>
-    <div id="crisis-referrals"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
+    <div class="hint">Each time the crisis protocol activates and puts 988 in front of a person, it is counted here: counts only, never words, names or sessions. Below are the state laws that ask for this number, how long until each is due, and a ready draft of California's report for you to check. Sending any report is yours to do.</div>
+    <div id="cref-top"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
+    <div id="cref-report-box" style="margin-top:12px;"></div>
+    <details style="margin-top:12px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Laws that ask for this count, and when</summary><div id="cref-laws" style="margin-top:8px;"></div></details>
+    <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Every month counted</summary><div id="cref-months" style="margin-top:8px;"></div></details>
+    <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Do these laws cover InnerLight?</summary><div id="cref-cover" style="margin-top:8px;line-height:1.55;color:#1B2559;"></div></details>
     </div>
     <script>
-    (async function(){
-      try{
-        var r = await fetch('/api/admin/crisisreferrals'); if(!r.ok) return;
-        var d = await r.json();
-        var el = document.getElementById('crisis-referrals'); if(!el) return;
-        var months = Object.keys(d.by_month || {}).sort().reverse();
-        if(!months.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No crisis-protocol activations recorded yet. Counting began with this deploy.</i>'; return; }
-        var html = '<div style="font-weight:700;color:#6a3df0;margin-bottom:8px;">' + d.total + ' total activation' + (d.total===1?'':'s') + ' since counting began</div>';
-        for (var i=0; i<months.length; i++){
-          html += '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.12);"><span>' + months[i] + '</span><b style="color:#6a3df0;">' + d.by_month[months[i]] + '</b></div>';
-        }
-        el.innerHTML = html;
-      }catch(e){}
+    (function(){
+      function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function tile(n, label){ return '<div style="flex:1;min-width:110px;background:#F3EEFF;border-radius:12px;padding:10px 12px;"><div style="font-size:26px;font-weight:800;color:#6a3df0;">' + n + '</div><div style="font-size:13px;color:#1B2559;">' + label + '</div></div>'; }
+      function monthName(k){ var m = ['January','February','March','April','May','June','July','August','September','October','November','December']; var p = k.split('-'); return m[parseInt(p[1],10)-1] + ' ' + p[0]; }
+      async function showReport(year){
+        var box = document.getElementById('cref-report-box'); if(!box) return;
+        box.innerHTML = '<i style="color:rgba(27,37,89,.45);">Writing the draft&hellip;</i>';
+        try{
+          var r = await fetch('/api/admin/crisisreferrals/report?year=' + encodeURIComponent(year)); if(!r.ok) throw 0;
+          var d = await r.json();
+          var h = '<div style="border:2px solid #2F6BFF;border-radius:12px;padding:12px;background:#E8F0FF;">';
+          h += '<div style="font-weight:800;color:#1B2559;margin-bottom:6px;">California report draft for ' + esc(d.year) + ': ' + esc(d.count) + ' referral' + (d.count === 1 ? '' : 's') + '</div>';
+          h += '<div style="background:#FEF3C7;border-left:4px solid #F59E0B;padding:8px 10px;border-radius:8px;margin-bottom:8px;color:#1B2559;">' + esc(d.check) + '</div>';
+          h += '<pre id="cref-text" style="white-space:pre-wrap;background:#fff;border-radius:8px;padding:10px;font-size:13px;line-height:1.5;color:#1B2559;max-height:360px;overflow:auto;margin:0;"></pre>';
+          h += '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="cref-copy" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;">Copy the draft</button>';
+          h += '<a href="https://www.cdph.ca.gov/chc/ivpb/contact-us/" target="_blank" rel="noopener" style="background:#fff;color:#2F6BFF;border:1px solid #2F6BFF;border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none;">Open the state contact page</a></div>';
+          h += '<div style="font-size:13px;color:#1B2559;margin-top:8px;">' + esc(d.send_to) + '</div></div>';
+          box.innerHTML = h;
+          document.getElementById('cref-text').textContent = d.text;
+          document.getElementById('cref-copy').onclick = function(){
+            var b = this;
+            try { navigator.clipboard.writeText(d.text).then(function(){ b.textContent = 'Copied'; }, function(){ b.textContent = 'Select the text above to copy'; }); }
+            catch(e){ b.textContent = 'Select the text above to copy'; }
+          };
+        }catch(e){ box.innerHTML = '<div style="color:#C81E4A;">The draft could not be made just now. Please try again.</div>'; }
+      }
+      async function load(){
+        var top = document.getElementById('cref-top'); if(!top) return;
+        try{
+          var r = await fetch('/api/admin/crisisreferrals'); if(!r.ok) throw 0;
+          var d = await r.json();
+          var nx = d.next || {};
+          var h = '<div style="background:#E8F0FF;border-left:4px solid #2F6BFF;border-radius:10px;padding:10px 12px;font-weight:700;color:#1B2559;">' + esc(d.action) + '</div>';
+          h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">';
+          if (nx.covers) h += tile(nx.count_for_it || 0, 'counted for the ' + esc(nx.covers) + ' report');
+          h += tile(d.this_month, 'this month');
+          h += tile(d.total, 'since counting began');
+          if (d.reached_total != null) h += tile(d.reached_total, 'taps toward a real person, all help buttons');
+          h += '</div>';
+          if (d.gap) h += '<div style="background:#FEF3C7;border-left:4px solid #F59E0B;border-radius:10px;padding:8px 12px;margin-top:10px;color:#1B2559;">' + esc(d.gap) + '</div>';
+          if (nx.covers) h += '<div style="margin-top:10px;"><button type="button" id="cref-make" style="background:#6a3df0;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;">Make the California report draft for ' + esc(nx.covers) + '</button></div>';
+          top.innerHTML = h;
+          var mk = document.getElementById('cref-make'); if (mk) mk.onclick = function(){ showReport(nx.covers); };
+
+          var lw = '';
+          (d.laws || []).forEach(function(l){
+            var when = (l.days_left == null) ? esc(l.due_note) : (l.days_left < 0 ? 'Was due ' + esc(l.due) : (l.days_left + ' days left') + ' &middot; ' + esc(l.due_note));
+            var tag = l.source === 'law' ? '<span style="background:#E3F7EC;color:#138A52;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;">read from the law</span>' : '<span style="background:#FEF3C7;color:#1B2559;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;">from a secondary source, still to confirm</span>';
+            lw += '<div style="padding:8px 0;border-bottom:1px solid rgba(47,107,255,.12);">';
+            lw += '<div style="font-weight:800;color:#1B2559;">' + esc(l.state) + ' &middot; ' + esc(l.law) + ' ' + tag + '</div>';
+            lw += '<div style="color:#6a3df0;font-weight:700;margin-top:2px;">' + when + '</div>';
+            lw += '<div style="color:#1B2559;margin-top:2px;">' + esc(l.asks) + '</div>';
+            lw += '<div style="color:rgba(27,37,89,.7);font-size:13px;margin-top:2px;">Goes to: ' + esc(l.to) + ' &middot; <a href="' + esc(l.url) + '" target="_blank" rel="noopener">read it</a></div>';
+            lw += '</div>';
+          });
+          document.getElementById('cref-laws').innerHTML = lw || '<i>None listed.</i>';
+
+          var months = Object.keys(d.by_month || {});
+          var mh = '';
+          if (!months.length) mh = '<i style="color:rgba(27,37,89,.45);">No crisis-protocol activations recorded yet.</i>';
+          months.forEach(function(k){
+            var reach = (d.reached_by_month || {})[k];
+            mh += '<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.12);"><span>' + esc(monthName(k)) + '</span><span><b style="color:#6a3df0;">' + d.by_month[k] + '</b> referral' + (d.by_month[k] === 1 ? '' : 's') + (reach != null ? ' &middot; ' + reach + ' tap' + (reach === 1 ? '' : 's') + ' toward a person' : '') + '</span></div>';
+          });
+          document.getElementById('cref-months').innerHTML = mh;
+          document.getElementById('cref-cover').innerHTML = esc(d.coverage_note);
+        }catch(e){ top.innerHTML = '<div style="color:#C81E4A;">The count could not be loaded just now. Please refresh the page.</div>'; }
+      }
+      load();
     })();
     </script>
     {{ wc.close|safe }}
@@ -24387,7 +24448,7 @@ _CRISIS_REFERRALS_LOCK = threading.Lock()
 
 def record_crisis_referral():
     try:
-        month = time.strftime("%Y-%m")
+        month = crisis_referrals.month_key()   # Pacific time, so a calendar year lines up with California's
         with _CRISIS_REFERRALS_LOCK:
             try:
                 with open(_CRISIS_REFERRALS_FILE) as f:
@@ -24400,18 +24461,60 @@ def record_crisis_referral():
     except Exception as e:
         print("[InnerLight] crisis referral count failed:", e)
 
-@app.route("/api/admin/crisisreferrals")
-def admin_crisis_referrals():
-    if not _has_admin_access():
-        return jsonify({"error": "auth"}), 403
+def _crisis_referral_counts():
     try:
         with _CRISIS_REFERRALS_LOCK:
             with open(_CRISIS_REFERRALS_FILE) as f:
                 counts = json.load(f)
+        return counts if isinstance(counts, dict) else {}
     except Exception:
-        counts = {}
-    return jsonify({"status": "ok", "by_month": counts,
-                    "total": sum(counts.values())})
+        return {}
+
+
+def _reached_by_month():
+    """Taps on any help button toward a real person, added up by month from
+    the anonymous day counters (counts only; no sessions or words)."""
+    out = {}
+    try:
+        with _METRICS_LOCK:
+            m = _metrics_load()
+        for day, d in (m or {}).items():
+            if not isinstance(d, dict) or len(day) < 7:
+                continue
+            h = d.get("handoffs") or {}
+            n = sum(int(v) for v in h.values() if isinstance(v, (int, float)))
+            if n:
+                out[day[:7]] = out.get(day[:7], 0) + n
+    except Exception:
+        return {}
+    return out
+
+
+@app.route("/api/admin/crisisreferrals")
+def admin_crisis_referrals():
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    data = crisis_referrals.summarize(_crisis_referral_counts())
+    reached = _reached_by_month()
+    data["reached_by_month"] = reached
+    data["reached_total"] = sum(reached.values()) if reached else None
+    data["status"] = "ok"
+    return jsonify(data)
+
+
+@app.route("/api/admin/crisisreferrals/report")
+def admin_crisis_referrals_report():
+    """California's three-item report as plain text, for the founder to check
+    and send himself. The app never sends it."""
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    try:
+        year = int(request.args.get("year", ""))
+    except Exception:
+        year = crisis_referrals.pacific_now().year - 1
+    if year < 2025 or year > 2100:
+        return jsonify({"error": "year"}), 400
+    return jsonify(crisis_referrals.california_report(_crisis_referral_counts(), year))
 
 
 # ---- SONG PLAY TRACKING (founder visibility + control over randomization) ----
