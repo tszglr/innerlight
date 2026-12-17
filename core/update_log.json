@@ -2471,6 +2471,20 @@
    "kind": "Improved",
    "what": "The founder's research section on The Watch was rebuilt into a study room. A banner at the top names the next step. Plain checks follow, worst first: whether new sessions are coming in, how many camera pulse readings passed the quality check, a fairness question about skin tone, whether people who asked for a person were reached, and progress toward a 70-session pilot. A paperwork checklist (progression rules, pre-registration, consent wording, harms log, public involvement, data sharing) can be marked done. Labels were made honest: the camera pulse is a wellness estimate, not a medical reading; heart variability and the eye and mouth zones are marked experimental; track reactions now describe face movement, not feelings. The scientific method steps are kept, inside a tap-to-open box, and the research basis has a new dated list of what newer studies change.",
    "why": "The research boards had not changed since they were first built and only listed numbers. Newer studies show camera pulse readings drop out more often for darker skin, that face movement is not a reliable sign of feeling, and that people often calm down on their own after the worst moment. The founder needs the board to say this plainly and point to the next step."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: Live now opens on one line that says whether anything needs the founder",
+   "kind": "Improved",
+   "what": "The Live now screens on The Watch now open with a \"Right now\" line in red, amber or green. It says when someone asked for a person in the last 15 minutes and whether anyone is on call to take it, when someone has been here 15 minutes or more, when people are here and no one is on call, or that nothing needs the founder. Each line comes with one step and a button that opens the right screen. Times on Live now and in the night log now show Pacific time on a 12-hour clock instead of the server's clock, which ran 8 hours ahead. Each person's row shows how long they have been here, and the pulse is labeled as an estimate from the camera, not a medical reading. Test sessions are left out of the count.",
+   "why": "Live now showed readings but never said whether the founder needed to act. Research on crisis lines shows people hang up within a minute of waiting, and research on alerts shows that too many alarms get ignored, so the screen now shows one plain line and stays quiet when nothing needs him."
+  },
+  {
+   "date": "2026-12-17",
+   "title": "The Watch: action buttons moved to the top in Vetting, Crisis referrals and the study room",
+   "kind": "Improved",
+   "what": "Following the founder's new rule for every screen, these three sections now open with what they are about and the buttons to act on it. Vetting shows its summary and the providers first, with each provider's Mark vetted, Reject or Promote buttons right under their name; adding a provider by hand and the explanation of how vetting works moved into tap-to-open boxes below. Crisis referrals puts the button that makes the California report draft right under the next-step line, puts Copy and Open the state contact page above the draft, and moves its explanation to a tap-to-open box at the end. The study room puts the paperwork checklist, with its Mark done buttons, right under the next-step banner.",
+   "why": "The founder asked that no screen make him scroll to the bottom to find what it is about or the button to act on it."
   }
  ]
 }

@@ -193,18 +193,20 @@ def render_html(result: dict, paperwork_done: dict | None = None) -> str:
                'The lines that turn a check red or amber (a %d-session pilot goal, under %d%% of pulse readings passing, '
                '%d days with no sessions) are starting suggestions for you to confirm or change.</div>'
                % (PILOT_TARGET, int(MEASURED_FLOOR * 100), QUIET_DAYS))
-    # paperwork
+    # paperwork: placed right under the next-step banner so its buttons are in reach
+    pw = []
     left = [p for p in PAPERWORK if not done.get(p[0])]
-    out.append('<details style="margin-top:12px;" %s><summary style="cursor:pointer;font-weight:800;color:#1B2559;">Study paperwork: %d of %d done%s</summary>'
-               % ("open" if left else "", len(PAPERWORK) - len(left), len(PAPERWORK),
+    pw.append('<details style="margin-top:10px;background:#F8FAFF;border:1px solid rgba(47,107,255,.2);border-radius:10px;padding:8px 12px;"%s><summary style="cursor:pointer;font-weight:800;color:#1B2559;">Study paperwork: %d of %d done%s (tap to mark items done)</summary>'
+               % ("", len(PAPERWORK) - len(left), len(PAPERWORK),
                   (" &middot; next: " + e(left[0][1].lower())) if left else ""))
     for key, words, why in PAPERWORK:
         ok = bool(done.get(key))
-        out.append('<div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(47,107,255,.12);color:#1B2559;">'
+        pw.append('<div style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(47,107,255,.12);color:#1B2559;">'
                    '<button type="button" class="sb-pw" data-key="%s" data-done="%s" style="min-width:96px;border-radius:999px;padding:5px 10px;font-weight:700;cursor:pointer;%s">%s</button>'
                    '<div><div>%s</div><div style="font-size:12px;color:rgba(27,37,89,.65);">%s</div></div></div>'
                    % (key, "1" if ok else "0",
                       "background:#E3F7EC;color:#138A52;border:1px solid #138A52;" if ok else "background:#fff;color:#2F6BFF;border:1px solid #2F6BFF;",
                       "Done" if ok else "Mark done", e(words), e(why)))
-    out.append('</details>')
+    pw.append('</details>')
+    out[1:1] = pw
     return "".join(out)

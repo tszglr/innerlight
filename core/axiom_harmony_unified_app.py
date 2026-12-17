@@ -36,6 +36,7 @@ import watch_shell
 import vetting_checks
 import crisis_referrals
 import study_board
+import live_now
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
     get_resolution_tracker
@@ -14822,7 +14823,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v42", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v43", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14836,7 +14837,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16588,7 +16589,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v42")
+    return _info_page("Building in the open", inner, "updates-v43")
 
 
 @app.route("/console")
@@ -18497,12 +18498,31 @@ def bio_ping():
         _live_cleanup("bio:", 180)
     return jsonify({"status": "ok"})
 
+def _oncall_roles_on():
+    """How many On Call roles are switched on right now (0 if unknown)."""
+    try:
+        with _ONCALL_LOCK:
+            conn = _oncall_db()
+            try:
+                row = conn.execute(
+                    "SELECT COUNT(*) FROM provider_availability WHERE available=1").fetchone()
+            finally:
+                conn.close()
+        return int(row[0] or 0)
+    except Exception:
+        return 0
+
 @app.route("/api/admin/bio/live")
 def admin_bio_live():
     if not _has_watch_access():
         return jsonify({"error": "auth"}), 403
     if session.get("sim_mode"):
-        return jsonify(_sim_mirror_bio())
+        _sd = _sim_mirror_bio()
+        try:
+            _sd["action"] = live_now.live_action(_sd.get("active") or [], len(_PROVIDER_ROLES), [])
+        except Exception:
+            pass
+        return jsonify(_sd)
     now = time.time()
     with _BIO_LOCK:
         live = _live_all("bio:")
@@ -18532,7 +18552,13 @@ def admin_bio_live():
                 "lw": v.get("lw", ""), "ls": v.get("ls", ""), "la": v.get("la", "")
             })
     last_write = max([v.get("last", 0) for v in live.values()], default=0)
-    return jsonify({"active": active, "count": len(active), "server_time": time.strftime("%H:%M:%S"),
+    try:
+        action = live_now.live_action(active, _oncall_roles_on(), _live_get("reaches") or [], now)
+    except Exception as _e:
+        print("[InnerLight] live action line failed:", _e)
+        action = None
+    return jsonify({"active": active, "count": len(active), "action": action,
+                    "server_time": live_now.pacific_clock(now) + " Pacific",
                     "store": "shared", "last_write_ago": (int(now - last_write) if last_write else None)})
 
 
@@ -19342,7 +19368,7 @@ def metrics_event():
         tot["count"] += 1
         _live_set("total", tot)
         feed = _live_get("feed") or []
-        feed.append({"t": time.strftime("%H:%M:%S"), "type": etype,
+        feed.append({"t": live_now.pacific_hms(), "type": etype,
                      "val": (str(value)[:24] if value is not None else ""),
                      "sid": sid[:4] + "\u2026"})
         _live_set("feed", feed[-60:])
@@ -22239,7 +22265,7 @@ def admin_dashboard():
    opacity:0;transform:translateY(10px);transition:opacity 1.9s ease, transform 1.9s ease;}
  .log-line.shown{opacity:1;transform:none;}
  .log-line.dimming{opacity:.35;}
- .log-time{font-family:var(--serif);font-size:13px;color:rgba(106,61,240,.55);min-width:46px;font-variant-numeric:tabular-nums;}
+ .log-time{font-family:var(--serif);font-size:13px;color:rgba(106,61,240,.55);min-width:62px;font-variant-numeric:tabular-nums;}
  .log-text{font-family:var(--serif);font-size:16.5px;line-height:1.65;color:var(--cream-dim);}
  .log-text em{color:rgba(106,61,240,.9);font-style:normal;}
  .vow{text-align:center;padding-top:88px;font-family:var(--serif);font-style:italic;font-size:13.5px;
@@ -22401,7 +22427,7 @@ def admin_dashboard():
   {{ wc.tools|safe }}
   {{ wc.find|safe }}
   {{ wc.glance|safe }}
-  {{ wh["sec-field"]|safe }}<section class="field-wrap" aria-label="People being held right now">
+  {{ wh["sec-field"]|safe }}<div class="live-act" style="margin:0 0 12px;"></div><section class="field-wrap" aria-label="People being held right now">
     <div class="field-frame">
       <div class="field-caption">each light is a person, held anonymously</div>
       <div class="field-empty" id="fieldEmpty" style="opacity:0;">no one needs carrying this minute. the room stays lit anyway.</div>
@@ -22744,8 +22770,10 @@ def admin_dashboard():
     {{ wh["sec-vetting"]|safe }}
     <h2 class="ledger" id="vetting" data-sec="sec-vetting">Vetting — the app checks the official lists, then you decide</h2>
     <div class="panel">
-    <div class="hint">Principle 4, kept: we do not toss a person to just any provider. When a provider signs up on the Join page, or you add one here, the app checks the official public lists on its own: the national provider registry, the federal exclusion list, California&rsquo;s Medi-Cal suspended list, and the State Bar for attorneys. It checks every provider again each month. A few sites do not allow automatic searching (the license board and the sex offender registry), so the app opens them for you and you tell it what you saw. Nothing here approves, rejects or removes anyone by itself: you decide. Only after you mark someone <b style="color:#6a3df0;">Vetted</b> can you, by choice, promote them into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
     <div id="vt-summary" style="margin:12px 0 4px;"></div>
+    <div id="vt-code" style="display:none;background:rgba(47,107,255,.1);border:1px solid rgba(47,107,255,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
+    <div id="vt-list"><i style="color:rgba(27,37,89,.45);">Loading the vetting board&hellip;</i></div>
+    <details style="margin-top:14px;"><summary style="cursor:pointer;font-weight:800;color:#1b2559;">Add a provider by hand</summary>
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:14px 0 14px;">
       <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
         <input id="vt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:210px;"></div>
@@ -22775,8 +22803,10 @@ def admin_dashboard():
         <textarea id="vt-notes" placeholder="What the license / bar record showed. Any identifiers are scrubbed before saving." style="width:100%;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-height:52px;"></textarea></div>
       <button id="vt-create" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;">Add and check</button>
     </div>
-    <div id="vt-code" style="display:none;background:rgba(47,107,255,.1);border:1px solid rgba(47,107,255,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
-    <div id="vt-list"><i style="color:rgba(27,37,89,.45);">Loading the vetting board&hellip;</i></div>
+    </details>
+    <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:800;color:#1b2559;">How vetting works</summary>
+    <div class="hint">Principle 4, kept: we do not toss a person to just any provider. When a provider signs up on the Join page, or you add one here, the app checks the official public lists on its own: the national provider registry, the federal exclusion list, California&rsquo;s Medi-Cal suspended list, and the State Bar for attorneys. It checks every provider again each month. A few sites do not allow automatic searching (the license board and the sex offender registry), so the app opens them for you and you tell it what you saw. Nothing here approves, rejects or removes anyone by itself: you decide. Only after you mark someone <b style="color:#6a3df0;">Vetted</b> can you, by choice, promote them into Partners or light their role on the On-Call board. This engine holds provider records only &mdash; never any person&rsquo;s words or identity.</div>
+    </details>
     </div>
     <style>
       .vt-card{border:1px solid rgba(47,107,255,.16);border-radius:16px;padding:14px 16px;margin:12px 0;background:#ffffff;}
@@ -22942,9 +22972,9 @@ def admin_dashboard():
               + '<div style="font-size:11px;color:rgba(27,37,89,.45);margin-top:2px;">Added ' + esc(p.created_at) + (p.decided_at ? ' &middot; decided ' + esc(p.decided_at) : '') + (p.discipline_checked ? ' &middot; discipline checked' : '') + '</div></div>'
               + '<div style="text-align:right;">' + statusPill(p.status, p.is_sample) + '</div>'
               + '</div>'
+              + (actions ? '<div style="margin-top:6px;">' + actions + '</div>' : '')
               + checksHtml(p)
               + (p.due ? '<div style="font-size:12.5px;color:#1b2559;background:#FEF3C7;border-radius:10px;padding:7px 11px;margin-top:6px;">' + esc(p.due) + '</div>' : '')
-              + (actions ? '<div style="margin-top:6px;">' + actions + '</div>' : '')
               + appHtml(p.application) + '</div>';
           }).join('');
         }catch(e){}
@@ -23254,12 +23284,14 @@ def admin_dashboard():
     {{ wh["sec-referrals"]|safe }}
     <h2 class="ledger" data-sec="sec-referrals">Crisis referrals — the count, the laws, and the report draft</h2>
     <div class="panel">
-    <div class="hint">Each time the crisis protocol activates and puts 988 in front of a person, it is counted here: counts only, never words, names or sessions. Below are the state laws that ask for this number, how long until each is due, and a ready draft of California's report for you to check. Sending any report is yours to do.</div>
     <div id="cref-top"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
     <div id="cref-report-box" style="margin-top:12px;"></div>
     <details style="margin-top:12px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Laws that ask for this count, and when</summary><div id="cref-laws" style="margin-top:8px;"></div></details>
     <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Every month counted</summary><div id="cref-months" style="margin-top:8px;"></div></details>
     <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Do these laws cover InnerLight?</summary><div id="cref-cover" style="margin-top:8px;line-height:1.55;color:#1B2559;"></div></details>
+    <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">What this counts</summary>
+    <div class="hint">Each time the crisis protocol activates and puts 988 in front of a person, it is counted here: counts only, never words, names or sessions. Below are the state laws that ask for this number, how long until each is due, and a ready draft of California's report for you to check. Sending any report is yours to do.</div>
+    </details>
     </div>
     <script>
     (function(){
@@ -23275,11 +23307,12 @@ def admin_dashboard():
           var h = '<div style="border:2px solid #2F6BFF;border-radius:12px;padding:12px;background:#E8F0FF;">';
           h += '<div style="font-weight:800;color:#1B2559;margin-bottom:6px;">California report draft for ' + esc(d.year) + ': ' + esc(d.count) + ' referral' + (d.count === 1 ? '' : 's') + '</div>';
           h += '<div style="background:#FEF3C7;border-left:4px solid #F59E0B;padding:8px 10px;border-radius:8px;margin-bottom:8px;color:#1B2559;">' + esc(d.check) + '</div>';
-          h += '<pre id="cref-text" style="white-space:pre-wrap;background:#fff;border-radius:8px;padding:10px;font-size:13px;line-height:1.5;color:#1B2559;max-height:360px;overflow:auto;margin:0;"></pre>';
-          h += '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="cref-copy" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;">Copy the draft</button>';
+          h += '<div style="margin:0 0 8px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="cref-copy" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;">Copy the draft</button>';
           h += '<a href="https://www.cdph.ca.gov/chc/ivpb/contact-us/" target="_blank" rel="noopener" style="background:#fff;color:#2F6BFF;border:1px solid #2F6BFF;border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none;">Open the state contact page</a></div>';
+          h += '<pre id="cref-text" style="white-space:pre-wrap;background:#fff;border-radius:8px;padding:10px;font-size:13px;line-height:1.5;color:#1B2559;max-height:360px;overflow:auto;margin:0;"></pre>';
           h += '<div style="font-size:13px;color:#1B2559;margin-top:8px;">' + esc(d.send_to) + '</div></div>';
           box.innerHTML = h;
+          try { box.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){}
           document.getElementById('cref-text').textContent = d.text;
           document.getElementById('cref-copy').onclick = function(){
             var b = this;
@@ -23295,6 +23328,7 @@ def admin_dashboard():
           var d = await r.json();
           var nx = d.next || {};
           var h = '<div style="background:#E8F0FF;border-left:4px solid #2F6BFF;border-radius:10px;padding:10px 12px;font-weight:700;color:#1B2559;">' + esc(d.action) + '</div>';
+          if (nx.covers) h += '<div style="margin-top:10px;"><button type="button" id="cref-make" style="background:#6a3df0;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;">Make the California report draft for ' + esc(nx.covers) + '</button></div>';
           h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">';
           if (nx.covers) h += tile(nx.count_for_it || 0, 'counted for the ' + esc(nx.covers) + ' report');
           h += tile(d.this_month, 'this month');
@@ -23302,7 +23336,6 @@ def admin_dashboard():
           if (d.reached_total != null) h += tile(d.reached_total, 'taps toward a real person, all help buttons');
           h += '</div>';
           if (d.gap) h += '<div style="background:#FEF3C7;border-left:4px solid #F59E0B;border-radius:10px;padding:8px 12px;margin-top:10px;color:#1B2559;">' + esc(d.gap) + '</div>';
-          if (nx.covers) h += '<div style="margin-top:10px;"><button type="button" id="cref-make" style="background:#6a3df0;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;">Make the California report draft for ' + esc(nx.covers) + '</button></div>';
           top.innerHTML = h;
           var mk = document.getElementById('cref-make'); if (mk) mk.onclick = function(){ showReport(nx.covers); };
 
@@ -23444,9 +23477,10 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-live"]|safe }}
-    <h2 class="ledger" id="live" data-sec="sec-live">Live sessions — real-time biometric monitor</h2>
+    <h2 class="ledger" id="live" data-sec="sec-live">Live sessions — who is here right now</h2>
+    <div class="live-act" style="margin:0 0 12px;"></div>
     <div class="panel">
-    <div class="hint">Anonymous, live. Each person currently using InnerLight appears here — heart rate, calm state, and a moving trend line, updating every few seconds. No names, no words, just the signal. The small line at the right is that person&rsquo;s heart over the last minutes &mdash; a line drifting downward means a body settling. <span id="bio-clock" style="float:right;"></span></div>
+    <div class="hint">Anonymous, live. Each person using InnerLight right now appears here, with how long they have been here, an estimated pulse from the camera, a calm reading, and a moving trend line, updating every few seconds. No names, no words. The pulse is a wellness estimate, not a medical reading, and is less accurate when the heart is racing. The small line at the right is that person&rsquo;s estimated pulse over the last minutes; a line drifting down may mean a body settling. <span id="bio-clock" style="float:right;"></span></div>
     <div id="bio-live-list"><i style="color:rgba(27,37,89,.45);">Waiting for a live session…</i></div>
     </div>
     {{ wc.close|safe }}
@@ -24052,19 +24086,35 @@ def admin_dashboard():
       +'body: <b>'+w(p.lb)+'</b> · face: <b>'+w(p.lf)+'</b> · words: <b>'+w(p.lw)+'</b> · self (slider): <b>'+(p.ls||'not moved')+'</b>'
       +(ag?' · '+ag:'')+' · '+hv+'</div>';
   }
+  function renderLiveAction(a){
+    var els=document.querySelectorAll('.live-act'); if(!els.length) return;
+    var html='';
+    if(a && a.line){
+      var pal={red:['#FDE8EE','#C81E4A','Needs you now'],amber:['#FEF3C7','#F59E0B','Worth knowing'],green:['#E3F7EC','#138A52','No concern']}[a.colour]||['#EEF2FF','#2F6BFF',''];
+      html='<div style="background:'+pal[0]+';border-left:6px solid '+pal[1]+';border-radius:12px;padding:12px 14px;color:#1B2559;">'
+        +'<div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:'+pal[1]+';">Right now &middot; '+pal[2]+'</div>'
+        +'<div style="font-size:16px;font-weight:800;margin-top:2px;">'+esc(a.line)+'</div>'
+        +(a.step?'<div style="font-size:13.5px;margin-top:4px;">'+esc(a.step)+'</div>':'')
+        +(a.colour!=='green' && a.jump?'<a href="#open='+esc(a.jump)+'" style="display:inline-block;margin-top:8px;background:'+pal[1]+';color:'+(a.colour==='amber'?'#1B2559':'#ffffff')+';border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none;">Open it</a>':'')
+        +'</div>';
+    }
+    for(var i=0;i<els.length;i++){ els[i].innerHTML=html; }
+  }
   function renderBioList(d){
-    var clk=document.getElementById('bio-clock'); if(clk) clk.textContent='server '+(d.server_time||'');
+    renderLiveAction(d.action);
+    var clk=document.getElementById('bio-clock'); if(clk) clk.textContent='updated '+(d.server_time||'');
     var el=document.getElementById('bio-live-list'); if(!el) return;
     if(!d.active||!d.active.length){ el.innerHTML='<i style="color:rgba(27,37,89,.45);">No live sessions right now. When someone is using InnerLight, they appear here live — with or without a heart reading.</i>'; return; }
     el.innerHTML=d.active.map(function(p){
-      var heldTxt = (p.held_min != null) ? ('held ' + Math.max(1, Math.round(p.held_min)) + ' min') : '';
+      var heldTxt = (p.held_min != null) ? ('here ' + Math.max(1, Math.round(p.held_min)) + ' min') : '';
+      if (p.held_min != null && p.held_min >= 15) heldTxt = '<b style="color:#C81E4A;">' + heldTxt + '</b>';
       var left = '<div style="min-width:96px;"><b style="color:#6a3df0;">'+p.who+'</b><div style="font-size:11px;color:rgba(27,37,89,.45);">'+p.ago+'s ago'+(heldTxt?' · '+heldTxt:'')+'</div></div>';
       if (p.bpm && p.hasheart){
         return '<div style="padding:10px 0;border-bottom:1px solid rgba(47,107,255,.1);">'
           +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">'
           + left
-          +'<div style="text-align:center;"><span style="font-size:26px;font-family:Georgia,serif;">'+p.bpm+'</span> <span style="font-size:12px;color:rgba(27,37,89,.55);">bpm</span>'
-          +'<div style="font-size:11px;color:rgba(27,37,89,.45);">baseline '+(p.base||p.bpm)+'</div></div>'
+          +'<div style="text-align:center;"><span style="font-size:26px;font-family:Georgia,serif;">'+p.bpm+'</span> <span style="font-size:12px;color:rgba(27,37,89,.55);">bpm, est.</span>'
+          +'<div style="font-size:11px;color:rgba(27,37,89,.45);">their start '+(p.base||p.bpm)+'</div></div>'
           +'<div style="text-align:center;color:'+stateColor(p.state)+';font-size:13px;font-weight:700;min-width:120px;">'+stateWord(p.state)
           +'<div style="font-size:10.5px;color:rgba(27,37,89,.45);font-weight:400;">'+(p.tier||'')+(p.face?' · '+p.face:'')+'</div></div>'
           +'<div>'+spark(p.spark)+'</div>'
@@ -24107,10 +24157,10 @@ def admin_dashboard():
     hesitation:    function(){ return 'Someone typed a thought, then let it go unsent.'; },
     lane_switch:   function(v){ return v ? 'The music shifted to <em>'+esc(v)+'</em> to follow someone.' : 'The music shifted lanes to follow someone.'; },
     scene_change:  function(v){ return v ? 'Someone chose a new sky — <em>'+esc(v)+'</em>.' : 'Someone chose a new sky.'; },
-    handoff_click: function(v){ return 'Someone reached toward human help'+(v?' — <em>'+esc(v)+'</em>':'')+'. The bridge held.'; },
+    handoff_click: function(v){ return 'Someone tapped toward human help'+(v?' — <em>'+esc(v)+'</em>':'')+'.'; },
     help_requested:function(){ return 'Someone asked for a human. The request is in the ledger below.'; },
     first_sound_ms:function(v){ var s=Math.round(parseFloat(v)/1000); return isFinite(s)?('Sound arrived <em>'+s+' second'+(s===1?'':'s')+'</em> after the door opened.'):null; },
-    bloom:         function(){ return 'A small bloom — someone visibly eased.'; },
+    bloom:         function(){ return 'A small bloom — someone&rsquo;s face eased.'; },
     track_skip:    function(){ return 'A song was gently let go of.'; },
     listen_autostop:function(){ return 'The room fell quiet on its own, as designed.'; },
     lowlight_rescue:function(){ return 'The room brightened itself for someone sitting in the dark.'; },
@@ -24129,6 +24179,11 @@ def admin_dashboard():
     rows.forEach(function(r0,i0){ if (i0>=4) r0.classList.add('dimming'); });
     if (rows.length > 6) logEl.removeChild(rows[rows.length-1]);
   }
+  function clock12(hm){
+    var h=parseInt(hm.slice(0,2),10), mm=hm.slice(3,5);
+    if(!isFinite(h)||mm.length<2) return hm;
+    return ((h%12)||12)+':'+mm+(h<12?' AM':' PM');
+  }
   async function pollLog(){
     try{
       var r = await fetch('/api/admin/live'); if(!r.ok) return;
@@ -24145,7 +24200,7 @@ def admin_dashboard():
         var sig = ev.t + '|' + ev.type + '|' + (ev.val||'');
         if (seenLog[sig]) continue;
         seenLog[sig] = true;
-        (function(txt, hm, delay){ setTimeout(function(){ addLog(txt, hm); }, delay); })(text, (ev.t||'').slice(0,5), 300 + stagger*1100);
+        (function(txt, hm, delay){ setTimeout(function(){ addLog(txt, hm); }, delay); })(text, clock12((ev.t||'').slice(0,5)), 300 + stagger*1100);
         stagger++;
       }
     }catch(e){}
