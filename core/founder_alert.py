@@ -392,9 +392,33 @@ def register_founder_alert(app, G):
                        key=lambda a: a["created"], reverse=True)
         last = tests[0] if tests else None
         phone = {"setup": st, "state": "not_set_up", "detail": ""}
-        if not (st["pushover"] and st["call"]):
-            missing = [n for n, ok in (("Pushover", st["pushover"]), ("the phone call", st["call"])) if not ok]
-            phone.update(state="not_set_up", detail="Not set up yet: " + " and ".join(missing) + ".")
+        if not (st["pushover"] or st["call"]):
+            phone.update(state="not_set_up", detail="Not set up yet: Pushover and the phone call.")
+        elif not (st["pushover"] and st["call"]):
+            # Only one way is set up. He can test that one way now, but the
+            # sign can never be green until both ways reach him and he confirms.
+            have, missing = ("Pushover", "the phone call") if st["pushover"] else ("the phone call", "Pushover")
+            if last and last.get("state") == "ringing" and time.time() - last["created"] < TEST_UNCONFIRMED_RED_S:
+                phone.update(state="waiting", test_id=last["id"],
+                             pushover=last["pushover"].get("status") if last["ways"].get("pushover") else "not set up",
+                             call=last["call"].get("status") if last["ways"].get("call") else "not set up",
+                             detail=("Test sent. Press Acknowledge in Pushover." if st["pushover"]
+                                     else "Test sent. Type the code you hear on the call."))
+            else:
+                done = None
+                if last and last.get("state") == "confirmed" and last["ways"].get("pushover" if st["pushover"] else "call"):
+                    done = last.get("seen_at")
+                if done:
+                    phone.update(confirmed_one_at=done,
+                                 detail=have[0].upper() + have[1:] + " reached you: you confirmed the test. "
+                                 + missing[0].upper() + missing[1:] + " is not set up yet, so this sign stays not ready.")
+                elif last and last.get("state") in ("unanswered", "ringing"):
+                    phone.update(detail="The last test of " + have + " was not confirmed. "
+                                 + missing[0].upper() + missing[1:] + " is not set up yet.")
+                else:
+                    phone.update(detail=have[0].upper() + have[1:] + " is set up and can be tested now. "
+                                 + missing[0].upper() + missing[1:] + " is not set up yet, so this sign stays not ready.")
+                phone["state"] = "half"
         elif not last:
             phone.update(state="not_tested", detail="Set up, but never tested. Press Send a test.")
         else:

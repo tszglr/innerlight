@@ -141,7 +141,7 @@ function row(kind, sym, title, text, extra){ return '<div class="row"><div class
 async function post(url, body){ var r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})}); var d = {}; try{ d = await r.json(); }catch(e){} d._http = r.status; return d; }
 
 var PHONE = {ready:['ok','&#10003;','Your phone: ready'], waiting:['wait','&#8230;','Your phone: test sent'],
-  not_set_up:['bad','!','Your phone: not set up'], not_tested:['warn','!','Your phone: not tested yet'],
+  not_set_up:['bad','!','Your phone: not set up'], half:['warn','!','Your phone: only one way set up'], not_tested:['warn','!','Your phone: not tested yet'],
   stale:['warn','!','Your phone: test too old'], failed:['bad','!','Your phone: last test not confirmed']};
 var VIDEO = {ready:['ok','&#10003;','Video room: ready'], waiting:['wait','&#8230;','Video room: test open'],
   backup:['warn','!','Video room: backup only'], not_tested:['warn','!','Video room: not tested yet'],
