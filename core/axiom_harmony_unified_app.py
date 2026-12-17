@@ -1222,12 +1222,12 @@ PUBLIC_PAGE = """
     }
     #welcome-gate .gate-scrim-bottom {
       background:linear-gradient(to top, rgba(var(--g-scrim),.55), rgba(var(--g-scrim),.18) 30%, transparent 45%); }
-    .gate-living { opacity:0; transition:opacity 1.4s ease; }
-    .gate-living.on { opacity:1; }
-    .scene-living { position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
-      opacity:0; transition:opacity 1.2s ease; }
-    .scene-living.on { opacity:1; }
-    @media (prefers-reduced-motion: reduce) { .gate-living, .scene-living { display:none !important; } }
+    .gate-live { opacity:0; transition:opacity 1.4s ease; }
+    .gate-live.on { opacity:1; }
+    .scene-live { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none;
+      opacity:0; transition:opacity 1.2s ease; background:transparent; }
+    .scene-live.on { opacity:1; }
+    @media (prefers-reduced-motion: reduce) { .gate-live, .scene-live { display:none !important; } }
     /* ============ NOTHING FLOATS OVER THE WORDS (Dec 11, 2026, founder's request) ============
        The founder found the language button, the day/evening switch, the 988 button,
        the camera picture and "Focus with me" sitting on top of the page and hiding
@@ -8119,340 +8119,123 @@ PUBLIC_PAGE = """
     })();
     </script>
     <script>
-    // ===================== LIVING PHOTOS (Portal style) =====================
-    // Added December 11, 2026, with the founder's approval. His own photographs
-    // are brought to life in place: water ripples, leaves and branches sway,
-    // clouds drift, light breathes, stars twinkle softly. Nothing is replaced,
-    // swapped or removed: the motion is drawn from the same photo, live, on the
-    // person's own device (no video download, so the page stays fast).
-    // Safety: never covers or delays 988 / live help (it sits under everything,
-    // with no taps), no flashing (every cycle is 1.4 seconds or slower), and
-    // Reduce Motion means the still photo only. If the device cannot draw it,
-    // the still photo simply stays.
+    // ===================== LIVE PHOTOS (rebuilt Dec 17, 2026) =====================
+    // The founder's own photographs, each with its own short moving loop made
+    // from that photo alone: leaves and branches move the way wind moves them,
+    // clouds and water drift, and every solid thing (rails, stone, trunks,
+    // buildings, ground) stays exactly still. The earlier on-device bending of
+    // the whole picture was retired because it looked like a ripple.
+    // Each loop is a small, muted, silent video that plays over the still
+    // photo (the still photo stays under it, so the page never waits on it).
+    // Safety: it sits under everything with no taps, never covers 988 or live
+    // help, has no flashing, and Reduce Motion, Data Saver, Low Power Mode or
+    // any playback trouble simply leave the still photo.
     (function(){
-      var RM = false;
+      var RM = false, SAVE = false;
       try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
-      var LIVES = [];
+      try { var cn = navigator.connection; SAVE = !!(cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))); } catch(e){}
       window.ILLiving = { story: function(){}, gate: function(){} };
-      if (RM) return;
-
-      // What moves in each photo (matched by file name, so the re-lit versions
-      // of a photo move the same way). Founder's rule, Dec 11, 2026, for every
-      // photo, forever: EVERY part of EVERY photo is alive, at a micro level.
-      // Each photo has its own motion map, made from that photo alone:
-      //   - groups of leaves and branches sway together in the wind,
-      //   - every small piece (each petal, leaf, needle, grass blade, ripple)
-      //     also moves on its own path and timing,
-      //   - (Dec 12) every piece has two unrelated rhythms whose speed rises and
-      //     falls on its own, and wind gusts reach each piece at its own moment,
-      //     so no two petals or leaves ever move together; each sunflower petal
-      //     is found and hinged at the seed disk, and the seeds move on their own,
-      //   - (Dec 12) solid fruit (peppers, chilis, peaches) never bends: each one
-      //     swings as one stiff piece from its stem, on its own timing,
-      //   - sky, haze, mist and water flow, and light glints, twinkles and drifts.
-      // Solid things (pots, stones, fences, houses, road, steel rails) do not
-      // sway, because swaying stone looks fake; light and shadows move over them.
-      // Each entry: [sway px, seconds per sway, flutter px, flow px per loop,
-      // seconds per flow loop, 1 if it also has a light map].
-      var MOTION = {
-        photo_1_rosemary: [4.6, 3.3, 0.9, 0.01, 8.0, 0],
-        photo_2_sunset_trees: [2.62, 4.4, 6.46, 39.81, 10, 1],
-        photo_3_moon_night: [1.33, 6.0, 3.76, 0.01, 8.0, 1],
-        photo_4_moon_day: [2.49, 5.0, 4.33, 39.78, 12, 1],
-        photo_5_sunflower: [4.6, 3.4, 0.9, 27.54, 8.0, 0],
-        photo_6_golden_horizon: [2.01, 5.0, 6.72, 52.02, 12, 1],
-        photo_7_moon_leaves: [2.52, 4.6, 8.61, 24.48, 12, 1],
-        photo_8_lettuce: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
-        photo_9_wave: [4.65, 4.0, 4.9, 54.97, 4.5, 1],
-        photo_10_pepper: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
-        photo_11_red_pepper: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
-        photo_12_sunflowers: [5.8, 3.6, 1.1, 0.01, 8.0, 0],
-        photo_13_pine_stars: [2.01, 4.8, 6.01, 18.36, 14, 1],
-        photo_14_moon_haze: [1.32, 5.5, 3.08, 21.42, 12, 1],
-        photo_16_canopy_sky: [2.52, 4.2, 6.79, 27.54, 11, 1],
-        photo_17_pumpkin_garden: [4.6, 3.6, 0.9, 0.01, 8.0, 0],
-        photo_19_bougainvillea: [4.6, 4.2, 0.9, 0.01, 8.0, 0],
-        photo_20_trunks_fronds: [2.7, 4.0, 9.22, 21.18, 10, 1],
-        photo_21_peaches: [4.6, 4.0, 0.9, 0.01, 8.0, 0],
-        photo_22_chilis: [4.6, 3.7, 0.9, 0.01, 8.0, 0],
-        photo_23_rosemary_mist: [4.6, 3.8, 0.9, 39.78, 3.0, 0],
-        photo_24_lavender_drops: [4.6, 3.6, 0.9, 0.01, 8.0, 0],
-        photo_25_meadow_grasses: [4.6, 3.6, 0.9, 0.01, 8.0, 0]
-      };
-      function profileFor(src) {
-        src = String(src || '');
-        for (var k in MOTION) {
-          if (!MOTION.hasOwnProperty(k)) continue;
-          if (src.indexOf(k + '.') >= 0 || src.indexOf(k + '_') >= 0) {
-            var e = MOTION[k];
-            return { map: '/scenes/motion/' + k + '.webp', light: e[5] ? '/scenes/motion/' + k + '_light.webp' : '',
-                     sway: e[0], period: e[1], flutter: e[2], flow: e[3], flowT: e[4] };
-          }
-        }
-        return null;
+      if (RM || SAVE) return;
+      // Photos that have a moving loop, by file name (re-lit versions included).
+      var LIVE = ["gen_photo_10_pepper_dream", "gen_photo_10_pepper_golden", "gen_photo_12_sunflowers_dusk", "gen_photo_12_sunflowers_golden", "gen_photo_1_rosemary_dawn", "gen_photo_1_rosemary_dream", "gen_photo_1_rosemary_golden", "gen_photo_4_moon_day_dawn", "gen_photo_4_moon_day_moonlight", "gen_photo_5_sunflower_dream", "gen_photo_5_sunflower_dusk", "gen_photo_5_sunflower_golden", "gen_photo_6_golden_horizon_dawn", "gen_photo_6_golden_horizon_dream", "gen_photo_6_golden_horizon_dusk", "gen_photo_7_moon_leaves_dream", "gen_photo_7_moon_leaves_moonlight", "gen_photo_9_wave_dawn", "gen_photo_9_wave_dream", "photo_10_pepper", "photo_11_red_pepper", "photo_12_sunflowers", "photo_13_pine_stars", "photo_14_moon_haze", "photo_16_canopy_sky", "photo_17_pumpkin_garden", "photo_19_bougainvillea", "photo_1_rosemary", "photo_20_trunks_fronds", "photo_21_peaches", "photo_22_chilis", "photo_23_rosemary_mist", "photo_24_lavender_drops", "photo_25_meadow_grasses", "photo_26_bird_of_paradise", "photo_27_orange_tree", "photo_28_golden_cypress", "photo_29_silver_tree_sky", "photo_2_sunset_trees", "photo_30_rosemary_hedge_blooms", "photo_31_treetops_sky", "photo_32_clouds_blue_sky", "photo_33_pink_roses", "photo_34_orange_tree_full", "photo_35_small_leaf_hedge", "photo_36_oak_canopy_sky", "photo_3_moon_night", "photo_4_moon_day", "photo_5_sunflower", "photo_6_golden_horizon", "photo_7_moon_leaves", "photo_8_lettuce", "photo_9_wave"];
+      function liveSrc(src){
+        var s = String(src || ''), i = s.indexOf('/scenes/');
+        if (i < 0) return '';
+        var name = s.slice(i + 8).split('?')[0].split('#')[0].replace(/[.]jpe?g$/, '');
+        if (LIVE.indexOf(name) < 0) return '';
+        return '/scenes/live/' + name + '.mp4?v=20261220';
       }
-
-      var VS = 'attribute vec2 aP; varying vec2 vUv; void main(){ vUv = vec2(aP.x*0.5+0.5, 0.5-aP.y*0.5); gl_Position = vec4(aP, 0.0, 1.0); }';
-      var FS = [
-        '#ifdef GL_FRAGMENT_PRECISION_HIGH',
-        'precision highp float;',
-        '#else',
-        'precision mediump float;',
-        '#endif',
-        'varying vec2 vUv;',
-        'uniform sampler2D uTex; uniform sampler2D uMap; uniform sampler2D uLight;',
-        'uniform vec2 uBox; uniform vec2 uOff; uniform vec2 uDisp;',
-        'uniform float uT; uniform float uContain; uniform float uPeriod; uniform float uFlowT;',
-        'uniform vec2 uSway; uniform vec2 uFlut; uniform vec2 uFlow;',
-        'uniform float uHasMap; uniform float uHasLight;',
-        'const float TAU = 6.2831853;',
-        'vec3 panel(float c, float r, vec2 iu){ return texture2D(uMap, vec2((c + iu.x) / 3.0, (r + iu.y) * 0.5)).rgb; }',
-        'vec2 vec(vec3 p){ return (p.rg * 255.0 - 128.0) / 127.0; }',
-        'void main(){',
-        '  vec2 uv = (vUv * uBox - uOff) / uDisp;',
-        '  if (uContain > 0.5 && (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0)) { gl_FragColor = vec4(0.0); return; }',
-        '  vec2 dm = vec2(0.0); vec2 fl = vec2(0.0);',
-        '  if (uHasMap > 0.5) {',
-        '    vec2 iu = clamp(uv, vec2(0.004), vec2(0.996));',
-        '    vec3 p0 = panel(0.0, 0.0, iu); vec3 p1 = panel(1.0, 0.0, iu); vec3 p2 = panel(2.0, 0.0, iu);',
-        '    vec3 p3 = panel(0.0, 1.0, iu); vec3 p4 = panel(1.0, 1.0, iu); vec3 p5 = panel(2.0, 1.0, iu);',
-        '    float gp = TAU * (dot(uv, vec2(1.15, 0.3)) - uT / (uPeriod * 1.9)) + p1.b * 4.4;',
-        '    float g1 = 0.5 + 0.5 * sin(gp); float g2 = 0.5 + 0.5 * sin(TAU * (dot(uv, vec2(-0.4, 0.9)) - uT / (uPeriod * 3.3)) + p1.b * 2.9);',
-        '    float gust = 0.3 + 1.25 * g1 * g1 * g1 + 0.45 * g2 * g2;',
-        '    float w1 = TAU * uT / uPeriod; float w2 = w1 * 1.63;',
-        '    vec2 A = vec(p0); vec2 B = vec(p1);',
-        '    dm = (A * sin(w1) + B * cos(w1) + 0.35 * (B * sin(w2) - A * cos(w2))) * uSway * (0.75 + 0.3 * g2);',
-        '    float f0 = TAU * uT / (uPeriod * 0.29);',
-        '    float m1 = 2.2 * sin(TAU * uT / (uPeriod * 1.47) + p1.b * TAU); float m2 = 2.2 * sin(TAU * uT / (uPeriod * 2.13) + p0.b * TAU);',
-        '    float f1 = f0 + m1; float f2 = f0 * 1.618 + m2; float f3 = f0 * 0.731 + m1 * 0.7; float f4 = f0 * 2.287 + m2 * 0.8;',
-        '    vec2 FA = vec(p2); vec2 FB = vec(p3); vec2 FC = vec(p4); vec2 FD = vec(p5);',
-        '    vec2 fd = FA * sin(f1) + FB * cos(f1) + 0.8 * (FC * sin(f2) + FD * cos(f2));',
-        '    fd += 0.55 * (FB * sin(f3) - FC * cos(f3)) + 0.3 * (FD * sin(f4) - FA * cos(f4));',
-        '    dm += fd * 0.7 * gust * uFlut;',
-        '    fl = (vec2(p2.b, p3.b) * 255.0 - 128.0) / 127.0 * uFlow;',
-        '  }',
-        '  vec2 suv = uv - dm;',
-        '  float q1 = fract(uT / uFlowT); float q2 = fract(q1 + 0.5);',
-        '  vec4 c1 = texture2D(uTex, clamp(suv - fl * (q1 - 0.5), vec2(0.0005), vec2(0.9995)));',
-        '  vec4 c2 = texture2D(uTex, clamp(suv - fl * (q2 - 0.5), vec2(0.0005), vec2(0.9995)));',
-        '  vec4 c = mix(c2, c1, 1.0 - abs(2.0 * q1 - 1.0));',
-        '  if (uHasLight > 0.5) {',
-        '    vec3 L3 = texture2D(uLight, clamp(uv, vec2(0.0), vec2(1.0))).rgb;',
-        '    float k = 0.5 + 0.5 * sin(TAU * uT / uPeriod * (L3.b * 255.0 / 127.5) * 2.0 + L3.g * TAU);',
-        '    k = k * k * L3.r;',
-        '    c.rgb = c.rgb * (1.0 + k) + k * 0.27;',
-        '  }',
-        '  gl_FragColor = vec4(clamp(c.rgb, 0.0, 1.0), 1.0);',
-        '}'
-      ].join(String.fromCharCode(10));   // the shader needs real line breaks
-
-      function shader(gl, type, src) {
-        var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-        return s;
+      function makeVid(cls){
+        var v = document.createElement('video');
+        v.className = cls; v.muted = true; v.defaultMuted = true; v.loop = true;
+        v.playsInline = true; v.autoplay = false; v.preload = 'auto';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+        v.setAttribute('aria-hidden', 'true'); v.setAttribute('tabindex', '-1');
+        v.disablePictureInPicture = true; v.setAttribute('disablepictureinpicture', '');
+        v.addEventListener('playing', function(){ v.classList.add('on'); });
+        v.addEventListener('error', function(){ v.classList.remove('on'); });
+        return v;
       }
-
-      function makeLife(host, img, contain, cls, isActive) {
-        var cv = document.createElement('canvas');
-        cv.className = cls;
-        cv.setAttribute('aria-hidden', 'true');
-        var gl = null;
-        try {
-          var opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false };
-          gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts);
-        } catch(e){ gl = null; }
-        if (!gl) return null;
-        var vs = shader(gl, gl.VERTEX_SHADER, VS), fs = shader(gl, gl.FRAGMENT_SHADER, FS);
-        if (!vs || !fs) return null;
-        var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-        gl.useProgram(pr);
-        var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-        var aP = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(aP);
-        gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
-        var U = {};
-        ['uTex','uBox','uOff','uDisp','uT','uContain','uMap','uLight','uSway','uFlut','uFlow','uPeriod','uFlowT','uHasMap','uHasLight'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
-        function newTex(unit) {
-          var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
-          return t;
-        }
-        var mapTex = newTex(1), lightTex = newTex(2);
-        var tex = newTex(0);
-        gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uMap, 1); gl.uniform1i(U.uLight, 2);
-        // A motion or light map is data, not a picture: load it exactly as saved.
-        function loadMap(url, unit, t, done) {
-          var im = new Image();
-          im.onload = function(){
-            if (life.dead) return;
-            try {
-              gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-              gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-              try { gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); } catch(e){}
-              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-              gl.activeTexture(gl.TEXTURE0);
-              done(true);
-            } catch(e){ done(false); }
-          };
-          im.onerror = function(){ done(false); };
-          im.src = url;
-        }
-        var maxTex = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 2048);
-        var life = { cv: cv, gl: gl, U: U, img: img, host: host, contain: contain, active: isActive,
-                     nw: 0, nh: 0, prof: null, pos: [0.5, 0.5], ready: false, dead: false, w: 0, h: 0 };
-        cv.addEventListener('webglcontextlost', function(){ life.dead = true; try { cv.remove(); } catch(e){} }, false);
-
-        life.load = function(){
-          var nw = img.naturalWidth, nh = img.naturalHeight;
-          if (!nw || !nh) return false;
-          var srcEl = img;
-          if (nw > maxTex || nh > maxTex) {
-            var k = maxTex / Math.max(nw, nh);
-            var c2 = document.createElement('canvas');
-            c2.width = Math.round(nw * k); c2.height = Math.round(nh * k);
-            c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height);
-            srcEl = c2;
-          }
-          var prof = profileFor(img.currentSrc || img.src);
-          life.ready = false;
-          if (!prof) { life.prof = null; return false; }   // this photo stays still
-          try {
-            gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
-            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-            try { gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL); } catch(e){}
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcEl);
-          } catch(e){ return false; }
-          life.nw = nw; life.nh = nh;
-          life.prof = prof;
-          var gen = (life.gen || 0) + 1; life.gen = gen;
-          life.mapOk = !prof.map; life.lightOk = !prof.light;
-          if (prof.map) loadMap(prof.map, 1, mapTex, function(ok){ if (life.gen === gen) { life.mapOk = ok ? 1 : -1; kick(); } });
-          if (prof.light) loadMap(prof.light, 2, lightTex, function(ok){ if (life.gen === gen) { life.lightOk = ok ? 1 : -1; kick(); } });
-          var p = [0.5, 0.5];
-          try {
-            var parts = String(getComputedStyle(img).objectPosition || '').split(' ');
-            for (var i = 0; i < 2; i++) {
-              if (parts[i] && parts[i].indexOf('%') > 0) p[i] = parseFloat(parts[i]) / 100;
-            }
-          } catch(e){}
-          life.pos = p;
-          life.ready = true;
-          return true;
-        };
-
-        life.draw = function(t){
-          if (!life.ready || life.dead) return false;
-          // wait for the maps; if one cannot load, the still photo simply stays
-          if (life.mapOk === -1 || life.lightOk === -1) return false;
-          if (!life.mapOk || !life.lightOk) return false;
-          var w = cv.clientWidth, h = cv.clientHeight;
-          if (!w || !h) return false;
-          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          var W = Math.round(w * dpr), H = Math.round(h * dpr);
-          if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-          gl.viewport(0, 0, W, H);
-          var s = contain ? Math.min(w / life.nw, h / life.nh) : Math.max(w / life.nw, h / life.nh);
-          var dw = life.nw * s, dh = life.nh * s;
-          var pf = life.prof || {};
-          gl.uniform2f(U.uBox, w, h);
-          gl.uniform2f(U.uOff, (w - dw) * life.pos[0], (h - dh) * life.pos[1]);
-          gl.uniform2f(U.uDisp, dw, dh);
-          gl.uniform1f(U.uT, t);
-          gl.uniform1f(U.uContain, contain ? 1 : 0);
-          gl.uniform1f(U.uHasMap, pf.map ? 1 : 0);
-          gl.uniform1f(U.uHasLight, pf.light ? 1 : 0);
-          gl.uniform1f(U.uPeriod, pf.period || 4);
-          gl.uniform1f(U.uFlowT, pf.flowT || 8);
-          gl.uniform2f(U.uSway, (pf.sway || 0) / life.nw, (pf.sway || 0) / life.nh);
-          gl.uniform2f(U.uFlut, (pf.flutter || 0) / life.nw, (pf.flutter || 0) / life.nh);
-          gl.uniform2f(U.uFlow, (pf.flow || 0) / life.nw, (pf.flow || 0) / life.nh);
-          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          return true;
-        };
-
-        life.dispose = function(){
-          life.dead = true;
-          try { var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); } catch(e){}
-          try { cv.remove(); } catch(e){}
-        };
-        return life;
+      function stop(v){
+        if (!v) return;
+        v.classList.remove('on');
+        try { v.pause(); } catch(e){}
+        v.removeAttribute('src');
+        try { v.load(); } catch(e){}
       }
-
-      // One gentle clock for every living photo, about 30 frames a second, and
-      // nothing at all while the page is in the background.
-      var T0 = (window.performance && performance.now) ? performance.now() : Date.now();
-      var last = 0, running = false;
-      function tick(now){
-        running = false;
-        if (!LIVES.length) return;
-        if (now - last >= 32) {
-          last = now;
-          var t = ((now - T0) / 1000) % 3600;
-          for (var i = LIVES.length - 1; i >= 0; i--) {
-            var L = LIVES[i];
-            if (L.dead) { LIVES.splice(i, 1); continue; }
-            var act = 'on';
-            try { act = L.active(); } catch(e){}
-            if (act === 'gone') { L.dispose(); LIVES.splice(i, 1); continue; }
-            if (act !== 'on') continue;
-            try { if (L.draw(t) && !L.shown) { L.shown = true; L.cv.classList.add('on'); } } catch(e){ L.dispose(); LIVES.splice(i, 1); }
-          }
+      function start(v, url){
+        if (!v || !url) { stop(v); return; }
+        if (v.getAttribute('src') !== url) {
+          v.classList.remove('on');
+          v.setAttribute('src', url);
         }
-        if (LIVES.length && !document.hidden) { running = true; requestAnimationFrame(tick); }
+        var p; try { p = v.play(); } catch(e){}
+        // Low Power Mode or a blocked autoplay: the still photo simply stays.
+        if (p && p.catch) p.catch(function(){ v.classList.remove('on'); });
       }
-      function kick(){ if (!running && LIVES.length && !document.hidden) { running = true; requestAnimationFrame(tick); } }
-      document.addEventListener('visibilitychange', kick);
+      function shown(v){
+        var fr = v && v._ilFrame;
+        if (!fr) return false;
+        if (fr.id === 'welcome-gate') return fr.style.display !== 'none';
+        var sc = document.getElementById('story-screen');
+        if (sc && sc.style.display === 'none') return false;
+        return fr.style.opacity !== '0';
+      }
+      var VIDS = [];
+      // Pause what nobody can see (another tab, a hidden frame), to save battery.
+      function tidy(){
+        for (var i = 0; i < VIDS.length; i++) {
+          var v = VIDS[i];
+          if (!v.getAttribute('src')) continue;
+          if (document.hidden || !shown(v)) { try { v.pause(); } catch(e){} }
+          else if (v.paused) start(v, v.getAttribute('src'));
+        }
+      }
+      document.addEventListener('visibilitychange', tidy);
+      setInterval(tidy, 4000);
 
-      // The arrival screen: the living photo lies exactly over the still one,
-      // with the same slow camera glide, and fades in once it is ready.
+      // The arrival screen: the moving loop lies exactly over the still photo,
+      // with the same slow camera glide.
       window.ILLiving.gate = function(){
         try {
           var gate = document.getElementById('welcome-gate');
           var img = document.getElementById('gate-photo');
           if (!gate || !img) return;
-          var life = makeLife(gate, img, false, 'gate-photo gate-living', function(){
-            if (gate.style.display === 'none') return 'gone';
-            return 'on';
-          });
-          if (!life) return;
-          img.parentNode.insertBefore(life.cv, img.nextSibling);
-          // keep the two glides in step
-          try { var a1 = img.getAnimations(), a2 = life.cv.getAnimations();
+          var url = liveSrc(img.getAttribute('src'));
+          if (!url) return;
+          var v = makeVid('gate-photo gate-live');
+          v._ilFrame = gate;
+          img.parentNode.insertBefore(v, img.nextSibling);
+          VIDS.push(v);
+          try { var a1 = img.getAnimations(), a2 = v.getAnimations();
                 if (a1.length && a2.length) a2[0].startTime = a1[0].startTime; } catch(e){}
-          var go = function(){ if (life.load()) { LIVES.push(life); kick(); } };
-          if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+          start(v, url);
         } catch(e){}
       };
 
-      // The story screen: each of the two photo frames gets its own living
-      // photo, filling the screen around the photo's focal point, exactly as
-      // the still photo is.
+      // The story screen: each of the two photo frames has its own loop, framed
+      // around the same focal point as the still photo.
       window.ILLiving.story = function(frame, img){
         try {
           if (!frame || !img) return;
-          var life = frame._ilLife;
-          if (!life || life.dead) {
-            life = makeLife(frame, img, false, 'scene-living', function(){
-              var sc = document.getElementById('story-screen');
-              if (sc && sc.style.display === 'none') return 'off';
-              return frame.style.opacity === '0' ? 'off' : 'on';
-            });
-            if (!life) return;
-            frame._ilLife = life;
-            img.parentNode.insertBefore(life.cv, img.nextSibling);
-            LIVES.push(life);
+          var v = frame._ilVid;
+          if (!v) {
+            v = makeVid('scene-live');
+            v._ilFrame = frame;
+            img.parentNode.insertBefore(v, img.nextSibling);
+            frame._ilVid = v; VIDS.push(v);
           }
-          life.shown = false; life.cv.classList.remove('on');
-          if (life.load()) {
-            var now = (window.performance && performance.now) ? performance.now() : Date.now();
-            if (life.draw((now - T0) / 1000)) { life.shown = true; life.cv.classList.add('on'); }
-            kick();
+          v.style.objectPosition = img.style.objectPosition || 'center';
+          start(v, liveSrc(img.getAttribute('src')));
+          // The frame that is fading out lets go of its loop once it is gone.
+          var other = frame.id === 'calm-photo-a' ? document.getElementById('calm-photo-b') : document.getElementById('calm-photo-a');
+          if (other && other._ilVid) {
+            var ov = other._ilVid;
+            setTimeout(function(){ if (other.style.opacity === '0') stop(ov); }, 3600);
+          }
+          // Leaving the arrival screen: its loop is no longer needed.
+          for (var i = 0; i < VIDS.length; i++) {
+            if (VIDS[i]._ilFrame && VIDS[i]._ilFrame.id === 'welcome-gate' && !shown(VIDS[i])) stop(VIDS[i]);
           }
         } catch(e){}
       };
@@ -8728,6 +8511,18 @@ const SCENE_PHOTOS = {
   rosemarymist:'/scenes/photo_23_rosemary_mist.jpg',
   lavender:  '/scenes/photo_24_lavender_drops.jpg',
   grasses:   '/scenes/photo_25_meadow_grasses.jpg',
+  // Founder's iPhone photos, added Dec 17, 2026.
+  birdparadise: '/scenes/photo_26_bird_of_paradise.jpg',
+  orangetree: '/scenes/photo_27_orange_tree.jpg',
+  goldencypress: '/scenes/photo_28_golden_cypress.jpg',
+  silvertree: '/scenes/photo_29_silver_tree_sky.jpg',
+  hedgebloom: '/scenes/photo_30_rosemary_hedge_blooms.jpg',
+  treetops: '/scenes/photo_31_treetops_sky.jpg',
+  clouds: '/scenes/photo_32_clouds_blue_sky.jpg',
+  roses: '/scenes/photo_33_pink_roses.jpg',
+  orangefull: '/scenes/photo_34_orange_tree_full.jpg',
+  leafhedge: '/scenes/photo_35_small_leaf_hedge.jpg',
+  oakcanopy: '/scenes/photo_36_oak_canopy_sky.jpg',
   // GENERATED SCENES — the founder's own photographs, re-lit by our scene
   // generator as different times of day (dawn, golden hour, dusk, moonlight,
   // soft-dream). Same real places, new light. They join the rotation so the
@@ -8752,7 +8547,7 @@ const SCENE_PHOTOS = {
   g_sunflowers_golden:'/scenes/gen_photo_12_sunflowers_golden.jpg',
   g_sunflowers_dusk:  '/scenes/gen_photo_12_sunflowers_dusk.jpg'
 };
-const SCENE_ORDER = ['garden','lettuce','pepper','redpepper','sunflower','sunflowers','sunset','horizon','wave','moon','daymoon','moonleaf','pinestars','moonhaze','canopy','pumpkinbed','bougainvillea','trunks','peaches','chilis','rosemarymist','lavender','grasses'];
+const SCENE_ORDER = ['garden','lettuce','pepper','redpepper','sunflower','sunflowers','sunset','horizon','wave','moon','daymoon','moonleaf','pinestars','moonhaze','canopy','pumpkinbed','bougainvillea','trunks','peaches','chilis','rosemarymist','lavender','grasses','birdparadise','orangetree','goldencypress','silvertree','hedgebloom','treetops','clouds','roses','orangefull','leafhedge','oakcanopy'];
 // Everything eligible for the random start + slow rotation: originals AND
 // the generated re-lit variants. The picker buttons stay the 12 originals.
 const SCENE_POOL = SCENE_ORDER.concat(Object.keys(SCENE_PHOTOS).filter(function(k){ return k.indexOf('g_') === 0; }));
@@ -8766,6 +8561,7 @@ const SCENE_FOCUS = {
   pinestars:'50% 60%', moonhaze:'15% 35%', canopy:'50% 55%', pumpkinbed:'30% 42%',
   bougainvillea:'50% 50%', trunks:'45% 50%', peaches:'40% 50%', chilis:'50% 30%',
   rosemarymist:'40% 40%', lavender:'45% 40%', grasses:'50% 50%',
+  birdparadise:'45% 35%', orangetree:'35% 45%', goldencypress:'50% 40%', silvertree:'50% 40%', hedgebloom:'55% 45%', treetops:'100% 35%', clouds:'50% 50%', roses:'35% 30%', orangefull:'50% 55%', leafhedge:'45% 50%', oakcanopy:'50% 45%',
   g_rosemary:'45% 40%', g_sunflower:'40% 62%', g_horizon:'50% 50%', g_moonleaf:'50% 42%',
   g_daymoon:'70% 45%', g_wave:'50% 50%', g_pepper:'45% 42%', g_sunflowers:'45% 30%'
 };
@@ -16692,7 +16488,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v56", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v57", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -16706,7 +16502,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18484,7 +18280,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v56")
+    return _info_page("Building in the open", inner, "updates-v57")
 
 
 @app.route("/console")
@@ -19507,17 +19303,32 @@ buildButtons();
 </body></html>"""
 
 
-# --- Serve calming scene videos (real footage, downloaded into /scenes) ---
+# --- Serve the founder's scene photographs and their moving loops ---
 @app.route("/scenes/<path:filename>")
 def serve_scene(filename):
-    scenes_dir = Path(__file__).resolve().parent.parent / "scenes"
-    file_path = scenes_dir / filename
+    """Photos, fonts, icons and the short moving loops (scenes/live/*.mp4).
+    Stays inside the scenes folder, always. conditional=True answers byte-range
+    requests, which iPhone Safari needs to play video at all."""
+    scenes_dir = (Path(__file__).resolve().parent.parent / "scenes").resolve()
+    file_path = (scenes_dir / filename).resolve()
+    try:
+        file_path.relative_to(scenes_dir)
+    except ValueError:
+        return ("scene not found", 404)
     if file_path.exists() and file_path.is_file():
         from flask import send_file
-        # Motion maps are WebP; name the type so every server and browser agrees.
-        mt = "image/webp" if str(filename).lower().endswith(".webp") else None
-        return send_file(str(file_path), mimetype=mt)
-    # File not present -> 404 so the frontend uses its animated fallback
+        low = str(filename).lower()
+        mt = None
+        if low.endswith(".webp"):
+            mt = "image/webp"
+        elif low.endswith(".mp4"):
+            mt = "video/mp4"
+        resp = send_file(str(file_path), mimetype=mt, conditional=True)
+        if low.endswith(".mp4"):
+            resp.headers["Cache-Control"] = "public, max-age=604800"   # loops change only with a new ?v=
+            resp.headers["Accept-Ranges"] = "bytes"
+        return resp
+    # File not present -> 404 so the page keeps the still photo
     return ("scene not found", 404)
 
 
