@@ -2408,6 +2408,13 @@
    "kind": "Improved",
    "what": "The Crisis Test Lab page now shows a Send a test to my phone button when only one of the two ways is set up. The test sends one alert marked TEST to the founder's phone and nothing else. The page shows whether the alert reached him and whether he pressed Acknowledge. The phone sign still stays not ready until both the Pushover alert and the phone call are set up and he confirms a test of both.",
    "why": "The founder set up Pushover and asked for a test. The button only appeared once both ways were set up, so there was no way to test the first one. A sign that turns green only after proof was kept, because a person in crisis must never be told someone was reached when no one was."
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Zenisys: a new Make a song creator, with gentle care toward a real person",
+   "kind": "New",
+   "what": "Visitors can now make their own short, calm song. They pick a feeling, a lead instrument, a second instrument that blends with it, how the two play together, and how rich the chords are. More fine-tuning opens with one tap: length, pace, tone, fullness, chord spacing and the second voice's volume. A blend meter shows how well the two instruments sit together and offers one-tap fixes. After a person makes a song and plays it one time, a gentle note invites them to talk with a real person: Call 988, Text 988, Chat with 988, text someone they trust, or keep talking with InnerLight. Each new song brings that note sooner and a little stronger, always with love. After 15 minutes of song making, the song fades out slowly and song making rests. Make it mine and the founder's studio are unchanged. Every new word is in all 14 languages.",
+   "why": "The founder asked for a creator detailed enough to calm a person for a few minutes, that always redirects them gently toward real human help, within 15 minutes and after their first song. Research on safety planning, required breaks, caring words and instrument blending shaped every part. It runs in the visitor's own browser at no cost."
   }
  ]
 }
