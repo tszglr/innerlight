@@ -40,13 +40,30 @@ class Alone(unittest.TestCase):
         b.append("two", "/b", "GET", "1.1.1.1")
         self.assertEqual(b.verify(), (True, None))
 
-    def test_evidence_never_fills_the_disk(self):
-        p = os.path.join(tempfile.mkdtemp(), "sec.jsonl")
-        s = il_shield.SecurityLog(p, max_lines=10)
-        for i in range(11):
-            s.append("r%d" % i, "/x", "GET", "1.1.1.1")
+    def test_evidence_never_fills_the_disk_and_is_never_lost(self):
+        import gzip
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "sec.jsonl")
+        s = il_shield.SecurityLog(p, max_bytes=600000)
+        arcs, n = [], 0
+        while not arcs and n < 20000:                    # write until the first archive is made
+            s.append("r%d" % n, "/x", "GET", "1.1.1.1")
+            n += 1
+            if n % 50 == 0 or os.path.getsize(p) < 300000:
+                arcs = [x for x in os.listdir(d) if x.startswith("innerlight_security-archive-")]
+        self.assertTrue(arcs)
         with open(p) as f:
-            self.assertEqual(len(f.read().splitlines()), 5)
+            kept = f.read().splitlines()
+        old = sum(len(gzip.open(os.path.join(d, a), "rt", encoding="utf-8").read().splitlines()) for a in arcs)
+        self.assertEqual(old + len(kept), n)             # nothing thrown away
+        self.assertLess(os.path.getsize(p), 600000)
+        self.assertEqual(s.verify(), (True, None))
+
+    def test_good_sign_ins_are_kept_but_not_counted_as_attacks(self):
+        s = il_shield.SecurityLog(os.path.join(tempfile.mkdtemp(), "sec.jsonl"))
+        s.append("team-sign-in", "/team/x", "GET", "1.1.1.1", fields={"who": "helper"})
+        s.append("honeypot:dotenv", "/.env", "GET", "1.1.1.1")
+        self.assertEqual(s.counts["attacks"], 1)
         self.assertEqual(s.verify(), (True, None))
 
     def test_loads_with_nothing_else(self):

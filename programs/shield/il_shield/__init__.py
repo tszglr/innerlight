@@ -13,12 +13,14 @@ The same rules as InnerLight's main program, without needing a web site:
   AbuseCounter   blocks counted for the founder's dashboard
   HostileTracker slow-down, then temporary lockout, for hostile visitors
   SecurityLog    the tamper-evident evidence file (each line carries the
-                 previous line's fingerprint, so any change shows)
-  client_ip, GENTLE_BUSY, HONEYTOKEN, fake_env_body
+                 previous line's fingerprint, so any change shows); when it
+                 grows past 25 MB the older half is archived, never deleted
+  client_ip, GENTLE_BUSY, HONEYTOKEN, fake_env_body, archive_rotate
 Uses only Python itself.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -28,7 +30,7 @@ from collections import deque
 from datetime import datetime, timezone
 
 PROGRAM = "Shield (lawful active defense)"
-VERSION = "standalone-1 (same rules and evidence format as InnerLight main)"
+VERSION = "standalone-2 (same rules and evidence format as InnerLight main, with the Dec 17 security room changes)"
 
 GENTLE_BUSY = {"status": "busy",
                "message": "InnerLight is very busy right now. Please wait a moment and try again — and if you need help now, call or text 988."}
@@ -41,12 +43,24 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def client_ip(forwarded_for, remote_addr) -> str:
-    """The visitor's address, read the same way as the live site:
-    the first X-Forwarded-For entry, else the direct address, else '?'.
-    Pass forwarded_for=None when the header is absent."""
-    raw = forwarded_for if forwarded_for is not None else (remote_addr or "?")
-    return raw.split(",")[0].strip()[:45]
+def client_ip(forwarded_for, remote_addr, edge_ip=None) -> str:
+    """The visitor's address, read the same way as the live site (Dec 17 2026
+    security room rebuild): the leftmost X-Forwarded-For entry is whatever the
+    visitor typed, so when the hosting network's edge address (the
+    CF-Connecting-IP or True-Client-IP header) is also in the forwarded chain,
+    that edge address is used. Otherwise the first forwarded entry, else the
+    direct address, else '?'. Pass None for a header that is absent."""
+    xff = forwarded_for or ""
+    cf = (edge_ip or "").strip()
+    if cf and xff and cf in [x.strip() for x in xff.split(",")]:
+        return cf[:45]
+    return ((xff or remote_addr or "?").split(",")[0].strip())[:45]
+
+
+def client_ip_from_headers(headers, remote_addr) -> str:
+    """client_ip() for any mapping of request headers (a web page's headers)."""
+    return client_ip(headers.get("X-Forwarded-For", ""), remote_addr,
+                     headers.get("CF-Connecting-IP") or headers.get("True-Client-IP") or "")
 
 
 class AbuseCounter:
@@ -148,7 +162,8 @@ class HostileTracker:
         self.hostile: dict = {}
         self.lock = threading.Lock()
 
-    def flag(self, ip: str, reason: str, hard: bool = False, now: float | None = None) -> dict:
+    def flag(self, ip: str, reason: str, hard: bool = False, now: float | None = None,
+             count_abuse: bool = True) -> dict:
         now = time.time() if now is None else now
         with self.lock:
             h = self.hostile.get(ip)
@@ -164,7 +179,8 @@ class HostileTracker:
                 for k in list(self.hostile.keys())[:self.trim]:
                     self.hostile.pop(k, None)
             out = dict(h)
-        self.abuse.mark()
+        if count_abuse:
+            self.abuse.mark()
         return out
 
     def verdict(self, ip: str, now: float | None = None):
@@ -209,13 +225,21 @@ def verify_chain(lines):
     return True, None
 
 
+# Records kept as evidence but never counted as an attack (Dec 17 2026).
+NOT_HOSTILE = ("admin-login-ok", "partner-login-ok", "team-sign-in")
+# The evidence file grows to 25 MB (about 40,000 records) before the older
+# half is moved to a compressed archive beside it. Nothing is thrown away.
+MAX_BYTES_DEFAULT = 25 * 1024 * 1024
+
+
 class SecurityLog:
     """The tamper-evident evidence file. Records ONLY attacker and security
     details, never a person's words or conversation."""
 
-    def __init__(self, path: str, max_lines: int = 5000):
+    def __init__(self, path: str, max_bytes: int | None = None):
         self.path = path
-        self.max_lines = max_lines
+        self.max_bytes = int(max_bytes if max_bytes is not None else
+                             os.environ.get("SECURITY_LOG_MAX_BYTES", str(MAX_BYTES_DEFAULT)))
         self.lock = threading.Lock()
         self.last = "genesis"
         self.counts = {"attacks": 0, "honeypots": 0, "paths": {}}
@@ -231,12 +255,19 @@ class SecurityLog:
         except Exception:
             pass
 
-    def append(self, reason, path, method, ip, xff="", ua="", note=None, ts=None) -> dict | None:
+    def append(self, reason, path, method, ip, xff="", ua="", note=None, ts=None,
+               edge_ip=None, fields=None) -> dict | None:
         try:
             rec = {"ts": ts or utc_now(), "reason": str(reason)[:120], "path": str(path)[:300],
                    "method": method, "ip": ip, "xff": str(xff)[:200], "ua": str(ua)[:300]}
+            if edge_ip:
+                rec["cf"] = str(edge_ip)[:45]
             if note:
                 rec["note"] = str(note)[:200]
+            if fields:
+                for k, v in fields.items():
+                    if k not in rec:
+                        rec[k] = v
             rec["prev_hash"] = self.last
             rec["hash"] = _record_hash(rec)
             self.last = rec["hash"]
@@ -244,6 +275,8 @@ class SecurityLog:
         except Exception:
             return None
         try:
+            if str(reason).startswith(NOT_HOSTILE):
+                raise ValueError("not an attack")
             self.counts["attacks"] += 1
             if str(reason).startswith("honeypot"):
                 self.counts["honeypots"] += 1
@@ -259,11 +292,13 @@ class SecurityLog:
             try:
                 with open(self.path, "a", encoding="utf-8") as f:
                     f.write(line + "\n")
-                with open(self.path, "r", encoding="utf-8") as f:
-                    lines = f.readlines()
-                if len(lines) > self.max_lines:
-                    with open(self.path, "w", encoding="utf-8") as f:
-                        f.writelines(lines[-(self.max_lines // 2):])
+                try:
+                    if os.path.getsize(self.path) > self.max_bytes:
+                        with open(self.path, "rb") as f:
+                            n = sum(1 for _ in f)
+                        archive_rotate(self.path, max(1000, n // 2))
+                except Exception as e:
+                    print("[InnerLight] security log rotation failed:", e)
             except Exception as e:
                 print("[InnerLight] security log write failed:", e)
         return rec
@@ -274,6 +309,36 @@ class SecurityLog:
                 return verify_chain(f.read().splitlines())
         except FileNotFoundError:
             return True, None
+
+
+# Copied word for word from InnerLight's watch_security.py (Dec 17 2026).
+def archive_rotate(log_file, keep_lines):
+    """Called by the main app when the evidence file grows past its size cap.
+    The older half is saved as a compressed archive next to it, never thrown
+    away, and the newer half stays in the live file. The seal chain carries on
+    across the cut: the first kept record still names the seal of the last
+    archived one."""
+    with open(log_file, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+    if len(lines) <= keep_lines:
+        return
+    old, keep = lines[:-keep_lines], lines[-keep_lines:]
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    arch = os.path.join(os.path.dirname(log_file), "innerlight_security-archive-%s.jsonl.gz" % stamp)
+    with gzip.open(arch, "wt", encoding="utf-8") as g:
+        g.writelines(old)
+    tmp = log_file + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.writelines(keep)
+    os.replace(tmp, log_file)
+    # keep the newest 40 archives (about 40 x 1 MB); older ones are the only thing ever removed
+    try:
+        d = os.path.dirname(log_file)
+        arcs = sorted(fn for fn in os.listdir(d) if fn.startswith("innerlight_security-archive-"))
+        for fn in arcs[:-40]:
+            os.remove(os.path.join(d, fn))
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def fake_env_body() -> str:

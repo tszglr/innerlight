@@ -192,7 +192,7 @@ def blueprint(limiter=None, marker=None, careful: CarefulMode | None = None):
 
     @bp.route("/api/facilities", methods=["POST"])
     def facilities_lookup():
-        ip = il_shield.client_ip(request.headers.get("X-Forwarded-For"), request.remote_addr)
+        ip = il_shield.client_ip_from_headers(request.headers, request.remote_addr)
         if not limiter.allow(RATE_SCOPE, ip, RATE_LIMIT, RATE_WINDOW,
                              is_test=marker.is_test(request.headers.get(il_testmark.HEADER))):
             return jsonify(il_shield.GENTLE_BUSY), 429

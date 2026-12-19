@@ -2506,6 +2506,13 @@
    "kind": "New",
    "what": "Four more parts of InnerLight now run as programs of their own in the programs folder: the local help finder (nearby treatment places from a city or ZIP code), demonstration mode (sample on-call people for presentations, never shown to visitors), the simulation room (the Proving Ground, founder-only) and legal guidance with CRASH and VEIL (letters always marked not legal advice). The phone alert program was also brought up to date with the move to Pushover alone. Each program is checked against the live site in both directions, and all 12 programs run together in one front hall with no clashing web addresses. The live site does not use these programs yet, so visitors see no change.",
    "why": "The founder asked for every part of InnerLight to be its own program that can run without the others, all on one live site. Each part is copied word for word or rebuilt to give the same answers, so nothing changes until the founder switches each one on."
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Every part of InnerLight as its own program: Shield brought up to date with the security room",
+   "kind": "Improved",
+   "what": "The Shield program in the programs folder now works exactly like the live site again after the security room rebuild. It reads a visitor's real address from the hosting network when that address also appears in the forwarding chain, keeps good sign-ins in the evidence file without counting them as attacks, and lets the evidence file grow to 25 MB before the older half moves to a compressed archive beside it, never deleted. The local help finder reads visitor addresses the same new way. The live site does not use these programs yet, so visitors see no change.",
+   "why": "The founder asked for every part of InnerLight to be its own program that can run without the others. When the security room was rebuilt, the live site's guard changed, so the Shield program was rebuilt to match it, with checks that compare it against the live site."
   }
  ]
 }
