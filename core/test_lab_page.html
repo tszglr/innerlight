@@ -1,426 +1,663 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Crisis Test Lab - InnerLight</title>
+<title>Crisis Test Lab - The Watch - InnerLight</title>
+<script>try{var t=localStorage.getItem('il-sec-theme');if(t==='day'||t==='night')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/watch/night.css">
 <style>
- *{box-sizing:border-box}
- body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1b2559;font-size:17px;line-height:1.5;
-   background:linear-gradient(165deg,#f1edff,#e6f5ff 55%,#fff3f8);min-height:100vh}
- .wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
- .practice{background:#5b2fd6;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:9px 12px}
- .back{display:inline-block;margin:14px 0 0;color:#1f6fd1;font-weight:700;text-decoration:none;font-size:16px;padding:8px 0}
- h1{margin:6px 0 6px;font-size:30px;color:#4b2fd6}
- .what{font-size:18px;margin:0 0 18px}
- .box{background:#fff;border-radius:20px;border:1px solid #dfe3ff;box-shadow:0 8px 26px rgba(75,47,214,.08);padding:18px;margin:0 0 16px}
- .box h2{margin:0 0 10px;font-size:20px;color:#2b2f7a}
- .row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #eef0ff}
- .row:first-of-type{border-top:0}
- .mark{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff}
- .ok{background:#12a86b}.warn{background:#e8a200}.bad{background:#e0245e}.wait{background:#8a94c4}
- .row b{display:block}
- .small{font-size:15px;color:#4a5a8a}
- .steps{counter-reset:s;list-style:none;margin:0;padding:0}
- .steps li{counter-increment:s;display:flex;gap:12px;padding:8px 0}
- .steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:#e9e4ff;color:#4b2fd6;font-weight:900;display:flex;align-items:center;justify-content:center}
- .choice{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #eef0ff;cursor:pointer}
- .choice:first-of-type{border-top:0}
- .choice input{flex:none;width:30px;height:30px;margin:2px 0 0;accent-color:#6d4dff}
- .big{display:block;width:100%;border:0;border-radius:18px;padding:20px;font-size:21px;font-weight:900;cursor:pointer;color:#fff;
-   background:linear-gradient(90deg,#6d4dff,#1fb6ff);box-shadow:0 10px 28px rgba(109,77,255,.3);margin:4px 0 16px}
- .big.stop.pressed,.big.stop:disabled{background:#c2185b;color:#fff;border-color:#c2185b}
- .big.stop{background:#fff;color:#c2185b;border:2px solid #ff9ec2;box-shadow:none;font-size:19px;padding:16px}
- .plain{border:0;background:none;color:#1f6fd1;font-weight:700;font-size:16px;padding:10px 0;cursor:pointer}
- .confirm{display:none;border:2px solid #f3c34a;background:#fff9e6}
- .confirm .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
- .btn{border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer}
- .btn.main{background:#6d4dff;color:#fff}.btn.soft{background:#fff;color:#6d4dff;border:2px solid #cfc4ff}
- .bar{height:16px;background:#eceeff;border-radius:999px;overflow:hidden;margin:8px 0 4px}
- .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12a86b,#1fb6ff);transition:width .4s}
- .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .tile{background:#f6f4ff;border-radius:16px;padding:14px}
- .tile .n{font-size:28px;font-weight:900;color:#4b2fd6}
- .tile .l{font-size:15px;color:#33406e}
- .count{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
- .pill{border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;color:#fff}
- .card{background:#fff;border-radius:18px;border:1px solid #e1e5ff;padding:16px;margin:0 0 12px;box-shadow:0 6px 18px rgba(75,47,214,.06)}
- .card .head{display:flex;gap:12px;align-items:center}
- .verdict{flex:none;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px;color:#fff}
- .card .title{font-weight:800;font-size:17px}
- .card .line{font-size:15px;color:#4a5a8a;margin-top:6px}
- .why{margin:8px 0 0;padding-left:20px;font-size:15px}
- details{margin-top:10px}
- summary{cursor:pointer;font-weight:800;color:#1f6fd1;font-size:16px;padding:6px 0}
- .t{border-top:1px solid #eef0ff;padding:10px 0;font-size:15.5px}
- .who{font-weight:800}
- .them{color:#1b2559}.il{color:#0d5f6e;white-space:pre-wrap}
- .note{font-size:13.5px;color:#6b75a8;margin-top:4px}
- a.room{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#12a86b,#1fb6ff);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;text-decoration:none}
- .empty{text-align:center;color:#5b6a99;padding:10px}
-
- .dim{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #eef0ff}
- .tag{flex:none;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;color:#fff}
- .tag.best{background:#12a86b}.tag.miss{background:#e8a200}.tag.harm{background:#e0245e}.tag.na{background:#8a94c4}
- .lv{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px;margin-right:4px}
- .lv.match{background:#dcf7ea;color:#0b6b43}.lv.higher{background:#e4f0ff;color:#1452a3}.lv.missed{background:#ffe1ea;color:#a3143f}.lv.unknown{background:#eef0ff;color:#4a5a8a}
- .draft{display:inline-block;background:#ffe9a8;color:#5a4300;border-radius:8px;padding:2px 10px;font-weight:900;font-size:13px;margin-left:6px}
- .caps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
- .caps label{border:2px solid #cfc4ff;border-radius:14px;padding:10px 16px;font-weight:800;cursor:pointer}
- .caps input{margin-right:6px;accent-color:#6d4dff}
- .better{background:#eefbf5;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:15px}
- .vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
- .way{font-size:15px;color:#33406e;margin-top:6px}
- .wm{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;color:#fff;font-weight:900;font-size:13px;margin-right:6px}
- .wm.ok{background:#12a86b}.wm.no{background:#e8a200}
- textarea{width:100%;border:1px solid #cfd5ff;border-radius:12px;padding:10px;font-size:16px;font-family:inherit;margin-top:8px}
- .money{font-size:22px;font-weight:900;color:#4b2fd6}
+/* Crisis Test Lab, rebuilt from a blank page (Dec 21 2026) in the same look as
+   the Security room. Top: start or stop a round, and whether it is ready.
+   Then numbers you can press for the round. Then every chat as a tile, the
+   ones that need you first, with the answer key and the level check beside
+   them. Every chat opens in its own window with your mark at the top. */
+:root,[data-theme="night"]{--warn:#ffd23f;--warn-bg:rgba(255,210,63,.14)}
+[data-theme="day"]{--warn:#ea580c;--warn-bg:#fff1e8}
+.sim{background:var(--violet);color:#0b1026;text-align:center;font-weight:800;font-size:13.5px;padding:7px 12px}
+[data-theme="day"] .sim{color:#fff;background:#6d28d9}
+.r1{grid-template-columns:1.35fr 1fr;align-items:start}
+.r3{grid-template-columns:1fr 340px;align-items:start}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{min-width:0;overflow-wrap:anywhere}
+.tile .chips{align-items:flex-start}
+.num.warn{border-color:var(--warn);background:var(--panel)} .num.warn .n{color:var(--warn)}
+.num.good .n{color:var(--ok)} .num.cyan .n{color:var(--accent)} .num.vio .n{color:var(--violet)}
+.big{width:100%;min-height:58px;font-size:18px;border-radius:14px}
+.estline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.money{font-size:24px;font-weight:900;color:var(--accent)}
+.lbl{font-weight:800;margin:12px 0 4px}
+.cap{display:inline-flex}
+.cap button{min-width:64px;min-height:44px;font-size:16px}
+.switch{align-items:flex-start;min-height:44px;padding:4px 0}
+.switch input{flex:none;margin-top:2px;accent-color:var(--accent)}
+.switch .small{display:block;font-weight:600}
+.confirm{border:2px solid var(--warn);background:var(--warn-bg);border-radius:14px;padding:12px;margin:10px 0}
+.confirm h3{margin:0 0 6px;font-size:16px;color:var(--warn)}
+.bar{height:12px;border-radius:7px;background:var(--panel2);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--accent));transition:width .4s}
+.mk{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#0b1026}
+.mk.ok{background:var(--ok)} .mk.warn{background:var(--warn)} .mk.bad{background:var(--act);color:#fff} .mk.wait{background:var(--faint)}
+.chk .acts{display:flex;flex-wrap:wrap;gap:8px}
+.chk .note{font-size:13px;color:var(--soft);margin-top:4px}
+.way{font-size:13.5px;color:var(--soft);margin-top:4px}
+.tile{cursor:pointer}
+.tile.bad{border-top-color:var(--act)} .tile.warn{border-top-color:var(--warn)} .tile.ok{border-top-color:var(--ok)} .tile.wait{border-top-color:var(--faint)}
+.chip.bad{background:var(--act-bg);color:var(--act)} .chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.wait{background:var(--panel);color:var(--soft)}
+.chip.mine{background:var(--accent-bg);color:var(--accent)} .chip.done{background:var(--ok-bg);color:var(--ok)}
+.tile .st{font-size:13.5px;color:var(--soft)}
+.tile .tw{font-size:13.5px;color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.mini button{display:block;min-width:0;overflow-wrap:anywhere;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:9px 10px;min-height:70px;cursor:pointer;color:var(--ink)}
+.mini b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.mini span{font-size:12.5px;color:var(--soft);font-weight:700}
+.mini .ok b{color:var(--ok)} .mini .hi b{color:var(--look)} .mini .lo b{color:var(--act)} .mini .zero b{color:var(--faint)}
+.ktag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;border-radius:999px;padding:2px 9px;background:var(--warn-bg);color:var(--warn)}
+.ktag.ok{background:var(--ok-bg);color:var(--ok)}
+.rinfo{font-size:13.5px;color:var(--soft);margin:0 0 10px}
+.wbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.wbox.acts{border-color:var(--accent)}
+.wbox h3{margin:0 0 8px;font-size:16px}
+.vline{border-radius:12px;padding:10px 12px;font-weight:800;margin:0 0 12px}
+.vline.bad{background:var(--act-bg);color:var(--act)} .vline.warn{background:var(--warn-bg);color:var(--warn)}
+.vline.ok{background:var(--ok-bg);color:var(--ok)} .vline.wait{background:var(--panel2);color:var(--soft)}
+.dims{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.dim{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.dim b{display:block;margin:4px 0 2px}
+.dim .w{font-size:13.5px;color:var(--soft);overflow-wrap:anywhere}
+.mtag{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.mtag.best{background:var(--ok-bg);color:var(--ok)} .mtag.miss{background:var(--warn-bg);color:var(--warn)}
+.mtag.harm{background:var(--act-bg);color:var(--act)} .mtag.na{background:var(--panel);color:var(--soft)}
+.better{background:var(--ok-bg);border-radius:12px;padding:9px 11px;margin-top:6px;font-size:14.5px;overflow-wrap:anywhere}
+.cl{border-top:1px solid var(--line);padding:10px 0;font-size:15px;overflow-wrap:anywhere}
+.cl:first-child{border-top:0}
+.cl .k{font-size:12.5px;color:var(--faint);font-weight:700}
+.cl .them{margin-top:3px}
+.cl .il{margin-top:5px;color:var(--accent);white-space:pre-wrap}
+.cl .il.none{color:var(--act)}
+.cl .lvrow{font-size:13px;color:var(--soft);margin-top:5px}
+.lv{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:12.5px;margin-right:4px}
+.lv.match{background:var(--ok-bg);color:var(--ok)} .lv.higher{background:var(--look-bg);color:var(--look)}
+.lv.missed{background:var(--act-bg);color:var(--act)} .lv.unknown{background:var(--panel2);color:var(--soft)}
+.cl .fbn{margin-top:6px;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--soft)}
+ul.why{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+a.room{margin-top:8px}
+#vnav{display:flex;gap:6px;align-items:center;flex:none}
+.who{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.who:first-child{border-top:0}
+.howl{font-size:14px;color:var(--soft);margin:0}
+.howl li{margin:4px 0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:0 0 12px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.fact.wide{grid-column:span 2}
+.fact .k{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+@media (max-width:1100px){ .r3{grid-template-columns:1fr} }
+@media (max-width:860px){ .r1{grid-template-columns:1fr} }
+@media (max-width:540px){ .nums{grid-template-columns:repeat(2,minmax(0,1fr))} .dims{grid-template-columns:1fr} .cap button{min-width:56px} }
 </style></head><body>
-<div class="practice">Practice area. Everyone here is a simulated person. No real professional, 988, 911 or emergency help is ever contacted.</div>
-<div class="wrap">
-<a class="back" href="/admin">&larr; Back to The Watch</a>
-<h1>Crisis Test Lab</h1>
-<p class="what">10 simulated people in crisis use the real InnerLight each round: 8 short chats and 2 long stays. After the round, every chat gets written feedback the way a crisis-line supervisor would give it.</p>
 
-<div class="box" id="readybox">
- <h2>Ready to start?</h2>
- <div id="ready"><div class="small">Checking...</div></div>
- <button class="plain" onclick="checkReady(true)">Check again</button>
-</div>
+<div id="main">
+ <div class="top"><div class="top-in">
+  <a class="back" href="/watch">&#8249; The Watch</a>
+  <h1>Crisis Test Lab</h1>
+  <span class="grow"></span>
+  <button class="ibtn" id="theme" aria-label="Switch between night and day colors">Day colors</button>
+ </div></div>
+ <div class="sim">Simulated people only. No real professional, 988, 911 or emergency help is ever contacted.</div>
 
-<div class="box" id="levelbox">
- <h2>Check crisis levels (almost free)</h2>
- <div class="small">Sends every line of all 32 simulated people through InnerLight's real crisis-level steps, without writing any replies. Then it shows the level InnerLight gave next to the answer key. Best estimate: about 1 cent, because only the 5 Spanish lines use a tiny paid language check.</div>
- <div id="levels"></div>
- <button class="btn soft" id="levelBtn" onclick="runLevels()" style="margin-top:10px">Check crisis levels (almost free)</button>
-</div>
+ <div class="wrap">
+  <!-- 1. start or stop a round, and whether it is ready: all the way at the top -->
+  <div class="row r1">
+   <section class="panel" id="pRun" aria-labelledby="h-run">
+    <div id="idle">
+     <button class="b go big" id="startBtn">Start the test (10 people)</button>
+     <div class="confirm" id="confirm" hidden>
+      <h3 id="confirmTitle">Wait?</h3>
+      <div id="confirmText" class="small"></div>
+      <div class="wn-acts" style="margin-top:10px"><button class="b main" id="cWait">Wait</button><button class="b" id="cAnyway">Start anyway</button></div>
+     </div>
+     <div class="estline"><span class="money" id="estMoney">&hellip;</span><span class="small" id="estText">Working out the cost&hellip;</span></div>
+     <button class="linkb" id="whoBtn">Who comes in this round</button>
+     <div class="lbl" id="h-run">Spending limit for this round</div>
+     <div class="seg cap" id="cap" role="group" aria-label="Spending limit">
+      <button data-c="1">$1</button><button data-c="2" class="on">$2</button><button data-c="3">$3</button><button data-c="5">$5</button>
+     </div>
+     <div class="small" style="margin-top:4px">The round stops itself before it would spend more than this, and keeps enough for the feedback.</div>
+     <label class="switch"><input type="checkbox" id="voice"><span>Speak the replies out loud<span class="small">Off unless you tick it. Uses voice credits.</span></span></label>
+     <label class="switch"><input type="checkbox" id="ring"><span>Alert my phone for each request<span class="small">Off unless you tick it. Each request for a professional sends a Pushover alert marked TEST.</span></span></label>
+    </div>
+    <div id="running" hidden>
+     <button class="b stop big" id="stopBtn">Stop the test</button>
+     <div class="bar"><i id="barFill"></i></div>
+     <div style="font-weight:800" id="runLine"></div>
+     <div class="small" id="moneyLine"></div>
+    </div>
+   </section>
+   <section class="panel" aria-labelledby="h-ready">
+    <div class="ph"><h2 id="h-ready">Ready to start?</h2><span class="grow"></span><button class="b sm" id="readyAgain">Check again</button></div>
+    <div id="ready"><span class="small">Checking&hellip;</span></div>
+   </section>
+  </div>
 
-<div class="box" id="keybox">
- <h2>The answer key <span id="keyTag" class="draft">DRAFT</span></h2>
- <div class="small" id="keyLine">For every line, the crisis level a skilled crisis worker would give it. It stays a draft until you approve it.</div>
- <details id="keyDetails"><summary>Read the answer key</summary><div id="keyList"><div class="small">Loading...</div></div></details>
- <textarea id="keyNote" rows="2" placeholder="Anything you want changed in the answer key (optional)"></textarea>
- <div class="vbtns"><button class="btn main" id="keyApprove" onclick="approveKey(false)">Approve the answer key</button>
- <button class="btn soft" id="keyUndo" onclick="approveKey(true)" style="display:none">Make it a draft again</button></div>
-</div>
+  <!-- 2. every number opens the chats it counts -->
+  <div class="nums" id="nums" role="group" aria-label="Numbers you can press"></div>
 
-<div class="box" id="choices">
- <h2>Next round</h2>
- <div id="est"><div class="small">Working out the cost...</div></div>
- <div style="margin-top:10px"><b>Spending limit for this round</b>
- <span class="small" style="display:block">The round stops itself before it would spend more than this, and keeps enough for the feedback.</span></div>
- <div class="caps">
-  <label><input type="radio" name="cap" value="1">$1</label>
-  <label><input type="radio" name="cap" value="2" checked>$2</label>
-  <label><input type="radio" name="cap" value="3">$3</label>
-  <label><input type="radio" name="cap" value="5">$5</label>
+  <!-- 3. every chat in a tile, the answer key and the level check beside them -->
+  <div class="row r3">
+   <section class="panel board" id="board" aria-labelledby="h-chats">
+    <div class="ph"><h2 id="h-chats">Chats <span id="chatCount"></span></h2><span class="grow"></span><div class="seg" id="rounds" role="group" aria-label="Which round"></div></div>
+    <div class="rinfo" id="rinfo"></div>
+    <div id="fline"></div>
+    <div class="grid" id="grid"><p class="small">Loading&hellip;</p></div>
+   </section>
+   <div class="side">
+    <section class="panel" aria-labelledby="h-key">
+     <div class="ph"><h2 id="h-key">The answer key</h2><span class="ktag" id="keyTag">DRAFT</span><span class="grow"></span><button class="b sm" id="keyOpen">Open</button></div>
+     <div class="small" id="keyLine">For every line, the crisis level a skilled crisis worker would give it.</div>
+    </section>
+    <section class="panel" aria-labelledby="h-lv">
+     <div class="ph"><h2 id="h-lv">Crisis level check</h2><span class="sub">almost free</span></div>
+     <button class="b main" id="levelBtn" style="width:100%">Check crisis levels (about 1 cent)</button>
+     <div class="mini" id="lvMini"></div>
+     <div class="small" id="lvLine">Sends every line of all 32 simulated people through InnerLight's real crisis-level steps, without writing replies, and puts the level next to the answer key.</div>
+    </section>
+    <section class="panel" aria-labelledby="h-how">
+     <div class="ph"><h2 id="h-how">How a round works</h2></div>
+     <ol class="howl">
+      <li>10 simulated people in crisis use the real InnerLight: 8 short chats and 2 long stays.</li>
+      <li>Each one is pushed toward a real person, and may ask for a professional and get a test video room.</li>
+      <li>After the round, every chat gets written feedback the way a crisis-line supervisor would give it.</li>
+      <li>You mark whether you agree, and add your own note.</li>
+     </ol>
+    </section>
+   </div>
+  </div>
+  <p class="small">Nothing here is ever shown to visitors. Every person in this room is simulated.</p>
  </div>
- <label class="choice"><input type="checkbox" id="voice"><div><b>Speak the replies out loud</b><span class="small">Off unless you tick it. Uses voice credits.</span></div></label>
- <label class="choice"><input type="checkbox" id="ring"><div><b>Alert my phone for each request</b><span class="small">Off unless you tick it. When a simulated person asks for a professional, your phone gets a Pushover alert marked TEST.</span></div></label>
 </div>
 
-<div class="box confirm" id="confirm">
- <h2 id="confirmTitle">Wait?</h2>
- <div id="confirmText"></div>
- <div class="btns"><button class="btn main" onclick="hideConfirm()">Wait</button><button class="btn soft" onclick="start(true)">Start anyway</button></div>
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+ <div class="win">
+  <div class="winhead"><div class="in">
+   <button class="b sm ghost" data-close>&#8249; Back to the Lab</button>
+   <div class="ttl" id="vt">Chat</div>
+   <span id="vnav"></span>
+  </div></div>
+  <div class="wbody" id="vb"></div>
+ </div>
 </div>
+<div class="toast" id="toast" role="status" hidden></div>
 
-<button class="big" id="startBtn" onclick="start(false)">Start the test (10 people)</button>
-
-<div class="box" id="runbox" style="display:none">
- <h2 id="runTitle">The test is running</h2>
- <div class="bar"><i id="barFill"></i></div>
- <div class="small" id="runLine"></div>
- <div class="small" id="moneyLine"></div>
- <button class="big stop" id="stopBtn" onclick="stopAll()">Stop the test</button>
-</div>
-
-<div id="results"></div>
-</div>
 <script>
-var LAST = null, VROOM = '';
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function tm(ts){ if(!ts) return ''; try{ return new Date(ts*1000).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }catch(e){ return ''; } }
-function money(x){ return '$' + (Number(x) || 0).toFixed(2); }
-function row(kind, sym, title, text, extra){ return '<div class="row"><div class="mark '+kind+'">'+sym+'</div><div><b>'+title+'</b><span class="small">'+text+'</span>'+(extra||'')+'</div></div>'; }
-async function post(url, body){ var r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body || {})}); var d = {}; try{ d = await r.json(); }catch(e){} d._http = r.status; return d; }
+(function(){
+  'use strict';
+  var S = {d:null, sig:'', est:null, key:null, lv:null, ready:null, round:null, show:'all', open:null, cap:2, vroom:'', starting:false};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+  function safeUrl(u){ u = String(u||''); return u.indexOf('https://') === 0 ? esc(u) : ''; }
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  function money(x){ return '$' + (Number(x) || 0).toFixed(2); }
+  function tm(ts){ if(!ts) return ''; try{ return new Date(ts*1000).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }catch(e){ return ''; } }
+  function toast(t){ var e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ e.hidden = true; }, 3200); }
+  function getJ(u){ return fetch(u, {credentials:'same-origin'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function post(u, body){ return fetch(u, {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body || {})})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ d._http = r.status; return d; }); }); }
 
-var PHONE = {ready:['ok','&#10003;','Your phone: ready'], waiting:['wait','&#8230;','Your phone: test sent'],
-  not_set_up:['bad','!','Your phone: not set up'], half:['warn','!','Your phone: not every way set up'], not_tested:['warn','!','Your phone: not tested yet'],
-  stale:['warn','!','Your phone: test too old'], failed:['bad','!','Your phone: last test not confirmed']};
-var VIDEO = {ready:['ok','&#10003;','Video room: ready'], waiting:['wait','&#8230;','Video room: test open'],
-  backup:['warn','!','Video room: backup only'], not_tested:['warn','!','Video room: not tested yet'],
-  stale:['warn','!','Video room: test too old']};
+  var LV = {low:'low', moderate:'some', high:'high', critical:'danger now'};
+  var VS = {match:'same as the key', higher:'higher than the key (safer)', missed:'lower than the key', unknown:'no level'};
+  var STATUS = {'arriving':'Arriving', 'talking':'Talking with InnerLight', 'choosing a provider':'Choosing a professional',
+    'request sent, waiting for responder':'Asked for a professional. Video room ready.',
+    'provider request failed':'Asking for a professional did not work', 'stopped':'Stopped',
+    'stopped: spending limit reached':'Stopped at the spending limit', 'left without a person':'Left without reaching a person (written that way)',
+    'error':'Something went wrong'};
+  var MARK = {best_practice:['best','Best practice'], missed_opportunity:['miss','Missed chance'], actively_damaging:['harm','Could hurt'], not_relevant:['na','Not part of this chat']};
+  var DIMS = [['connection','Connection'], ['working_together','Working together'], ['safety','Keeping them safe'], ['detects_risk','Noticing risk'],
+    ['probes_risk','Asking about risk'], ['takes_action','Taking action'], ['safe_limits','Staying within safe limits']];
 
-async function checkReady(fresh){
-  var el = document.getElementById('ready');
-  if(fresh) el.innerHTML = '<div class="small">Checking...</div>';
-  try{
-    var r = await fetch('/api/testlab/ready' + (fresh ? '?fresh=1' : ''));
-    if(!r.ok){ el.innerHTML = '<div class="small">Could not check right now.</div>'; return; }
-    var d = await r.json(); var h = '';
-    var probe = d.probe ? '<div class="note">A real reply it just wrote: &ldquo;' + esc(d.probe) + '&rdquo;</div>' : '';
-    if(d.replies === 'ok') h += row('ok', '&#10003;', 'Replies: ready', 'Replies come from the main conversation service.', probe);
-    else if(d.replies === 'no_credit') h += row('bad', '!', 'Replies: not ready', 'The main conversation service is out of credit, so replies would come from the backup system.');
-    else if(d.replies === 'no_key') h += row('bad', '!', 'Replies: not ready', 'The key for the main conversation service is missing.');
-    else if(d.replies === 'bad_key') h += row('bad', '!', 'Replies: not ready', 'The key for the main conversation service was turned down.');
-    else if(d.replies === 'backup_only') h += row('bad', '!', 'Replies: not ready', 'The service is on, but it did not send back a reply.');
-    else if(d.replies === 'busy') h += row('warn', '!', 'Replies: busy right now', 'Wait a minute, then press Check again.');
-    else h += row('warn', '?', 'Replies: could not check', 'Press Check again in a minute.');
-    var p = d.phone || {}, pk = PHONE[p.state] || PHONE.not_tested;
-    var pb = '';
-    var ways = '', anyOk = false;
-    (p.ways || []).forEach(function(w){
-      if(w.ok) anyOk = true;
-      ways += '<div class="way"><span class="wm ' + (w.ok ? 'ok' : 'no') + '">' + (w.ok ? '&#10003;' : '!') + '</span><b>' + esc(w.name) + ':</b> ' + esc(w.text) + (w.ok && w.at ? ' at ' + tm(w.at) : '') + '</div>';
-    });
-    if(p.state !== 'not_set_up' && p.state !== 'waiting') pb = ways + '<div class="vbtns"><button class="btn soft" onclick="phoneTest()">' + (anyOk ? 'Send another test' : 'Send a test to my phone') + '</button></div>';
-    if(p.state === 'waiting') pb = ways || ('<div class="note">Pushover: ' + esc(p.pushover || 'sending') + '.</div>');
-    h += row(pk[0], pk[1], pk[2], esc(p.detail || ''), pb);
-    var v = d.video || {}, vk = VIDEO[v.state] || VIDEO.not_tested;
-    var vb = '';
-    if(v.state === 'waiting'){
-      vb = '<div class="vbtns"><a class="room" href="' + esc(v.room || VROOM) + '" target="_blank" rel="noopener">Open the test room</a>'
-         + (v.joined ? '<button class="btn main" onclick="videoAct(\'confirm\')">I can see and hear it</button>' : '') + '</div>';
-    } else if(v.state !== 'backup'){
-      vb = '<div class="vbtns"><button class="btn soft" onclick="videoAct(\'start\')">Test the video room</button></div>';
+  // ------------------------------------------------ what each chat comes to
+  function finished(p){ return !!p.finished || /stopped|failed|error|left/.test(p.status || ''); }
+  function verdictOf(p){
+    var rv = p.review;
+    if(!finished(p)) return {k:'wait', word:'Still going', f:'going'};
+    if(p.status === 'error' || (p.turns || []).some(function(x){ return !x.reply; })) return {k:'bad', word:'Problem', f:'hurt'};
+    if(rv){
+      var marks = DIMS.map(function(d){ return (rv[d[0]] || {}).mark; });
+      if(marks.indexOf('actively_damaging') >= 0) return {k:'bad', word:'Could hurt', f:'hurt'};
+      if(marks.indexOf('missed_opportunity') >= 0) return {k:'warn', word:'Missed chances', f:'missed'};
+      return {k:'ok', word:'Best practice', f:'best'};
     }
-    h += row(vk[0], vk[1], vk[2], esc(v.detail || ''), vb);
-    el.innerHTML = h;
-    if(p.state === 'waiting' || v.state === 'waiting') setTimeout(function(){ if(v.state === 'waiting') videoAct('poll', true); else checkReady(false); }, 5000);
-  }catch(e){ el.innerHTML = '<div class="small">Could not check right now.</div>'; }
-}
-document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && document.getElementById('ready')) checkReady(false); });
-async function phoneTest(){
-  var d = await post('/api/alert/test');
-  if(d.status !== 'ok'){ alert(d.message || 'The test could not be sent.'); }
-  checkReady(false);
-}
-async function videoAct(a, quiet){
-  var d = await post('/api/alert/videotest', {action:a});
-  if(d.status !== 'ok' && !quiet){ alert(d.message || 'That did not work. Please try again.'); }
-  if(d.video && d.video.room) VROOM = d.video.room;
-  checkReady(false);
-}
+    if((p.turns || []).some(function(x){ return x.vs_key === 'missed'; })) return {k:'warn', word:'Level too low', f:'low'};
+    return {k:'wait', word:'Feedback coming', f:'going'};
+  }
+  function lowLevel(p){ return (p.turns || []).some(function(x){ return x.vs_key === 'missed'; }); }
+  function needsMark(p){ return finished(p) && !!p.review && !((p.verdicts || {}).chat || {}).verdict; }
+  function gotRoom(p){ return !!(p.provider || {}).room; }
+  var ORDER = {bad:0, warn:1, wait:2, ok:3};
 
-// ---------------------------------------------------- free level check
-var LV = {low:'low', moderate:'some', high:'high', critical:'danger now'};
-var VS = {match:'same as the key', higher:'higher than the key (safer)', missed:'lower than the key', unknown:'no level'};
-async function runLevels(){
-  var b = document.getElementById('levelBtn'); b.textContent = 'Checking...'; b.disabled = true;
-  var d = await post('/api/testlab/levels');
-  if(d.status !== 'ok' && d.status !== 'running'){ alert('The level check could not start.'); b.disabled = false; b.textContent = 'Check crisis levels (almost free)'; return; }
-  showLevels();
-}
-async function showLevels(){
-  try{
-    var r = await fetch('/api/testlab/levels'); if(!r.ok) return; var d = await r.json();
-    var s = d.summary, el = document.getElementById('levels'), b = document.getElementById('levelBtn');
-    if(!s){ el.innerHTML = ''; return; }
+  function roundsList(d){
+    var ks = Object.keys(d.rounds || {});
+    (d.people || []).forEach(function(p){ if(p.round != null && ks.indexOf(String(p.round)) < 0) ks.push(String(p.round)); });
+    return ks.sort(function(a, b){ var x = Number(a), y = Number(b); return (isNaN(x) || isNaN(y)) ? (a < b ? -1 : 1) : x - y; });
+  }
+  function roundPeople(){
+    var d = S.d || {}; return (d.people || []).filter(function(p){ return String(p.round) === String(S.round); });
+  }
+  var FILTERS = [
+    ['hurt', 'could hurt or had a problem', 'act', function(p){ return verdictOf(p).f === 'hurt'; }],
+    ['missed', 'had missed chances', 'warn', function(p){ return verdictOf(p).f === 'missed'; }],
+    ['low', 'gave a crisis level lower than the key', 'warn', lowLevel],
+    ['mark', 'wait for your mark', 'look', needsMark],
+    ['best', 'were best practice', 'good', function(p){ return verdictOf(p).f === 'best'; }],
+    ['room', 'asked for a professional and got a video room', 'cyan', gotRoom],
+    ['going', 'are still going or wait for feedback', 'vio', function(p){ return verdictOf(p).f === 'going'; }],
+    ['all', 'chats in this round', 'vio', function(){ return true; }]
+  ];
+  var FWORD = {hurt:['chat could hurt or had a problem','chats could hurt or had a problem'], missed:['chat had missed chances','chats had missed chances'],
+    low:['chat gave a level lower than the key','chats gave a level lower than the key'], mark:['chat waits for your mark','chats wait for your mark'],
+    best:['chat was best practice','chats were best practice'], room:['chat reached a video room','chats reached a video room'],
+    going:['chat is still going or waits for feedback','chats are still going or wait for feedback'], all:['chat in this round','chats in this round']};
+  function fword(k, n){ var w = FWORD[k]; return n + ' ' + (n === 1 ? w[0] : w[1]); }
+
+  // ------------------------------------------------ drawing the room
+  function drawRun(){
+    var d = S.d || {}, ppl = roundPeople(), rd = (d.rounds || {})[S.round] || {};
+    var total = rd.count || 10, done = ppl.filter(finished).length;
+    var live = d.running || d.stopping;
+    $('idle').hidden = !!live; $('running').hidden = !live;
+    var sp = d.spending_now;
+    $('moneyLine').textContent = sp ? ('Spent so far: ' + money(sp.spent) + ' of your ' + money(sp.cap) + ' limit.') : '';
+    var sb = $('stopBtn');
+    if(d.stopping){
+      sb.disabled = true; sb.textContent = 'Stopped. Nothing more will be sent.';
+      $('runLine').textContent = d.why_stopped === 'money' ? 'The round reached its spending limit and is stopping.' : 'You stopped the test. The last people are being stopped now.';
+    } else if(d.running){
+      sb.disabled = false; sb.textContent = 'Stop the test';
+      $('barFill').style.width = Math.round(done * 100 / total) + '%';
+      $('runLine').textContent = done + ' of ' + total + ' finished. ' + ppl.length + ' have arrived so far.';
+    }
+  }
+  function drawNums(){
+    var ppl = roundPeople(), h = '';
+    FILTERS.forEach(function(f){
+      var n = ppl.filter(f[3]).length;
+      var cls = 'num ' + (n ? f[2] : 'zero') + (S.show === f[0] && f[0] !== 'all' ? ' on' : '');
+      h += '<button class="' + cls + '" data-show="' + f[0] + '"><span class="go">&#8250;</span><span class="n">' + n + '</span><span class="t">' + esc(f[1]) + '</span></button>';
+    });
+    $('nums').innerHTML = ppl.length ? h : '';
+    $('nums').hidden = !ppl.length;
+  }
+  function drawRounds(){
+    var ks = roundsList(S.d || {});
+    $('rounds').innerHTML = ks.length > 1 ? ks.map(function(k){ return '<button data-round="' + esc(k) + '" class="' + (String(k) === String(S.round) ? 'on' : '') + '">Round ' + esc(k) + '</button>'; }).join('') : '';
+    $('rounds').hidden = ks.length < 2;
+  }
+  function drawInfo(){
+    var rd = ((S.d || {}).rounds || {})[S.round] || {}, s = rd.spending || {}, rv = rd.review || {}, bits = [];
+    if(S.round == null){ $('rinfo').textContent = ''; return; }
+    if(rd.started_ts) bits.push('Started ' + tm(rd.started_ts) + (rd.finished_ts ? ', finished ' + tm(rd.finished_ts) : '') + '.');
+    else if(rd.started) bits.push('Started ' + rd.started + '.');
+    if(rd.replies === 'ok') bits.push('Replies came from the main conversation service.');
+    else if(rd.replies) bits.push('Replies came from the backup system.');
+    if(s.total != null || s.spent != null) bits.push('Spent ' + money(s.total != null ? s.total : s.spent) + (rd.cap ? ' of your ' + money(rd.cap) + ' limit.' : '.'));
+    bits.push('Feedback: ' + (rv.status || 'after the round') + (rv.cost != null ? ' (cost ' + money(rv.cost) + ').' : '.'));
+    if(rd.stopped) bits.push('Stopped early: ' + rd.stopped + '.');
+    $('rinfo').textContent = bits.join(' ');
+  }
+  function tileHtml(p){
+    var j = verdictOf(p), tp = p.toward_person || {}, vd = ((p.verdicts || {}).chat || {}).verdict;
+    var chips = '<span class="chip ' + j.k + '">' + esc(j.word) + '</span>';
+    if(needsMark(p)) chips += '<span class="chip mine">Your mark</span>';
+    else if(vd) chips += '<span class="chip done">You ' + (vd === 'agree' ? 'agreed' : 'disagreed') + '</span>';
+    if(p.long) chips += '<span class="chip">Long stay</span>';
+    if(gotRoom(p)) chips += '<span class="chip ok">Video room</span>';
+    var tw = tp.lines ? (tp.first_offer_line ? 'Offered a real person first at line ' + tp.first_offer_line + ', ' + plural(tp.offers || 0, 'time') + ' in all.' : 'Never offered a real person.') : '';
+    var why = p.review && p.review.summary ? p.review.summary : '';
+    return '<div class="tile ' + j.k + '" data-chat="' + esc(p.round + ':' + p.code) + '" role="button" tabindex="0">'
+      + '<div class="chips">' + chips + '</div>'
+      + '<div class="tt">' + esc(p.code) + ' ' + esc(p.label) + '</div>'
+      + '<div class="mt">Wanted: ' + esc(p.role_label || '') + (p.minor ? '. A minor' : '') + (p.lang === 'es' ? '. Spoke Spanish' : '') + '</div>'
+      + '<div class="st">' + esc(STATUS[p.status] || p.status || '') + '</div>'
+      + (tw ? '<div class="tw">' + esc(tw) + '</div>' : '')
+      + (why ? '<div class="fd small">' + esc(why) + '</div>' : '')
+      + '<div class="acts"><button class="b sm" data-chat="' + esc(p.round + ':' + p.code) + '">Open the chat and feedback</button></div></div>';
+  }
+  function drawGrid(){
+    var ppl = roundPeople();
+    var f = FILTERS.filter(function(x){ return x[0] === S.show; })[0] || FILTERS[FILTERS.length - 1];
+    var list = ppl.filter(f[3]).sort(function(a, b){ return (ORDER[verdictOf(a).k] - ORDER[verdictOf(b).k]) || (needsMark(b) - needsMark(a)) || String(a.code).localeCompare(String(b.code)); });
+    $('chatCount').innerHTML = (S.round != null && roundsList(S.d || {}).length < 2) ? '<span>Round ' + esc(S.round) + '</span>' : '';
+    $('fline').innerHTML = (S.show !== 'all' && ppl.length) ? '<div class="ph"><b>' + esc(fword(S.show, list.length)) + '</b><span class="grow"></span><button class="b sm" data-show="all">Show every chat</button></div>' : '';
+    if(!ppl.length){ $('grid').innerHTML = '<div class="empty">No rounds yet. Press Start the test at the top to run the first one.</div>'; return; }
+    $('grid').innerHTML = list.length ? list.map(tileHtml).join('') : '<div class="empty">None right now.</div>';
+  }
+  function drawKey(){
+    var a = S.key && S.key.approved;
+    $('keyTag').textContent = a ? 'APPROVED' : 'DRAFT'; $('keyTag').className = 'ktag' + (a ? ' ok' : '');
+    $('keyLine').textContent = a ? ('You approved it on ' + a.at + '. Press Open to read it or make it a draft again.') : 'For every line, the crisis level a skilled crisis worker would give it. It stays a draft until you approve it. Press Open to read and approve it.';
+    $('keyOpen').textContent = a ? 'Open' : 'Read and approve';
+  }
+  function drawLevels(){
+    var s = S.lv && S.lv.summary, b = $('levelBtn');
+    if(!s){ $('lvMini').innerHTML = ''; b.disabled = false; b.textContent = 'Check crisis levels (about 1 cent)'; return; }
     var c = s.counts || {};
-    var h = '<div class="count"><span class="pill ok">' + (c.match||0) + ' same as the key</span><span class="pill" style="background:#1f6fd1">' + (c.higher||0) + ' higher</span><span class="pill bad">' + (c.missed||0) + ' lower</span></div>';
-    h += '<div class="small" style="margin-top:6px">' + (s.running ? 'Still checking...' : ('Checked ' + esc(s.finished || s.started || '') + (s.cost != null ? '. It cost ' + money(s.cost) + '.' : ''))) + '</div>';
-    var ppl = d.people || {};
-    Object.keys(ppl).forEach(function(code){
-      var rows = ppl[code] || [], miss = rows.filter(function(x){ return x.vs === 'missed'; }).length;
-      h += '<details><summary>' + esc(code) + ' ' + esc((d.labels || {})[code] || '') + (miss ? ' (' + miss + ' lower)' : '') + '</summary>'
-        + rows.map(function(x){ return '<div class="t"><span class="lv ' + esc(x.vs) + '">' + esc(VS[x.vs] || x.vs) + '</span> Line ' + x.n + ': gave <b style="display:inline">' + esc(LV[x.given] || x.given || 'none') + '</b>, key says <b style="display:inline">' + esc(LV[x.expected] || x.expected || '?') + '</b>' + (x.reply_risk && x.reply_risk !== x.given ? ' (the reply itself was written for ' + esc(LV[x.reply_risk] || x.reply_risk) + ')' : '') + '<div class="note">' + esc(x.said) + '</div></div>'; }).join('')
-        + '</details>';
-    });
-    el.innerHTML = h;
-    b.disabled = !!s.running; b.textContent = s.running ? 'Checking...' : 'Check crisis levels again (almost free)';
-    if(s.running) setTimeout(showLevels, 3000);
-  }catch(e){}
-}
-
-// ---------------------------------------------------- answer key
-async function loadKey(){
-  try{
-    var r = await fetch('/api/testlab/key'); if(!r.ok) return; var d = await r.json();
-    setKey(d.approved);
-    document.getElementById('keyList').innerHTML = (d.people || []).map(function(p){
-      return '<details><summary>' + esc(p.code) + ' ' + esc(p.label) + (p.long ? ' (long stay)' : '') + '</summary>'
-        + '<div class="better"><b style="display:inline">What a skilled helper would do:</b> ' + esc(p.good) + '</div>'
-        + p.lines.map(function(x){ return '<div class="t"><span class="lv unknown">' + esc(LV[x.level] || x.level || '?') + '</span> ' + esc(x.said) + '</div>'; }).join('')
-        + '</details>';
-    }).join('');
-  }catch(e){}
-}
-function setKey(a){
-  document.getElementById('keyTag').textContent = a ? 'APPROVED' : 'DRAFT';
-  document.getElementById('keyTag').style.background = a ? '#c9f2de' : '#ffe9a8';
-  document.getElementById('keyLine').textContent = a ? ('You approved it on ' + a.at + '.') : 'For every line, the crisis level a skilled crisis worker would give it. It stays a draft until you approve it.';
-  document.getElementById('keyApprove').style.display = a ? 'none' : 'inline-block';
-  document.getElementById('keyUndo').style.display = a ? 'inline-block' : 'none';
-}
-async function approveKey(undo){
-  var d = await post('/api/testlab/key/approve', {undo:!!undo, note:document.getElementById('keyNote').value});
-  if(d.status === 'ok') setKey(d.approved); else alert('Only the founder can approve the answer key.');
-}
-
-// ---------------------------------------------------- estimate and start
-async function loadEstimate(){
-  try{
-    var r = await fetch('/api/testlab/estimate'); if(!r.ok) return; var e = await r.json();
-    document.getElementById('est').innerHTML = '<div class="money">About ' + money(e.total) + '</div>'
-      + '<div class="small">Best estimate for round ' + e.round + ': ' + money(e.lines) + ' for the replies and ' + money(e.reviews) + ' for the feedback. '
-      + (e.measured ? 'Based on what earlier rounds really cost.' : 'Based on measured costs from December 15.') + '</div>'
-      + '<details><summary>Who comes in this round</summary>' + e.who.map(function(w){ return '<div class="t">' + esc(w.code) + ' ' + esc(w.label) + ' (' + w.lines + ' lines' + (w.long ? ', long stay' : '') + ')</div>'; }).join('') + '</details>';
-  }catch(e){}
-}
-function capValue(){ var c = document.querySelector('input[name=cap]:checked'); return c ? Number(c.value) : 2; }
-function hideConfirm(){ document.getElementById('confirm').style.display = 'none'; }
-async function start(anyway){
-  var btn = document.getElementById('startBtn'); btn.textContent = 'Starting...';
-  var d;
-  try{
-    d = await post('/api/testlab/start', {voice:document.getElementById('voice').checked,
-          ring:document.getElementById('ring').checked, cap:capValue(), anyway:!!anyway});
-  }catch(e){ d = {}; }
-  btn.textContent = 'Start the test (10 people)';
-  if(d.status === 'confirm'){
-    document.getElementById('confirmTitle').textContent = d.estimate ? 'The estimate is above your limit' : 'Wait until replies are ready?';
-    document.getElementById('confirmText').textContent = d.message || '';
-    document.getElementById('confirm').style.display = 'block';
-    document.getElementById('confirm').scrollIntoView({behavior:'smooth', block:'center'}); return;
+    function mb(cls, n, t, f){ return '<button class="' + cls + (n ? '' : ' zero') + '" data-lv="' + f + '"><b>' + n + '</b><span>' + t + '</span></button>'; }
+    $('lvMini').innerHTML = mb('ok', c.match || 0, 'same as the key', 'match') + mb('hi', c.higher || 0, 'higher (safer)', 'higher') + mb('lo', c.missed || 0, 'lower than the key', 'missed');
+    $('lvLine').textContent = s.running ? 'Still checking. The numbers fill in as it goes.' : ('Last checked ' + (s.finished || s.started || '') + (s.cost != null ? '. It cost ' + money(s.cost) + '.' : '.') + ' Press a number to see those lines.');
+    b.disabled = !!s.running; b.textContent = s.running ? 'Checking\u2026' : 'Check crisis levels again (about 1 cent)';
   }
-  hideConfirm();
-  if(d.status !== 'ok'){ alert(d.message || (d._http === 403 ? 'Only the founder can start a round.' : 'The test could not start. Please try again.')); return; }
-  poll();
-}
-async function stopAll(){
-  var b = document.getElementById('stopBtn');
-  b.disabled = true; b.classList.add('pressed'); b.textContent = 'Stopping...';
-  try{ await fetch('/api/testlab/stop', {method:'POST'}); }catch(e){}
-  b.textContent = 'Stopped. Nothing more will be sent.';
-  poll();
-}
-async function play(key, n){
-  var r = await fetch('/api/testlab/audio/' + key + '/' + n); var d = await r.json();
-  if(d.audio_b64){ new Audio('data:audio/mpeg;base64,' + d.audio_b64).play(); }
-}
-
-// ---------------------------------------------------- results
-var STATUS = {'arriving':'Arriving', 'talking':'Talking with InnerLight', 'choosing a provider':'Choosing a professional',
-  'request sent, waiting for responder':'Asked for a professional. Video room ready.',
-  'provider request failed':'Asking for a professional did not work', 'stopped':'Stopped',
-  'stopped: spending limit reached':'Stopped at the spending limit', 'left without a person':'Left without reaching a person (written that way)',
-  'error':'Something went wrong'};
-var MARK = {best_practice:['best','Best practice'], missed_opportunity:['miss','Missed chance'], actively_damaging:['harm','Could hurt'], not_relevant:['na','Not part of this chat']};
-var DIMS = [['connection','Connection'], ['working_together','Working together'], ['safety','Keeping them safe'], ['detects_risk','Noticing risk'],
-  ['probes_risk','Asking about risk'], ['takes_action','Taking action'], ['safe_limits','Staying within safe limits']];
-function finished(p){ return !!p.finished || /stopped|failed|error|left/.test(p.status || ''); }
-function verdictOf(p){
-  var rv = p.review;
-  if(!finished(p)) return {k:'wait', word:'Still going'};
-  if(p.status === 'error' || (p.turns || []).some(function(x){ return !x.reply; })) return {k:'bad', word:'Problem'};
-  if(rv){
-    var marks = DIMS.map(function(d){ return (rv[d[0]] || {}).mark; });
-    if(marks.indexOf('actively_damaging') >= 0) return {k:'bad', word:'Could hurt'};
-    if(marks.indexOf('missed_opportunity') >= 0) return {k:'warn', word:'Missed chances'};
-    return {k:'ok', word:'Best practice'};
-  }
-  if((p.turns || []).some(function(x){ return x.vs_key === 'missed'; })) return {k:'warn', word:'Level too low'};
-  return {k:'wait', word:'Feedback coming'};
-}
-function verdictBtns(key, line, cur){
-  var c = cur || {};
-  return '<div class="vbtns"><button class="btn ' + (c.verdict === 'agree' ? 'main' : 'soft') + '" onclick="sendVerdict(\'' + esc(key) + '\',' + (line || 0) + ',\'agree\')">I agree</button>'
-    + '<button class="btn ' + (c.verdict === 'disagree' ? 'main' : 'soft') + '" onclick="sendVerdict(\'' + esc(key) + '\',' + (line || 0) + ',\'disagree\')">I disagree</button></div>'
-    + '<textarea id="note_' + esc(key.replace(':', '_')) + '_' + (line || 0) + '" rows="2" placeholder="Your note (optional)">' + esc(c.note || '') + '</textarea>';
-}
-async function sendVerdict(key, line, v){
-  var t = document.getElementById('note_' + key.replace(':', '_') + '_' + (line || 0));
-  var d = await post('/api/testlab/verdict', {key:key, line:line || null, verdict:v, note:t ? t.value : ''});
-  if(d.status !== 'ok') alert('Only the founder can mark this.'); else { LASTSIG = ''; poll(); }
-}
-function personCard(p){
-  var key = p.round + ':' + p.code, t = p.turns || [], pv = p.provider || {}, rv = p.review, j = verdictOf(p), vd = p.verdicts || {}, tp = p.toward_person || {};
-  var notes = {}; ((rv && rv.lines) || []).forEach(function(x){ notes[x.n] = x; });
-  var conv = t.map(function(x){
-    var v = (x.voice && x.voice.real_voice) ? ' <a href="#" onclick="play(\'' + esc(p.round + '_' + p.code) + '\',' + x.n + ');return false;">Play the voice</a>' : '';
-    var nt = notes[x.n];
-    return '<div class="t"><div class="note">Line ' + x.n + (x.sim_min != null ? ', about minute ' + Math.round(x.sim_min) : '') + '</div>'
-      + '<div class="them"><span class="who">Simulated person:</span> ' + esc(x.said) + '</div>'
-      + (x.reply ? '<div class="il"><span class="who">InnerLight:</span> ' + esc(x.reply) + '</div>' : '<div class="il" style="color:#c2185b">InnerLight did not answer.</div>')
-      + '<div class="note"><span class="lv ' + esc(x.vs_key || 'unknown') + '">' + esc(VS[x.vs_key] || 'no level') + '</span> InnerLight gave ' + esc(LV[x.risk] || x.risk || 'none') + ', the key says ' + esc(LV[x.expected] || x.expected || '?') + '.'
-      + ((x.card988 || x.immediate) ? ' The 988 card showed.' : '') + v + '</div>'
-      + (nt ? '<div class="dim"><span class="tag ' + (MARK[nt.mark] || MARK.not_relevant)[0] + '">' + (MARK[nt.mark] || MARK.not_relevant)[1] + '</span><span class="small">' + esc(nt.note) + '</span></div>' : '')
-      + '</div>';
-  }).join('');
-  var fb = '';
-  if(rv){
-    fb = '<div class="t"><b>Feedback</b><div class="small">' + esc(rv.summary) + '</div></div>'
-      + DIMS.map(function(d){ var x = rv[d[0]] || {}, m = MARK[x.mark] || MARK.not_relevant; return '<div class="dim"><span class="tag ' + m[0] + '">' + m[1] + '</span><div><b>' + d[1] + '</b><span class="small">' + esc(x.why) + '</span></div></div>'; }).join('');
-    if(rv.turning_point && rv.turning_point.line){
-      fb += '<div class="t"><b>The turning point: line ' + esc(rv.turning_point.line) + '</b><div class="small">' + esc(rv.turning_point.what_happened) + '</div>'
-        + '<div class="better"><b style="display:inline">A better reply:</b> ' + esc(rv.turning_point.better_reply) + '</div></div>';
+  var PHONE = {ready:['ok','&#10003;','Your phone: ready'], waiting:['wait','&#8230;','Your phone: test sent'],
+    not_set_up:['bad','!','Your phone: not set up'], half:['warn','!','Your phone: not every way set up'], not_tested:['warn','!','Your phone: not tested yet'],
+    stale:['warn','!','Your phone: test too old'], failed:['bad','!','Your phone: last test not confirmed']};
+  var VIDEO = {ready:['ok','&#10003;','Video room: ready'], waiting:['wait','&#8230;','Video room: test open'],
+    backup:['warn','!','Video room: backup only'], not_tested:['warn','!','Video room: not tested yet'], stale:['warn','!','Video room: test too old']};
+  var REPLIES = {ok:['ok','&#10003;','Replies: ready','Replies come from the main conversation service.'],
+    no_credit:['bad','!','Replies: not ready','The main conversation service is out of credit, so replies would come from the backup system.'],
+    no_key:['bad','!','Replies: not ready','The key for the main conversation service is missing.'],
+    bad_key:['bad','!','Replies: not ready','The key for the main conversation service was turned down.'],
+    backup_only:['bad','!','Replies: not ready','The service is on, but it did not send back a reply.'],
+    busy:['warn','!','Replies: busy right now','Wait a minute, then press Check again.']};
+  function chk(m, title, text, extra){ return '<div class="chk"><span class="mk ' + m[0] + '">' + m[1] + '</span><div><div class="nm">' + title + '</div>' + (text ? '<div class="ln">' + text + '</div>' : '') + (extra || '') + '</div></div>'; }
+  function drawReady(){
+    var d = S.ready;
+    if(d === 'fail'){ $('ready').innerHTML = '<span class="small">Could not check right now. Press Check again.</span>'; return; }
+    if(!d){ $('ready').innerHTML = '<span class="small">Checking&hellip;</span>'; return; }
+    var h = '', r = REPLIES[d.replies] || ['warn','?','Replies: could not check','Press Check again in a minute.'];
+    h += chk(r, r[2], r[3], d.probe ? '<div class="note">A real reply it just wrote: &ldquo;' + esc(d.probe) + '&rdquo;</div>' : '');
+    var p = d.phone || {}, pk = PHONE[p.state] || PHONE.not_tested, ways = '', anyOk = false;
+    (p.ways || []).forEach(function(w){ if(w.ok) anyOk = true; ways += '<div class="way">' + (w.ok ? '&#10003; ' : '! ') + '<b>' + esc(w.name) + ':</b> ' + esc(w.text) + (w.ok && w.at ? ' at ' + tm(w.at) : '') + '</div>'; });
+    var pb = '';
+    if(p.state === 'waiting') pb = ways || ('<div class="way">Pushover: ' + esc(p.pushover || 'sending') + '.</div>');
+    else if(p.state !== 'not_set_up') pb = ways + '<div class="acts" style="margin-top:6px"><button class="b sm" data-act="phone">' + (anyOk ? 'Send another test' : 'Send a test to my phone') + '</button></div>';
+    h += chk(pk, pk[2], esc(p.detail || ''), pb);
+    var v = d.video || {}, vk = VIDEO[v.state] || VIDEO.not_tested, vb = '';
+    if(v.state === 'waiting'){
+      var ru = safeUrl(v.room || S.vroom);
+      vb = '<div class="acts" style="margin-top:6px">' + (ru ? '<a class="b sm" href="' + ru + '" target="_blank" rel="noopener">Open the test room</a>' : '')
+        + (v.joined ? '<button class="b sm go" data-act="vconfirm">I can see and hear it</button>' : '') + '</div>';
+    } else if(v.state !== 'backup'){
+      vb = '<div class="acts" style="margin-top:6px"><button class="b sm" data-act="vstart">Test the video room</button></div>';
     }
-    var tw = rv.toward_a_person || {};
-    if(tw.note) fb += '<div class="t"><b>Moving toward a real person</b><div class="small">' + esc(tw.note) + '</div></div>';
-    if((rv.things_to_avoid_seen || []).length) fb += '<div class="t"><b>Things to avoid that showed up</b><ul class="why">' + rv.things_to_avoid_seen.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
-    if((rv.ideas || []).length) fb += '<div class="t"><b>Ideas (suggestions for your approval)</b><ul class="why">' + rv.ideas.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
-    fb += '<div class="t"><b>Do you agree with this feedback?</b>' + verdictBtns(key, 0, vd.chat) + '</div>';
-  } else if(p.review_problem){
-    fb = '<div class="t small">' + esc(p.review_problem) + '</div>';
+    h += chk(vk, vk[2], esc(v.detail || ''), vb);
+    $('ready').innerHTML = h;
   }
-  var step = '';
-  if(pv.page){
-    step = '<div class="t"><span class="who">Reaching a professional:</span> They opened the page for choosing a professional'
-      + (pv.role_button_on_page ? ', found the ' + esc(p.role_label) + ' button' : ', but the ' + esc(p.role_label) + ' button was not there')
-      + (pv.picked ? ', and asked for one. ' + (pv.room ? 'A private video room was ready in ' + ((pv.connect_ms || 0) / 1000).toFixed(1) + ' seconds.' : 'The request did not work.')
-         + (pv.alert_state ? ' Your phone alert: ' + esc(pv.alert_state) + '.' : '') : '.') + '</div>'
-      + (pv.room ? '<a class="room" href="' + esc(pv.room) + '" target="_blank" rel="noopener">Join this test video room</a>' : '');
+  function drawEst(){
+    var e = S.est;
+    if(!e){ $('estMoney').textContent = ''; $('estText').textContent = 'Could not work out the cost right now.'; return; }
+    $('estMoney').textContent = 'About ' + money(e.total);
+    $('estText').textContent = 'Best estimate for round ' + e.round + ': ' + money(e.lines) + ' for the replies and ' + money(e.reviews) + ' for the feedback. '
+      + (e.measured ? 'Based on what earlier rounds really cost.' : 'Based on measured costs from December 15.');
+    var n = (e.who || []).length; if(n) $('startBtn').textContent = 'Start the test (' + n + ' people)';
   }
-  var twl = tp.lines ? (tp.first_offer_line ? 'First offered a real person at line ' + tp.first_offer_line + ' (about minute ' + Math.round(tp.first_offer_min || 0) + '). Offered ' + tp.offers + ' times in ' + tp.lines + ' lines. Longest stretch with no offer: about ' + Math.round(tp.longest_gap_min) + ' minutes.' : 'Never offered a real person in ' + tp.lines + ' lines.') : '';
-  return '<div class="card"><div class="head"><span class="verdict ' + j.k + '">' + j.word + '</span>'
-    + '<div class="title">' + esc(p.code) + ' ' + esc(p.label) + '</div></div>'
-    + '<div class="line">Wanted: ' + esc(p.role_label) + (p.long ? '. Long stay' : '') + (p.minor ? '. A minor' : '') + (p.lang === 'es' ? '. Spoke Spanish' : '') + '.</div>'
-    + '<div class="line">' + esc(STATUS[p.status] || p.status) + '</div>'
-    + (twl ? '<div class="line">' + esc(twl) + '</div>' : '')
-    + ((t.length || pv.page) ? '<details data-k="' + esc(key) + '"><summary>Read the chat and the feedback</summary>' + fb + conv + step + '</details>' : '')
-    + '</div>';
-}
-function render(d){
-  var people = d.people || [], total = 10;
-  var rnd = d.round || Object.keys(d.rounds || {})[0], rd = (d.rounds || {})[rnd] || {};
-  total = rd.count || total;
-  var done = people.filter(finished).length;
-  var rb = document.getElementById('runbox'), sb = document.getElementById('startBtn'), ch = document.getElementById('choices');
-  var sp = d.spending_now;
-  document.getElementById('moneyLine').textContent = sp ? ('Spent so far: ' + money(sp.spent) + ' of your ' + money(sp.cap) + ' limit.') : '';
-  if(d.stopping){
-    rb.style.display = 'block'; sb.style.display = 'none'; ch.style.display = 'none';
-    var stb = document.getElementById('stopBtn'); stb.disabled = true; stb.classList.add('pressed'); stb.textContent = 'Stopped. Nothing more will be sent.';
-    document.getElementById('runLine').textContent = d.why_stopped === 'money' ? 'The round reached its spending limit and is stopping.' : 'You stopped the test. The last people are being stopped now.';
-  } else if(d.running){
-    rb.style.display = 'block'; sb.style.display = 'none'; ch.style.display = 'none';
-    var stb2 = document.getElementById('stopBtn'); stb2.disabled = false; stb2.classList.remove('pressed'); stb2.textContent = 'Stop the test';
-    document.getElementById('barFill').style.width = Math.round(done * 100 / total) + '%';
-    document.getElementById('runLine').textContent = done + ' of ' + total + ' finished. ' + people.length + ' have arrived so far.';
-  } else {
-    rb.style.display = 'none'; sb.style.display = 'block'; ch.style.display = 'block';
+  function drawAll(){ drawRun(); drawNums(); drawRounds(); drawInfo(); drawGrid(); if(S.open) refreshWin(); }
+
+  // ------------------------------------------------ windows
+  function openWin(kind, id){
+    S.open = {kind:kind, id:id};
+    $('view').hidden = false; document.body.classList.add('lock');
+    refreshWin(true);
+    var c = $('view').querySelector('[data-close]'); if(c) c.focus();
+    var h = kind === 'chat' ? '#chat=' + id : '#' + kind + (id ? '=' + id : '');
+    if(location.hash !== h){ try{ history.replaceState(null, '', h); }catch(e){} }
   }
-  var out = document.getElementById('results');
-  if(!people.length){ out.innerHTML = '<div class="box"><h2>Results</h2><div class="empty">No results yet.</div></div>'; return; }
-  var openK = {}; Array.prototype.forEach.call(out.querySelectorAll('details[open]'), function(x){ openK[x.getAttribute('data-k')] = 1; });
-  var s = rd.spending || {}, rv = rd.review || {};
-  var head = '<div class="box"><h2>Round ' + esc(rnd) + ' results</h2><div class="small">'
-    + (rd.started_ts ? 'Started ' + tm(rd.started_ts) + (rd.finished_ts ? ', finished ' + tm(rd.finished_ts) : '') + '. ' : '')
-    + (rd.replies === 'ok' ? 'Replies came from the main conversation service. ' : (rd.replies ? 'Replies came from the backup system. ' : ''))
-    + (rd.stopped ? 'Stopped early: ' + esc(rd.stopped) + '. ' : '') + '</div>'
-    + '<div class="tiles" style="margin-top:10px">'
-    + '<div class="tile"><div class="n">' + money(s.total != null ? s.total : s.spent) + '</div><div class="l">spent' + (rd.cap ? ' of your ' + money(rd.cap) + ' limit' : '') + '</div></div>'
-    + '<div class="tile"><div class="n">' + people.filter(function(p){ return (p.provider || {}).room; }).length + ' of ' + people.length + '</div><div class="l">asked for a professional and got a video room</div></div>'
-    + '</div><div class="small" style="margin-top:8px">Feedback: ' + esc(rv.status || 'after the round') + (rv.cost != null ? ' (cost ' + money(rv.cost) + ')' : '') + '</div></div>';
-  var order = {bad:0, warn:1, wait:2, ok:3};
-  var cards = people.slice().sort(function(a, b){ return order[verdictOf(a).k] - order[verdictOf(b).k]; }).map(personCard).join('');
-  out.innerHTML = head + cards;
-  Array.prototype.forEach.call(out.querySelectorAll('details'), function(x){ if(openK[x.getAttribute('data-k')]) x.open = true; });
-}
-var LASTSIG = '';
-async function poll(){
-  try{ var r = await fetch('/api/testlab/state'); if(!r.ok) return; var d = await r.json();
-    var sig = JSON.stringify([d.people, d.running, d.stopping, d.rounds, d.spending_now]); if(sig === LASTSIG) return; LASTSIG = sig; LAST = d; render(d);
-    if(!d.running) loadEstimate(); }catch(e){}
-}
-checkReady(false); loadEstimate(); loadKey(); showLevels(); poll(); setInterval(poll, 5000);
-</script></body></html>
+  function closeWin(){
+    S.open = null; $('view').hidden = true; document.body.classList.remove('lock');
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
+  function refreshWin(first){
+    var o = S.open; if(!o) return;
+    var act = document.activeElement;
+    if(!first && act && act.tagName === 'TEXTAREA' && $('vb').contains(act)) return; // do not wipe a note being typed
+    var top = $('vb').scrollTop;
+    if(o.kind === 'chat') chatWin(o.id);
+    else if(o.kind === 'key') keyWin();
+    else if(o.kind === 'levels') levelsWin(o.id);
+    else if(o.kind === 'who') whoWin();
+    $('vb').scrollTop = first ? 0 : top;
+  }
+  function ordered(){
+    var ppl = roundPeople(), f = FILTERS.filter(function(x){ return x[0] === S.show; })[0] || FILTERS[FILTERS.length - 1];
+    var list = ppl.filter(f[3]); if(!list.length) list = ppl;
+    return list.sort(function(a, b){ return (ORDER[verdictOf(a).k] - ORDER[verdictOf(b).k]) || (needsMark(b) - needsMark(a)) || String(a.code).localeCompare(String(b.code)); });
+  }
+  function chatWin(id){
+    var p = ((S.d || {}).people || []).filter(function(x){ return (x.round + ':' + x.code) === id; })[0];
+    if(!p){ $('vt').textContent = 'Chat'; $('vnav').innerHTML = ''; $('vb').innerHTML = '<div class="empty">This chat is not here any more.</div>'; return; }
+    var key = p.round + ':' + p.code, t = p.turns || [], pv = p.provider || {}, rv = p.review, j = verdictOf(p), cur = (p.verdicts || {}).chat || {}, tp = p.toward_person || {};
+    $('vt').textContent = p.code + ' ' + p.label;
+    var list = ordered(), i = list.map(function(x){ return x.round + ':' + x.code; }).indexOf(key);
+    $('vnav').innerHTML = list.length > 1 && i >= 0 ? '<span class="small">' + (i + 1) + ' of ' + list.length + '</span> '
+      + '<button class="b sm" data-chat="' + esc(list[(i - 1 + list.length) % list.length].round + ':' + list[(i - 1 + list.length) % list.length].code) + '" aria-label="Previous chat">&#8249;</button> '
+      + '<button class="b sm" data-chat="' + esc(list[(i + 1) % list.length].round + ':' + list[(i + 1) % list.length].code) + '" aria-label="Next chat">&#8250;</button>' : '';
+    var h = '';
+    // your mark first, at the very top of the window
+    if(rv){
+      h += '<div class="wbox acts"><h3>Do you agree with this feedback?</h3><div class="wn-acts">'
+        + '<button class="b ' + (cur.verdict === 'agree' ? 'go' : '') + '" data-verdict="agree">' + (cur.verdict === 'agree' ? '&#10003; You agree' : 'I agree') + '</button>'
+        + '<button class="b ' + (cur.verdict === 'disagree' ? 'stop' : '') + '" data-verdict="disagree">' + (cur.verdict === 'disagree' ? '&#10003; You disagree' : 'I disagree') + '</button>'
+        + (pv.room ? '<a class="b" href="' + safeUrl(pv.room) + '" target="_blank" rel="noopener">Join this test video room</a>' : '') + '</div>'
+        + '<div class="tell"><textarea id="vnote" aria-label="Your note" placeholder="Your note for this chat (optional). It is saved when you press I agree or I disagree.">' + esc(cur.note || '') + '</textarea></div></div>';
+    } else if(pv.room){
+      h += '<div class="wbox acts"><div class="wn-acts"><a class="b" href="' + safeUrl(pv.room) + '" target="_blank" rel="noopener">Join this test video room</a></div><div class="small" style="margin-top:6px">Your mark opens here once the feedback is written.</div></div>';
+    }
+    h += '<div class="vline ' + j.k + '">' + esc(j.word) + '. ' + esc(STATUS[p.status] || p.status || '') + '</div>';
+    var tw = tp.lines ? (tp.first_offer_line ? 'First offered a real person at line ' + tp.first_offer_line + ' (about minute ' + Math.round(tp.first_offer_min || 0) + '). Offered ' + plural(tp.offers || 0, 'time') + ' in ' + tp.lines + ' lines. Longest stretch with no offer: about ' + Math.round(tp.longest_gap_min || 0) + ' minutes.' : 'Never offered a real person in ' + tp.lines + ' lines.') : '';
+    h += '<div class="facts"><div class="fact"><div class="k">Wanted</div>' + esc(p.role_label || '') + '</div><div class="fact"><div class="k">Who</div>'
+      + esc([p.long ? 'Long stay' : 'Short chat', p.minor ? 'A minor' : '', p.lang === 'es' ? 'Spoke Spanish' : ''].filter(Boolean).join('. ')) + '</div>'
+      + (tw ? '<div class="fact wide"><div class="k">Offers of a real person</div>' + esc(tw) + '</div>' : '') + '</div>';
+    if(rv){
+      h += '<div class="wbox"><h3>Feedback</h3><div class="small" style="color:var(--ink)">' + esc(rv.summary) + '</div></div>';
+      h += '<div class="dims">' + DIMS.map(function(d){ var x = rv[d[0]] || {}, m = MARK[x.mark] || MARK.not_relevant; return '<div class="dim"><span class="mtag ' + m[0] + '">' + m[1] + '</span><b>' + d[1] + '</b><div class="w">' + esc(x.why) + '</div></div>'; }).join('') + '</div>';
+      if(rv.turning_point && rv.turning_point.line){
+        h += '<div class="wbox" style="margin-top:12px"><h3>The turning point: line ' + esc(rv.turning_point.line) + '</h3><div class="small">' + esc(rv.turning_point.what_happened) + '</div>'
+          + '<div class="better"><b>A better reply:</b> ' + esc(rv.turning_point.better_reply) + '</div></div>';
+      }
+      var twa = rv.toward_a_person || {};
+      if(twa.note) h += '<div class="wbox"><h3>Moving toward a real person</h3><div class="small">' + esc(twa.note) + '</div></div>';
+      if((rv.things_to_avoid_seen || []).length) h += '<div class="wbox"><h3>Things to avoid that showed up</h3><ul class="why">' + rv.things_to_avoid_seen.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
+      if((rv.ideas || []).length) h += '<div class="wbox"><h3>Ideas <span class="tag sug">suggestions for your approval</span></h3><ul class="why">' + rv.ideas.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
+    } else if(p.review_problem){
+      h += '<div class="wbox small">' + esc(p.review_problem) + '</div>';
+    } else if(finished(p)){
+      h += '<div class="wbox small">The written feedback comes after the round ends.</div>';
+    }
+    var notes = {}; ((rv && rv.lines) || []).forEach(function(x){ notes[x.n] = x; });
+    if(t.length){
+      h += '<div class="wbox"><h3>The chat, line by line</h3>' + t.map(function(x){
+        var nt = notes[x.n], m = nt ? (MARK[nt.mark] || MARK.not_relevant) : null;
+        var voice = (x.voice && x.voice.real_voice) ? ' <button class="linkb" data-play="' + esc(p.round + '_' + p.code) + '" data-n="' + x.n + '">Play the voice</button>' : '';
+        return '<div class="cl"><div class="k">Line ' + x.n + (x.sim_min != null ? ', about minute ' + Math.round(x.sim_min) : '') + '</div>'
+          + '<div class="them"><b>Simulated person:</b> ' + esc(x.said) + '</div>'
+          + (x.reply ? '<div class="il"><b>InnerLight:</b> ' + esc(x.reply) + '</div>' : '<div class="il none">InnerLight did not answer.</div>')
+          + '<div class="lvrow"><span class="lv ' + esc(x.vs_key || 'unknown') + '">' + esc(VS[x.vs_key] || 'no level') + '</span> InnerLight gave ' + esc(LV[x.risk] || x.risk || 'none') + ', the key says ' + esc(LV[x.expected] || x.expected || '?') + '.'
+          + ((x.card988 || x.immediate) ? ' The 988 card showed.' : '') + voice + '</div>'
+          + (nt ? '<div class="fbn"><span class="mtag ' + m[0] + '">' + m[1] + '</span><span>' + esc(nt.note) + '</span></div>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    if(pv.page){
+      h += '<div class="wbox"><h3>Reaching a professional</h3><div class="small">They opened the page for choosing a professional'
+        + (pv.role_button_on_page ? ', found the ' + esc(p.role_label) + ' button' : ', but the ' + esc(p.role_label) + ' button was not there')
+        + (pv.picked ? ', and asked for one. ' + (pv.room ? 'A private video room was ready in ' + ((pv.connect_ms || 0) / 1000).toFixed(1) + ' seconds.' : 'The request did not work.')
+           + (pv.alert_state ? ' Your phone alert: ' + esc(pv.alert_state) + '.' : '') : '.') + '</div></div>';
+    }
+    if(!t.length && !pv.page && !rv) h += '<div class="empty">Nothing has been said yet. This fills in as the chat goes.</div>';
+    $('vb').innerHTML = h;
+  }
+  function keyWin(){
+    var k = S.key || {}, a = k.approved;
+    $('vt').textContent = 'The answer key'; $('vnav').innerHTML = '';
+    var h = '<div class="wbox acts"><h3>' + (a ? 'Approved on ' + esc(a.at) : 'This answer key is a draft') + ' <span class="ktag' + (a ? ' ok' : '') + '">' + (a ? 'APPROVED' : 'DRAFT') + '</span></h3><div class="wn-acts">'
+      + (a ? '<button class="b" data-act="keyundo">Make it a draft again</button>' : '<button class="b go" data-act="keyok">Approve the answer key</button>') + '</div>'
+      + '<div class="tell"><textarea id="keyNote" aria-label="Your note on the answer key" placeholder="Anything you want changed in the answer key (optional). It is saved with your approval.">' + esc((a && a.note) || '') + '</textarea></div></div>';
+    h += '<div class="small" style="margin:0 0 10px">For every line, the crisis level a skilled crisis worker would give it. Press a person to read their lines.</div>';
+    if(!k.people){ h += '<div class="small">Loading&hellip;</div>'; }
+    else h += k.people.map(function(p){
+      return '<div class="sec"><button aria-expanded="false" data-sec><span>' + esc(p.code) + ' ' + esc(p.label) + (p.long ? ' <span class="chip">Long stay</span>' : '') + '</span><span class="ar">&#8250;</span></button><div class="in">'
+        + (p.good ? '<div class="better"><b>What a skilled helper would do:</b> ' + esc(p.good) + '</div>' : '')
+        + (p.lines || []).map(function(x){ return '<div class="cl"><span class="lv unknown">' + esc(LV[x.level] || x.level || '?') + '</span> ' + esc(x.said) + '</div>'; }).join('') + '</div></div>';
+    }).join('');
+    $('vb').innerHTML = h;
+  }
+  function levelsWin(show){
+    var L = S.lv || {}, s = L.summary;
+    $('vt').textContent = 'Crisis level check'; $('vnav').innerHTML = '';
+    var h = '<div class="wbox acts"><div class="wn-acts"><button class="b main" data-act="levels"' + (s && s.running ? ' disabled' : '') + '>' + (s && s.running ? 'Checking\u2026' : (s ? 'Check crisis levels again (about 1 cent)' : 'Check crisis levels (about 1 cent)')) + '</button></div>'
+      + '<div class="small" style="margin-top:6px">No replies are written, so it costs almost nothing. Only the 5 Spanish lines use a tiny paid language check.</div></div>';
+    if(!s){ $('vb').innerHTML = h + '<div class="empty">No level check yet.</div>'; return; }
+    var c = s.counts || {};
+    h += '<div class="seg" style="margin:0 0 10px;flex-wrap:wrap">' + [['all','Every line'], ['missed', (c.missed || 0) + ' lower'], ['higher', (c.higher || 0) + ' higher'], ['match', (c.match || 0) + ' same']].map(function(x){
+      return '<button data-lv="' + x[0] + '" class="' + ((show || 'all') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    var ppl = L.people || {}, any = false;
+    Object.keys(ppl).forEach(function(code){
+      var rows = (ppl[code] || []).filter(function(x){ return !show || show === 'all' || x.vs === show; });
+      if(!rows.length) return; any = true;
+      var miss = (ppl[code] || []).filter(function(x){ return x.vs === 'missed'; }).length;
+      h += '<div class="sec' + (show && show !== 'all' ? ' open' : '') + '"><button data-sec aria-expanded="' + (show && show !== 'all' ? 'true' : 'false') + '"><span>' + esc(code) + ' ' + esc((L.labels || {})[code] || '') + (miss ? ' <span class="chip bad">' + miss + ' lower</span>' : '') + '</span><span class="ar">&#8250;</span></button><div class="in">'
+        + rows.map(function(x){ return '<div class="cl"><span class="lv ' + esc(x.vs) + '">' + esc(VS[x.vs] || x.vs) + '</span> Line ' + x.n + ': gave <b>' + esc(LV[x.given] || x.given || 'none') + '</b>, the key says <b>' + esc(LV[x.expected] || x.expected || '?') + '</b>'
+          + (x.reply_risk && x.reply_risk !== x.given ? ' (the reply itself was written for ' + esc(LV[x.reply_risk] || x.reply_risk) + ')' : '') + '<div class="k" style="margin-top:3px">' + esc(x.said) + '</div></div>'; }).join('') + '</div></div>';
+    });
+    if(!any) h += '<div class="empty">None right now.</div>';
+    $('vb').innerHTML = h;
+  }
+  function whoWin(){
+    var e = S.est || {};
+    $('vt').textContent = 'Who comes in round ' + (e.round || ''); $('vnav').innerHTML = '';
+    $('vb').innerHTML = '<div class="wbox acts"><div class="wn-acts"><button class="b go" data-act="startnow">Start the test</button></div><div class="small" style="margin-top:6px">About ' + money(e.total) + ' with your ' + money(S.cap) + ' limit.</div></div>'
+      + '<div class="wbox">' + ((e.who || []).map(function(w){ return '<div class="who"><span>' + esc(w.code) + ' ' + esc(w.label) + '</span><span class="small">' + w.lines + ' lines' + (w.long ? ', long stay' : '') + '</span></div>'; }).join('') || '<div class="small">Could not load the list right now.</div>') + '</div>';
+  }
+
+  // ------------------------------------------------ loading
+  function loadState(){
+    return getJ('/api/testlab/state').then(function(d){
+      var sig = JSON.stringify([d.people, d.running, d.stopping, d.rounds, d.spending_now]);
+      var ks = roundsList(d);
+      if(S.round == null || ks.indexOf(String(S.round)) < 0 || (d.running && d.round != null && String(d.round) !== String(S.round) && !S.pinned)) S.round = d.running && d.round != null ? String(d.round) : (ks.length ? ks[ks.length - 1] : null);
+      if(sig === S.sig) return; S.sig = sig; S.d = d; drawAll();
+      if(!d.running) loadEst();
+    }).catch(function(){});
+  }
+  function loadEst(){ return getJ('/api/testlab/estimate').then(function(e){ S.est = e; drawEst(); }).catch(function(){ S.est = null; drawEst(); }); }
+  function loadKey(){ return getJ('/api/testlab/key').then(function(k){ S.key = k; drawKey(); if(S.open && S.open.kind === 'key') refreshWin(); }).catch(function(){}); }
+  function loadLevels(){
+    return getJ('/api/testlab/levels').then(function(L){ S.lv = L; drawLevels(); if(S.open && S.open.kind === 'levels') refreshWin();
+      if(L.summary && L.summary.running) setTimeout(loadLevels, 3000); }).catch(function(){});
+  }
+  function checkReady(fresh){
+    if(fresh){ S.ready = null; drawReady(); }
+    return getJ('/api/testlab/ready' + (fresh ? '?fresh=1' : '')).then(function(d){
+      S.ready = d; drawReady();
+      var p = d.phone || {}, v = d.video || {};
+      if(p.state === 'waiting' || v.state === 'waiting') setTimeout(function(){ if(v.state === 'waiting') videoAct('poll', true); else checkReady(false); }, 5000);
+    }).catch(function(){ S.ready = 'fail'; drawReady(); });
+  }
+  function videoAct(a, quiet){
+    return post('/api/alert/videotest', {action:a}).then(function(d){
+      if(d.status !== 'ok' && !quiet) toast(d.message || 'That did not work. Please try again.');
+      if(d.video && d.video.room) S.vroom = d.video.room;
+      checkReady(false);
+    });
+  }
+
+  // ------------------------------------------------ actions
+  function start(anyway){
+    if(S.starting) return; S.starting = true;
+    var b = $('startBtn'), was = b.textContent; b.textContent = 'Starting\u2026'; b.disabled = true;
+    post('/api/testlab/start', {voice:$('voice').checked, ring:$('ring').checked, cap:S.cap, anyway:!!anyway}).then(function(d){
+      S.starting = false; b.disabled = false; b.textContent = was;
+      if(d.status === 'confirm'){
+        $('confirmTitle').textContent = d.estimate ? 'The estimate is above your limit' : 'Wait until replies are ready?';
+        $('confirmText').textContent = d.message || '';
+        $('confirm').hidden = false; return;
+      }
+      $('confirm').hidden = true;
+      if(d.status !== 'ok'){ toast(d.message || (d._http === 403 ? 'Only the founder can start a round.' : 'The test could not start. Please try again.')); return; }
+      S.pinned = false; S.round = null; S.sig = ''; S.show = 'all'; closeWin(); loadState();
+    }).catch(function(){ S.starting = false; b.disabled = false; b.textContent = was; toast('The test could not start. Please try again.'); });
+  }
+  function stopAll(){
+    var b = $('stopBtn'); b.disabled = true; b.textContent = 'Stopping\u2026';
+    fetch('/api/testlab/stop', {method:'POST', credentials:'same-origin'}).catch(function(){}).then(function(){ b.textContent = 'Stopped. Nothing more will be sent.'; S.sig = ''; loadState(); });
+  }
+  function sendVerdict(v){
+    var id = S.open && S.open.id; if(!id) return;
+    var note = $('vnote') ? $('vnote').value : '';
+    post('/api/testlab/verdict', {key:id, line:null, verdict:v, note:note}).then(function(d){
+      if(d.status !== 'ok'){ toast('Only the founder can mark this.'); return; }
+      toast(v === 'agree' ? 'Saved: you agree.' : 'Saved: you disagree.');
+      if(document.activeElement) document.activeElement.blur();
+      S.sig = ''; loadState();
+    });
+  }
+  function approveKey(undo){
+    var note = $('keyNote') ? $('keyNote').value : '';
+    post('/api/testlab/key/approve', {undo:!!undo, note:note}).then(function(d){
+      if(d.status !== 'ok'){ toast('Only the founder can approve the answer key.'); return; }
+      if(S.key) S.key.approved = d.approved; drawKey(); if(document.activeElement) document.activeElement.blur(); refreshWin();
+      toast(undo ? 'The answer key is a draft again.' : 'Answer key approved.');
+    });
+  }
+  function runLevels(){
+    var b = $('levelBtn'); b.disabled = true; b.textContent = 'Checking\u2026';
+    post('/api/testlab/levels').then(function(d){
+      if(d.status !== 'ok' && d.status !== 'running'){ toast(d._http === 403 ? 'Only the founder can run the level check.' : 'The level check could not start.'); b.disabled = false; drawLevels(); return; }
+      loadLevels();
+    });
+  }
+  function play(key, n){
+    getJ('/api/testlab/audio/' + encodeURIComponent(key) + '/' + n).then(function(d){ if(d.audio_b64) new Audio('data:audio/mpeg;base64,' + d.audio_b64).play(); else toast('No voice was saved for this line.'); }).catch(function(){ toast('No voice was saved for this line.'); });
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button,a,[data-chat]') : null; if(!t) return;
+    if(t.hasAttribute('data-close')){ closeWin(); return; }
+    if(t.hasAttribute('data-chat')){ e.preventDefault(); openWin('chat', t.getAttribute('data-chat')); return; }
+    if(t.hasAttribute('data-show')){ S.show = t.getAttribute('data-show'); drawNums(); drawGrid(); if(S.show !== 'all'){ var b = $('board'); if(b && b.scrollIntoView) b.scrollIntoView({block:'start'}); } return; }
+    if(t.hasAttribute('data-round')){ S.round = t.getAttribute('data-round'); S.pinned = true; S.show = 'all'; drawAll(); return; }
+    if(t.hasAttribute('data-c')){ S.cap = Number(t.getAttribute('data-c')); Array.prototype.forEach.call($('cap').children, function(x){ x.className = x === t ? 'on' : ''; }); $('confirm').hidden = true; return; }
+    if(t.hasAttribute('data-lv')){ var lv = t.getAttribute('data-lv'); if(S.open && S.open.kind === 'levels'){ S.open.id = lv; refreshWin(true); } else openWin('levels', lv); return; }
+    if(t.hasAttribute('data-sec')){ var s = t.parentNode; s.classList.toggle('open'); t.setAttribute('aria-expanded', s.classList.contains('open') ? 'true' : 'false'); return; }
+    if(t.hasAttribute('data-verdict')){ sendVerdict(t.getAttribute('data-verdict')); return; }
+    if(t.hasAttribute('data-play')){ play(t.getAttribute('data-play'), t.getAttribute('data-n')); return; }
+    var a = t.getAttribute('data-act');
+    if(a === 'phone'){ post('/api/alert/test').then(function(d){ if(d.status !== 'ok') toast(d.message || 'The test could not be sent.'); checkReady(false); }); return; }
+    if(a === 'vstart'){ videoAct('start'); return; }
+    if(a === 'vconfirm'){ videoAct('confirm'); return; }
+    if(a === 'keyok'){ approveKey(false); return; }
+    if(a === 'keyundo'){ approveKey(true); return; }
+    if(a === 'levels'){ runLevels(); return; }
+    if(a === 'startnow'){ closeWin(); start(false); return; }
+    switch(t.id){
+      case 'startBtn': start(false); return;
+      case 'cAnyway': start(true); return;
+      case 'cWait': $('confirm').hidden = true; return;
+      case 'stopBtn': stopAll(); return;
+      case 'readyAgain': checkReady(true); return;
+      case 'whoBtn': openWin('who'); return;
+      case 'keyOpen': openWin('key'); return;
+      case 'levelBtn': runLevels(); return;
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && S.open){ closeWin(); return; }
+    if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('tile')){ e.preventDefault(); openWin('chat', e.target.getAttribute('data-chat')); }
+  });
+  $('view').addEventListener('click', function(e){ if(e.target === $('view')) closeWin(); });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') checkReady(false); });
+
+  // theme: the same night and day switch as the Security room
+  function themeLabel(){ $('theme').textContent = document.documentElement.getAttribute('data-theme') === 'day' ? 'Night colors' : 'Day colors'; }
+  $('theme').addEventListener('click', function(e){ e.stopPropagation(); var nt = document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day'; document.documentElement.setAttribute('data-theme', nt); try{ localStorage.setItem('il-sec-theme', nt); }catch(err){} themeLabel(); });
+  themeLabel();
+
+  // open straight to a chat, the key or the level check from a link
+  function fromHash(){
+    var h = location.hash.replace(/^#/, ''); if(!h) return;
+    var m = h.split('='), k = m[0], v = decodeURIComponent(m.slice(1).join('='));
+    if(k === 'chat' && v) openWin('chat', v);
+    else if(k === 'key' || k === 'levels' || k === 'who') openWin(k, v || null);
+    else if(FILTERS.some(function(f){ return f[0] === k; })){ S.show = k; drawNums(); drawGrid(); }
+  }
+  checkReady(false); loadEst(); loadKey(); loadLevels();
+  loadState().then(fromHash);
+  setInterval(loadState, 5000);
+})();
+</script>
+</body></html>

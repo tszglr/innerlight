@@ -2534,6 +2534,13 @@
    "kind": "Changed",
    "what": "Every place on the founder's Watch that said \"pretend\" now says \"simulated\": the Test and try group, the Proving Ground and research console tiles, and five places in the Crisis Test Lab (simulated person, simulated people). The research console now calls itself the full simulated site in its top banner, its first line and its tab title, and the Proving Ground card names it the full simulated site of InnerLight.",
    "why": "The founder found the word \"pretend\" childish and asked for the research console to be called a full simulated site. \"Simulated\" is the word research, training and investors already use for practice people and places, and one word used the same way everywhere is easier to read."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "The Watch: Crisis Test Lab rebuilt from the ground up in the Security room's look",
+   "kind": "Changed",
+   "what": "The Crisis Test Lab page was rebuilt from a blank page. Start the test is now the first button, and Stop the test takes its place while a round runs, with the progress bar and money spent so far. The cost estimate, the $1 to $5 spending limit and the two options sit right under Start, with the readiness checks beside it. Eight numbers you can press open only the chats they count. Every chat is a tile, the ones that need the founder first, and opens its own window with I agree, I disagree and a note at the top. The answer key and the crisis level check open in their own windows. Night colors with the same day switch as the rest of The Watch. How a round runs and what it costs did not change.",
+   "why": "The founder asked for the whole Watch to be rebuilt from the ground up with actions all the way at the top, numbers that can be pressed and tiles instead of long lists."
   }
  ]
 }
