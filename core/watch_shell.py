@@ -21,7 +21,7 @@ import json as _json
 
 # ---- the groups, in the order they appear on All tools ----
 GROUPS = [
-    ("test",     "Test and try",          "#0F766E", "Try InnerLight safely with pretend people."),
+    ("test",     "Test and try",          "#0F766E", "Try InnerLight safely with simulated people."),
     ("sound",    "Sound and voices",      "#6D28D9", "Zenisys, the music and the voices."),
     ("people",   "People and providers",  "#BE185D", "Sign-ups, partners and who is ready to help."),
     ("live",     "Live now",              "#1D4ED8", "What is happening on the site right now."),
@@ -38,13 +38,13 @@ TOOLS = [
     # Test and try
     dict(id="testlab", group="test", icon="flask", href="/watch/testlab", name="Crisis Test Lab",
          line="Run test people through the real InnerLight. No real help line is ever called.",
-         words="test lab crisis practice pretend fake person user try run check simulation testlab"),
+         words="test lab crisis practice simulated person user try run check simulation testlab"),
     dict(id="sec-proving", group="test", icon="planet", name="The Proving Ground",
-         line="A full pretend InnerLight for investors and new ideas, kept apart from real numbers.",
-         words="proving ground simulation sim investors pretend synthetic show"),
+         line="The full simulated site of InnerLight, for investors and new ideas, kept apart from real numbers.",
+         words="proving ground simulation simulated site sim investors synthetic show"),
     dict(id="simconsole", group="test", icon="sliders", href="/watch/sim", name="Research console",
-         line="The control room for the pretend InnerLight: set it up and watch it run.",
-         words="sim console simulation research control pretend"),
+         line="The control room for the full simulated site: set it up and watch it run.",
+         words="sim console simulation simulated site research control"),
     dict(id="sec-demo", group="test", icon="play", name="Demonstration mode",
          line="Show the whole flow to someone, safely, with no real people involved.",
          words="demo demonstration show present presentation"),

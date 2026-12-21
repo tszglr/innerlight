@@ -14846,7 +14846,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v49", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v50", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14860,7 +14860,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v50": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16612,7 +16612,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v49")
+    return _info_page("Building in the open", inner, "updates-v50")
 
 
 @app.route("/console")
@@ -20550,7 +20550,7 @@ window.addEventListener('resize', buildPiano);
 
 SIM_ROOM = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Proving Ground &mdash; InnerLight Simulation</title>
+<title>The Proving Ground &mdash; InnerLight full simulated site</title>
 <style>
  *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#08120e;color:#dcefe3;min-height:100vh}
  .banner{position:sticky;top:0;z-index:50;background:repeating-linear-gradient(45deg,#0d3b2a,#0d3b2a 14px,#0a2e21 14px,#0a2e21 28px);color:#7ce8b0;text-align:center;font-weight:800;letter-spacing:.2em;padding:8px;font-size:12px;border-bottom:1px solid #1d5c42}
@@ -20581,11 +20581,11 @@ SIM_ROOM = r"""<!doctype html>
  a.csv{color:#8ff0bd;font-size:12px}
  .back{color:#6da88b;text-decoration:none;font-size:12.5px}
 </style></head><body>
-<div class="banner">SIMULATED ENVIRONMENT &mdash; SYNTHETIC PEOPLE ONLY &mdash; NO REAL DATA, NO REAL EVIDENCE</div>
+<div class="banner">FULL SIMULATED SITE &mdash; SIMULATED PEOPLE ONLY &mdash; NO REAL DATA, NO REAL EVIDENCE</div>
 <div class="wrap">
  <a class="back" href="/admin">&larr; The Watch</a>
  <h1>THE PROVING GROUND</h1>
- <div class="sub">This is the research console. THE MIRROR IS THE WATCH ITSELF: turn on Simulation Mode from the Watch&rsquo;s Proving Ground card and the real dashboard &mdash; the exact panels and buttons &mdash; lights up with these souls. Knobs here steer that world live.</div>
+ <div class="sub">This is the research console for the full simulated site. THE MIRROR IS THE WATCH ITSELF: turn on Simulation Mode from the Watch&rsquo;s Proving Ground card and the real dashboard &mdash; the exact panels and buttons &mdash; lights up with these souls. Knobs here steer that world live.</div>
  <div class="grid">
   <div class="panel"><h2>Research console</h2>
    <div id="knobs"></div>
@@ -22572,7 +22572,7 @@ def admin_dashboard():
     {{ wh["sec-proving"]|safe }}
     <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
     <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">
-      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">A fully simulated InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
+      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">The full simulated site of InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="sim-mode-on" style="background:linear-gradient(90deg,#1d9e63,#2fc98c);color:#04150c;border:0;border-radius:12px;padding:12px 26px;font-weight:800;cursor:pointer;">Light THIS dashboard (Simulation Mode)</button>
         <a href="/watch/sim" style="display:inline-block;background:transparent;border:1px solid #1d5c42;color:#ffffff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Research console &rarr;</a>

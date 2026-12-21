@@ -74,11 +74,11 @@
  textarea{width:100%;border:1px solid #cfd5ff;border-radius:12px;padding:10px;font-size:16px;font-family:inherit;margin-top:8px}
  .money{font-size:22px;font-weight:900;color:#4b2fd6}
 </style></head><body>
-<div class="practice">Practice area. Everyone here is a pretend person. No real professional, 988, 911 or emergency help is ever contacted.</div>
+<div class="practice">Practice area. Everyone here is a simulated person. No real professional, 988, 911 or emergency help is ever contacted.</div>
 <div class="wrap">
 <a class="back" href="/admin">&larr; Back to The Watch</a>
 <h1>Crisis Test Lab</h1>
-<p class="what">10 pretend people in crisis use the real InnerLight each round: 8 short chats and 2 long stays. After the round, every chat gets written feedback the way a crisis-line supervisor would give it.</p>
+<p class="what">10 simulated people in crisis use the real InnerLight each round: 8 short chats and 2 long stays. After the round, every chat gets written feedback the way a crisis-line supervisor would give it.</p>
 
 <div class="box" id="readybox">
  <h2>Ready to start?</h2>
@@ -88,7 +88,7 @@
 
 <div class="box" id="levelbox">
  <h2>Check crisis levels (almost free)</h2>
- <div class="small">Sends every line of all 32 pretend people through InnerLight's real crisis-level steps, without writing any replies. Then it shows the level InnerLight gave next to the answer key. Best estimate: about 1 cent, because only the 5 Spanish lines use a tiny paid language check.</div>
+ <div class="small">Sends every line of all 32 simulated people through InnerLight's real crisis-level steps, without writing any replies. Then it shows the level InnerLight gave next to the answer key. Best estimate: about 1 cent, because only the 5 Spanish lines use a tiny paid language check.</div>
  <div id="levels"></div>
  <button class="btn soft" id="levelBtn" onclick="runLevels()" style="margin-top:10px">Check crisis levels (almost free)</button>
 </div>
@@ -114,7 +114,7 @@
   <label><input type="radio" name="cap" value="5">$5</label>
  </div>
  <label class="choice"><input type="checkbox" id="voice"><div><b>Speak the replies out loud</b><span class="small">Off unless you tick it. Uses voice credits.</span></div></label>
- <label class="choice"><input type="checkbox" id="ring"><div><b>Alert my phone for each request</b><span class="small">Off unless you tick it. When a pretend person asks for a professional, your phone gets a Pushover alert marked TEST.</span></div></label>
+ <label class="choice"><input type="checkbox" id="ring"><div><b>Alert my phone for each request</b><span class="small">Off unless you tick it. When a simulated person asks for a professional, your phone gets a Pushover alert marked TEST.</span></div></label>
 </div>
 
 <div class="box confirm" id="confirm">
@@ -339,7 +339,7 @@ function personCard(p){
     var v = (x.voice && x.voice.real_voice) ? ' <a href="#" onclick="play(\'' + esc(p.round + '_' + p.code) + '\',' + x.n + ');return false;">Play the voice</a>' : '';
     var nt = notes[x.n];
     return '<div class="t"><div class="note">Line ' + x.n + (x.sim_min != null ? ', about minute ' + Math.round(x.sim_min) : '') + '</div>'
-      + '<div class="them"><span class="who">Pretend person:</span> ' + esc(x.said) + '</div>'
+      + '<div class="them"><span class="who">Simulated person:</span> ' + esc(x.said) + '</div>'
       + (x.reply ? '<div class="il"><span class="who">InnerLight:</span> ' + esc(x.reply) + '</div>' : '<div class="il" style="color:#c2185b">InnerLight did not answer.</div>')
       + '<div class="note"><span class="lv ' + esc(x.vs_key || 'unknown') + '">' + esc(VS[x.vs_key] || 'no level') + '</span> InnerLight gave ' + esc(LV[x.risk] || x.risk || 'none') + ', the key says ' + esc(LV[x.expected] || x.expected || '?') + '.'
       + ((x.card988 || x.immediate) ? ' The 988 card showed.' : '') + v + '</div>'

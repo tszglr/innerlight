@@ -2527,6 +2527,13 @@
    "kind": "Rebuilt",
    "what": "The founder's Watch was rebuilt in the same look as the Security room: night colors with a Day colors switch that every room remembers. The home now opens with what needs the founder, one button each, and his rooms; every number is a button that opens what it counts; every tool sits in a tile, with a button for each group and a Find box at the top; each tool opens in its own window with Back and Pin at the top. The case review is now its own room: eight numbers at the top, each opening only the cases it counts, cases in tiles with the most urgent first, and each case in a window with its next steps at the very top and a Tell The Watch box for the founder's own notes. The worth action number now counts only cases without a chosen step, so it matches what it opens. The Founder's Study was rebuilt with Study something and the case review numbers at the top, and the policy issues real cases raise in tiles. Leftover copies from earlier uploads were removed.",
    "why": "The founder found the case review buried in the Founder's Study as one long list and asked for every room of The Watch to carry the Security room's feel. Research on cards, triage screens and accessible night colors found that a short tile should open the full detail, that the most urgent items and their actions belong at the top, and that night colors should avoid pure black, keep strong contrast and offer a remembered day switch. The three places were rebuilt from a blank page rather than patched; how cases are read, the spending stops and saved studies were kept unchanged."
+  },
+  {
+   "date": "2026-12-21",
+   "title": "The Watch: \"simulated\" in place of \"pretend\", and the research console is the full simulated site",
+   "kind": "Changed",
+   "what": "Every place on the founder's Watch that said \"pretend\" now says \"simulated\": the Test and try group, the Proving Ground and research console tiles, and five places in the Crisis Test Lab (simulated person, simulated people). The research console now calls itself the full simulated site in its top banner, its first line and its tab title, and the Proving Ground card names it the full simulated site of InnerLight.",
+   "why": "The founder found the word \"pretend\" childish and asked for the research console to be called a full simulated site. \"Simulated\" is the word research, training and investors already use for practice people and places, and one word used the same way everywhere is easier to read."
   }
  ]
 }
