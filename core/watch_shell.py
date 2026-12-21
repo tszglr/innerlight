@@ -1,4 +1,6 @@
-"""The Watch, rebuilt from the ground up (December 15, 2026).
+"""The Watch, rebuilt from the ground up (December 15, 2026; rebuilt again Dec 21 2026
+in the Security room's look: night colors with a day switch, numbers you can press,
+tiles instead of lists, and every tool in a window with its actions at the top).
 
 This file holds the new frame of the founder page: the list of every tool,
 the Today screen, the All tools screen, Find, the bottom bar, the look, and
@@ -119,12 +121,12 @@ TOOLS = [
          words="what people said quotes words feedback voices sessions"),
     # Research
     dict(id="study", group="research", icon="book", href="/admin/study", name="Founder's Study",
-         line="Your legal and medical research room.",
+         line="Study any situation with real sources, and the policy issues real cases raise.",
          words="study founder legal medical law research cases"),
     dict(id="courts", group="research", icon="scale", href="/watch/courts", name="Court records search",
          line="Search real court opinions, federal filings and oral arguments on CourtListener.",
          words="court courts courtlistener case law cases opinions judges filings dockets pacer recap oral arguments legal search lawsuit decision precedent"),
-    dict(id="casereview", group="research", icon="target", href="/admin/study#case-review", name="Case review",
+    dict(id="casereview", group="research", icon="target", href="/watch/case-review", name="Case review",
          line="Every real case read for you, with next steps you pick.",
          words="case review cases reviewed findings next steps companies agencies complaints partners waiting automatic"),
     dict(id="sec-heart", group="research", icon="heart-line", name="Heart signal coverage",
@@ -225,8 +227,19 @@ def icon(name, size=24, stroke="currentColor", width=2):
             % (size, size, stroke, width, _ICONS.get(name, _ICONS["grid"])))
 
 
-_GCOLOR = {g[0]: g[2] for g in GROUPS}
+# Group colours are CSS variables, so every group reads well in night and in day colours.
+_GCOLOR = {g[0]: "var(--g-%s)" % g[0] for g in GROUPS}
 _BYID = {t["id"]: t for t in TOOLS}
+
+# The rooms he uses most: big buttons at the top of Today.
+ROOMS = [
+    ("testlab", "flask", "Crisis Test Lab", "Run test people through the real InnerLight."),
+    ("studio", "bars", "Zenisys", "The Soundboard: shape the music made live."),
+    ("sec-security", "shield", "Security", "What to do now, and the attorney package."),
+    ("casereview", "target", "Case review", "Every real case, read for you."),
+    ("study", "book", "Founder's Study", "Study any situation with real sources."),
+    ("sec-live", "pulse", "Live sessions", "Who is in a session right now."),
+]
 
 
 def _href(t):
@@ -234,6 +247,7 @@ def _href(t):
 
 
 def _row(t, extra_cls=""):
+    """One tool as a tile; the whole tile is the button."""
     e = _h.escape
     ext = ' data-ext="1"' if t.get("href") else ""
     return ('<a class="w-row%s" href="%s" data-tool="%s"%s style="--tc:%s">'
@@ -245,102 +259,103 @@ def _row(t, extra_cls=""):
 
 
 def tool_head(tool_id):
-    """The top of a tool's own screen: back, its name, one plain line, and Pin."""
+    """A tool opens in its own window. Its actions sit at the very top:
+    back to The Watch, the tool's name and one plain line, and Pin."""
     t = _BYID[tool_id]
     e = _h.escape
-    return ('<section class="tool" id="tool-%s" data-tool="%s" style="--tc:%s">'
+    return ('<section class="tool" id="tool-%s" data-tool="%s" style="--tc:%s" role="dialog" aria-modal="true" aria-labelledby="tt-%s">'
             '<div class="t-head">'
-            '<a class="t-back" href="#tools" data-back="1">&lsaquo; Back</a>'
+            '<a class="t-back" href="#today" data-back="1">&lsaquo; The Watch</a>'
             '<div class="t-title"><span class="t-ic">%s</span>'
-            '<div><h1>%s</h1><p>%s</p></div></div>'
+            '<div><h1 id="tt-%s">%s</h1><p>%s</p></div></div>'
             '<button type="button" class="t-pin" data-pin="%s" aria-pressed="false">'
-            '<span class="pin-off">&#9734; Pin to Today</span><span class="pin-on">&#9733; Pinned to Today</span></button>'
+            '<span class="pin-off">&#9734; Pin to Today</span><span class="pin-on">&#9733; Pinned</span></button>'
             '</div><div class="t-body">'
-            % (e(tool_id), e(tool_id), _GCOLOR[t["group"]], icon(t["icon"], 28), e(t["name"]), e(t["line"]), e(tool_id)))
+            % (e(tool_id), e(tool_id), _GCOLOR[t["group"]], e(tool_id), icon(t["icon"], 26),
+               e(tool_id), e(t["name"]), e(t["line"]), e(tool_id)))
 
 
 TOOL_CLOSE = "</div></section>"
 
 
-def tools_page():
-    """All tools: one page, every tool, in plain groups. Two levels only."""
+def _board():
+    """Every room and tool, in tiles, with a filter for each group."""
     e = _h.escape
-    out = ['<div class="w-view" id="v-tools">'
-           '<div class="v-top"><h1>All tools</h1><p>Every part of The Watch, in one place. Tap any one to open it.</p></div>'
-           '<a class="w-searchbox" href="#find" data-find="1">%s<span>Find a tool, for example &ldquo;music&rdquo; or &ldquo;vetting&rdquo;</span></a>'
-           % icon("search", 22)]
-    out.append('<nav class="w-jump" aria-label="Groups">')
-    for key, name, color, _line in GROUPS:
-        out.append('<a href="#g-%s" data-jump="g-%s" style="--tc:%s">%s</a>' % (key, key, color, e(name)))
-    out.append('</nav>')
-    for key, name, color, line in GROUPS:
-        items = [t for t in TOOLS if t["group"] == key]
-        out.append('<section class="w-group" id="g-%s" style="--tc:%s"><h2>%s</h2><p>%s</p><div class="w-rows">'
-                   % (key, color, e(name), e(line)))
-        out.extend(_row(t) for t in items)
-        out.append('</div></section>')
-    out.append('</div>')
-    return "".join(out)
+    seg = ['<button type="button" class="on" data-g="all">All</button>']
+    for key, name, _c, _l in GROUPS:
+        seg.append('<button type="button" data-g="%s">%s</button>' % (key, e(name)))
+    tiles = []
+    for key, name, _c, _l in GROUPS:
+        for t in [x for x in TOOLS if x["group"] == key]:
+            tiles.append(_row(t).replace('class="w-row"', 'class="w-row" data-g="%s"' % key, 1))
+    return ('<section class="panel board" id="board" aria-labelledby="h-board">'
+            '<div class="ph"><h2 id="h-board">Every room and tool <span class="sub" id="boardCount">%d</span></h2></div>'
+            '<div class="w-seg" id="w-seg" role="group" aria-label="Show one group">%s</div>'
+            '<div class="w-tiles" id="w-tiles">%s</div>'
+            '<div class="empty" id="w-none" hidden>Nothing matched those words. Spelling does not have to be perfect: try one word, like &ldquo;music&rdquo; or &ldquo;money&rdquo;.</div>'
+            '</section>' % (len(TOOLS), "".join(seg), "".join(tiles)))
+
+
+def tools_page():
+    # Every tool now sits on Today in tiles (no second list of the same tools).
+    return ""
+
+
+def find_page():
+    # Find is the search box in the header; it filters the tiles in place.
+    return ""
 
 
 def today_page(kpi_cards):
     e = _h.escape
+    rooms = []
+    for tid, ic, name, line in ROOMS:
+        t = _BYID[tid]
+        rooms.append('<a class="room" href="%s" data-tool="%s"%s style="--tc:%s"><span class="w-ric">%s</span>'
+                     '<span><b>%s</b><small>%s</small></span></a>'
+                     % (e(_href(t)), e(tid), ' data-ext="1"' if t.get("href") else "", _GCOLOR[t["group"]],
+                        icon(ic, 24), e(name), e(line)))
     return (
         '<div class="w-view open" id="v-today">'
-        '<div class="v-top"><h1 id="w-hello">Hello, Toshay</h1><p id="w-date">&nbsp;</p></div>'
-        # 1. what needs him first
-        '<section class="w-card w-needs"><h2>Needs you</h2>'
+        # 1. what needs him, and his rooms, all the way at the top
+        '<div class="row r1">'
+        '<section class="panel w-needs" aria-labelledby="h-needs"><div class="ph"><h2 id="h-needs">Needs you now</h2>'
+        '<span class="sub" id="w-date"></span></div>'
         '<div id="w-needs-list" class="w-needs-list"><div class="w-calm">Checking&hellip;</div></div></section>'
-        # 2. the two rooms he uses most, big and first
-        '<div class="w-heroes">'
-        '<a class="w-hero lab" href="/watch/testlab" data-tool="testlab" data-ext="1">'
-        '<span class="w-hic">' + icon("flask", 34, "#fff", 2) + '</span>'
-        '<span class="w-htx"><b>Crisis Test Lab</b>'
-        '<small>Run test people through the real InnerLight: the real conversation, check-ins and request for a person. '
-        'They show up here marked TEST. No real provider, 988, 911 or dispatch is ever contacted.</small>'
-        '<em>Open the Test Lab &rsaquo;</em></span></a>'
-        '<div class="w-hero zen">'
-        '<a class="w-hero-main" href="/watch/studio" data-tool="studio" data-ext="1">'
-        '<span class="w-hic">' + icon("bars", 34, "#fff", 2.2) + '</span>'
-        '<span class="w-htx"><b>Zenisys</b>'
-        '<small>Your sound studio. The Soundboard shapes the music made live for each person and keeps every piece made.</small>'
-        '<em>Open the Soundboard &rsaquo;</em></span></a>'
-        '<a class="w-hero-sub" href="/watch/lab" data-tool="nightlab" data-ext="1">' + icon("moon", 20, "#fff") +
-        '<span>Zenisys Lab: the Creator&rsquo;s plans and Calm DNA</span><span aria-hidden="true">&rsaquo;</span></a>'
-        '</div></div>'
-        # 3. a few numbers
-        '<section class="w-card"><h2>At a glance</h2><p class="w-sub">The last fourteen days. Counts only, never names. Tap any number to see what it counts.</p>'
-        '<div class="hero lh-kpis">' + kpi_cards + '</div></section>'
-        # 4. his own shortcuts
-        '<section class="w-card"><h2>Pinned</h2><p class="w-sub">Tap &ldquo;Pin to Today&rdquo; on any tool to keep it here.</p>'
-        '<div class="w-rows" id="w-pins"></div></section>'
-        '<section class="w-card" id="w-recent-card"><h2>Opened lately</h2>'
+        '<section class="panel" aria-labelledby="h-rooms"><div class="ph"><h2 id="h-rooms">Your rooms</h2></div>'
+        '<div class="rooms">' + "".join(rooms) + '</div></section>'
+        '</div>'
+        # 2. every number opens what it counts
+        '<div class="nums w-nums" role="group" aria-label="The last fourteen days. Press a number to see what it counts.">' + kpi_cards + '</div>'
+        # 3. every room and tool in tiles, with his own shortcuts beside them
+        '<div class="row r3">' + _board() +
+        '<div class="side">'
+        '<section class="panel" aria-labelledby="h-pins"><div class="ph"><h2 id="h-pins">Pinned</h2></div>'
+        '<div class="w-rows" id="w-pins"></div><p class="small">Press &ldquo;Pin to Today&rdquo; at the top of any tool to keep it here.</p></section>'
+        '<section class="panel" id="w-recent-card" aria-labelledby="h-recent"><div class="ph"><h2 id="h-recent">Opened lately</h2></div>'
         '<div class="w-rows" id="w-recent"></div></section>'
-        '<a class="w-alltools" href="#tools">' + icon("grid", 22) + '<span>See all tools</span><span aria-hidden="true">&rsaquo;</span></a>'
-        '<div class="vow">Every light is a person. Nothing on this page can identify them.<br>'
-        'The Watch never scores distress. It only keeps company.</div>'
+        '</div></div>'
+        '<p class="small vow">Every light is a person. Nothing on this page can identify them. '
+        'The Watch never scores distress. It only keeps company.</p>'
         '</div>')
 
 
 # ---- At a glance: every number opens what it counts (Dec 16 2026) ----
-# Each tile is one big button. Five open a "day by day" screen for that one
-# number over the same 14 days, so the days add up to the tile, with the tools
-# that hold the full detail underneath. "Live right now" opens Live sessions.
 GLANCE = [
-    # key, label, small line, colour, unit, how the total is made, related tools
-    ("sess",  "Sessions",       "last 14 days",        "#6D28D9", "",    "sum",
+    # key, label, small line, colour, unit, how the total is made, line, related tools
+    ("sess",  "Sessions",       "last 14 days",        "var(--violet)", "",    "sum",
      "Each day's sessions. A session is one person's visit to InnerLight.",
      ["sec-sessperday", "sec-personby", "sec-ledger"]),
-    ("first", "To first sound", "lower is better",     "#0F766E", "s",   "avg",
+    ("first", "To first sound", "lower is better",     "var(--accent)", "s",   "avg",
      "How long it took, on average, from arriving to hearing the first sound. Lower is better.",
      ["sec-room", "sec-music", "sec-ledger"]),
-    ("msgs",  "Messages",       "last 14 days",        "#BE185D", "",    "sum",
+    ("msgs",  "Messages",       "last 14 days",        "var(--act)", "",    "sum",
      "Each day's messages people typed or spoke to InnerLight. Counts only, never the words.",
      ["sec-personby", "sec-ledger"]),
-    ("heart", "Avg heart rate", "bpm seen",            "#0369A1", " bpm", "avg",
+    ("heart", "Avg heart rate", "bpm seen",            "var(--look)", " bpm", "avg",
      "The average heart rate the camera read each day, in beats a minute.",
      ["sec-heart", "sec-lenses", "sec-live"]),
-    ("hand",  "Human handoffs", "bridges to a person", "#15803D", "",    "sum",
+    ("hand",  "Human handoffs", "bridges to a person", "var(--ok)", "",    "sum",
      "Each day's taps that bridged a person to a human, and where they went.",
      ["sec-humanreq", "sec-referrals", "sec-oncall"]),
 ]
@@ -366,28 +381,23 @@ def _fmt(v, unit):
 
 
 def glance_tiles(totals):
-    """The six tiles. totals: dict key -> already formatted text."""
+    """The six numbers. Each is a button. totals: key -> formatted text."""
     e = _h.escape
-    out = ['<a class="kpi ocean w-kpi" href="#open=sec-live" data-kpi="live" style="--kc:#1D4ED8">'
-           '<div class="kpi-v"><span class="dot"></span><span id="kpi-live-n">0</span></div>'
-           '<div class="kpi-l">Live right now</div><div class="kpi-s">people in a session</div>'
-           '<div class="kpi-go">Open &rsaquo;</div></a>']
+    out = ['<a class="num w-kpi" href="#open=sec-live" data-kpi="live" style="--kc:var(--look)">'
+           '<span class="go">&rsaquo;</span><span class="n"><span id="kpi-live-n">0</span></span>'
+           '<span class="t">Live right now</span><span class="kpi-s">people in a session</span></a>']
     ids = {"sess": "kpi-sess", "first": "kpi-first", "msgs": "kpi-msgs", "heart": "kpi-heart", "hand": "kpi-hand"}
     for key, label, sub, col, unit, how, line, rel in GLANCE:
-        out.append('<a class="kpi%s w-kpi" href="#n=%s" data-kpi="%s" style="--kc:%s">'
-                   '<div class="kpi-v"><span id="%s">%s</span></div>'
-                   '<div class="kpi-l">%s</div><div class="kpi-s">%s</div>'
-                   '<div class="kpi-go">See each day &rsaquo;</div></a>'
-                   % (" ocean" if key == "heart" else "", key, key, col, ids[key], totals.get(key, "&mdash;"),
-                      e(label), e(sub)))
+        out.append('<a class="num w-kpi" href="#n=%s" data-kpi="%s" style="--kc:%s">'
+                   '<span class="go">&rsaquo;</span><span class="n"><span id="%s">%s</span></span>'
+                   '<span class="t">%s</span><span class="kpi-s">%s</span></a>'
+                   % (key, key, col, ids[key], totals.get(key, "&mdash;"), e(label), e(sub)))
     return "".join(out)
 
 
 def glance_views(days, series, totals, extra=None):
-    """One screen for each number: the 14 days, newest first, each with a bar.
-    days: day keys newest first. series: key -> {day: value or None}.
-    totals: key -> formatted total, the same text the tile shows.
-    extra: key -> html shown under the days (for example where handoffs went)."""
+    """One window for each number: the 14 days, newest first, each with a bar,
+    then the tools that hold the full detail."""
     e = _h.escape
     extra = extra or {}
     out = []
@@ -407,48 +417,41 @@ def glance_views(days, series, totals, extra=None):
         tot_word = "Total" if how == "sum" else "Average across the 14 days"
         links = "".join(_row(_BYID[t]) for t in rel if t in _BYID)
         out.append(
-            '<div class="w-view g-view" id="v-n-%s" style="--tc:%s">'
-            '<div class="t-head"><a class="t-back" href="#today" data-back="1">&lsaquo; Back</a>'
-            '<div class="t-title"><div><h1>%s</h1><p>%s</p></div></div>'
-            '<div class="g-total"><span>%s</span><b>%s</b></div></div>'
-            '<section class="w-card"><h2>Day by day</h2><p class="w-sub">Newest first. Counts only, never names.</p>'
+            '<div class="w-view g-view" id="v-n-%s" style="--tc:%s" role="dialog" aria-modal="true" aria-labelledby="gt-%s">'
+            '<div class="t-head"><a class="t-back" href="#today" data-back="1">&lsaquo; The Watch</a>'
+            '<div class="t-title"><div><h1 id="gt-%s">%s</h1><p>%s</p></div></div></div>'
+            '<div class="t-body">'
+            '<div class="g-total"><span>%s</span><b>%s</b></div>'
+            '<section class="panel"><div class="ph"><h2>Day by day</h2><span class="sub">Newest first. Counts only, never names.</span></div>'
             '<div class="g-days">%s</div>%s</section>'
-            '<section class="w-card"><h2>The full detail</h2><p class="w-sub">The tools that hold everything behind this number.</p>'
-            '<div class="w-rows">%s</div></section></div>'
-            % (key, col, e(label), e(line), tot_word, totals.get(key, "&mdash;"), "".join(rows),
+            '<section class="panel"><div class="ph"><h2>The full detail</h2><span class="sub">The tools that hold everything behind this number.</span></div>'
+            '<div class="w-rows">%s</div></section></div></div>'
+            % (key, col, key, key, e(label), e(line), tot_word, totals.get(key, "&mdash;"), "".join(rows),
                extra.get(key, ""), links))
     return "".join(out)
 
 
-def find_page():
-    return (
-        '<div class="w-view" id="v-find">'
-        '<div class="v-top"><h1>Find</h1><p>Type any word. Spelling does not have to be perfect.</p></div>'
-        '<label class="w-findbox">' + icon("search", 22) +
-        '<input id="w-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
-        'placeholder="For example: music, sign-ups, money" aria-label="Find a tool"></label>'
-        '<div id="w-recentq" class="w-chips"></div>'
-        '<div id="w-results" class="w-rows"></div>'
-        '</div>')
-
-
 def top_bar():
     return (
-        '<header class="w-top">'
-        '<div class="w-brand"><span class="flame"></span>The Watch</div>'
-        '<div class="w-time"><div class="clock" id="clock">&mdash;</div>'
-        '<div class="status"><span class="quiet-dot"></span><span id="statusText">all quiet</span></div></div>'
-        '<button type="button" class="w-helpbtn" id="w-helpbtn" aria-expanded="false">' + icon("help", 22) + '<span>Help</span></button>'
-        '</header>'
-        '<div class="w-help" id="w-help" hidden>'
-        '<h2>How The Watch works</h2>'
-        '<p><b>The five buttons</b> are always there: <span class="w-only-phone">at the bottom of your phone</span><span class="w-only-computer">down the left side on a computer</span>. Today, Test Lab, Zenisys, Find and All tools are one tap away from any screen.</p>'
-        '<p><b>Today</b> shows what needs you first, then your two rooms, a few numbers and your pinned tools.</p>'
-        '<p><b>All tools</b> lists every part of The Watch in plain groups. Tap one to open it. <b>Back</b> takes you one step back.</p>'
-        '<p><b>Find</b> lets you type a word, like &ldquo;music&rdquo; or &ldquo;money&rdquo;. Spelling does not have to be perfect.</p>'
-        '<p><b>Pin to Today</b> on any tool puts it on your Today screen.</p>'
+        '<header class="top w-top"><div class="top-in">'
+        '<h1 class="w-brand">The Watch</h1>'
+        '<span class="live" id="w-live"><span id="statusText">all quiet</span></span>'
+        '<span class="w-clock" id="clock">&mdash;</span>'
+        '<span class="grow"></span>'
+        '<input class="search" id="w-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
+        'placeholder="Find a tool: music, sign-ups, money" aria-label="Find a tool">'
+        '<button class="ibtn" id="theme" type="button" aria-label="Switch between night and day colors">Day colors</button>'
+        '<button class="ibtn" id="w-helpbtn" type="button" aria-expanded="false">Help</button>'
+        '</div></header>'
+        '<div class="panel w-help" id="w-help" hidden>'
+        '<div class="ph"><h2>How The Watch works</h2><span class="grow"></span><button type="button" class="b sm" id="w-helpclose">Close help</button></div>'
+        '<p><b>At the top</b> is what needs you now, with one button each, and your rooms.</p>'
+        '<p><b>Every number</b> is a button. It opens what it counts, day by day.</p>'
+        '<p><b>Every room and tool</b> sits in tiles. Press a group to see only that group, or type a word in Find at the top. Spelling does not have to be perfect.</p>'
+        '<p><b>A tool</b> opens in its own window, with its actions at the top: back to The Watch, and Pin to Today.</p>'
+        '<p><b>Day colors</b> switches between night and day colors in every room.</p>'
+        '<p><b>The five buttons</b> are always there: <span class="w-only-phone">at the bottom of your phone</span><span class="w-only-computer">down the left side on a computer</span>.</p>'
         '<p><a href="/admin/logout">Sign out of The Watch</a></p>'
-        '<button type="button" class="w-helpclose" id="w-helpclose">Close help</button>'
         '</div>')
 
 
@@ -456,13 +459,13 @@ def bottom_bar():
     items = [("today", "#today", "home", "Today", ""),
              ("testlab", "/watch/testlab", "flask", "Test Lab", "lab"),
              ("studio", "/watch/studio", "bars", "Zenisys", "zen"),
-             ("find", "#find", "search", "Find", ""),
+             ("security", "/watch/security", "shield", "Security", ""),
              ("tools", "#tools", "grid", "All tools", "")]
     out = ['<nav class="w-bar" aria-label="The Watch">']
     for key, href, ic, label, cls in items:
         out.append('<a href="%s" class="w-tab %s" data-tab="%s"%s>%s<span>%s</span></a>'
-                   % (href, cls, key, ' data-ext="1" data-tool="%s"' % key if href.startswith("/") else "",
-                      icon(ic, 26), label))
+                   % (href, cls, key, ' data-ext="1" data-tool="%s"' % ("sec-security" if key == "security" else key) if href.startswith("/") else "",
+                      icon(ic, 24), label))
     out.append('</nav>')
     return "".join(out)
 
@@ -474,195 +477,162 @@ def tools_json():
             .replace("</", "<\\/"))
 
 
-CSS = r"""
-<style id="watch-shell">
- /* ===== The Watch, rebuilt Dec 15 2026: one look for every screen ===== */
- :root{ --w-bg:#F5F7FC; --w-card:#FFFFFF; --w-ink:#14213D; --w-ink2:#475569; --w-line:#DCE3F0;
-        --w-blue:#1D4ED8; --w-teal:#0F766E; --w-violet:#6D28D9; --w-red:#B91C1C; --w-green:#15803D; --w-pink:#BE185D;
-        --w-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+# ---------------------------------------------------------------------------
+# The look: the Security room's colours, buttons, tiles and windows (shared in
+# watch_night.py), then the parts only this page has, then night colours for
+# the working parts inside each tool (their forms, tables and readings).
+# ---------------------------------------------------------------------------
+import watch_night as _wn
+
+_SHELL_CSS = r"""
+ :root,[data-theme="night"]{ --g-test:#22d3ee; --g-sound:#a78bfa; --g-people:#ff6fb5; --g-live:#5b9dff; --g-safety:#ff4d8d;
+   --g-numbers:#38bdf8; --g-research:#818cf8; --g-money:#34e0a1; --g-site:#2dd4bf; }
+ [data-theme="day"]{ --g-test:#0e7490; --g-sound:#6d28d9; --g-people:#be185d; --g-live:#1d4ed8; --g-safety:#d1135a;
+   --g-numbers:#0369a1; --g-research:#4338ca; --g-money:#0f8a5f; --g-site:#0f766e; }
  html{ -webkit-text-size-adjust:100%; }
- body{ background:var(--w-bg) !important; color:var(--w-ink); font-family:var(--w-font); font-size:17px; }
+ body{ background:var(--bg) !important; color:var(--ink) !important; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif !important; font-size:16px; }
  body::after{ display:none !important; }
- .page{ max-width:980px !important; margin:0 auto; padding:0 16px 120px !important; }
- /* top bar */
- .w-top{ position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:12px; padding:12px 4px;
-         background:rgba(245,247,252,.97); border-bottom:1px solid var(--w-line); }
- .w-brand{ font-weight:800; font-size:21px; letter-spacing:.02em; color:var(--w-ink); flex:1; display:flex; align-items:center; gap:10px; white-space:nowrap; font-family:var(--w-font); }
- .w-brand .flame{ display:inline-block; width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,#6D28D9,#1D4ED8);
-                  box-shadow:0 0 10px 2px rgba(109,40,217,.35); }
- .w-time{ text-align:right; }
- .w-time .clock{ font-size:16px; font-weight:700; color:var(--w-ink); font-variant-numeric:tabular-nums; font-family:var(--w-font); }
- .w-time .status{ font-size:12px; color:var(--w-ink2); letter-spacing:0; text-transform:none; margin-top:2px; max-width:140px; margin-left:auto; line-height:1.3; }
- .w-top .flame, .w-top .quiet-dot, .w-card .kpi .dot{ box-shadow:none !important; animation:none !important; }
- .w-time .quiet-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--w-green); margin-right:6px; vertical-align:0; }
- .w-helpbtn{ flex:none; width:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:52px; min-height:48px;
-             border:1px solid var(--w-line); background:#fff; color:var(--w-blue); border-radius:14px; font:700 12px var(--w-font); cursor:pointer; }
- .w-help{ background:#fff; border:2px solid var(--w-blue); border-radius:20px; padding:18px 20px; margin:14px 0; font-size:16px; line-height:1.5; }
- .w-help h2{ font-size:20px; margin-bottom:8px; } .w-help p{ margin:8px 0; color:var(--w-ink); }
- .w-help a{ color:var(--w-blue); font-weight:700; }
- .w-helpclose{ margin-top:10px; min-height:48px; padding:0 22px; border-radius:14px; border:0; background:var(--w-blue); color:#fff; font:700 16px var(--w-font); cursor:pointer; }
- /* screens: only one shows at a time */
- .w-view{ display:none; padding-top:6px; }
- .w-view.open{ display:block; }
- .tool{ display:none; padding-top:6px; }
- .tool.open{ display:block; }
- body.w-tool-open .w-view{ display:none !important; }
- .ledgers{ margin-top:0 !important; }
- .ledgers > .rule, .ledgers-title, .ledgers-sub{ display:none !important; }
- .v-top{ padding:18px 4px 8px; }
- .v-top h1{ font-size:30px; line-height:1.15; font-weight:800; color:var(--w-ink); font-family:var(--w-font); }
- .v-top p{ font-size:17px; color:var(--w-ink2); margin-top:6px; }
- /* cards */
- .w-card{ background:var(--w-card); border:1px solid var(--w-line); border-radius:22px; padding:18px 18px 16px; margin:16px 0; }
- .w-card h2{ font-size:21px; font-weight:800; color:var(--w-ink); font-family:var(--w-font); }
- .w-sub{ font-size:15px; color:var(--w-ink2); margin:4px 0 10px; }
- /* needs you */
- .w-needs{ border:2px solid #C7D2FE; }
- .w-needs-list{ margin-top:10px; display:grid; gap:10px; }
- .w-need{ display:flex; align-items:center; gap:14px; min-height:64px; padding:12px 14px; border-radius:16px; text-decoration:none;
-          background:#EEF2FF; color:var(--w-ink); border-left:6px solid var(--tc,#1D4ED8); }
- .w-need .n{ font-size:26px; font-weight:800; color:var(--tc,#1D4ED8); min-width:36px; text-align:center; }
- .w-need .t{ flex:1; font-size:17px; } .w-need .t small{ display:block; font-size:14px; color:var(--w-ink2); margin-top:2px; }
- .w-need .btn{ background:var(--tc,#1D4ED8); color:#fff; font-weight:800; font-size:15px; border-radius:12px; padding:10px 14px; white-space:nowrap; }
- .w-calm{ display:flex; align-items:center; gap:10px; font-size:17px; color:var(--w-ink); padding:6px 2px; }
- .w-calm .ok{ width:28px; height:28px; border-radius:50%; background:var(--w-green); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:900; }
- /* the two big rooms */
- .w-heroes{ display:grid; gap:14px; margin:16px 0; }
- @media(min-width:760px){ .w-heroes{ grid-template-columns:1fr 1fr; } }
- .w-hero{ border-radius:24px; color:#fff; text-decoration:none; }
- .w-hero.lab, .w-hero-main{ display:flex; gap:16px; align-items:flex-start; padding:22px 20px; min-height:150px; }
- .w-hero.lab{ background:linear-gradient(135deg,#0F766E 0%,#0E7490 55%,#1D4ED8 100%); }
- .w-hero.zen{ background:linear-gradient(135deg,#6D28D9 0%,#4338CA 55%,#BE185D 100%); display:block; padding-bottom:14px; }
- .w-hero-main{ color:#fff; text-decoration:none; flex:1; }
- .w-hic{ flex:none; width:58px; height:58px; border-radius:18px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; }
- .w-htx b{ display:block; font-size:26px; font-weight:800; line-height:1.1; }
- .w-htx small{ display:block; font-size:15.5px; line-height:1.45; margin-top:8px; color:#fff; }
- .w-htx em{ display:inline-block; font-style:normal; font-weight:800; font-size:16px; margin-top:14px; background:#fff; color:var(--w-ink);
-            border-radius:12px; padding:11px 16px; }
- .w-hero.lab .w-htx em{ color:#0F766E; } .w-hero.zen .w-htx em{ color:#6D28D9; }
- .w-hero-sub{ display:flex; align-items:center; gap:10px; min-height:52px; margin:0 14px; padding:0 14px; border-radius:14px;
-              background:rgba(255,255,255,.16); color:#fff; text-decoration:none; font-weight:700; font-size:15px; }
- .w-hero-sub span:first-of-type{ flex:1; }
- /* key numbers */
- .w-card .hero{ display:grid !important; grid-template-columns:repeat(2,1fr) !important; gap:10px !important; margin:0 !important; }
- @media(min-width:760px){ .w-card .hero{ grid-template-columns:repeat(3,1fr) !important; } }
- .w-card .hero .kpi{ background:#F8FAFF !important; border:1px solid var(--w-line) !important; border-radius:16px !important; padding:12px 14px !important;
-                     border-top:5px solid var(--w-blue) !important; box-shadow:none !important; }
- .w-card .hero .kpi:nth-child(2){ border-top-color:#6D28D9 !important; } .w-card .hero .kpi:nth-child(3){ border-top-color:#0F766E !important; }
- .w-card .hero .kpi:nth-child(4){ border-top-color:#BE185D !important; } .w-card .hero .kpi:nth-child(5){ border-top-color:#0369A1 !important; }
- .w-card .hero .kpi:nth-child(6){ border-top-color:#15803D !important; }
- .w-card .hero .kpi-v{ font-size:28px !important; font-weight:800 !important; color:var(--w-ink) !important; font-family:var(--w-font) !important; }
- .w-card .hero .kpi-l{ font-size:15px !important; font-weight:700 !important; color:var(--w-ink) !important; letter-spacing:0 !important; text-transform:none !important; }
- .w-card .hero .kpi-s{ font-size:13px !important; color:var(--w-ink2) !important; }
- /* every tile is a button that opens what it counts */
- a.w-kpi{ display:block; text-decoration:none; color:var(--w-ink); border-top-color:var(--kc) !important; min-height:44px; cursor:pointer; position:relative; }
- a.w-kpi:active{ background:#EEF2FF !important; }
- a.w-kpi:hover{ border-color:var(--kc) !important; }
- a.w-kpi:focus-visible{ outline:3px solid var(--w-blue); outline-offset:2px; }
- .w-card .hero .kpi-go{ margin-top:8px; font-size:14px; font-weight:800; color:var(--kc); }
- .g-view .t-head{ border-top-color:var(--tc); }
- .g-total{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:12px; padding:12px 14px;
-           border-radius:14px; background:#F5F8FF; font-size:15px; color:var(--w-ink2); }
- .g-total b{ font-size:30px; font-weight:800; color:var(--w-ink); }
- .g-days{ display:grid; gap:2px; margin-top:8px; }
- .g-day{ display:grid; grid-template-columns:7.2em 1fr 5.4em; align-items:center; gap:10px; min-height:44px; border-bottom:1px solid var(--w-line); font-size:15.5px; }
- .g-d{ color:var(--w-ink); font-weight:600; }
- .g-bar{ height:12px; border-radius:6px; background:#EEF2F8; overflow:hidden; }
- .g-bar i{ display:block; height:100%; border-radius:6px; background:var(--tc); }
- .g-v{ text-align:right; font-variant-numeric:tabular-nums; font-size:16px; }
- .g-where{ margin-top:14px; } .g-where h3{ font-size:16px; margin:0 0 6px; }
- .g-where div{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--w-line); font-size:15.5px; }
- /* rows: one tool each, the whole row is the button */
- .w-rows{ display:grid; gap:10px; margin-top:10px; }
- .w-row{ display:flex; align-items:center; gap:14px; min-height:68px; padding:10px 14px; border-radius:16px; background:#fff;
-         border:1px solid var(--w-line); border-left:6px solid var(--tc,#1D4ED8); text-decoration:none; color:var(--w-ink); }
- .w-row:active{ background:#EEF2FF; }
- .w-ric{ flex:none; width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center;
-         color:#fff; background:var(--tc,#1D4ED8); }
- .w-rtx{ flex:1; min-width:0; } .w-rtx b{ display:block; font-size:17px; font-weight:800; }
- .w-rtx small{ display:block; font-size:14.5px; line-height:1.35; color:var(--w-ink2); margin-top:2px; }
- .w-go{ font-size:28px; color:var(--tc,#1D4ED8); font-weight:700; }
- .w-empty{ font-size:15px; color:var(--w-ink2); padding:4px 2px; }
- .w-alltools{ display:flex; align-items:center; gap:12px; min-height:60px; padding:0 18px; margin:16px 0; border-radius:18px;
-              background:var(--w-blue); color:#fff; text-decoration:none; font-weight:800; font-size:18px; }
- .w-alltools span:first-of-type{ flex:1; }
- /* all tools */
- .w-searchbox, .w-findbox{ display:flex; align-items:center; gap:10px; min-height:56px; padding:0 16px; margin:10px 0 6px;
-   border-radius:16px; background:#fff; border:2px solid #C7D2FE; color:var(--w-ink2); text-decoration:none; font-size:16px; }
- .w-findbox input{ flex:1; border:0; outline:0; font:500 18px var(--w-font); color:var(--w-ink); background:transparent; min-height:52px; }
- .w-jump{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
- .w-jump a{ display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:999px; background:#fff;
-            border:2px solid var(--tc); color:var(--tc); font-weight:800; font-size:14.5px; text-decoration:none; }
- .w-group{ margin:22px 0 8px; scroll-margin-top:80px; }
- .w-group h2{ font-size:22px; font-weight:800; color:var(--tc); font-family:var(--w-font); display:flex; align-items:center; gap:10px; }
- .w-group h2::before{ content:""; width:14px; height:14px; border-radius:5px; background:var(--tc); }
- .w-group > p{ font-size:15px; color:var(--w-ink2); margin:3px 0 0 24px; }
- .w-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
- .w-chips button{ min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--w-line); background:#fff; color:var(--w-ink);
-                  font:600 15px var(--w-font); cursor:pointer; }
- .w-note{ font-size:15px; color:var(--w-ink2); margin:12px 2px 2px; }
- /* a tool's own screen */
- .t-head{ background:#fff; border:1px solid var(--w-line); border-top:6px solid var(--tc); border-radius:22px; padding:12px 16px 16px; margin:12px 0 14px; }
- .t-back{ display:inline-flex; align-items:center; min-height:44px; padding:0 14px 0 8px; margin-left:-6px; border-radius:12px;
-          color:var(--w-blue); font-weight:800; font-size:17px; text-decoration:none; }
- .t-title{ display:flex; gap:14px; align-items:flex-start; margin-top:6px; }
- .t-ic{ flex:none; width:52px; height:52px; border-radius:16px; background:var(--tc); color:#fff; display:flex; align-items:center; justify-content:center; }
- .t-title h1{ font-size:25px; line-height:1.15; font-weight:800; color:var(--w-ink); font-family:var(--w-font); }
- .t-title p{ font-size:16px; color:var(--w-ink2); margin-top:5px; line-height:1.4; }
- .t-pin{ display:inline-flex; align-items:center; margin-top:12px; min-height:44px; padding:0 16px; border-radius:12px; border:2px solid var(--tc); background:#fff; color:var(--tc);
-         font:800 15px var(--w-font); cursor:pointer; }
- .t-pin .pin-on{ display:none; } .t-pin[aria-pressed="true"]{ background:var(--tc); color:#fff; }
+ .page{ max-width:1280px !important; margin:0 auto; padding:0 16px 110px !important; }
+ header.w-top{ display:block; padding:env(safe-area-inset-top) 0 0; margin:0 -16px 14px; }
+ .w-brand{ font-size:21px; margin:0 6px 0 4px; white-space:nowrap; font-weight:800; letter-spacing:0; font-family:inherit; color:var(--ink); }
+ .w-clock{ color:var(--soft); font-size:13.5px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+ .w-help{ margin:0 0 14px; } .w-help p{ margin:8px 0; font-size:15px; }
+ /* screens and windows */
+ .w-view{ display:none; } .w-view.open{ display:block; }
+ #v-today .r1{ grid-template-columns:1.25fr 1fr; }
+ #v-today .r3{ grid-template-columns:1fr 330px; align-items:start; }
+ .w-needs-list{ display:grid; gap:8px; }
+ .w-need{ display:flex; align-items:center; gap:12px; min-height:60px; padding:10px 12px; border-radius:14px; text-decoration:none;
+   background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-left:5px solid var(--tc,var(--look)); }
+ .w-need.act{ background:var(--act-bg); border-color:var(--act); } .w-need.look{ background:var(--look-bg); border-color:var(--look); }
+ .w-need .n{ font-size:26px; font-weight:900; color:var(--tc,var(--look)); min-width:34px; text-align:center; }
+ .w-need .t{ flex:1; font-size:15.5px; font-weight:700; } .w-need .t small{ display:block; font-size:13.5px; color:var(--soft); font-weight:400; margin-top:2px; }
+ .w-need .btn{ background:var(--tc,var(--look)); color:#fff; font-weight:900; font-size:14px; border-radius:10px; padding:9px 13px; white-space:nowrap; }
+ [data-theme="night"] .w-need .btn{ color:#0b1026; }
+ .w-calm{ display:flex; align-items:center; gap:10px; font-size:16px; padding:6px 2px; }
+ .w-calm .ok{ width:28px; height:28px; border-radius:50%; background:var(--ok-bg); color:var(--ok); display:inline-flex; align-items:center; justify-content:center; font-weight:900; }
+ .rooms{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+ .room{ display:flex; align-items:center; gap:10px; min-height:64px; padding:10px 12px; border-radius:14px; background:var(--panel2); border:1px solid var(--line);
+   border-top:4px solid var(--tc); color:var(--ink); text-decoration:none; }
+ .room:hover{ border-color:var(--tc); }
+ .room b{ display:block; font-size:15.5px; } .room small{ display:block; font-size:12.5px; color:var(--soft); line-height:1.3; }
+ .w-ric{ flex:none; width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--tc); background:var(--panel); border:1px solid var(--line); }
+ /* numbers: each one a button */
+ .w-nums{ grid-template-columns:repeat(6,1fr); }
+ a.num{ display:block; text-decoration:none; color:var(--ink); }
+ a.num .n{ color:var(--kc); }
+ a.num .kpi-s{ display:block; font-size:12.5px; color:var(--faint); }
+ a.num:hover{ border-color:var(--kc); }
+ a.num .dot{ display:none; }
+ /* every room and tool, in tiles */
+ .w-seg{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+ .w-seg button{ min-height:38px; border-radius:999px; border:1px solid var(--line); background:var(--panel2); color:var(--soft); font-weight:800; font-size:13.5px; cursor:pointer; padding:0 12px; }
+ .w-seg button.on{ background:var(--accent-bg); border-color:var(--accent); color:var(--accent); }
+ .w-tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+ .w-rows{ display:grid; gap:8px; }
+ .w-row{ display:flex; align-items:center; gap:10px; min-height:64px; padding:10px 12px; border-radius:14px; background:var(--panel2);
+   border:1px solid var(--line); border-top:4px solid var(--tc); text-decoration:none; color:var(--ink); min-width:0; }
+ .w-rows .w-row{ border-top:1px solid var(--line); border-left:4px solid var(--tc); }
+ .w-row:hover{ border-color:var(--tc); }
+ .w-rtx{ flex:1; min-width:0; } .w-rtx b{ display:block; font-size:15px; font-weight:800; }
+ .w-rtx small{ display:block; font-size:13px; line-height:1.3; color:var(--soft); margin-top:2px; }
+ .w-go{ font-size:22px; color:var(--faint); font-weight:700; }
+ .w-empty{ font-size:14px; color:var(--soft); }
+ .vow{ text-align:center; margin:18px 0 0; }
+ /* a tool, and each number's day-by-day screen, open in a window with its actions at the top */
+ .tool{ display:none; }
+ .tool.open, .g-view.open{ display:block; position:fixed; top:0; right:0; bottom:0; width:min(1000px,100%); z-index:90; overflow-y:auto;
+   -webkit-overflow-scrolling:touch; background:var(--bg); border-left:1px solid var(--line); box-shadow:0 0 0 100vmax rgba(5,8,22,.55); padding:0 0 60px; }
+ body.w-tool-open{ overflow:hidden; }
+ .t-head{ position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:var(--bg2); border-bottom:1px solid var(--line);
+   border-top:4px solid var(--tc); padding:calc(6px + env(safe-area-inset-top)) 14px 8px; min-height:58px; }
+ .t-back{ display:inline-flex; align-items:center; min-height:42px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--btn);
+   color:var(--btn-ink); font-weight:800; font-size:14.5px; text-decoration:none; white-space:nowrap; }
+ .t-title{ display:flex; gap:10px; align-items:center; flex:1; min-width:200px; }
+ .t-ic{ flex:none; width:40px; height:40px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--tc); display:flex; align-items:center; justify-content:center; }
+ .t-title h1{ font-size:18px; line-height:1.2; font-weight:900; color:var(--ink); font-family:inherit; margin:0; letter-spacing:0; }
+ .t-title p{ font-size:13.5px; color:var(--soft); margin:2px 0 0; line-height:1.35; }
+ .t-pin{ display:inline-flex; align-items:center; min-height:42px; padding:0 14px; border-radius:12px; border:1px solid var(--tc); background:none; color:var(--tc);
+   font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap; }
+ .t-pin .pin-on{ display:none; } .t-pin[aria-pressed="true"]{ background:var(--tc); color:var(--bg); }
  .t-pin[aria-pressed="true"] .pin-on{ display:inline; } .t-pin[aria-pressed="true"] .pin-off{ display:none; }
+ .t-body{ padding:14px 16px; font-size:15.5px; }
  .t-body > h2.ledger{ display:none !important; }
- /* inside each tool: same working parts, easier to read (darker text, bigger letters, one font) */
- .t-body{ --cream:#14213D; --cream-dim:#334155; --cream-faint:#475569; --serif:var(--w-font); --sans:var(--w-font); }
- .t-body .hint{ font-size:15px !important; color:#334155 !important; line-height:1.55 !important; }
- .t-body th, .t-body td{ font-size:14px !important; }
- .t-body th{ color:#334155 !important; letter-spacing:.02em !important; }
- .t-body .note{ font-size:15px !important; color:#334155 !important; }
- .t-body{ font-size:16px; }
- .t-body .card, .t-body .panel, .t-body .tablewrap, .t-body .graph, .t-body .sci-grid, .t-body .field-frame{ border-radius:18px !important; }
- .t-body .field-wrap, .t-body .room, .t-body .log{ padding-top:0 !important; margin-top:0 !important; }
- .t-body canvas#field{ height:340px; }
- .t-body .lanes{ grid-template-columns:1fr !important; margin-top:12px !important; gap:18px !important; }
- .t-body h2.sect, .t-body .sect-sub{ display:none; }
- .t-body .log-lines{ margin-top:6px; }
- .t-body .tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
- .t-body button, .t-body select, .t-body input[type=text], .t-body input[type=email], .t-body input[type=number]{ min-height:44px; }
+ .g-total{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 14px; padding:14px 16px; border-radius:16px;
+   background:var(--panel); border:1px solid var(--line); color:var(--soft); }
+ .g-total b{ font-size:30px; font-weight:900; color:var(--tc); }
+ .g-days{ display:grid; gap:2px; }
+ .g-day{ display:grid; grid-template-columns:7.2em 1fr 5.4em; align-items:center; gap:10px; min-height:44px; border-bottom:1px solid var(--line); font-size:15px; }
+ .g-bar{ height:12px; border-radius:6px; background:var(--panel2); overflow:hidden; }
+ .g-bar i{ display:block; height:100%; border-radius:6px; background:var(--tc); }
+ .g-v{ text-align:right; font-variant-numeric:tabular-nums; }
+ .g-where{ margin-top:14px; } .g-where h3{ font-size:15px; margin:0 0 6px; }
+ .g-where div{ display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:15px; }
  details.lh-about{ margin:4px 0 12px; }
- details.lh-about > summary{ cursor:pointer; font-size:16px; font-weight:800; color:var(--tc,#1D4ED8); min-height:44px; display:flex; align-items:center; }
- details.lh-add{ margin:10px 0 16px; background:#F5F8FF; border-radius:16px; padding:4px 16px; }
- details.lh-add > summary{ cursor:pointer; font-weight:800; color:var(--w-blue); min-height:48px; display:flex; align-items:center; font-size:16px; }
- /* the bar that never goes away */
+ details.lh-about > summary{ cursor:pointer; font-size:15px; font-weight:800; color:var(--accent); min-height:44px; display:flex; align-items:center; }
+ details.lh-add{ margin:10px 0 16px; background:var(--panel2) !important; border:1px solid var(--line); border-radius:14px; padding:4px 14px; }
+ details.lh-add > summary{ cursor:pointer; font-weight:800; color:var(--accent); min-height:46px; display:flex; align-items:center; }
+ /* the five buttons that never go away */
  .w-bar{ position:fixed; left:0; right:0; bottom:0; z-index:70; display:flex; justify-content:space-around; gap:2px;
-         padding:6px 6px calc(6px + env(safe-area-inset-bottom)); background:#FFFFFF; border-top:1px solid var(--w-line);
-         box-shadow:0 -6px 20px -12px rgba(20,33,61,.25); }
- .w-tab{ flex:1; max-width:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px;
-         border-radius:14px; color:var(--w-ink2); text-decoration:none; font:700 12.5px var(--w-font); }
- .w-tab.on{ color:var(--w-blue); background:#EEF2FF; }
- .w-tab.lab{ color:#fff; background:var(--w-teal); }
- .w-tab.zen{ color:#fff; background:var(--w-violet); }
- /* computer screens: the same five buttons stand in a rail down the left side, always in view
-    (Material 3: a bar on phones, a rail on wider screens, same buttons; NN/g: keep it visible, never only at the page bottom) */
+   padding:6px 6px calc(6px + env(safe-area-inset-bottom)); background:var(--bg2); border-top:1px solid var(--line); }
+ .w-tab{ flex:1; max-width:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:54px;
+   border-radius:12px; color:var(--soft); text-decoration:none; font-weight:800; font-size:12px; }
+ .w-tab.on{ color:var(--accent); background:var(--accent-bg); }
+ .w-tab.lab{ color:var(--g-test); } .w-tab.zen{ color:var(--g-sound); }
  @media(min-width:900px){
-   body{ padding-left:112px !important; }
-   .w-bar{ top:0; bottom:0; right:auto; width:112px; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:10px;
-           padding:18px 10px; border-top:0; border-right:1px solid var(--w-line); box-shadow:none; background:#FFFFFF; overflow-y:auto; }
-   .w-bar::before{ content:""; display:block; width:14px; height:14px; margin:4px auto 14px; border-radius:50%;
-                   background:linear-gradient(135deg,#6D28D9,#1D4ED8); }
-   .w-tab{ flex:none; max-width:none; min-height:76px; gap:6px; font-size:14px; text-align:center; line-height:1.2; }
-   .w-tab:hover{ background:#EEF2FF; color:var(--w-blue); }
-   .w-tab.lab:hover{ background:#0B5E57; color:#fff; }
-   .w-tab.zen:hover{ background:#5B21B6; color:#fff; }
-   .w-tab:focus-visible{ outline:3px solid var(--w-blue); outline-offset:2px; }
-   .page{ padding-bottom:60px !important; }
+   body{ padding-left:104px !important; }
+   .w-bar{ top:0; bottom:0; right:auto; width:104px; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:8px;
+     padding:16px 8px; border-top:0; border-right:1px solid var(--line); overflow-y:auto; }
+   .w-tab{ flex:none; max-width:none; min-height:70px; font-size:13px; text-align:center; line-height:1.2; }
+   .w-tab:hover{ background:var(--panel); color:var(--ink); }
    .w-only-phone{ display:none; }
  }
  @media(max-width:899px){ .w-only-computer{ display:none; } }
- .vow{ text-align:center; padding:26px 10px 10px !important; font-size:14px !important; color:var(--w-ink2) !important; font-style:normal !important; font-family:var(--w-font) !important; }
+ @media (max-width:1100px){ .w-nums{ grid-template-columns:repeat(3,1fr); } #v-today .r3{ grid-template-columns:1fr; } .w-tiles{ grid-template-columns:repeat(2,1fr); } }
+ @media (max-width:760px){ #v-today .r1{ grid-template-columns:1fr; } .top-in .search{ flex:1 1 100%; order:9; } }
+ @media (max-width:540px){ .w-tiles{ grid-template-columns:1fr; } .w-nums{ grid-template-columns:repeat(2,1fr); } .rooms{ grid-template-columns:1fr 1fr; } }
  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
-</style>
+
+ /* ---- inside each tool: the same working parts, in the room's colours ---- */
+ .t-body{ --night:var(--bg); --night-2:var(--bg2); --field:var(--panel); --ember:var(--look); --candle:var(--violet); --core:var(--ink);
+   --cream:var(--ink); --cream-dim:var(--soft); --cream-faint:var(--faint); --hairline:var(--line);
+   --serif:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; --sans:var(--serif); color:var(--ink); }
+ .t-body .panel, .t-body .tablewrap, .t-body .graph, .t-body .sci, .t-body .note, .t-body .lbox, .t-body .kpi, .t-body .lh-row,
+ .t-body .vt-card, .t-body details.fold, .t-body .field-frame, .t-body .card{ background:var(--panel) !important; border-color:var(--line) !important; color:var(--ink) !important; box-shadow:none !important; }
+ .t-body .badge, .t-body .lh-need, .t-body .vt-alert, .t-body .vt-d-look{ background:var(--panel2) !important; color:var(--ink) !important; border-color:var(--line) !important; }
+ .t-body .vt-v-clear{ background:var(--ok-bg) !important; color:var(--ok) !important; }
+ .t-body .vt-v-look, .t-body .vt-v-unknown, .t-body .vt-v-none, .t-body .vt-v-yours{ background:var(--look-bg) !important; color:var(--look) !important; }
+ .t-body .vt-v-stop, .t-body .vt-btn.red{ background:var(--act-bg) !important; color:var(--act) !important; border-color:var(--act) !important; }
+ .t-body table{ color:var(--ink); } .t-body th{ color:var(--soft) !important; background:var(--panel2) !important; }
+ .t-body td, .t-body th{ border-color:var(--line) !important; }
+ .t-body input, .t-body select, .t-body textarea{ background:var(--panel2) !important; color:var(--ink) !important; border:1px solid var(--line) !important; border-radius:10px; }
+ .t-body button:not(.b):not(.t-pin){ border-radius:10px; }
+ .t-body .hint, .t-body .note, .t-body small{ color:var(--soft) !important; }
+ .t-body h2, .t-body h3, .t-body h4, .t-body b, .t-body strong{ color:inherit; }
+ .t-body a{ color:var(--accent); }
+ .t-body h2.sect, .t-body .sect-sub{ display:none; }
+ .t-body .tablewrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+ .t-body button, .t-body select, .t-body input[type=text], .t-body input[type=email], .t-body input[type=number]{ min-height:44px; }
+ .t-body canvas#field{ height:340px; }
+ .t-body .lanes{ grid-template-columns:1fr !important; margin-top:12px !important; gap:18px !important; }
+ /* night colours for words and boxes that were coloured by hand for a light page */
+ [data-theme="night"] .t-body [style*="background:#f" i], [data-theme="night"] .t-body [style*="background: #f" i],
+ [data-theme="night"] .t-body [style*="background:#e" i], [data-theme="night"] .t-body [style*="background: #e" i],
+ [data-theme="night"] .t-body [style*="background:white" i], [data-theme="night"] .t-body [style*="background-color:#f" i],
+ [data-theme="night"] .t-body [style*="background:rgba(255,255,255" i]{ background:var(--panel2) !important; }
+ [data-theme="night"] .t-body [style*="color:#0" i], [data-theme="night"] .t-body [style*="color:#1" i], [data-theme="night"] .t-body [style*="color:#2" i],
+ [data-theme="night"] .t-body [style*="color:#3" i], [data-theme="night"] .t-body [style*="color: #1" i], [data-theme="night"] .t-body [style*="color: #3" i],
+ [data-theme="night"] .t-body [style*="color:rgba(27,37,89" i]{ color:var(--ink) !important; }
+ .t-body .vt-btn{ background:var(--look-bg) !important; color:var(--look) !important; border-color:var(--look) !important; }
+ .t-body .vt-btn.go{ background:var(--look) !important; color:var(--bg) !important; }
+ .t-body .vt-btn.quiet{ background:var(--panel2) !important; color:var(--soft) !important; border-color:var(--line) !important; }
+ [data-theme="night"] .t-body [style*="color:rgba(" i]:not([style*="color:rgba(255" i]){ color:var(--soft) !important; }
+ [data-theme="night"] .t-body [style*="color:#4" i], [data-theme="night"] .t-body [style*="color:#5" i], [data-theme="night"] .t-body [style*="color:#6" i],
+ [data-theme="night"] .t-body [style*="color:#7" i], [data-theme="night"] .t-body [style*="color:#8" i], [data-theme="night"] .t-body [style*="color:#9" i]{ color:var(--soft) !important; }
 """
+
+CSS = '<style id="watch-shell">' + _wn.CSS + _SHELL_CSS + '</style>'
+
 
 JS = r"""
 <script>
@@ -675,9 +645,14 @@ JS = r"""
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 
   /* hello and date */
-  var now = new Date(), hr = now.getHours();
-  if($('w-hello')) $('w-hello').textContent = (hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening')) + ', Toshay';
+  var now = new Date();
   try{ if($('w-date')) $('w-date').textContent = now.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'}); }catch(e){}
+  /* night and day colours, shared by every room */
+  (function(){ var b = $('theme'); if(!b) return;
+    function lab(){ b.textContent = document.documentElement.getAttribute('data-theme') === 'day' ? 'Night colors' : 'Day colors'; }
+    b.addEventListener('click', function(){ var t = document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day';
+      document.documentElement.setAttribute('data-theme', t); try{ localStorage.setItem('il-sec-theme', t); }catch(e){} lab(); });
+    lab(); })();
 
   /* long explanations fold under one line, so the working part shows first */
   Array.prototype.forEach.call(document.querySelectorAll('.t-body .hint'), function(h){
@@ -743,24 +718,27 @@ JS = r"""
     var m, el, tab = 'today', jump = null;
     if((m = /^open=(.+)$/.exec(h)) && (el = $('tool-' + m[1]))){
       el.classList.add('open'); document.body.classList.add('w-tool-open'); tab = ''; remember(m[1]);
-      window.scrollTo(0, 0);
+      el.scrollTop = 0;
       try{ window.dispatchEvent(new Event('resize')); }catch(e){}
       setTab(tab); return;
     }
-    if((m = /^n=(\w+)$/.exec(h)) && (el = $('v-n-' + m[1]))){ el.classList.add('open'); setTab('today'); window.scrollTo(0, 0); return; }
-    if(h === 'tools' || /^g-/.test(h) || /^f=/.test(h)){ tab = 'tools'; el = $('v-tools'); if(/^g-/.test(h)) jump = h; }
-    else if(h === 'find'){ tab = 'find'; el = $('v-find'); }
-    else { el = $('v-today'); }
-    el.classList.add('open'); setTab(tab);
-    if(jump && $(jump)) $(jump).scrollIntoView(); else window.scrollTo(0, 0);
-    if(tab === 'find' && $('w-q')){ setTimeout(function(){ try{ $('w-q').focus(); }catch(e){} }, 60); search(); }
+    if((m = /^n=(\w+)$/.exec(h)) && (el = $('v-n-' + m[1]))){ el.classList.add('open'); el.scrollTop = 0; document.body.classList.add('w-tool-open'); setTab('today'); return; }
+    el = $('v-today'); el.classList.add('open');
+    if(h === 'tools' || /^g-/.test(h) || /^f=/.test(h)){
+      tab = 'tools'; group(/^g-/.test(h) ? h.slice(2) : (/^f=/.test(h) ? h.slice(2) : 'all'));
+      var bd = $('board'); if(bd && bd.scrollIntoView) bd.scrollIntoView({block:'start'});
+    } else if(h === 'find'){
+      tab = 'tools'; var bd2 = $('board'); if(bd2 && bd2.scrollIntoView) bd2.scrollIntoView({block:'start'});
+      setTimeout(function(){ try{ $('w-q').focus(); }catch(e){} }, 60);
+    } else { window.scrollTo(0, 0); }
+    setTab(tab);
   }
   function route(){
     var h = (location.hash || '').replace(/^#/, '');
     if(DATA.old[h]){ var _o = byId[DATA.old[h]]; if(_o && _o.x){ location.replace(_o.h); return; } h = 'open=' + DATA.old[h]; }
     var _m = /^open=(.+)$/.exec(h); if(_m && byId[_m[1]] && byId[_m[1]].x){ location.replace(byId[_m[1]].h); return; }
     if(h === 'crisistestlab' || h === 'zenisyslab' || h === 'today') h = '';
-    if(/^f=/.test(h)){ var g = h.slice(2); h = $('g-' + g) ? 'g-' + g : 'tools'; }
+
     if(trail[trail.length - 2] === h) trail.pop(); else trail.push(h);
     show(h);
   }
@@ -799,33 +777,32 @@ JS = r"""
     });
     return s;
   }
-  function search(){
-    var box = $('w-results'), qv = $('w-q'); if(!box || !qv) return;
-    var q = norm(qv.value);
-    drawRecentQ();
-    if(!q){ box.innerHTML = '<div class="w-note">Every tool, A to Z:</div>' + DATA.tools.slice().sort(function(a,b){ return a.n < b.n ? -1 : 1; }).map(row).join(''); return; }
-    var hits = DATA.tools.map(function(t){ return {t:t, s:score(t, q)}; }).filter(function(x){ return x.s > 0; })
-      .sort(function(a,b){ return b.s - a.s; });
-    if(hits.length){ box.innerHTML = hits.slice(0, 12).map(function(x){ return row(x.t); }).join(''); return; }
-    box.innerHTML = '<div class="w-note">Nothing matched &ldquo;' + esc(qv.value) + '&rdquo; yet. Here are the two rooms you use most, and every tool is under All tools.</div>'
-      + row(byId['testlab']) + row(byId['studio'])
-      + '<a class="w-alltools" href="#tools"><span>See all tools</span><span aria-hidden="true">&rsaquo;</span></a>';
+  var G = 'all';
+  function group(g){
+    G = (g && document.querySelector('#w-seg [data-g="' + g + '"]')) ? g : 'all';
+    Array.prototype.forEach.call(document.querySelectorAll('#w-seg button'), function(b){ b.classList.toggle('on', b.getAttribute('data-g') === G); });
+    search();
   }
-  function drawRecentQ(){
-    var el = $('w-recentq'); if(!el) return;
-    var r = store('watch-q'); r = Array.isArray(r) ? r : [];
-    el.innerHTML = r.length ? r.map(function(w){ return '<button type="button" data-q="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') : '';
+  function search(){
+    var qv = $('w-q'), q = norm(qv ? qv.value : ''), shown = 0;
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('#w-tiles .w-row'));
+    var scored = tiles.map(function(a){ var t = byId[a.getAttribute('data-tool')]; return {a:a, s:(q && t) ? score(t, q) : 1, g:a.getAttribute('data-g')}; });
+    scored.forEach(function(x){ var on = x.s > 0 && (q || G === 'all' || x.g === G); x.a.hidden = !on; if(on) shown++; });
+    if(q){ scored.filter(function(x){ return x.s > 0; }).sort(function(a, b){ return b.s - a.s; }).forEach(function(x){ x.a.parentNode.appendChild(x.a); }); }
+    if($('w-none')) $('w-none').hidden = shown > 0;
+    if($('boardCount')) $('boardCount').textContent = q ? (shown + ' found') : String(shown);
   }
   if($('w-q')){
-    $('w-q').addEventListener('input', search);
-    $('w-q').addEventListener('change', function(){
-      var v = $('w-q').value.trim(); if(!v) return;
-      var r = store('watch-q'); r = Array.isArray(r) ? r : []; r = r.filter(function(x){ return x !== v; }); r.unshift(v); store('watch-q', r.slice(0, 5));
-    });
-    $('w-recentq').addEventListener('click', function(ev){
-      var b = ev.target.closest && ev.target.closest('[data-q]'); if(!b) return; $('w-q').value = b.getAttribute('data-q'); search();
+    $('w-q').addEventListener('input', function(){ var bd = $('board'); if(this.value && bd && bd.getBoundingClientRect && bd.getBoundingClientRect().top > window.innerHeight) bd.scrollIntoView({block:'start'}); search(); });
+    $('w-q').addEventListener('keydown', function(ev){
+      if(ev.key !== 'Enter') return;
+      var first = document.querySelector('#w-tiles .w-row:not([hidden])'); if(first){ ev.preventDefault(); first.click(); }
     });
   }
+  if($('w-seg')) $('w-seg').addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('[data-g]'); if(b){ if($('w-q')) $('w-q').value = ''; group(b.getAttribute('data-g')); } });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && document.body.classList.contains('w-tool-open')){ var bk = document.querySelector('.tool.open .t-back, .g-view.open .t-back'); if(bk) bk.click(); }
+  });
 
   /* Help: same spot on every screen */
   function help(open){ var h = $('w-help'), b = $('w-helpbtn'); if(!h) return; h.hidden = !open; if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false'); if(open) window.scrollTo(0, 0); }
@@ -840,28 +817,28 @@ JS = r"""
       if(--pending > 0) return;
       if(!items.length){ list.innerHTML = '<div class="w-calm"><span class="ok">&#10003;</span>Nothing needs you right now.</div>'; return; }
       list.innerHTML = items.map(function(x){
-        return '<a class="w-need" href="' + (x.href || ('#open=' + x.id)) + '" style="--tc:' + x.c + '"><span class="n">' + x.n + '</span>'
+        return '<a class="w-need' + (x.k ? ' ' + x.k : '') + '" href="' + (x.href || ('#open=' + x.id)) + '" style="--tc:' + x.c + '"><span class="n">' + x.n + '</span>'
           + '<span class="t">' + x.t + '<small>' + x.s + '</small></span><span class="btn">' + x.b + '</span></a>';
       }).join('');
     }
     fetch('/api/admin/vetting/list', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
       var n = ((d && d.providers) || []).filter(function(p){ return p && p.status === 'pending' && !p.is_sample; }).length;
-      if(n) items.unshift({id:'sec-vetting', c:'#BE185D', n:n, t:(n === 1 ? '1 new sign-up' : n + ' new sign-ups'), s:'Waiting for you to check them.', b:'Review'});
+      if(n) items.unshift({id:'sec-vetting', c:'var(--g-people)', n:n, t:(n === 1 ? '1 new sign-up' : n + ' new sign-ups'), s:'Waiting for you to check them.', b:'Review'});
     }).catch(function(){}).then(done);
     fetch('/api/admin/partners/suggestions', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
       var n = ((d && d.suggestions) || []).filter(function(s){ return s && !s.read; }).length;
-      if(n) items.push({id:'sec-pvoices', c:'#BE185D', n:n, t:(n === 1 ? '1 new partner suggestion' : n + ' new partner suggestions'), s:'Partner voices: about the handoff, never about a person.', b:'Read'});
+      if(n) items.push({id:'sec-pvoices', c:'var(--g-people)', n:n, t:(n === 1 ? '1 new partner suggestion' : n + ' new partner suggestions'), s:'Partner voices: about the handoff, never about a person.', b:'Read'});
     }).catch(function(){}).then(done);
     fetch('/api/admin/case-review/summary', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
       var c = (d && d.counts) || {};
-      if(c.needs_look) items.push({id:'casereview', href:'/admin/study#case-review', c:'#E0338A', n:c.needs_look, t:(c.needs_look === 1 ? '1 reviewed case needs your look' : c.needs_look + ' reviewed cases need your look'), s:'Safety, unfair treatment, or the reading was not sure.', b:'Look'});
-      else if(c.waiting) items.push({id:'casereview', href:'/admin/study#case-review', c:'#6C3EF5', n:c.waiting, t:(c.waiting === 1 ? '1 case waiting for review' : c.waiting + ' cases waiting for review'), s:(c.worth_action ? c.worth_action + ' reviewed cases are worth action.' : 'Nothing runs until you press start.'), b:'Open'});
-      else if(c.worth_action) items.push({id:'casereview', href:'/admin/study#case-review', c:'#F5B800', n:c.worth_action, t:(c.worth_action === 1 ? '1 case worth action' : c.worth_action + ' cases worth action'), s:'Reviewed and ready for your next step.', b:'Open'});
+      if(c.needs_look) items.push({id:'casereview', href:'/watch/case-review#look', k:'look', c:'var(--look)', n:c.needs_look, t:(c.needs_look === 1 ? '1 reviewed case needs your look' : c.needs_look + ' reviewed cases need your look'), s:'Safety, unfair treatment, or the reading was not sure.', b:'Look'});
+      else if(c.waiting) items.push({id:'casereview', href:'/watch/case-review#waiting', c:'var(--violet)', n:c.waiting, t:(c.waiting === 1 ? '1 case waiting for review' : c.waiting + ' cases waiting for review'), s:(c.worth_action ? c.worth_action + ' reviewed cases are worth action.' : 'Nothing runs until you press start.'), b:'Open'});
+      else if(c.worth_action) items.push({id:'casereview', href:'/watch/case-review#worth', c:'var(--g-research)', n:c.worth_action, t:(c.worth_action === 1 ? '1 case worth action' : c.worth_action + ' cases worth action'), s:'Reviewed and ready for your next step.', b:'Open'});
     }).catch(function(){}).then(done);
     fetch('/api/admin/security/room?lite=1&range=7d', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
       var a = (d && d.act) || 0, l = (d && d.look) || 0;
-      if(a) items.unshift({id:'sec-security', href:'/watch/security#act', c:'#B91C1C', n:a, t:(a === 1 ? '1 security matter to act on now' : a + ' security matters to act on now'), s:'Opens only the cases to act on, with their attorney package.', b:'Act'});
-      else if(l) items.push({id:'sec-security', href:'/watch/security#look', c:'#E8A200', n:l, t:(l === 1 ? '1 security matter to look at today' : l + ' security matters to look at today'), s:'Everything was stopped; this is for your eyes.', b:'Look'});
+      if(a) items.unshift({id:'sec-security', href:'/watch/security#act', k:'act', c:'var(--act)', n:a, t:(a === 1 ? '1 security matter to act on now' : a + ' security matters to act on now'), s:'Opens only the cases to act on, with their attorney package.', b:'Act'});
+      else if(l) items.push({id:'sec-security', href:'/watch/security#look', k:'look', c:'var(--look)', n:l, t:(l === 1 ? '1 security matter to look at today' : l + ' security matters to look at today'), s:'Everything was stopped; this is for your eyes.', b:'Look'});
     }).catch(function(){}).then(done);
     Promise.all([
       fetch('/api/admin/connects', {credentials:'same-origin'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }),
@@ -870,7 +847,7 @@ JS = r"""
       var all = ((res[0] && res[0].connects) || []).concat((res[1] && res[1].reaches) || []);
       var cut = new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10);
       var n = all.filter(function(x){ return String(x.when || '').slice(0, 10) >= cut; }).length;
-      if(n) items.push({id:'sec-humanreq', c:'#1D4ED8', n:n, t:(n === 1 ? '1 person asked for a human' : n + ' people asked for a human'), s:'Since yesterday.', b:'See'});
+      if(n) items.push({id:'sec-humanreq', k:'look', c:'var(--look)', n:n, t:(n === 1 ? '1 person asked for a human' : n + ' people asked for a human'), s:'Since yesterday.', b:'See'});
     }).catch(function(){}).then(done);
   }
 

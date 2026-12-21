@@ -522,6 +522,7 @@ class CaseReview:
                          "review": rv if rv and rv.get("result") else None,
                          "changed_since_review": bool(rv and rv.get("result") and not fresh),
                          "choice": (rv or {}).get("choice"),
+                         "notes": (rv or {}).get("notes") or [],
                          "convo": "" if light else _short(full),
                          "convo_chars": len(full)})
         rows.sort(key=lambda r: r["when"], reverse=True)
@@ -537,7 +538,7 @@ class CaseReview:
             "rows": rows,
             "counts": {"all": len(rows), "reviewed": len(reviewed), "waiting": len(waiting),
                        "needs_look": len([r for r in look if not r["choice"]]),
-                       "worth_action": len(worth),
+                       "worth_action": len([r for r in worth if not r["choice"]]),
                        "set_aside": len([r for r in rows if r["status"] != "ready"])},
             "estimate_usd": round(est, 4),
             "run_cap_usd": self.run_cap, "day_cap_usd": self.day_cap,
@@ -551,7 +552,9 @@ class CaseReview:
 
     # -- choices ------------------------------------------------------------
     def choose(self, cid: str, step: str, note: str = "") -> bool:
-        if step not in NEXT_STEPS and step not in ("clear", "force"):
+        if step not in NEXT_STEPS and step not in ("clear", "force", "note"):
+            return False
+        if step == "note" and not str(note or "").strip():
             return False
         with self.lock:
             d = self._load()
@@ -560,6 +563,10 @@ class CaseReview:
                 rv.pop("choice", None)
             elif step == "force":
                 rv["force"] = True
+            elif step == "note":
+                # The founder's own words about a case ("Tell The Watch"), kept on his server.
+                rv["notes"] = (rv.get("notes") or [])[-49:] + [{"text": str(note).strip()[:500],
+                                                                  "when": time.strftime("%Y-%m-%d %H:%M")}]
             else:
                 rv["choice"] = {"step": step, "label": NEXT_STEPS[step], "note": str(note or "")[:500],
                                 "when": time.strftime("%Y-%m-%d %H:%M")}

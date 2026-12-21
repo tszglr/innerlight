@@ -13,7 +13,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List
 
-from flask import Flask, jsonify, render_template_string, request, session, redirect
+from flask import Flask, jsonify, render_template_string, request, session, redirect, make_response
 
 from ahp_encryption import AxiomHarmonyProtocol
 import ahp_save_codes
@@ -14846,7 +14846,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v48", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v49", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14860,7 +14860,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16612,7 +16612,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v48")
+    return _info_page("Building in the open", inner, "updates-v49")
 
 
 @app.route("/console")
@@ -22276,12 +22276,13 @@ def admin_dashboard():
         for i, (lbl, v) in enumerate(_today_moves))
     update_log_html, update_log_count = _update_log_html()
     # The Watch's frame (rebuilt Dec 15 2026): see core/watch_shell.py
-    _wc = dict(css=watch_shell.CSS, top=watch_shell.top_bar(), today=watch_shell.today_page(kpi_cards),
+    import watch_night as _wn_
+    _wc = dict(head=_wn_.HEAD_SCRIPT, css=watch_shell.CSS, top=watch_shell.top_bar(), today=watch_shell.today_page(kpi_cards),
                tools=watch_shell.tools_page(), find=watch_shell.find_page(), glance=glance_html, bar=watch_shell.bottom_bar(),
                js=watch_shell.script(), close=watch_shell.TOOL_CLOSE)
     _wh = {t["id"]: watch_shell.tool_head(t["id"]) for t in watch_shell.TOOLS if not t.get("href")}
     return _sim_banner + render_template_string("""
-<!doctype html><html lang="en"><head><title>The Watch — InnerLight</title>
+<!doctype html><html lang="en" data-theme="night"><head>{{ wc.head|safe }}<title>The Watch — InnerLight</title>
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow">
@@ -25449,656 +25450,16 @@ def admin_study_history():
 
 @app.route("/admin/study")
 def admin_study_page():
+    # Founder's Study, rebuilt from a blank page (Dec 21 2026) in the same look
+    # as the Security room: see core/study_room_page.html. The case review
+    # now has its own room at /watch/case-review.
     if not (session.get("founder_ok") or _has_study_access()):
         return render_template_string(LOGIN_PAGE), 200
-    return render_template_string("""
-<!doctype html><html><head><title>Founder's Study — InnerLight</title>
-<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
- body{font-family:Georgia,serif;margin:0;padding:28px;color:#1f1a3a;
-      background:linear-gradient(160deg,#4b2bbf 0%,#6a3df0 22%,#f1ecff 22.5%,#f8f6ff 60%,#e6fbf7 100%);}
- .top{display:flex;justify-content:space-between;align-items:flex-start;color:#fff;margin-bottom:22px;}
- h1{color:#fff;font-size:23px;margin:0;text-shadow:0 2px 8px rgba(75,43,191,0.4);letter-spacing:.02em;}
- .sub{color:#ece6ff;font-size:13px;margin-top:5px;max-width:760px;line-height:1.5;}
- .nav a{color:#ece6ff;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,0.4);
-        padding:7px 14px;border-radius:999px;margin-left:8px;} .nav a:hover{background:rgba(255,255,255,0.12);}
- .card{background:#ffffff;border-radius:14px;padding:22px;box-shadow:0 8px 28px rgba(75,43,191,0.16);border:1px solid #e6defc;margin-bottom:18px;}
- label{font-size:12px;font-weight:700;color:#334155;display:block;margin-bottom:6px;}
- textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1px solid #cbd5e1;
-          border-radius:9px;font-size:15px;font-family:Arial;} textarea:focus{outline:2px solid #0fa3a3;}
- select{padding:10px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;margin-right:10px;}
- button{padding:11px 26px;border:0;border-radius:9px;font-size:15px;font-weight:700;color:#fff;
-        background:linear-gradient(90deg,#6a3df0,#e0338f);cursor:pointer;margin-top:12px;}
- #out{font-size:14.5px;line-height:1.7;color:#1e293b;display:none;}
- .stamp{display:inline-block;background:#e8f4ff;color:#1e4f8a;border:1px solid #9cc8f5;font-size:11px;
-        font-weight:700;border-radius:6px;padding:4px 10px;margin-bottom:12px;letter-spacing:0.4px;}
- .wait{display:none;color:#0fa3a3;font-weight:700;font-size:13px;margin-top:12px;}
- /* Rendered study text: real headings, bold, lists — never raw asterisks. */
- .md-body{font-size:14.5px;line-height:1.7;color:#1e293b;}
- .md-body p{margin:0 0 11px;}
- .md-body strong{font-weight:700;color:#1f1a3a;}
- .md-body em{font-style:italic;}
- .md-body code{background:#efeafd;padding:1px 6px;border-radius:5px;font-size:13px;}
- .md-body ul,.md-body ol{margin:8px 0 14px 22px;padding:0;}
- .md-body li{margin:5px 0;}
- .md-body hr{border:0;border-top:1px solid #e2dcf7;margin:16px 0;}
- .md-h{font-weight:800;color:#4b2bbf;margin:18px 0 9px;line-height:1.3;}
- .md-h1{font-size:19px;} .md-h2{font-size:17px;} .md-h3{font-size:15.5px;color:#6a3df0;}
- .md-h4{font-size:14px;color:#6a3df0;text-transform:none;}
- .src-box{margin-top:16px;border-top:2px solid #e2dcf7;padding-top:12px;font-family:Arial,sans-serif;}
- .src-title{font-weight:800;color:#4b2bbf;font-size:14px;margin-bottom:8px;}
- .src-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #eee9fc;font-size:13px;line-height:1.45;}
- .src-n{flex:0 0 26px;height:26px;border-radius:50%;background:#6a3df0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;}
- .src-kind{font-size:11px;font-weight:700;color:#0b7f7f;text-transform:uppercase;letter-spacing:.04em;}
- .src-item a{color:#2f6da8;font-weight:700;text-decoration:none;} .src-item a:hover{text-decoration:underline;}
- .src-meta{color:#64748b;font-size:12px;}
- .src-quote{border-left:3px solid #0fa3a3;background:#effcfa;padding:5px 9px;margin:4px 0;font-size:12.5px;color:#1f1a3a;border-radius:0 6px 6px 0;}
- .chk{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:12.5px;line-height:1.5;font-family:Arial,sans-serif;}
- .chk-ok{background:#e6fbf3;border:1px solid #7fd9b4;color:#0b6b48;}
- .chk-warn{background:#fff0f7;border:1px solid #f3a3cb;color:#a3105e;}
- .lib-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eee9fc;font-size:13px;font-family:Arial,sans-serif;}
- .lib-on{color:#0b7f5a;font-weight:800;} .lib-off{color:#c2187a;font-weight:800;}
- .md-body:first-child .md-h,.md-body>.md-h:first-child{margin-top:2px;}
- .cr-chips{display:flex;flex-wrap:wrap;gap:8px;}
- .cr-chip{border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700;color:#fff;min-width:96px;}
- .cr-chip b{display:block;font-size:20px;}
- .cr-tabs{display:flex;flex-wrap:wrap;gap:6px;}
- .cr-tab{background:#efe9ff;color:#4b2bbf;border:1px solid #d9cdfc;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;}
- .cr-tab.on{background:#6c3ef5;color:#fff;border-color:#6c3ef5;}
- .cr-case{border:1px solid #e2e8f0;border-left:6px solid #2f6bff;border-radius:10px;padding:12px 14px;margin-bottom:12px;background:#fff;}
- .cr-case.look{border-left-color:#e0338a;background:#fff7fb;}
- .cr-case.worth{border-left-color:#f5b800;}
- .cr-case.calm{border-left-color:#12a86b;}
- .cr-case.aside{border-left-color:#94a3b8;background:#f8fafc;}
- .cr-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:#fff;background:#0fa3a3;margin:2px 4px 2px 0;}
- .cr-badge.pink{background:#e0338a;} .cr-badge.gold{background:#f5b800;color:#1e293b;} .cr-badge.blue{background:#2f6bff;} .cr-badge.gray{background:#64748b;} .cr-badge.green{background:#12a86b;}
- .cr-look{background:#ffe8f3;border-radius:8px;padding:7px 10px;margin:8px 0;color:#9d1457;font-weight:700;font-size:12.5px;}
- .cr-quote{border-left:3px solid #6c3ef5;padding:3px 9px;margin:5px 0;color:#334155;font-style:italic;}
- .cr-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
- .cr-step{background:#f3f7ff;color:#1d4ed8;border:1px solid #2f6bff;border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;}
- .cr-step.picked{background:#12a86b;border-color:#12a86b;color:#fff;}
- .cr-small{font-size:12px;color:#64748b;}
- .pw-group{font-weight:700;margin:14px 0 6px;font-size:14px;}
- .pw-issue{border:1px solid #f3c6dd;border-radius:10px;margin-bottom:8px;background:#fff;}
- .pw-head{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:0;padding:12px 14px;background:none;border:0;border-radius:10px;color:#1e293b;font:inherit;font-size:14.5px;font-weight:700;text-align:left;cursor:pointer;}
- .pw-head:hover,.pw-head:focus{background:#fff4fa;}
- .pw-head .pw-name{flex:1;}
- .pw-head .pw-n{font-size:12px;font-weight:700;color:#fff;background:#e0338f;border-radius:999px;padding:3px 10px;white-space:nowrap;}
- .pw-issue.support .pw-head .pw-n{background:#0fa3a3;}
- .pw-head .pw-arrow{color:#94a3b8;font-size:13px;width:14px;}
- .pw-body{padding:4px 14px 14px;border-top:1px solid #f3e1ec;line-height:1.6;}
- .pw-go{background:linear-gradient(90deg,#e0338f,#0fa3a3) !important;}
- .pw-out{margin-top:12px;font-size:14.5px;line-height:1.7;color:#1e293b;}
-</style></head><body>
-<script>
-/* Turn the study engine's Markdown into real formatting. HTML is escaped
-   FIRST, then formatting tags are added, so nothing user- or model-supplied
-   can inject markup. This is why asterisks now become bold instead of literal.
-   NOTE: this lives inside a NON-raw Python template string, so JS strings here
-   use single quotes and NO backslash escapes (no newline/return/quote escapes)
-   — newlines are matched via String.fromCharCode to survive Python. */
-function mdEsc(s){ return String(s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;'); }
-function mdInline(s){
-  s = s.replace(/\\*\\*([^*]+?)\\*\\*/g, '<strong>$1</strong>');
-  s = s.replace(/__([^_]+?)__/g, '<strong>$1</strong>');
-  s = s.replace(/(^|[^*])\\*(?!\\s)([^*]+?)\\*(?!\\*)/g, '$1<em>$2</em>');
-  s = s.replace(/`([^`]+?)`/g, '<code>$1</code>');
-  return s;
-}
-function mdToHtml(src){
-  if(!src) return '';
-  var norm = mdEsc(src).split(String.fromCharCode(13)).join('');
-  var lines = norm.split(String.fromCharCode(10));
-  var html = '', list = null, para = [];
-  function closeList(){ if(list){ html += '</'+list+'>'; list=null; } }
-  function flushPara(){ if(para.length){ html += '<p>'+mdInline(para.join('<br>'))+'</p>'; para=[]; } }
-  for (var i=0;i<lines.length;i++){
-    var ln = lines[i], t = ln.trim();
-    if (t === ''){ flushPara(); closeList(); continue; }
-    if (/^(-{3,}|\\*{3,}|_{3,})$/.test(t)){ flushPara(); closeList(); html += '<hr>'; continue; }
-    var h = t.match(/^(#{1,6})\\s+(.*)$/);
-    if (h){ flushPara(); closeList(); var lvl = Math.min(h[1].length,4);
-      html += '<div class="md-h md-h'+lvl+'">'+mdInline(h[2])+'</div>'; continue; }
-    var ul = t.match(/^[-*+]\\s+(.*)$/);
-    if (ul){ flushPara(); if(list!=='ul'){ closeList(); html += '<ul>'; list='ul'; }
-      html += '<li>'+mdInline(ul[1])+'</li>'; continue; }
-    var ol = t.match(/^\\d+[.)]\\s+(.*)$/);
-    if (ol){ flushPara(); if(list!=='ol'){ closeList(); html += '<ol>'; list='ol'; }
-      html += '<li>'+mdInline(ol[1])+'</li>'; continue; }
-    para.push(t);
-  }
-  flushPara(); closeList();
-  return html;
-}
-window.mdToHtml = mdToHtml;
-</script>
-<div class="top"><div>
-<h1>Founder's Study</h1>
-<div class="sub">Your private learning wing. Describe any hypothetical scenario and receive an educational
-walk-through: the area of law or care, who handles it, the process, the paperwork by government level,
-the language used (translated), two mock outcomes, and the routing lesson for InnerLight. Every study now pulls real, current sources first (official regulations, federal rules, court cases and bills once their keys are on, MedlinePlus health topics, medical research and drug labels), cites them by number, and checks itself for anything it named that it did not pull.
-Nothing here is ever shown to users. Nothing here is legal or medical advice.</div>
-</div><div class="nav"><a href="/admin">Operations Room</a><a href="/admin/logout">Sign out</a></div></div>
-<div class="card">
- <label>Scenario to study (hypothetical)</label>
- <textarea id="scenario" placeholder="Example: A renter in San Jose gets a 3-day notice from their landlord after complaining about mold..."></textarea>
- <div style="margin-top:12px;">
-  <label>Study focus</label>
-  <select id="focus">
-    <option value="legal">Legal — area of law, filings, courtroom language</option>
-    <option value="medical">Medical/telehealth — care pathway, terminology</option>
-    <option value="legislative">Legislative — how a bill/policy change would work</option>
-  </select>
-  <button onclick="runStudy()">Study this one lens</button>
-  <button onclick="runAllLenses()" style="margin-left:6px;background:linear-gradient(90deg,#6a3df0,#0fa3a3);">Study all three: legal &bull; legislative &bull; medical</button>
- </div>
- <div style="font-size:12px;color:#64748b;margin-top:8px;">Each lens is a separate, independent study with its own conclusion. A scenario may reach one, two, or all three levels &mdash; and if it doesn't truly reach a level, that study says so plainly.</div>
- <div class="wait" id="wait">Pulling sources and preparing your study&hellip; (this uses your comprehension credit, so it only runs when you press the button)</div>
-</div>
-<div class="card">
- <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Research library &mdash; where every study pulls from</h2>
- <div style="font-size:12px;color:#64748b;margin-bottom:10px;">Law text comes from official government sources. Cornell&rsquo;s Legal Information Institute is linked for reading each law. Medical sources inform only &mdash; InnerLight never diagnoses.</div>
- <div id="library" style="font-size:13px;">Loading&hellip;</div>
-</div>
-<div class="card"><div class="stamp">FOUNDER STUDY &mdash; EDUCATIONAL SIMULATION &mdash; NOT LEGAL OR MEDICAL ADVICE</div>
-<div id="out"></div></div>
-<div class="card" id="case-review" style="border:2px solid #6c3ef5;">
- <h2 style="margin-top:0;color:#6c3ef5;font-size:17px;">Case review &mdash; every case read for you</h2>
- <div style="font-size:13px;color:#1e293b;margin-bottom:6px;line-height:1.55;"><b>What this is for:</b> it reads the real conversations from InnerLight for you, so you can see what happened in each one and decide what to do next, such as which outside companies or agencies to follow up with.</div>
- <div style="font-size:12.5px;color:#475569;margin-bottom:10px;line-height:1.5;">Each case comes back with what was found, any safety concern, the kinds of companies or agencies involved, and next steps you pick from. Names and places are removed before a case is read. Results show under <b>Results</b> as each case is read, with the ones that need your own eyes first.</div>
- <div id="cr-counts" class="cr-chips">Loading&hellip;</div>
- <div id="cr-run" style="margin:12px 0;"></div>
- <div id="cr-tabs" class="cr-tabs"></div>
- <div id="cr-list" style="margin-top:10px;font-size:13.5px;color:#1e293b;"></div>
-</div>
-<div class="card">
- <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Cases from real sessions — de-identified</h2>
- <div style="font-size:12px;color:#64748b;margin-bottom:10px;">Every session is saved here with emails, phone numbers, handles and long numbers removed. Names and places are removed before a case is reviewed. Tap "Study this case" to send one into the study engine.</div>
- <div id="cases" style="font-size:13.5px;color:#334155;">Loading&hellip;</div>
-</div>
-<div class="card" style="border:2px solid #e0338f;">
- <h2 style="margin-top:0;color:#e0338f;font-size:16px;">Policy Research Workbench</h2>
- <div style="font-size:12.5px;color:#64748b;margin-bottom:12px;line-height:1.5;">Your vision: turn the patterns in real cases into the study of how laws could be crafted to genuinely help people &mdash; and help businesses and organizations act fairly. A private learning tool for your pre-law and policy work. Educational only; verify every specific against primary sources.</div>
- <div style="font-size:13px;color:#1e293b;margin-bottom:12px;line-height:1.55;"><b>How to use it:</b> tap any issue below to open it. Each issue shows what the cases say about it and has its own <b>Start policy research</b> button. The research is saved with that issue.</div>
- <div id="policy-issues" style="font-size:13.5px;color:#334155;">Finding the issues in the cases&hellip;</div>
- <div class="stamp" style="margin-top:14px;">POLICY STUDY &mdash; EDUCATIONAL LEARNING EXERCISE &mdash; NOT LEGAL ADVICE</div>
-</div>
-<div class="card">
- <h2 style="margin-top:0;color:#4b2bbf;font-size:16px;">Saved studies — your growing casebook</h2>
- <div id="shelf" style="font-size:13.5px;color:#334155;">Loading&hellip;</div>
-</div>
-<script>
-function srcEsc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
-function safeUrl(u){ u = String(u||''); return (u.indexOf('https://')===0) ? srcEsc(u) : ''; }
-function quotesFor(d, n){
-  var ev = (d.evidence || []).filter(function(e){ return e.n === n; });
-  if (!ev.length) return '';
-  var seen = {}, out = '';
-  ev.forEach(function(e){
-    if (seen[e.quote]) return; seen[e.quote] = 1;
-    out += '<div class="src-quote">&ldquo;' + srcEsc(e.quote) + '&rdquo;</div>';
-  });
-  return '<div class="src-meta" style="margin-top:4px;">The exact words the study relied on:</div>' + out;
-}
-function renderSources(d){
-  if (!d) return '';
-  var srcs = d.sources || [];
-  var html = '<div class="src-box"><div class="src-title">Sources pulled for this study (' + srcs.length + ')</div>';
-  if (!srcs.length){ html += '<div class="src-meta">No sources came back this time, so every law or medical point above is marked to verify.</div>'; }
-  srcs.forEach(function(s){
-    var u = safeUrl(s.url), lii = safeUrl(s.lii);
-    html += '<div class="src-item"><div class="src-n">' + srcEsc(s.n) + '</div><div>'
-      + '<div class="src-kind">' + srcEsc(s.kind) + '</div>'
-      + (u ? '<a href="' + u + '" target="_blank" rel="noopener">' + srcEsc(s.title) + '</a>' : srcEsc(s.title))
-      + '<div class="src-meta">' + srcEsc(s.publisher) + (s.date ? ' &middot; ' + srcEsc(s.date) : '') + '</div>'
-      + (lii ? '<div class="src-meta"><a href="' + lii + '" target="_blank" rel="noopener">Read it at Cornell LII</a></div>' : '')
-      + quotesFor(d, s.n)
-      + '</div></div>';
-  });
-  var corn = d.cornell || [];
-  if (corn.length){
-    html += '<div class="src-meta" style="margin-top:8px;"><b>Cornell LII reading links:</b> ' + corn.map(function(c){
-      var u = safeUrl(c.url); return u ? '<a href="' + u + '" target="_blank" rel="noopener">' + srcEsc(c.cite) + '</a>' : srcEsc(c.cite);
-    }).join(' &middot; ') + '</div>';
-  }
-  var c = d.check;
-  if (c){
-    var warn = !!((c.unverified_names && c.unverified_names.length) || (c.missing_numbers && c.missing_numbers.length) || (c.diagnosis_words && c.diagnosis_words.length));
-    var lines = [];
-    lines.push('Cited ' + (c.sources_cited||[]).length + ' of ' + srcs.length + ' sources.');
-    if (c.grounding) lines.push(c.grounding.passages_cited + ' of ' + c.grounding.passages + ' passages are tied to the exact words of a source (shown under each source).');
-    if (c.case_citations){
-      var cc = c.case_citations;
-      if (cc.found && cc.found.length) lines.push('Case citations found in real court records: ' + cc.found.map(srcEsc).join('; ') + '.');
-      if (cc.not_found && cc.not_found.length){ warn = true; lines.push('Case citations NOT found in court records: ' + cc.not_found.map(srcEsc).join('; ') + '.'); }
-      if (cc.unclear && cc.unclear.length){ warn = true; lines.push('Case citations that could not be matched to one case: ' + cc.unclear.map(srcEsc).join('; ') + '.'); }
-    }
-    if (c.unverified_names && c.unverified_names.length) lines.push('Named but NOT in the pulled sources, verify before relying on: ' + c.unverified_names.map(srcEsc).join('; ') + '.');
-    if (c.marked_for_checking && c.marked_for_checking.length) lines.push('The study itself marked these to verify: ' + c.marked_for_checking.map(srcEsc).join('; ') + '.');
-    if (c.missing_numbers && c.missing_numbers.length) lines.push('Cited source numbers that do not exist: ' + c.missing_numbers.join(', ') + '.');
-    if (c.diagnosis_words && c.diagnosis_words.length) lines.push('Diagnosing words found (InnerLight never diagnoses): ' + c.diagnosis_words.map(srcEsc).join(', ') + '.');
-    if (!warn) lines.push('Every law, case and bill it named is in the pulled sources.');
-    html += '<div class="chk ' + (warn ? 'chk-warn' : 'chk-ok') + '"><b>Source check:</b> ' + lines.join(' ') + '</div>';
-  }
-  if (d.source_problems && d.source_problems.length){
-    html += '<div class="src-meta" style="margin-top:6px;">Sources that did not answer this time: ' + d.source_problems.map(srcEsc).join(', ') + '.</div>';
-  }
-  return html + '</div>';
-}
-async function loadLibrary(){
-  var el = document.getElementById('library');
-  try{
-    var r = await fetch('/api/admin/study/library'); var d = await r.json();
-    el.innerHTML = (d.notice ? '<div class="src-meta" style="margin-bottom:8px;">' + srcEsc(d.notice) + '</div>' : '') + (d.library||[]).map(function(x){
-      return '<div class="lib-row"><span>' + srcEsc(x.name) + (x.on ? '' : '<div class="src-meta">Turns on with ' + srcEsc(x.needs) + '</div>') + '</span>'
-        + '<span class="' + (x.on ? 'lib-on' : 'lib-off') + '">' + (x.on ? 'ON' : 'OFF') + '</span></div>';
-    }).join('');
-  }catch(e){ el.textContent = 'Could not load the library list.'; }
-}
-loadLibrary();
-(function(){ try { var t = new URLSearchParams(location.search).get('topic');
-  if(t){ var box = document.getElementById('scenario'); if(box && !box.value){ box.value = 'Study this court case and what it means: ' + t.slice(0, 400); box.focus(); } } } catch(e){} })();
-</script>
-<script>
-async function loadShelf(){
-  try{
-    const r = await fetch('/api/admin/study/history'); const d = await r.json();
-    const shelf = document.getElementById('shelf');
-    if (!d.studies || !d.studies.length){ shelf.textContent = 'No studies saved yet. Every study you run is kept here.'; return; }
-    shelf.innerHTML = d.studies.map(function(st, i){
-      return '<details style="margin-bottom:10px;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;">'
-        + '<summary style="cursor:pointer;font-weight:700;color:#0fa3a3;">' + st.when + ' &mdash; ' + st.focus
-        + ' &mdash; ' + (st.scenario||'').slice(0,90).replace(/</g,'&lt;') + '&hellip;</summary>'
-        + '<div class="md-body" style="margin-top:10px;">' + mdToHtml(st.walkthrough||'') + '</div>'
-        + (st.sources ? renderSources(st) : '') + '</details>';
-    }).join('');
-  }catch(e){ document.getElementById('shelf').textContent = 'Could not load saved studies.'; }
-}
-loadShelf();
-async function loadCases(){
-  try{
-    const r = await fetch('/api/admin/cases'); const d = await r.json();
-    const el = document.getElementById('cases');
-    if (!d.cases || !d.cases.length){ el.textContent = 'No session cases recorded yet.'; return; }
-    el.innerHTML = d.cases.map(function(c){
-      const convo = c.turns.map(function(t){ return (t.r==='user'?'PERSON: ':'INNERLIGHT: ') + t.t; }).join(String.fromCharCode(10));
-      return '<details style="margin-bottom:10px;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;">'
-        + '<summary style="cursor:pointer;font-weight:700;color:#0fa3a3;">' + c.label + ' &mdash; ' + c.when
-        + (c.tags.length ? ' &mdash; <span style="color:#c2187a;">' + c.tags.join(', ') + '</span>' : '') + '</summary>'
-        + '<div style="white-space:pre-wrap;margin-top:10px;line-height:1.6;">' + convo.replace(/</g,'&lt;') + '</div>'
-        + '<button style="margin-top:10px;padding:8px 18px;" onclick="studyCase(this)" data-convo="' + convo.replace(/"/g,'&quot;').replace(/</g,'&lt;') + '">Study this case</button>'
-        + '</details>';
-    }).join('');
-  }catch(e){ document.getElementById('cases').textContent = 'Could not load cases.'; }
-}
-function studyCase(btn){
-  document.getElementById('scenario').value = 'Real session (emails, phone numbers and handles removed): ' + btn.dataset.convo.slice(0, 2500);
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-loadCases();
-var PW = {data:null, open:null};
-function pwMoney(x){ x = Number(x||0); var n = Math.round(x*100); return x < 0.01 ? 'less than 1 cent' : (x < 0.995 ? ('about ' + n + (n === 1 ? ' cent' : ' cents')) : ('about $' + x.toFixed(2))); }
-async function loadPolicyIssues(){
-  var box = document.getElementById('policy-issues');
-  if(!box) return;
-  try{
-    var r = await fetch('/api/admin/policy/issues', {credentials:'same-origin'}); var d = await r.json();
-    if(!d || d.status !== 'ok'){ box.textContent = 'The Policy Research Workbench is for the founder and admins.'; return; }
-    PW.data = d; drawPolicyIssues();
-  }catch(e){ box.textContent = 'Could not load the issues right now.'; }
-}
-function drawPolicyIssues(){
-  var d = PW.data, box = document.getElementById('policy-issues');
-  var all = d.issues || [];
-  if(!all.length){ box.innerHTML = 'No issues found in the cases yet. As people use InnerLight, the legal problems and support needs they raise show up here, one item each.'; return; }
-  var h = '<div style="font-weight:700;margin:2px 0 4px;">' + all.length + ' issues found in ' + d.cases_total + ' recent cases</div>';
-  [['legal', 'Legal issues', '#e0338f'], ['support', 'Support needs', '#0fa3a3']].forEach(function(g){
-    var items = all.filter(function(i){ return i.kind === g[0]; });
-    if(!items.length) return;
-    h += '<div class="pw-group" style="color:' + g[2] + ';">' + g[1] + '</div>';
-    items.forEach(function(it){
-      var open = PW.open === it.id;
-      h += '<div class="pw-issue ' + it.kind + '" id="pw-' + srcEsc(it.id) + '">'
-        + '<button type="button" class="pw-head" data-id="' + srcEsc(it.id) + '" aria-expanded="' + open + '">'
-        + '<span class="pw-arrow">' + (open ? '&#9660;' : '&#9654;') + '</span>'
-        + '<span class="pw-name">' + srcEsc(it.label) + (it.studies && it.studies.length ? ' <span style="font-size:11.5px;color:#12a86b;font-weight:700;">&#10003; researched</span>' : '') + '</span>'
-        + '<span class="pw-n">' + it.cases + (it.cases === 1 ? ' case' : ' cases') + '</span></button>'
-        + (open ? '<div class="pw-body">' + policyIssueBody(it) + '</div>' : '') + '</div>';
-    });
-  });
-  h += '<div style="font-size:12px;color:#64748b;margin-top:8px;">A case counts once for each issue it raises. Only the newest 500 cases are counted.</div>';
-  box.innerHTML = h;
-  box.querySelectorAll('.pw-head').forEach(function(b){
-    b.addEventListener('click', function(){
-      var id = b.getAttribute('data-id');
-      PW.open = (PW.open === id) ? null : id;
-      drawPolicyIssues();
-      if(PW.open){ var el = document.getElementById('pw-' + id); if(el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); }
-    });
-  });
-  box.querySelectorAll('.pw-go').forEach(function(b){
-    b.addEventListener('click', function(){ startPolicyResearch(b.getAttribute('data-id')); });
-  });
-}
-function policyIssueBody(it){
-  var d = PW.data, h = '';
-  h += '<div style="margin-top:8px;"><b>What the cases show:</b> ' + srcEsc(it.label) + ' came up in ' + it.cases + ' of ' + d.cases_total + ' recent cases.';
-  if(it.worth_action) h += ' Case review marked ' + it.worth_action + (it.worth_action === 1 ? ' of them' : ' of them') + ' worth action.';
-  h += '</div>';
-  if(it.live_flags) h += '<div style="font-size:12.5px;color:#64748b;">It was also flagged ' + it.live_flags + (it.live_flags === 1 ? ' time' : ' times') + ' during live conversations. One person can be flagged more than once, so this is counted apart from the cases.</div>';
-  if(it.examples && it.examples.length){
-    h += '<div style="margin-top:8px;font-weight:700;">In people&rsquo;s own words (names and places removed):</div>';
-    it.examples.forEach(function(q){ h += '<div style="border-left:3px solid #e0338f;padding:3px 9px;margin:5px 0;font-style:italic;color:#334155;">&ldquo;' + srcEsc(q) + '&rdquo;</div>'; });
-  }
-  var running = it.running || PW.busy === it.id;
-  h += '<div style="margin-top:12px;">';
-  if(running){
-    h += '<div style="font-weight:700;color:#6c3ef5;">Researching this issue now&hellip; this usually takes about a minute. You can keep using the page.</div>';
-  } else {
-    h += '<button type="button" class="pw-go" data-id="' + srcEsc(it.id) + '"' + (d.key_set ? '' : ' disabled') + '>' + (it.studies && it.studies.length ? 'Research this issue again' : 'Start policy research on this issue') + '</button>'
-      + '<div style="font-size:12px;color:#64748b;margin-top:6px;">Best estimate: ' + pwMoney(d.cost_usd) + ' each time. Nothing runs until you press the button. Only the issue&rsquo;s name and how often it came up are sent, never what a person wrote.</div>';
-    if(!d.key_set) h += '<div style="font-size:12.5px;color:#9d1457;font-weight:700;">The reading key is not set on the server, so research cannot run yet.</div>';
-  }
-  h += '</div>';
-  if(PW.err && PW.err.id === it.id) h += '<div style="margin-top:8px;color:#9d1457;font-weight:700;">' + srcEsc(PW.err.text) + '</div>';
-  var st = it.studies || [];
-  if(st.length){
-    h += '<div style="margin-top:14px;font-weight:700;color:#4b2bbf;">Research on this issue, ' + srcEsc(st[0].when) + ':</div>'
-      + '<div class="pw-out md-body">' + mdToHtml(st[0].text || '') + renderSources(st[0]) + '</div>';
-    st.slice(1).forEach(function(e){
-      h += '<details style="margin-top:8px;"><summary style="cursor:pointer;color:#0fa3a3;font-weight:700;">Earlier research, ' + srcEsc(e.when) + '</summary><div class="pw-out md-body">' + mdToHtml(e.text || '') + renderSources(e) + '</div></details>';
-    });
-  }
-  return h;
-}
-async function startPolicyResearch(id){
-  var it = (PW.data.issues || []).filter(function(i){ return i.id === id; })[0];
-  if(!it) return;
-  var ok = window.confirm('Start policy research on "' + it.label + '"? Best estimate: ' + pwMoney(PW.data.cost_usd) + '.');
-  if(!ok) return;
-  PW.busy = id; PW.err = null; drawPolicyIssues();
-  try{
-    var r = await fetch('/api/admin/policy/study', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({issue_id: id, confirm: true})});
-    var d = await r.json();
-    if(!d || d.status !== 'ok') PW.err = {id: id, text: (d && d.text) || 'The research could not be done just now.'};
-  }catch(e){ PW.err = {id: id, text: 'The research could not be done just now. Nothing was saved, and you can try again later.'}; }
-  PW.busy = null; PW.open = id;
-  await loadPolicyIssues();
-  if(typeof loadShelf === 'function') loadShelf();
-}
-loadPolicyIssues(); // every issue in the cases, one item each
-</script>
-<script>
-async function runStudy(){
-  const out = document.getElementById('out'), wait = document.getElementById('wait');
-  out.style.display='none'; wait.style.display='block';
-  try{
-    const r = await fetch('/api/admin/study',{method:'POST',headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({scenario: document.getElementById('scenario').value,
-                            focus: document.getElementById('focus').value})});
-    const raw = await r.text();
-    let d = null;
-    try { d = JSON.parse(raw); } catch(parseErr){
-      out.textContent = 'The study took longer than the server was allowed to think, so the answer was cut off mid-work. '
-        + 'Press "Study it" once more — a retry usually lands. If this keeps happening, the server patience setting needs raising (Render > Settings > Start Command).';
-      wait.style.display='none'; out.style.display='block'; return;
-    }
-    out.className = 'md-body'; out.innerHTML = mdToHtml((d && d.text) ? d.text : 'No response.') + ((d && d.status==='ok') ? renderSources(d) : '');
-  }catch(e){ out.className=''; out.textContent = 'Could not reach the study engine. Check the connection and press "Study it" again.'; }
-  wait.style.display='none'; out.style.display='block';
-  if (typeof loadShelf==='function') loadShelf();
-}
-
-// Run all THREE independent lenses on the same scenario and show them as three
-// clearly-separated studies, each with its own conclusion.
-async function runAllLenses(){
-  const out = document.getElementById('out'), wait = document.getElementById('wait');
-  const scenario = (document.getElementById('scenario')||{}).value || '';
-  if (scenario.trim().length < 10){ out.style.display='block'; out.textContent = 'Describe a scenario first.'; return; }
-  const origWait = wait.textContent;
-  out.style.display='none'; wait.style.display='block';
-  const lenses = [
-    ['legal', 'LEGAL — this person’s own rights and remedies', '#0fa3a3'],
-    ['legislative', 'LEGISLATIVE — the systemic policy angle', '#e0338f'],
-    ['medical', 'MEDICAL — underlying health considerations', '#2f6da8']
-  ];
-  let html = '';
-  for (let i=0;i<lenses.length;i++){
-    const L = lenses[i];
-    wait.textContent = 'Studying the ' + L[0] + ' lens… (' + (i+1) + ' of 3)';
-    let text = '', extra = '';
-    try{
-      const r = await fetch('/api/admin/study',{method:'POST',headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({scenario: scenario, focus: L[0]})});
-      const raw = await r.text();
-      try { const d = JSON.parse(raw); text = (d && d.text) ? d.text : 'No response.'; if (d && d.status==='ok') extra = renderSources(d); }
-      catch(pe){ text = 'This lens took longer than the server allowed and was cut off. Run it alone with the dropdown to retry.'; }
-    }catch(e){ text = 'Could not reach the study engine for the ' + L[0] + ' lens.'; }
-    html += '<div style="margin:0 0 22px;border-left:5px solid ' + L[2] + ';padding:6px 0 6px 16px;">'
-      + '<div style="font-weight:800;color:' + L[2] + ';font-size:15px;margin-bottom:8px;">' + L[1] + '</div>'
-      + '<div class="md-body">' + mdToHtml(text) + '</div>' + extra + '</div>';
-  }
-  wait.style.display='none'; wait.textContent = origWait;
-  out.className=''; out.innerHTML = html; out.style.display='block';
-  if (typeof loadShelf==='function') loadShelf();
-}
-</script>
-<script>
-window.addEventListener('load', function(){
-  try { if (typeof maybeOfferSave==='function') setInterval(maybeOfferSave, 15000); } catch(e){}
-  /* feedback auto-popup disabled — removed per founder */
-  try { if (typeof gentleCompletionCheck==='function') setInterval(gentleCompletionCheck, 60000); } catch(e){}
-}, {once:true});
-</script>
-<script>
-(function(){
-  var CR = {data:null, tab:'results', poll:null};
-  function esc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
-  function money(x){ x = Number(x||0); if(x <= 0) return 'nothing'; if(x < 0.01) return 'less than 1 cent'; var n = Math.round(x*100); return x < 0.995 ? (n + (n === 1 ? ' cent' : ' cents')) : ('$' + x.toFixed(2)); }
-  function est(x){ return Number(x||0) < 0.01 ? 'less than 1 cent' : ('about ' + money(x)); }
-  function el(id){ return document.getElementById(id); }
-  var TABS = [
-    ['results', 'Results'], ['look', 'Needs your look'], ['worth', 'Worth action'], ['spot', 'Spot checks'],
-    ['picked', 'Your picks'], ['waiting', 'Waiting'], ['aside', 'Set aside']
-  ];
-  function inTab(r, t){
-    var rv = r.review && r.review.result;
-    if(t === 'results') return !!rv;
-    if(t === 'look') return !!(rv && rv.needs_look && rv.needs_look.length && !r.choice);
-    if(t === 'worth') return !!(rv && rv.worth_action);
-    if(t === 'spot') return !!(rv && rv.spot_check && !r.choice);
-    if(t === 'picked') return !!r.choice;
-    if(t === 'reviewed') return !!rv;
-    if(t === 'waiting') return r.status === 'ready' && (!rv || r.changed_since_review);
-    if(t === 'aside') return r.status !== 'ready';
-    return true;
-  }
-  function counts(d){
-    var c = d.counts || {};
-    el('cr-counts').innerHTML =
-      '<div class="cr-chip" style="background:#e0338a;"><b>' + (c.needs_look||0) + '</b>need your look</div>' +
-      '<div class="cr-chip" style="background:#f5b800;color:#1e293b;"><b>' + (c.worth_action||0) + '</b>worth action</div>' +
-      '<div class="cr-chip" style="background:#12a86b;"><b>' + (c.reviewed||0) + '</b>reviewed</div>' +
-      '<div class="cr-chip" style="background:#2f6bff;"><b>' + (c.waiting||0) + '</b>waiting</div>' +
-      '<div class="cr-chip" style="background:#64748b;"><b>' + (c.set_aside||0) + '</b>set aside</div>';
-  }
-  function when(run, key){
-    var ts = run[key + '_ts'];
-    if(ts){ try { return new Date(ts*1000).toLocaleString([], {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch(e){} }
-    return run[key] ? (run[key] + ' server time') : '';
-  }
-  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
-  function summaryBox(run){
-    /* What the last finished run did, in plain words, so a run never ends with nothing to see. */
-    if(!run || !(run.state === 'done' || run.state === 'stopped') || !run.started) return '';
-    var total = run.total || 0, done = run.done || 0, failed = run.failed || 0;
-    var h = '<div style="border:1px solid #d9cdfc;background:#f7f4ff;border-radius:10px;padding:10px 12px;margin-bottom:10px;line-height:1.55;">';
-    h += '<div style="font-weight:700;color:#4b2bbf;">Last review: ' + esc(when(run, 'ended') || when(run, 'started')) + '</div>';
-    if(done){
-      h += '<div>Read ' + done + ' of ' + plural(total || done, 'case', 'cases') + '. ' + plural(run.needs_look || 0, 'needs', 'need') + ' your look, and ' + plural(run.worth || 0, 'is', 'are') + ' marked worth action. Spent: ' + money(run.spent || 0) + '.</div>';
-      h += '<div class="cr-small">The results are under <b>Results</b> below.</div>';
-    } else if(total){
-      h += '<div>No case was read in this run. Spent: ' + money(run.spent || 0) + '.</div>';
-    }
-    var why = String(run.why || ''), prob = String(run.problem || '');
-    if(failed) h += '<div style="color:#9d1457;font-weight:700;margin-top:4px;">' + plural(failed, 'case', 'cases') + ' could not be read' + (prob && why.indexOf(prob) < 0 ? ': ' + esc(prob) : '.') + ' Nothing is charged for a reading that did not happen.</div>';
-    if(run.unreadable) h += '<div class="cr-small">' + plural(run.unreadable, 'reading', 'readings') + ' came back in a form that could not be read, so ' + (run.unreadable === 1 ? 'that case is' : 'those cases are') + ' marked for your look.</div>';
-    if(run.state === 'stopped' && run.why) h += '<div style="color:#4b2bbf;font-weight:700;margin-top:4px;">' + esc(run.why) + '</div>';
-    if(failed || (run.state === 'stopped' && done < total)) h += '<div class="cr-small">The cases that were not read stay under Waiting, and you can start the review again when you are ready.</div>';
-    return h + '</div>';
-  }
-  function runBox(d){
-    var box = el('cr-run'), run = d.run || {}, c = d.counts || {};
-    var stopLine = 'It stops by itself at ' + money(d.run_cap_usd) + ' for one run and ' + money(d.day_cap_usd) + ' for one day. Spent today: ' + money(d.spent_today_usd) + '.';
-    if(d.spent_today_usd === 0) stopLine = 'It stops by itself at ' + money(d.run_cap_usd) + ' for one run and ' + money(d.day_cap_usd) + ' for one day. Nothing spent today.';
-    var html = '';
-    if(run.state === 'running'){
-      var read = (run.done||0) + (run.failed||0);
-      html = '<div style="font-weight:700;color:#6c3ef5;">Reading now: ' + read + ' of ' + (run.total || '?') + ' cases done, ' + money(run.spent||0) + ' spent so far.</div>'
-        + '<div class="cr-small">Each result shows under Results as soon as its case is read. This page updates by itself.</div>'
-        + (run.failed ? '<div class="cr-small" style="color:#9d1457;">' + plural(run.failed, 'case', 'cases') + ' could not be read so far' + (run.problem ? ': ' + esc(run.problem) : '.') + '</div>' : '')
-        + '<div class="cr-small">' + esc(stopLine) + '</div>'
-        + '<button id="cr-stop" style="margin-top:8px;background:#e0338a;">Stop the review</button>';
-    } else {
-      if(!d.key_set){ html += '<div class="cr-look">The reading key is not set on the server, so reviews cannot run yet.</div>'; }
-      html += summaryBox(run);
-      if(c.waiting){
-        html += '<div style="font-weight:700;">' + c.waiting + (c.waiting === 1 ? ' case is' : ' cases are') + ' waiting. Best estimate: ' + est(d.estimate_usd) + ' to review ' + (c.waiting === 1 ? 'it' : 'them all') + '.</div>'
-          + '<div class="cr-small">' + esc(stopLine) + ' Nothing runs until you press the button.</div>'
-          + '<button id="cr-start" style="margin-top:8px;background:linear-gradient(90deg,#6c3ef5,#0fa3a3);"' + (d.key_set ? '' : ' disabled') + '>Review waiting cases</button>';
-      } else {
-        html += '<div style="font-weight:700;color:#12a86b;">No cases are waiting for a review.</div><div class="cr-small">' + esc(stopLine) + '</div>';
-      }
-    }
-    box.innerHTML = html;
-    if(el('cr-start')) el('cr-start').onclick = function(){
-      var ok = window.confirm('Review ' + c.waiting + ' waiting cases? Best estimate: ' + est(d.estimate_usd) + '. It stops by itself at ' + money(d.run_cap_usd) + '.');
-      if(!ok) return;
-      fetch('/api/admin/case-review/start', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({confirm:true})})
-        .then(function(r){ return r.json(); }).then(function(x){ if(x && x.message) alert(x.message); load(); });
-    };
-    if(el('cr-stop')) el('cr-stop').onclick = function(){
-      fetch('/api/admin/case-review/stop', {method:'POST', credentials:'same-origin'}).then(load);
-    };
-    if(CR.poll){ clearTimeout(CR.poll); CR.poll = null; }
-    if(run.state === 'running') CR.poll = setTimeout(load, 4000);
-  }
-  function tabs(d){
-    el('cr-tabs').innerHTML = TABS.map(function(t){
-      var n = (d.rows||[]).filter(function(r){ return inTab(r, t[0]); }).length;
-      return '<span class="cr-tab' + (CR.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + ' (' + n + ')</span>';
-    }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('#cr-tabs .cr-tab'), function(b){
-      b.onclick = function(){ CR.tab = b.getAttribute('data-tab'); CR.chosen = true; tabs(CR.data); list(CR.data); };
-    });
-  }
-  function caseHtml(r, steps){
-    var rv = r.review && r.review.result, cls = 'cr-case', h = '';
-    if(rv && rv.needs_look && rv.needs_look.length) cls += ' look';
-    else if(rv && rv.worth_action) cls += ' worth';
-    else if(rv) cls += ' calm';
-    else if(r.status !== 'ready') cls += ' aside';
-    h += '<div class="' + cls + '">';
-    h += '<div style="font-weight:700;color:#0f172a;">' + esc(r.label) + ' &middot; ' + esc(r.when) + ' &middot; ' + r.turns + (r.turns === 1 ? ' turn' : ' turns') + '</div><div>';
-    (r.themes||[]).forEach(function(t){ h += '<span class="cr-badge">' + esc(t) + '</span>'; });
-    if(rv){
-      if(rv.worth_action) h += '<span class="cr-badge gold">worth action</span>';
-      if(rv.safety === 'urgent') h += '<span class="cr-badge pink">urgent safety concern</span>';
-      else if(rv.safety === 'possible') h += '<span class="cr-badge pink">possible safety concern</span>';
-      if(rv.unfair_treatment) h += '<span class="cr-badge pink">unfair treatment</span>';
-      h += '<span class="cr-badge blue">' + (rv.confidence === 'high' ? 'sure' : rv.confidence === 'medium' ? 'fairly sure' : 'not sure') + '</span>';
-      if(rv.spot_check) h += '<span class="cr-badge green">spot check</span>';
-      if(r.changed_since_review) h += '<span class="cr-badge gray">new words since review</span>';
-    }
-    h += '</div>';
-    if(rv){
-      if(rv.needs_look && rv.needs_look.length) h += '<div class="cr-look">Needs your look: ' + esc(rv.needs_look.join(' ')) + '</div>';
-      if(rv.spot_check && !(rv.needs_look && rv.needs_look.length)) h += '<div class="cr-small" style="margin-top:6px;">Picked at random so you can check how well the readings hold up.</div>';
-      h += '<p style="margin:8px 0;"><b>Finding:</b> ' + esc(rv.finding) + '</p>';
-      if(rv.ended) h += '<div class="cr-small">How they seemed at the end: ' + esc(rv.ended) + '</div>';
-      if(rv.safety_note) h += '<div class="cr-small">Why the safety flag: ' + esc(rv.safety_note) + '</div>';
-      if(rv.companies && rv.companies.length){
-        h += '<p style="margin:8px 0 4px;"><b>Outside companies or agencies:</b> ' + esc(rv.companies.join(', ')) + '</p>';
-        if(rv.company_note) h += '<div class="cr-small">' + esc(rv.company_note) + '</div>';
-      }
-      if(rv.routes && rv.routes.length){
-        h += '<details style="margin-top:6px;"><summary style="cursor:pointer;color:#1d4ed8;font-weight:700;">Where this kind of problem usually goes</summary>';
-        rv.routes.forEach(function(x){ h += '<div style="margin:4px 0;"><b>' + esc(x.kind) + ':</b> ' + esc(x.route) + '</div>'; });
-        h += '<div class="cr-small">Starting points to check, not legal advice.</div></details>';
-      }
-      if(rv.partner_types && rv.partner_types.length) h += '<p style="margin:8px 0 4px;"><b>Partners for cases like this:</b> ' + esc(rv.partner_types.join(', ')) + '</p>';
-      if(rv.evidence && rv.evidence.length){
-        h += '<div style="margin-top:6px;"><b>Lines that support this:</b></div>';
-        rv.evidence.forEach(function(q){ h += '<div class="cr-quote">&ldquo;' + esc(q) + '&rdquo;</div>'; });
-      }
-      if(rv.quotes_dropped) h += '<div class="cr-small">' + rv.quotes_dropped + ' quote(s) left out because they did not match the conversation word for word.</div>';
-      h += '<div style="margin-top:8px;font-weight:700;">Next steps you can pick:</div><div class="cr-steps">';
-      var order = (rv.next_steps || []).slice();
-      Object.keys(steps).forEach(function(k){ if(order.indexOf(k) < 0) order.push(k); });
-      order.forEach(function(k, i){
-        var picked = r.choice && r.choice.step === k;
-        var sugg = (rv.next_steps || []).indexOf(k) >= 0 && i < 3 && k !== 'nothing';
-        h += '<span class="cr-step' + (picked ? ' picked' : '') + '" data-id="' + r.id + '" data-step="' + k + '">' + (picked ? '&#10003; ' : '') + esc(steps[k]) + (sugg && !picked ? ' &#9733;' : '') + '</span>';
-      });
-      h += '</div><div class="cr-small" style="margin-top:4px;">&#9733; marks the steps the reading suggests. The choice is yours.</div>';
-      if(r.choice) h += '<div class="cr-small" style="margin-top:4px;">You picked this on ' + esc(r.choice.when) + '. <a href="#" class="cr-clear" data-id="' + r.id + '">Undo</a></div>';
-    } else if(r.status !== 'ready'){
-      h += '<p class="cr-small" style="margin:8px 0;">Set aside: ' + esc(r.reason) + '</p>'
-        + '<span class="cr-step" data-id="' + r.id + '" data-step="force">Review this one anyway</span>';
-    } else {
-      h += '<p class="cr-small" style="margin:8px 0;">Waiting for the next review run.</p>';
-    }
-    h += '<details style="margin-top:8px;"><summary style="cursor:pointer;color:#0fa3a3;font-weight:700;">Read the conversation (names and places removed)</summary>'
-      + '<div style="white-space:pre-wrap;margin-top:8px;line-height:1.6;">' + esc(r.convo) + '</div></details>';
-    h += '</div>';
-    return h;
-  }
-  function list(d){
-    var rows = (d.rows||[]).filter(function(r){ return inTab(r, CR.tab); });
-    if(CR.tab === 'results'){
-      /* Cases that need a look first, then worth action, then the rest, newest first within each. */
-      var rank = function(r){ var rv = r.review.result; return (rv.needs_look && rv.needs_look.length && !r.choice) ? 0 : rv.worth_action ? 1 : 2; };
-      rows = rows.slice().sort(function(a, b){ return rank(a) - rank(b) || (a.when < b.when ? 1 : a.when > b.when ? -1 : 0); });
-    }
-    var box = el('cr-list');
-    if(!rows.length){
-      var empty = {results: (d.run && d.run.state === 'running') ? 'The first results show here as soon as the first case is read.' : 'No case has been read yet.', look:'Nothing needs your look right now. Every result is under Results.', worth:'No reviewed case is marked worth action yet.', spot:'No spot checks waiting.', picked:'You have not picked a next step on any case yet.', reviewed:'No case has been reviewed yet.', waiting:'No cases are waiting.', aside:'No cases were set aside.'};
-      box.innerHTML = '<div class="cr-small" style="padding:8px 0;">' + (empty[CR.tab] || '') + '</div>';
-      return;
-    }
-    box.innerHTML = rows.map(function(r){ return caseHtml(r, d.steps || {}); }).join('');
-    Array.prototype.forEach.call(box.querySelectorAll('.cr-step'), function(b){
-      b.onclick = function(){
-        var id = b.getAttribute('data-id'), step = b.getAttribute('data-step');
-        if(step === 'study_deeper'){
-          var row = (CR.data.rows||[]).filter(function(x){ return x.id === id; })[0];
-          var sc = el('scenario');
-          if(row && sc){ sc.value = 'Real session, names, places, emails and phone numbers removed: ' + row.convo.slice(0, 2500); }
-        }
-        fetch('/api/admin/case-review/choose', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({id:id, step:step})})
-          .then(function(){ if(step === 'study_deeper' && el('scenario')){ window.scrollTo({top:0, behavior:'smooth'}); } if(step === 'policy_pattern' && el('policy-issues')){ el('policy-issues').scrollIntoView({behavior:'smooth', block:'start'}); } load(); });
-      };
-    });
-    Array.prototype.forEach.call(box.querySelectorAll('.cr-clear'), function(a){
-      a.onclick = function(ev){ ev.preventDefault();
-        fetch('/api/admin/case-review/choose', {method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify({id:a.getAttribute('data-id'), step:'clear'})}).then(load);
-      };
-    });
-  }
-  function load(){
-    fetch('/api/admin/case-review', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
-      if(!d || d.status !== 'ok'){ el('cr-counts').textContent = 'Case review is for the founder and admins.'; return; }
-      CR.data = d;
-      var c = d.counts || {};
-      if(!CR.chosen && CR.tab === 'results' && !(d.rows||[]).some(function(r){ return r.review; }) && !(d.run && d.run.state === 'running')) CR.tab = c.waiting ? 'waiting' : 'aside';
-      counts(d); runBox(d); tabs(d); list(d);
-    }).catch(function(){ el('cr-counts').textContent = 'Could not load the case review right now.'; });
-  }
-  load();
-  if(location.hash === '#case-review'){ setTimeout(function(){ var c = el('case-review'); if(c) c.scrollIntoView(); }, 300); }
-})();
-</script>
-</body></html>""")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "study_room_page.html"), encoding="utf-8") as _f:
+        _resp = make_response(_f.read())
+    _resp.headers["Content-Type"] = "text/html; charset=utf-8"
+    _resp.headers["Cache-Control"] = "no-store"
+    return _resp
 
 
 # ===========================================================================
@@ -30069,6 +29430,22 @@ try:
     _register_watch_security(app, globals())
 except Exception as _wse:
     print("[watch-security] not loaded:", str(_wse)[:200])
+
+# ===========================================================================
+# ONE LOOK FOR EVERY ROOM OF THE WATCH (Dec 21 2026): /watch/night.css holds
+# the Security room's look once, and the case review has its own room.
+# ===========================================================================
+try:
+    from watch_night import register_watch_night as _register_watch_night
+    _register_watch_night(app)
+except Exception as _wne:
+    print("[watch-night] not loaded:", str(_wne)[:200])
+
+try:
+    from watch_case_review import register_watch_case_review as _register_watch_case_review
+    _register_watch_case_review(app, globals())
+except Exception as _wcre:
+    print("[case-review-room] not loaded:", str(_wcre)[:200])
 
 try:
     from action_first import register_action_first as _register_action_first

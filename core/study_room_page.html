@@ -1,0 +1,451 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Founder's Study - The Watch - InnerLight</title>
+<script>try{var t=localStorage.getItem('il-sec-theme');if(t==='day'||t==='night')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/watch/night.css">
+<style>
+/* Founder's Study, rebuilt from a blank page (Dec 21 2026), in the same look as
+   the Security room. Top: start a study, and the case review at a glance.
+   Then numbers you can press. Then the policy issues in tiles, with saved
+   studies and the research library beside them. Everything opens in a window
+   with its actions at the top of that window. */
+.r1{grid-template-columns:1.4fr 1fr}
+.r3{grid-template-columns:1fr 340px;align-items:start}
+.nums{grid-template-columns:repeat(6,1fr)}
+.seg2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg2 button{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--soft);font-weight:800;font-size:14px;cursor:pointer;padding:0 12px}
+.seg2 button.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.busy{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--accent);margin-top:10px}
+.busy:before{content:'';width:16px;height:16px;border-radius:50%;border:3px solid var(--accent);border-right-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.busy:before{animation:none}}
+.crn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.crn a{display:block;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:76px}
+.crn a b{display:block;font-size:24px;font-weight:900;line-height:1.1}
+.crn a span{font-size:13px;color:var(--soft);font-weight:700}
+.crn a.act{border-color:var(--act);background:var(--act-bg)} .crn a.act b{color:var(--act)}
+.crn a.look{border-color:var(--look);background:var(--look-bg)} .crn a.look b{color:var(--look)}
+.crn a.zero b{color:var(--faint)}
+.tile.legal{border-top-color:var(--act)} .tile.support{border-top-color:var(--accent)}
+.tile{cursor:pointer}
+.tile .fd{font-size:14px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.shelf button{display:block;width:100%;white-space:normal;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:9px 2px;cursor:pointer;color:var(--ink);font-size:14.5px}
+.shelf button:first-child{border-top:0}
+.shelf .s{display:block;color:var(--soft);font-size:12.5px}
+.lib{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.lib:first-child{border-top:0}
+.on-t{color:var(--ok);font-weight:900} .off-t{color:var(--act);font-weight:900}
+.src{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.src .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px}
+.src .k{font-size:11.5px;font-weight:900;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.src .q{border-left:3px solid var(--accent);padding:4px 8px;margin:4px 0;font-size:13.5px;background:var(--panel2);border-radius:0 8px 8px 0}
+.chkline{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px}
+.chkline.ok{background:var(--ok-bg);color:var(--ok)} .chkline.warn{background:var(--act-bg);color:var(--act)}
+.lens{border-left:5px solid var(--accent);padding:4px 0 4px 14px;margin:0 0 18px}
+.lens.legislative{border-left-color:var(--act)} .lens.medical{border-left-color:var(--look)}
+.lens h3{margin:0 0 6px;font-size:16px}
+.quote{border-left:3px solid var(--act);padding:4px 0 4px 10px;margin:6px 0;font-style:italic}
+.stamp{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;background:var(--look-bg);color:var(--look);margin-bottom:8px}
+@media (max-width:1100px){ .nums{grid-template-columns:repeat(3,1fr)} .r3{grid-template-columns:1fr} }
+@media (max-width:760px){ .r1{grid-template-columns:1fr} }
+@media (max-width:540px){ .nums{grid-template-columns:repeat(2,1fr)} .crn{grid-template-columns:1fr 1fr 1fr} }
+</style></head><body>
+
+<div id="main">
+ <div class="top"><div class="top-in">
+  <a class="back" href="/watch">&#8249; The Watch</a>
+  <h1>Founder's Study</h1>
+  <span class="grow"></span>
+  <input class="search" id="search" type="search" placeholder="Find an issue or a saved study" aria-label="Find an issue or a saved study">
+  <button class="ibtn" id="theme" aria-label="Switch between night and day colors">Day colors</button>
+ </div></div>
+
+ <div class="wrap">
+  <!-- 1. the two things he does here, all the way at the top -->
+  <div class="row r1">
+   <section class="panel" aria-labelledby="h-study">
+    <div class="ph"><h2 id="h-study">Study something</h2><span class="sub">Educational only. Not legal or medical advice.</span></div>
+    <textarea class="wn-in" id="scenario" aria-label="What to study" placeholder="Describe any situation. Example: A renter in San Jose gets a 3-day notice from the landlord after complaining about mold."></textarea>
+    <div class="seg2" id="lens" role="group" aria-label="Which lens">
+     <button data-l="legal" class="on">Legal</button><button data-l="legislative">Legislative</button><button data-l="medical">Medical</button>
+    </div>
+    <div class="acts">
+     <button class="b go" id="runOne">Study this lens</button>
+     <button class="b main" id="runAll">Study all three lenses</button>
+    </div>
+    <div class="small" style="margin-top:8px">Each study pulls real, current sources first, cites them by number, and checks itself. It uses your reading credit, so it runs only when you press a button.</div>
+    <div id="busy" hidden class="busy">Pulling sources and writing your study&hellip;</div>
+   </section>
+   <section class="panel" id="pCR" aria-labelledby="h-cr">
+    <div class="ph"><h2 id="h-cr">Case review</h2><span class="grow"></span><a class="b sm" href="/watch/case-review">Open the room &#8250;</a></div>
+    <div class="small">Every real conversation, read for you, in its own room. Each number opens only the cases it counts.</div>
+    <div class="crn" id="crn"><span class="small">Loading&hellip;</span></div>
+   </section>
+  </div>
+
+  <!-- 2. every number opens what it counts -->
+  <div class="nums" id="nums" role="group" aria-label="Numbers you can press"></div>
+
+  <!-- 3. policy issues in tiles, saved studies and sources beside them -->
+  <div class="row r3">
+   <section class="panel board" id="board" aria-labelledby="h-issues">
+    <div class="ph"><h2 id="h-issues">Policy issues <span id="issueCount" class="sub"></span></h2><span class="grow"></span><span class="sub">The legal problems and support needs that real cases raise. Press one to study it.</span></div>
+    <div id="fbar"></div>
+    <div class="grid" id="grid"><p class="small">Loading&hellip;</p></div>
+    <div class="pager" id="pager"></div>
+   </section>
+   <div class="side">
+    <section class="panel" aria-labelledby="h-shelf">
+     <div class="ph"><h2 id="h-shelf">Saved studies</h2><span class="grow"></span><button class="b sm" data-tool="shelf">See all</button></div>
+     <div class="shelf" id="shelf"><span class="small">Loading&hellip;</span></div>
+    </section>
+    <section class="panel" aria-labelledby="h-lib">
+     <div class="ph"><h2 id="h-lib">Where studies pull from</h2><span class="grow"></span><button class="b sm" data-tool="library">Open</button></div>
+     <div id="libShort" class="small">Loading&hellip;</div>
+    </section>
+    <section class="panel tools" aria-labelledby="h-tools">
+     <div class="ph"><h2 id="h-tools">More tools</h2></div>
+     <div>
+      <a href="/watch/courts"><span>Court records search<br><span class="s">Real court opinions, filings and oral arguments</span></span><span>&#8250;</span></a>
+      <a href="/watch/case-review"><span>Case review room<br><span class="s">Every real case, read for you</span></span><span>&#8250;</span></a>
+      <button data-tool="how"><span>How a study works<br><span class="s">Sources, the self-check, the three lenses</span></span><span>&#8250;</span></button>
+     </div>
+    </section>
+   </div>
+  </div>
+  <p class="small">Nothing here is ever shown to visitors. Nothing here is legal or medical advice. Medical sources inform only: InnerLight never diagnoses.</p>
+ </div>
+</div>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+ <div class="win">
+  <div class="winhead"><div class="in">
+   <button class="b sm ghost" data-close>&#8249; Back to the Study</button>
+   <div class="ttl" id="vt">Study</div>
+  </div></div>
+  <div class="wbody" id="vb"></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  'use strict';
+  var S = {lens:'legal', issues:null, studies:[], lib:null, cr:null, show:'all', page:0, q:'', last:null, openKind:null, openId:null, busy:false, pwBusy:null};
+  var PER = 12;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+  function safeUrl(u){ u = String(u||''); return u.indexOf('https://') === 0 ? esc(u) : ''; }
+  function plural(n, one, many){ return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  function money(x){ x = Number(x||0); var n = Math.round(x*100); return x < 0.01 ? 'less than 1 cent' : (x < 0.995 ? ('about ' + n + (n === 1 ? ' cent' : ' cents')) : ('about $' + x.toFixed(2))); }
+  function toast(t){ var b = $('toast'); b.textContent = t; b.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function(){ b.hidden = true; }, 2600); }
+  function getJSON(u){ return fetch(u, {credentials:'same-origin'}).then(function(r){ return r.json(); }); }
+  function postJSON(u, body){ return fetch(u, {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}).then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch(e){ return {status:'cut', text:''}; } }); }
+
+  /* ---- Markdown from the study engine: escaped first, then formatted ---- */
+  function mdInline(s){
+    return s.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+?)__/g, '<strong>$1</strong>')
+            .replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>').replace(/`([^`]+?)`/g, '<code>$1</code>');
+  }
+  function md(src){
+    if(!src) return '';
+    var lines = esc(src).replace(/\r/g, '').split('\n'), html = '', list = null, para = [];
+    function cl(){ if(list){ html += '</' + list + '>'; list = null; } }
+    function fp(){ if(para.length){ html += '<p>' + mdInline(para.join('<br>')) + '</p>'; para = []; } }
+    lines.forEach(function(ln){
+      var t = ln.trim(), m;
+      if(!t){ fp(); cl(); return; }
+      if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)){ fp(); cl(); html += '<hr>'; return; }
+      if((m = t.match(/^(#{1,6})\s+(.*)$/))){ fp(); cl(); html += '<div class="md-h" style="font-size:' + [19,17,16,15][Math.min(m[1].length,4)-1] + 'px;font-weight:900">' + mdInline(m[2]) + '</div>'; return; }
+      if((m = t.match(/^[-*+]\s+(.*)$/))){ fp(); if(list !== 'ul'){ cl(); html += '<ul>'; list = 'ul'; } html += '<li>' + mdInline(m[1]) + '</li>'; return; }
+      if((m = t.match(/^\d+[.)]\s+(.*)$/))){ fp(); if(list !== 'ol'){ cl(); html += '<ol>'; list = 'ol'; } html += '<li>' + mdInline(m[1]) + '</li>'; return; }
+      para.push(t);
+    });
+    fp(); cl();
+    return '<div class="md">' + html + '</div>';
+  }
+
+  /* ---- the sources under every study, with the self-check ---- */
+  function sources(d){
+    if(!d) return '';
+    var srcs = d.sources || [], h = '<div class="sec open"><button>Sources pulled for this study (' + srcs.length + ')<span class="ar">&#8250;</span></button><div class="in">';
+    if(!srcs.length) h += '<div class="small">No sources came back this time, so every law or medical point above is marked to verify.</div>';
+    srcs.forEach(function(s){
+      var u = safeUrl(s.url), lii = safeUrl(s.lii), q = (d.evidence || []).filter(function(e){ return e.n === s.n; }), seen = {};
+      h += '<div class="src"><div class="n">' + esc(s.n) + '</div><div><div class="k">' + esc(s.kind) + '</div>'
+        + (u ? '<a href="' + u + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title))
+        + '<div class="small">' + esc(s.publisher) + (s.date ? ' &middot; ' + esc(s.date) : '') + '</div>'
+        + (lii ? '<div class="small"><a href="' + lii + '" target="_blank" rel="noopener">Read it at Cornell LII</a></div>' : '');
+      q.forEach(function(e){ if(seen[e.quote]) return; seen[e.quote] = 1; h += '<div class="q">&ldquo;' + esc(e.quote) + '&rdquo;</div>'; });
+      h += '</div></div>';
+    });
+    var c = d.check;
+    if(c){
+      var warn = !!((c.unverified_names && c.unverified_names.length) || (c.missing_numbers && c.missing_numbers.length) || (c.diagnosis_words && c.diagnosis_words.length)), L = [];
+      L.push('Cited ' + (c.sources_cited || []).length + ' of ' + srcs.length + ' sources.');
+      if(c.grounding) L.push(c.grounding.passages_cited + ' of ' + c.grounding.passages + ' passages are tied to the exact words of a source.');
+      if(c.case_citations){
+        var cc = c.case_citations;
+        if(cc.found && cc.found.length) L.push('Case citations found in real court records: ' + cc.found.map(esc).join('; ') + '.');
+        if(cc.not_found && cc.not_found.length){ warn = true; L.push('Case citations NOT found in court records: ' + cc.not_found.map(esc).join('; ') + '.'); }
+        if(cc.unclear && cc.unclear.length){ warn = true; L.push('Case citations that could not be matched to one case: ' + cc.unclear.map(esc).join('; ') + '.'); }
+      }
+      if(c.unverified_names && c.unverified_names.length) L.push('Named but NOT in the pulled sources, so check before relying on: ' + c.unverified_names.map(esc).join('; ') + '.');
+      if(c.marked_for_checking && c.marked_for_checking.length) L.push('The study itself marked these to check: ' + c.marked_for_checking.map(esc).join('; ') + '.');
+      if(c.missing_numbers && c.missing_numbers.length) L.push('Cited source numbers that do not exist: ' + c.missing_numbers.join(', ') + '.');
+      if(c.diagnosis_words && c.diagnosis_words.length) L.push('Diagnosing words found (InnerLight never diagnoses): ' + c.diagnosis_words.map(esc).join(', ') + '.');
+      if(!warn) L.push('Every law, case and bill it named is in the pulled sources.');
+      h += '<div class="chkline ' + (warn ? 'warn' : 'ok') + '"><b>Source check:</b> ' + L.join(' ') + '</div>';
+    }
+    if(d.cornell && d.cornell.length) h += '<div class="small" style="margin-top:8px"><b>Cornell LII reading links:</b> ' + d.cornell.map(function(x){ var u = safeUrl(x.url); return u ? '<a href="' + u + '" target="_blank" rel="noopener">' + esc(x.cite) + '</a>' : esc(x.cite); }).join(' &middot; ') + '</div>';
+    if(d.source_problems && d.source_problems.length) h += '<div class="small" style="margin-top:6px">Sources that did not answer this time: ' + d.source_problems.map(esc).join(', ') + '.</div>';
+    return h + '</div></div>';
+  }
+
+  /* ---- 1. study something ---- */
+  var LENSES = {legal:['Legal', 'This person\'s own rights and remedies'], legislative:['Legislative', 'The policy angle: how a law could change'], medical:['Medical', 'Health and care considerations, never a diagnosis']};
+  function setBusy(on, text){ S.busy = on; $('busy').hidden = !on; if(text) $('busy').textContent = text; $('runOne').disabled = on; $('runAll').disabled = on; }
+  function study(scen, lens){
+    return postJSON('/api/admin/study', {scenario:scen, focus:lens}).then(function(d){
+      if(d.status === 'cut') return {text:'The study took longer than the server allows and was cut off. Press the button once more; a second try usually works.', d:null};
+      if(d.status === 'locked') return {text:'Running a study is for the founder and admins.', d:null};
+      return {text:(d && d.text) || 'No answer came back.', d:(d && d.status === 'ok') ? d : null};
+    }).catch(function(){ return {text:'Could not reach the study engine. Check the connection and press the button again.', d:null}; });
+  }
+  function run(all){
+    var scen = $('scenario').value.trim();
+    if(scen.length < 10){ toast('Describe the situation first.'); $('scenario').focus(); return; }
+    var lenses = all ? ['legal','legislative','medical'] : [S.lens], out = [], i = 0;
+    setBusy(true, all ? 'Studying the legal lens (1 of 3)\u2026' : 'Pulling sources and writing your study\u2026');
+    (function next(){
+      if(i >= lenses.length){
+        setBusy(false);
+        S.last = {scenario:scen, parts:out, when:new Date().toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})};
+        openWin('result'); loadShelf(); return;
+      }
+      var L = lenses[i];
+      if(all) $('busy').textContent = 'Studying the ' + LENSES[L][0].toLowerCase() + ' lens (' + (i+1) + ' of 3)\u2026';
+      study(scen, L).then(function(r){ out.push({lens:L, text:r.text, d:r.d}); i++; next(); });
+    })();
+  }
+
+  /* ---- 2. the numbers ---- */
+  function issues(){ return (S.issues && S.issues.issues) || []; }
+  var SHOW = {
+    all:{name:'Policy issues', cls:'look', test:function(){ return true; }, empty:'No issues found in the cases yet. As people use InnerLight, the problems they raise show up here.'},
+    legal:{name:'Legal issues', cls:'act', test:function(i){ return i.kind === 'legal'; }, empty:'No legal issues found yet.'},
+    support:{name:'Support needs', cls:'', test:function(i){ return i.kind === 'support'; }, empty:'No support needs found yet.'},
+    fresh:{name:'Not studied yet', cls:'', test:function(i){ return !(i.studies && i.studies.length); }, empty:'Every issue has been studied at least once.'},
+    worth:{name:'Marked worth action', cls:'', test:function(i){ return !!i.worth_action; }, empty:'No issue has a case marked worth action yet.'}
+  };
+  function drawNums(){
+    var all = issues(), h = '';
+    ['all','legal','support','fresh','worth'].forEach(function(k){
+      var t = SHOW[k], n = all.filter(t.test).length;
+      h += '<button class="num ' + (n ? t.cls : 'zero') + (S.show === k ? ' on' : '') + '" data-show="' + k + '"><span class="go">&#8250;</span><span class="n">' + n + '</span><span class="t">' + t.name + '</span></button>';
+    });
+    h += '<button class="num' + (S.studies.length ? '' : ' zero') + '" data-tool="shelf"><span class="go">&#8250;</span><span class="n">' + S.studies.length + '</span><span class="t">Saved studies</span></button>';
+    $('nums').innerHTML = h;
+  }
+
+  /* ---- 3. issue tiles ---- */
+  function current(){
+    var t = SHOW[S.show] || SHOW.all, q = S.q.toLowerCase();
+    return issues().filter(function(i){ return t.test(i) && (!q || (i.label + ' ' + (i.examples || []).join(' ')).toLowerCase().indexOf(q) >= 0); })
+      .sort(function(a, b){ return (b.cases - a.cases) || (a.label < b.label ? -1 : 1); });
+  }
+  function drawGrid(){
+    var d = S.issues, list = current(), t = SHOW[S.show] || SHOW.all;
+    if(!d){ return; }
+    $('issueCount').textContent = d.cases_total ? 'from ' + plural(d.cases_total, 'recent case') : '';
+    $('fbar').innerHTML = S.show !== 'all' || S.q ? '<div class="fbar">Showing ' + plural(list.length, t.name.toLowerCase().replace(/s$/, ''), t.name.toLowerCase()) + (S.q ? ' matching &ldquo;' + esc(S.q) + '&rdquo;' : '') + '<span class="grow"></span><button class="b sm" data-show="all">Show every issue</button></div>' : '';
+    var pages = Math.max(1, Math.ceil(list.length / PER)); if(S.page >= pages) S.page = pages - 1;
+    if(!list.length){ $('grid').innerHTML = '<div class="empty">' + esc(S.q ? 'No issue matches those words.' : t.empty) + '</div>'; $('pager').innerHTML = ''; return; }
+    $('grid').innerHTML = list.slice(S.page*PER, S.page*PER + PER).map(function(i){
+      var studied = i.studies && i.studies.length;
+      return '<article class="tile ' + esc(i.kind) + '" data-issue="' + esc(i.id) + '" tabindex="0">'
+        + '<div class="chips"><span class="chip' + (i.kind === 'legal' ? ' l3' : '') + '">' + (i.kind === 'legal' ? 'Legal' : 'Support') + '</span>'
+        + (studied ? '<span class="chip done">&#10003; Studied</span>' : '') + (i.worth_action ? '<span class="chip l2">Worth action</span>' : '') + '</div>'
+        + '<button class="tt" data-issue="' + esc(i.id) + '">' + esc(i.label) + '</button>'
+        + '<div class="mt">' + plural(i.cases, 'case') + (i.live_flags ? ' &middot; flagged ' + plural(i.live_flags, 'time') + ' live' : '') + '</div>'
+        + (i.examples && i.examples[0] ? '<div class="fd">&ldquo;' + esc(i.examples[0]) + '&rdquo;</div>' : '')
+        + '<div class="acts"><button class="b sm" data-issue="' + esc(i.id) + '">' + (studied ? 'Open the study' : 'Open and study') + ' &#8250;</button></div></article>';
+    }).join('');
+    $('pager').innerHTML = pages > 1 ? '<button class="b sm" data-page="-1"' + (S.page ? '' : ' disabled') + '>&#8249; Before</button><span>Page ' + (S.page+1) + ' of ' + pages + '</span><button class="b sm" data-page="1"' + (S.page < pages-1 ? '' : ' disabled') + '>Next &#8250;</button>' : '';
+  }
+
+  /* ---- side panels ---- */
+  function drawShelf(){
+    var st = S.studies, q = S.q.toLowerCase();
+    var list = st.filter(function(x){ return !q || ((x.scenario || '') + ' ' + (x.focus || '')).toLowerCase().indexOf(q) >= 0; });
+    $('shelf').innerHTML = list.length ? list.slice(0, 6).map(function(x){
+      return '<button data-saved="' + st.indexOf(x) + '">' + esc((x.scenario || 'Study').slice(0, 80)) + '<span class="s">' + esc(x.when || '') + ' &middot; ' + esc(x.focus || '') + '</span></button>';
+    }).join('') : '<span class="small">' + (st.length ? 'No saved study matches those words.' : 'No studies yet. Every study you run is kept here.') + '</span>';
+  }
+  function drawLib(){
+    var L = (S.lib && S.lib.library) || [], on = L.filter(function(x){ return x.on; }).length;
+    $('libShort').innerHTML = L.length ? '<b class="on-t">' + on + ' of ' + L.length + '</b> sources are on: ' + L.filter(function(x){ return x.on; }).slice(0, 4).map(function(x){ return esc(x.name.split(' \u2014 ')[0].split(' - ')[0]); }).join(', ') + (on > 4 ? ' and more.' : '.') : 'Could not load the list right now.';
+  }
+  function drawCR(){
+    var c = S.cr;
+    if(c === 'locked'){ $('pCR').hidden = true; return; }
+    if(!c){ $('crn').innerHTML = '<span class="small">Could not load the case review right now.</span>'; return; }
+    var items = [['look', 'Need your look', c.needs_look, 'act'], ['worth', 'Worth action', c.worth_action, 'look'], ['waiting', 'Waiting', c.waiting, '']];
+    $('crn').innerHTML = items.map(function(x){ return '<a href="/watch/case-review#' + x[0] + '" class="' + (x[2] ? x[3] : 'zero') + '"><b>' + (x[2] || 0) + '</b><span>' + x[1] + ' &#8250;</span></a>'; }).join('');
+  }
+
+  /* ---- windows: actions at the top of each ---- */
+  function openWin(kind, id, push){
+    S.openKind = kind; S.openId = id == null ? null : id;
+    drawWin();
+    $('view').hidden = false; document.body.classList.add('lock'); $('vb').scrollTop = 0;
+    var h = '#' + kind + (id != null ? '-' + id : '');
+    if(push !== false && location.hash !== h) history.pushState({w:h}, '', h);
+    var c = $('view').querySelector('[data-close]'); if(c) c.focus();
+  }
+  function closeWin(fromPop){
+    S.openKind = null; S.openId = null; $('view').hidden = true; document.body.classList.remove('lock');
+    if(!fromPop && /^#(result|issue|saved|shelf|library|how)/.test(location.hash)) history.back();
+  }
+  function issueById(id){ return issues().filter(function(i){ return i.id === id; })[0]; }
+  function drawWin(){
+    var k = S.openKind, h = '', title = 'Study';
+    if(k === 'result'){
+      var L = S.last; title = 'Your study';
+      if(!L){ h = '<div class="empty">No study yet in this visit. Saved studies are under Saved studies.</div>'; }
+      else {
+        h += '<div class="cbox"><span class="stamp">Founder study &middot; educational &middot; not legal or medical advice</span><div class="small">' + esc(L.when) + '</div><div class="para"><b>What you asked:</b> ' + esc(L.scenario.slice(0, 600)) + '</div>'
+          + '<div class="cacts"><button class="b" data-again>Study it again</button><button class="b" data-tool="shelf">All saved studies</button></div></div>';
+        L.parts.forEach(function(p){ h += '<div class="cbox lens ' + p.lens + '"><h3>' + LENSES[p.lens][0] + ': ' + LENSES[p.lens][1] + '</h3>' + md(p.text) + sources(p.d) + '</div>'; });
+      }
+    } else if(k === 'issue'){
+      var it = issueById(S.openId), d = S.issues || {};
+      if(!it){ h = '<div class="empty">That issue is not in the list any more.</div>'; }
+      else {
+        title = it.label;
+        var running = it.running || S.pwBusy === it.id, st = it.studies || [];
+        h += '<div class="cbox"><div class="chips"><span class="chip' + (it.kind === 'legal' ? ' l3' : '') + '">' + (it.kind === 'legal' ? 'Legal issue' : 'Support need') + '</span>' + (st.length ? '<span class="chip done">&#10003; Studied ' + esc(st[0].when) + '</span>' : '') + '</div>'
+          + '<h1>' + esc(it.label) + '</h1><div class="small">' + plural(it.cases, 'case') + ' of ' + (d.cases_total || 0) + ' recent cases' + (it.worth_action ? ', ' + it.worth_action + ' marked worth action' : '') + '.</div>'
+          + '<div class="cacts">' + (running ? '<span class="busy">Researching this issue now. It usually takes about a minute. You can keep using the page.</span>'
+              : '<button class="b ' + (st.length ? '' : 'main') + '" data-pw="' + esc(it.id) + '"' + (d.key_set ? '' : ' disabled') + '>' + (st.length ? 'Research it again' : 'Start policy research') + '</button>'
+                + '<button class="b" data-seed="' + esc(it.id) + '">Study one case of it</button>')
+          + '</div>'
+          + (running ? '' : '<div class="small">Best estimate: ' + money(d.cost_usd) + ' each time. Only the issue\'s name and how often it came up are sent, never what a person wrote.</div>')
+          + (d.key_set ? '' : '<div class="small" style="color:var(--act);font-weight:800">The reading key is not set on the server, so research cannot run yet.</div>')
+          + (S.pwErr && S.pwErr.id === it.id ? '<div class="small" style="color:var(--act);font-weight:800">' + esc(S.pwErr.text) + '</div>' : '')
+          + '</div>';
+        if(it.examples && it.examples.length) h += '<div class="sec open"><button>In people\'s own words (names and places removed)<span class="ar">&#8250;</span></button><div class="in">' + it.examples.map(function(q){ return '<div class="quote">&ldquo;' + esc(q) + '&rdquo;</div>'; }).join('') + '</div></div>';
+        if(it.live_flags) h += '<div class="small" style="margin:0 0 12px">Also flagged ' + plural(it.live_flags, 'time') + ' during live conversations. One person can be flagged more than once, so this is counted apart from the cases.</div>';
+        if(st.length){
+          h += '<div class="cbox"><span class="stamp">Policy study &middot; educational &middot; not legal advice</span><div class="small">Research from ' + esc(st[0].when) + '</div>' + md(st[0].text || '') + sources(st[0]) + '</div>';
+          st.slice(1).forEach(function(e){ h += '<div class="sec"><button>Earlier research, ' + esc(e.when) + '<span class="ar">&#8250;</span></button><div class="in">' + md(e.text || '') + sources(e) + '</div></div>'; });
+        }
+      }
+    } else if(k === 'saved'){
+      var x = S.studies[S.openId];
+      if(!x){ h = '<div class="empty">That study is not on the shelf.</div>'; }
+      else {
+        title = 'Saved study';
+        h += '<div class="cbox"><span class="stamp">Founder study &middot; educational &middot; not legal or medical advice</span><div class="small">' + esc(x.when || '') + ' &middot; ' + esc(x.focus || '') + '</div><div class="para"><b>What you asked:</b> ' + esc((x.scenario || '').slice(0, 600)) + '</div>'
+          + '<div class="cacts"><button class="b" data-reuse="' + S.openId + '">Study this again</button><button class="b" data-tool="shelf">All saved studies</button></div></div>'
+          + '<div class="cbox">' + md(x.walkthrough || '') + (x.sources ? sources(x) : '') + '</div>';
+      }
+    } else if(k === 'shelf'){
+      title = 'Saved studies';
+      h = S.studies.length ? '<div class="cbox"><div class="small">Every study you run is kept here, newest first.</div></div><div class="grid">' + S.studies.map(function(x, i){
+        return '<article class="tile" data-saved="' + i + '" tabindex="0"><div class="chips"><span class="chip">' + esc(x.focus || 'study') + '</span></div><button class="tt" data-saved="' + i + '">' + esc((x.scenario || 'Study').slice(0, 90)) + '</button><div class="mt">' + esc(x.when || '') + '</div></article>';
+      }).join('') + '</div>' : '<div class="empty">No studies yet. Every study you run is kept here.</div>';
+    } else if(k === 'library'){
+      title = 'Where studies pull from';
+      var lib = (S.lib && S.lib.library) || [];
+      h = '<div class="cbox"><div class="small">Law text comes from official government sources. Cornell\'s Legal Information Institute is linked for reading each law. Medical sources inform only: InnerLight never diagnoses.</div>'
+        + (S.lib && S.lib.notice ? '<div class="small" style="margin-top:6px">' + esc(S.lib.notice) + '</div>' : '') + '</div><div class="cbox">'
+        + (lib.length ? lib.map(function(x){ return '<div class="lib"><span>' + esc(x.name) + (x.on ? '' : '<span class="small" style="display:block">Turns on with ' + esc(x.needs) + '</span>') + '</span><span class="' + (x.on ? 'on-t' : 'off-t') + '">' + (x.on ? 'ON' : 'OFF') + '</span></div>'; }).join('') : 'Could not load the list right now.') + '</div>';
+    } else if(k === 'how'){
+      title = 'How a study works';
+      h = '<div class="cbox"><p class="para"><b>Three lenses.</b> Legal looks at one person\'s rights and remedies. Legislative looks at how a law or policy could change. Medical looks at health and care, and never diagnoses. A situation may reach one, two or all three. If it does not truly reach a lens, that study says so.</p>'
+        + '<p class="para"><b>Sources first.</b> Each study gathers real, current sources before it is written: official regulations, new federal rules, court records and bills where their keys are on, health topics, medical research and drug labels. Each source is numbered, and the exact words it relied on are shown under it.</p>'
+        + '<p class="para"><b>A self-check.</b> After writing, the study lists anything it named that was not in the pulled sources, and any diagnosing words, so you know what to check.</p>'
+        + '<p class="para"><b>Policy issues.</b> The issues come from real cases. Only an issue\'s name and how often it came up are sent for research, never what a person wrote.</p></div>';
+    }
+    $('vt').textContent = title;
+    $('vb').innerHTML = h;
+  }
+
+  /* ---- loading ---- */
+  function loadIssues(){
+    return getJSON('/api/admin/policy/issues').then(function(d){
+      if(!d || d.status !== 'ok'){ S.issues = {issues:[], cases_total:0}; $('grid').innerHTML = '<div class="empty">Policy issues are for the founder and admins.</div>'; }
+      else S.issues = d;
+      drawNums(); drawGrid(); if(S.openKind === 'issue') drawWin();
+    }).catch(function(){ $('grid').innerHTML = '<div class="empty">Could not load the issues right now.</div>'; });
+  }
+  function loadShelf(){
+    return getJSON('/api/admin/study/history').then(function(d){ S.studies = (d && d.studies) || []; drawShelf(); drawNums(); })
+      .catch(function(){ $('shelf').innerHTML = '<span class="small">Could not load saved studies.</span>'; });
+  }
+  function loadLib(){ return getJSON('/api/admin/study/library').then(function(d){ S.lib = d; drawLib(); }).catch(function(){ drawLib(); }); }
+  function loadCR(){
+    return fetch('/api/admin/case-review/summary', {credentials:'same-origin'}).then(function(r){ if(r.status === 403){ S.cr = 'locked'; return null; } return r.json(); })
+      .then(function(d){ if(d && d.counts) S.cr = d.counts; else if(S.cr !== 'locked') S.cr = null; drawCR(); }).catch(function(){ S.cr = null; drawCR(); });
+  }
+  function startPolicy(id){
+    var it = issueById(id); if(!it) return;
+    if(!window.confirm('Start policy research on "' + it.label + '"? Best estimate: ' + money(S.issues.cost_usd) + '.')) return;
+    S.pwBusy = id; S.pwErr = null; drawWin();
+    postJSON('/api/admin/policy/study', {issue_id:id, confirm:true}).then(function(d){
+      if(!d || d.status !== 'ok') S.pwErr = {id:id, text:(d && d.text) || 'The research could not be done just now. Nothing was saved, and you can try again later.'};
+    }).catch(function(){ S.pwErr = {id:id, text:'The research could not be done just now. Nothing was saved, and you can try again later.'}; })
+    .then(function(){ S.pwBusy = null; return loadIssues(); }).then(function(){ loadShelf(); });
+  }
+
+  /* ---- one click handler for the whole page ---- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button, a, article') : null; if(!t) return;
+    if(t.id === 'runOne'){ run(false); return; }
+    if(t.id === 'runAll'){ run(true); return; }
+    if(t.hasAttribute('data-l')){ S.lens = t.getAttribute('data-l'); Array.prototype.forEach.call($('lens').children, function(b){ b.classList.toggle('on', b === t); }); return; }
+    if(t.hasAttribute('data-close')){ closeWin(); return; }
+    if(t.hasAttribute('data-show')){ S.show = t.getAttribute('data-show'); S.page = 0; drawNums(); drawGrid(); var b = $('board'); if(b && b.scrollIntoView && S.show !== 'all') b.scrollIntoView({block:'start'}); return; }
+    if(t.hasAttribute('data-page')){ S.page += Number(t.getAttribute('data-page')); drawGrid(); return; }
+    if(t.hasAttribute('data-issue')){ openWin('issue', t.getAttribute('data-issue')); return; }
+    if(t.hasAttribute('data-saved')){ openWin('saved', Number(t.getAttribute('data-saved')), !S.openKind); return; }
+    if(t.hasAttribute('data-tool')){ openWin(t.getAttribute('data-tool'), null, !S.openKind); return; }
+    if(t.hasAttribute('data-pw')){ startPolicy(t.getAttribute('data-pw')); return; }
+    if(t.hasAttribute('data-again')){ if(S.last){ $('scenario').value = S.last.scenario; } closeWin(); $('scenario').focus(); return; }
+    if(t.hasAttribute('data-reuse')){ var x = S.studies[Number(t.getAttribute('data-reuse'))]; if(x) $('scenario').value = x.scenario || ''; closeWin(); $('scenario').focus(); return; }
+    if(t.hasAttribute('data-seed')){ var it = issueById(t.getAttribute('data-seed')); if(it && it.examples && it.examples[0]) $('scenario').value = 'A real situation from InnerLight about ' + it.label + ' (names and places removed): ' + it.examples[0]; closeWin(); $('scenario').focus(); return; }
+    if(t.id === 'theme'){ var nt = document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day'; document.documentElement.setAttribute('data-theme', nt); try { localStorage.setItem('il-sec-theme', nt); } catch(err){} themeLabel(); return; }
+    if(t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('sec') && t.tagName === 'BUTTON'){ t.parentNode.classList.toggle('open'); return; }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && S.openKind){ closeWin(); return; }
+    var a = document.activeElement;
+    if((e.key === 'Enter' || e.key === ' ') && a && a.tagName === 'ARTICLE'){ e.preventDefault(); a.click(); }
+  });
+  window.addEventListener('popstate', function(){
+    var m = /^#(result|issue|saved|shelf|library|how)(?:-(.+))?$/.exec(location.hash);
+    if(m){ openWin(m[1], m[1] === 'saved' ? Number(m[2]) : (m[2] ? decodeURIComponent(m[2]) : null), false); } else if(S.openKind) closeWin(true);
+  });
+  var tq; $('search').addEventListener('input', function(){ var v = this.value; clearTimeout(tq); tq = setTimeout(function(){ S.q = v.trim(); S.page = 0; drawGrid(); drawShelf(); }, 200); });
+  function themeLabel(){ $('theme').textContent = document.documentElement.getAttribute('data-theme') === 'day' ? 'Night colors' : 'Day colors'; }
+  themeLabel();
+
+  /* a case sent here from the case review room, or a court case from Court records search */
+  try {
+    var seed = sessionStorage.getItem('il-study-seed');
+    if(seed){ $('scenario').value = seed; sessionStorage.removeItem('il-study-seed'); }
+    var topic = new URLSearchParams(location.search).get('topic');
+    if(topic && !$('scenario').value) $('scenario').value = 'Study this court case and what it means: ' + topic.slice(0, 400);
+  } catch(e){}
+  if(location.hash === '#policy-issues' || location.hash === '#policy'){ setTimeout(function(){ var b = $('board'); if(b && b.scrollIntoView) b.scrollIntoView({block:'start'}); }, 400); }
+  if(location.hash === '#case-review'){ location.replace('/watch/case-review'); }
+  drawNums();
+  Promise.all([loadIssues(), loadShelf(), loadLib(), loadCR()]).then(function(){
+    var m = /^#(issue|saved|shelf|library|how)(?:-(.+))?$/.exec(location.hash);
+    if(m) openWin(m[1], m[1] === 'saved' ? Number(m[2]) : (m[2] ? decodeURIComponent(m[2]) : null), false);
+  });
+})();
+</script>
+</body></html>
