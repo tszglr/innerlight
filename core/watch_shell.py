@@ -860,8 +860,8 @@ JS = r"""
     }).catch(function(){}).then(done);
     fetch('/api/admin/security/room?lite=1&range=7d', {credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(d){
       var a = (d && d.act) || 0, l = (d && d.look) || 0;
-      if(a) items.unshift({id:'sec-security', href:'/watch/security', c:'#B91C1C', n:a, t:(a === 1 ? '1 security matter to act on now' : a + ' security matters to act on now'), s:'Open it to see what to do.', b:'Act'});
-      else if(l) items.push({id:'sec-security', href:'/watch/security', c:'#E8A200', n:l, t:(l === 1 ? '1 security matter to look at today' : l + ' security matters to look at today'), s:'Everything was stopped; this is for your eyes.', b:'Look'});
+      if(a) items.unshift({id:'sec-security', href:'/watch/security#act', c:'#B91C1C', n:a, t:(a === 1 ? '1 security matter to act on now' : a + ' security matters to act on now'), s:'Opens only the cases to act on, with their attorney package.', b:'Act'});
+      else if(l) items.push({id:'sec-security', href:'/watch/security#look', c:'#E8A200', n:l, t:(l === 1 ? '1 security matter to look at today' : l + ' security matters to look at today'), s:'Everything was stopped; this is for your eyes.', b:'Look'});
     }).catch(function(){}).then(done);
     Promise.all([
       fetch('/api/admin/connects', {credentials:'same-origin'}).then(function(r){ return r.json(); }).catch(function(){ return {}; }),

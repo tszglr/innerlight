@@ -71,9 +71,9 @@ FAMILIES = [
     ("backups", "backup and database copies",
      r"\.(sql|sql\.gz|bak|old|orig|swp|save|zip|tar|tar\.gz|tgz|7z|rar|dump|sqlite3?|db)$|/backup",
      "Copies of a site's database or files that some owners forget to remove."),
-    ("other-systems", "doors of other website systems",
+    ("other-systems", "sign-in pages of other kinds of websites",
      r"/wp-|/wordpress|xmlrpc\.php|/joomla|/drupal|/administrator|/typo3|/magento|\.php$|/cgi-bin|\.aspx?$|\.jsp$|/vendor/phpunit|/boaform|/hnap1|/goform|/setup\.cgi|/adminer|/myadmin|/pma/|/manager/html|/solr|/jenkins|/webdav|/owa/|/ecp/|/remote/login|/sslvpn|/geoserver|/console/login",
-     "Sign-in doors and known weak spots of other website systems (WordPress, database panels, routers). InnerLight uses none of them."),
+     "Sign-in pages and known weak spots of other kinds of websites (WordPress, database panels, home routers). InnerLight uses none of them, so there was nothing to find."),
     ("traversal", "attempts to climb out of the web folder",
      r"\.\./|%2e%2e|\.\.%2f|/etc/passwd|/proc/self|win\.ini|boot\.ini",
      "A trick that tries to reach files outside the public folder by adding ../ to the address."),
@@ -84,7 +84,7 @@ FAMILY_WHAT = {k: w for k, n, _, w in FAMILIES}
 
 # Specific files the robots asked for most often, in plain words.
 PATH_WORDS = {
-    "/.env": "the main secret settings file (InnerLight's is a decoy with fake keys)",
+    "/.env": "the main secret settings file (InnerLight's is a fake trap file with made-up keys)",
     "/.git/config": "the settings of the code history folder",
     "/.git/head": "the code history folder",
     "/.aws/credentials": "Amazon cloud account keys",
@@ -93,7 +93,7 @@ PATH_WORDS = {
     "/.continue/config.json": "an AI coding tool's settings",
     "/actuator/env": "a Java program's settings page",
     "/@vite/env": "a web build tool's settings",
-    "/xmlrpc.php": "a WordPress remote-control door",
+    "/xmlrpc.php": "a WordPress page that lets someone run the site from afar",
     "/wp-config.php": "the WordPress password file",
     "/.npmrc": "a JavaScript package account key",
     "/.pypirc": "a Python package account key",
@@ -198,12 +198,12 @@ NEW_KB = {
         "attacker_goal": "Find a forgotten file with real passwords or paid keys, then use them within minutes.",
         "why_up": "Writing these down shows who is hunting, what they want, and when a new kind of hunt starts (for example the 2026 wave hunting AI tool settings).",
         "harm_prevented": "Stolen keys, a drained AI budget, or a copied codebase.",
-        "our_response": "The robot gets 'not found'. Each request is written down with its seal and counts as a strike, so the address is slowed and then locked out at the sign-in doors and decoys.",
+        "our_response": "The robot gets 'not found'. Each request is written down with its seal and counts against the address, so the address is slowed and then locked out of the sign-in pages and trap pages.",
     },
     "probe:many-missing": {
         "name": "Word-list scan",
         "what": "One address asked for many pages that do not exist, very fast. People do not do this; programs that try a long list of guesses do.",
-        "attacker_goal": "Map the site to find a forgotten door.",
+        "attacker_goal": "Map the site to find a forgotten way in.",
         "why_up": "Security research (MITRE ATT&CK T1595.003) names this pattern: many requests from one source in a short time.",
         "harm_prevented": "Finding a weak spot before we do.",
         "our_response": "Written down with a count and a sample of what it asked for.",
@@ -269,23 +269,108 @@ NEW_KB = {
         "what": "A partner organization signed in to its page.",
         "attacker_goal": "(Normally this is the partner.)",
         "why_up": "Good sign-ins are written down too.",
-        "harm_prevented": "An unnoticed stranger at the partner door.",
+        "harm_prevented": "An unnoticed stranger at the partner sign-in.",
         "our_response": "Written down.",
+    },
+}
+
+# The room's own plain-words version of each defense (Dec 17, 2026). The main
+# SECURITY_KB stays as it is for the rest of the site; the room shows these.
+PLAIN_KB = {
+    "honeypot:wordpress": {
+        "name": "Fake WordPress sign-in page",
+        "what": "A fake sign-in page at /wp-login.php and /wp-admin. InnerLight is not built on WordPress, and nothing on the site links there. Only break-in robots go there.",
+        "attacker_goal": "Robots look for WordPress sites all over the internet and try stolen or guessed passwords, so they can take the site over and use it to send spam or harmful programs.",
+        "why_up": "A real visitor can never find this page, so anyone who opens it shows they are looking for a way to break in. They are caught before they reach anything real.",
+        "harm_prevented": "Someone taking over a crisis website, changing what it says, or using InnerLight's name to harm people.",
+        "our_response": "The address is marked as hostile. Each later request from it is made slower. If it keeps going, it is locked out for up to 15 minutes. One sealed record is written for a lawyer or the police.",
+    },
+    "honeypot:dotenv": {
+        "name": "Fake secret settings file",
+        "what": "A fake file at /.env that looks like the site's secret passwords and keys were left out by mistake. Every value in it is made up.",
+        "attacker_goal": "Robots look for this file more than anything else, because a real one holds passwords and paid keys they can steal and use within minutes.",
+        "why_up": "Anyone who downloads it shows they meant harm. They also carry away a made-up key that is marked. If that key is ever used, it proves they took it from this trap.",
+        "harm_prevented": "Real passwords being stolen, someone else running up InnerLight's AI bill, and details about the servers getting out.",
+        "our_response": "The address is marked, slowed, locked out if it keeps going, and a sealed record is written. The marked key is watched in case it ever comes back.",
+    },
+    "honeypot:phpmyadmin": {
+        "name": "Fake database page",
+        "what": "A fake page that looks like a tool for running a database. InnerLight has no such page. Only robots looking for unprotected databases ask for it.",
+        "attacker_goal": "An open database page gives someone everything a site stores. They copy it, hold it for ransom, or sell it.",
+        "why_up": "Only someone trying to break in would ever open it. It catches them and keeps them away from where the real data lives.",
+        "harm_prevented": "Someone trying to reach stored data. InnerLight also locks code-protected conversations, so even a stolen copy cannot be read without each person's own code.",
+        "our_response": "The address is marked, slowed, locked out if it keeps going, and a sealed record is written.",
+    },
+    "honeypot:api-keys": {
+        "name": "Fake keys page",
+        "what": "A fake page at /api/keys that hands out made-up keys, each one marked.",
+        "attacker_goal": "Steal working keys to use InnerLight's paid AI time or pretend to be InnerLight.",
+        "why_up": "No real visitor or program ever asks for it, and the marked keys show who took them.",
+        "harm_prevented": "Someone quietly using up the money that keeps InnerLight free for people in crisis.",
+        "our_response": "The address is marked, slowed, locked out if it keeps going, and a sealed record is written. The marked keys are watched.",
+    },
+    "honeytoken-replay": {
+        "name": "A stolen fake key was used",
+        "what": "One of the marked, made-up keys from the trap pages came back in a request. Only someone who took it from a trap page could have it, so this is proof, not a guess.",
+        "attacker_goal": "Use what they thought was a real stolen key to reach paid services or the founder's controls.",
+        "why_up": "Having the key at all proves where it came from, so the request works like a signed admission.",
+        "harm_prevented": "A break-in with a stolen key, caught the first time it is tried, with a record a prosecutor can follow.",
+        "our_response": "The address is locked out at once, with no warnings first, and an urgent sealed record is written.",
+    },
+    "admin-login-fail": {
+        "name": "Wrong password at The Watch sign-in",
+        "what": "Someone typed a wrong password at The Watch's sign-in.",
+        "attacker_goal": "Guess the founder password over and over until one works, to get into The Watch.",
+        "why_up": "Each wrong try makes the next one slower, and after 5 the address is locked out for a while. Guessing becomes too slow to work.",
+        "harm_prevented": "A stranger getting into The Watch and its controls.",
+        "our_response": "The try is written down, the address is slowed, it is locked out after 5 wrong tries, and a sealed record is written. If it was you mistyping, signing in correctly clears it, and the lockout ends on its own.",
+    },
+    "partner-login-fail": {
+        "name": "Wrong password at the partner sign-in",
+        "what": "Someone typed a wrong name or code at the sign-in for partner providers.",
+        "attacker_goal": "Pretend to be an approved provider to see what only approved providers can see.",
+        "why_up": "It works the same way as The Watch sign-in: each wrong try is slower, and repeated tries are locked out.",
+        "harm_prevented": "A stranger posing as a provider inside the space meant only for checked, real people.",
+        "our_response": "The try is written down, the address is slowed, it is locked out if it keeps going, and a sealed record is written.",
+    },
+    "lockout-hit": {
+        "name": "A locked-out address tried again",
+        "what": "An address that is already locked out kept trying during its lockout.",
+        "attacker_goal": "Keep trying automatically in case the lockout ended.",
+        "why_up": "It shows the lockout is holding back the pressure instead of letting it through.",
+        "harm_prevented": "Nonstop guessing at the sign-in pages and trap pages.",
+        "our_response": "It gets a short busy answer that costs the server nothing, and the lockout keeps running. Each try is counted here.",
+    },
+    "legal-ledger": {
+        "name": "The sealed evidence records",
+        "what": "Every record in this room is saved with a seal, like a fingerprint, and each record also holds the fingerprint of the one before it. If anyone changes or removes a record, the fingerprints stop matching from that point on.",
+        "attacker_goal": "People who attack websites count on the records being too messy to hold up in court.",
+        "why_up": "The seals let a lawyer and a court check that nothing was changed after it was written. That is what turns records into evidence.",
+        "harm_prevented": "Losing a case before it starts. Sealed records keep open the path to a lawsuit under federal and California computer-crime laws, a report to the FBI's internet crime center, and a court order that makes a network owner name who used an address.",
+        "our_response": "One tap makes the lawyer package: the seal check, a page for each address with who owns its network, the laws that apply, and a letter asking the network owner to keep its records.",
+    },
+    "rate-limit": {
+        "name": "Speed limit on paid features",
+        "what": "One address asked too many times in a minute or an hour for something that costs money, like AI replies, voice, or saving.",
+        "attacker_goal": "Flood the site with requests to use up the AI budget, or a broken program stuck repeating itself.",
+        "why_up": "Each address has a limit, and the whole site has a daily spending limit, so even a large flood cannot spend past the day's limit.",
+        "harm_prevented": "The money running out, which would take InnerLight away from real people in the middle of a crisis.",
+        "our_response": "The request gets a gentle 'very busy' answer that still shows 988. Real people are never blocked on crisis pages, because the limits there are far above how fast a person can type.",
     },
 }
 
 GLOSSARY = [
     ("Address (IP address)", "A number that shows which internet connection a request came from, like a return address on an envelope. Many people can share one, and it can be hidden behind a rented server."),
     ("Robot (scanner)", "A program, not a person, that visits thousands of sites a minute looking for mistakes."),
-    ("Decoy door (honeypot)", "A fake page no real visitor can find. Anyone who opens it shows they are hunting."),
-    ("Fake key (honeytoken)", "A made-up key placed inside the decoys. If it ever comes back, it proves the sender took it from a decoy."),
+    ("Trap page (honeypot)", "A fake page no real visitor can find. Anyone who opens it shows they are looking for a way to break in."),
+    ("Fake key (honeytoken)", "A made-up key placed inside the trap pages. If it ever comes back, it proves the sender took it from a trap page."),
     ("Not found (404)", "The answer a site gives when a file does not exist. The robots asking for secret files here got this answer."),
     ("Program name (user agent)", "The name a program gives itself, like Chrome on an iPhone. It can be faked."),
     ("Seal (hash chain)", "Each record carries a fingerprint of the record before it. Change or delete one line and every seal after it breaks, which proves the records were not edited."),
     ("Network owner", "The company that owns the address, from public internet registration records."),
     ("Speed limit (rate limit)", "The most requests one address may send in a minute or an hour."),
     ("Injection", "Hiding computer commands inside a web address or form, hoping the site will run them."),
-    ("Strike and lockout", "Each hostile request adds a strike. After five, that address is turned away from the sign-in doors and decoys for up to 15 minutes. Crisis pages are never affected."),
+    ("Warning count and lockout", "Each hostile request counts against the address. After five, that address is turned away from the sign-in pages and trap pages for up to 15 minutes. Crisis pages are never affected."),
 ]
 
 
@@ -614,10 +699,36 @@ def register_watch_security(app, G):
                 lines = _tail_lines(LOG_FILE, 30 * 1024 * 1024)
             ok, brk = G["_sec_chain_verify"](lines)
             v = {"intact": bool(ok), "checked": len(lines), "break_at": brk}
+            if not ok and G.get("_sec_chain_detail"):
+                v.update(G["_sec_chain_detail"](lines))
         except Exception:  # noqa: BLE001
             v = {"intact": None, "checked": 0, "break_at": None}
         CHAIN["key"], CHAIN["v"] = key, v
         return v
+
+    def _got_in(k, level):
+        """One plain answer to the first thing a person asks: did anyone get in?"""
+        if k == "admin-login-ok":
+            if level >= LOOK:
+                return "Yes, someone signed in to The Watch with your password. If it was you on a new phone or browser, everything is fine."
+            return "Yes, this was a normal sign-in to The Watch."
+        if k in ("partner-login-ok", "team-sign-in"):
+            return "Yes, with a partner code or team link you made. That is expected."
+        if k == "budget-cap":
+            return "No one broke in. This is InnerLight's own daily spending limit doing its job."
+        if k == "rate-limit":
+            return "No. The extra requests were turned away and nothing extra was spent."
+        if k == "honeytoken-replay":
+            return "No. The key it used is fake and opens nothing."
+        if k == "attack:injection":
+            return "No. InnerLight never runs commands hidden in a web address."
+        if k in ("admin-login-guess", "admin-login-fail"):
+            return "No. A wrong password does not let anyone in."
+        if k == "partner-login-fail":
+            return "No. A wrong code does not let anyone in."
+        if k == "honeypot":
+            return "No. It only got fake files made for programs like it."
+        return "No. Nothing was found and nothing was taken."
 
     def _case_text(c):
         k = c["main"]
@@ -627,22 +738,22 @@ def register_watch_security(app, G):
             return ("Today's spending limit was reached",
                     "A paid part of InnerLight reached its daily ceiling. Nothing more will be spent today, and people who use that part get a gentle 'very busy, call or text 988' answer until the day turns over at 4 PM Pacific.",
                     "Stopped all further spending for today and wrote down when it happened.",
-                    "Look at the events below to see whether one address caused it. If it was one address, nothing else to do: the ceiling held. If it was many real people, InnerLight is growing and the ceiling may need raising (ask me).")
+                    "Open the evidence in this case to see whether one address caused it. If it was one address, nothing else to do: the ceiling held. If it was many real people, InnerLight is growing and the ceiling may need raising (ask me).")
         if k == "admin-login-guess":
             return ("%d wrong passwords at The Watch sign-in" % n,
                     "Someone typed 5 or more wrong passwords at your sign-in within an hour. If it was not you mistyping, someone is guessing your password.",
                     "Each wrong try slowed the address down, and after 5 it was locked out for up to 15 minutes.",
                     "If this was not you: change ADMIN_KEY in Render to a new long password (Render dashboard > your InnerLight service > Environment > ADMIN_KEY > Save). The site restarts on its own in about a minute.")
         if k == "honeytoken-replay":
-            return ("Someone used the fake key from a decoy",
-                    "The made-up key planted in a decoy came back. This is proof the sender took it from a decoy and tried to use it.",
+            return ("Someone used the fake key from a trap page",
+                    "The made-up key planted in a trap page came back. This proves the sender took it from a trap page and tried to use it.",
                     "Locked the address out at once. The key is fake, so it opened nothing.",
-                    "Nothing on the site needs changing. If you want to report it, press Prepare attorney package below.")
+                    "Nothing on the site needs changing. If you want to report it, press the pink Lawyer package button at the top of this case.")
         if k == "attack:injection":
             return ("Someone hid commands inside a web address (%d time%s)" % (n, "" if n == 1 else "s"),
                     "The address carried computer commands, hoping the site would run them. InnerLight never runs text from a web address.",
                     "Answered normally without running anything, and wrote down the exact part that held the command.",
-                    "Nothing to change. Keep it for your records. If it keeps coming from the same network, use the attorney package.")
+                    "Nothing to change. Keep it for your records. If it keeps coming from the same network, press the pink Lawyer package button at the top of this case.")
         if k == "admin-login-ok":
             if c["level"] >= LOOK:
                 return ("A sign-in to The Watch from a device not seen before",
@@ -659,7 +770,7 @@ def register_watch_security(app, G):
                     "Nothing, if it was you mistyping.")
         if k == "partner-login-fail":
             return ("%d wrong code%s at the partner sign-in" % (n, "" if n == 1 else "s"),
-                    "Someone typed a wrong organization name or code at the partner door.",
+                    "Someone typed a wrong organization name or code at the partner sign-in.",
                     "Each wrong try slows that address down; after 5 it is locked out for up to 15 minutes.",
                     "Nothing, unless a partner tells you they cannot get in.")
         if k in ("partner-login-ok", "team-sign-in"):
@@ -675,20 +786,20 @@ def register_watch_security(app, G):
             m = re.match(r"(\d+)", str(c.get("note", "")))
             many = int(m.group(1)) if m else 25
             return ("A robot tried %d made-up page names in one minute" % many,
-                    "It ran down a long list of guesses to map the site and find a forgotten door. People do not do this; programs do.",
-                    "Answered 'not found' to each, counted it as a strike, and wrote down the count and the last names it tried.",
+                    "A computer program guessed page names from a long list, trying to find a page that was left open by mistake. People do not do this; programs do. It found nothing.",
+                    "InnerLight answered 'not found' each time, slowed the program down, blocked it after 5 tries, and saved the count and the last names it tried.",
                     "Nothing. It found nothing.")
         if k in ("probe", "probe:many-missing"):
             names = [FAMILY_NAME[f] for f in fams if f in FAMILY_NAME]
             what = ", ".join(names[:4]) or "pages that do not exist"
             return ("A scanning robot looked for %d hidden file%s in %s" % (n, "" if n == 1 else "s", c["span_words"]),
-                    "It hunted for %s. These files do not exist on InnerLight, so it found nothing." % what,
-                    "Answered 'not found' every time, counted each as a strike (slowed, then locked out of the sign-in doors and decoys), and wrote every request down.",
+                    "A computer program, not a person, asked InnerLight for %s. Programs like this try thousands of websites a day, looking for files that owners left open by mistake. InnerLight does not have these files, so it found nothing." % what,
+                    "InnerLight answered 'not found' each time, slowed the program down, blocked it after 5 tries, and saved a sealed record of every request.",
                     "Nothing. It was stopped.")
         if k == "honeypot":
-            return ("A robot opened %d decoy door%s" % (n, "" if n == 1 else "s"),
-                    "It opened fake pages no real visitor can find, and took home only fake files.",
-                    "Flagged it, slowed it, and wrote it down. Any fake key it took is a tripwire if it comes back.",
+            return ("A robot opened %d trap page%s" % (n, "" if n == 1 else "s"),
+                    "InnerLight keeps a few fake pages that no real visitor can find. Only programs searching for weak spots open them. This program opened one and got only fake files.",
+                    "InnerLight marked the address as hostile, slowed it down, and saved a sealed record. The fake files hold a made-up key; if that key is ever used, it proves who took it.",
                     "Nothing. It only got the fakes.")
         if k == "lockout-hit":
             return ("A locked-out address kept knocking (%d time%s)" % (n, "" if n == 1 else "s"),
@@ -775,6 +886,7 @@ def register_watch_security(app, G):
                  "count": cnt, "total": len(grp), "kinds": kinds, "families": fams, "main": main,
                  "level": level, "span_words": _span_words(span)}
             title, means, did, todo = _case_text(c)
+            got_in = _got_in(main, level)
             agents = {}
             tagset = []
             for e in grp:
@@ -783,7 +895,7 @@ def register_watch_security(app, G):
                     if t not in tagset:
                         tagset.append(t)
             rv = reviews.get(cid)
-            c.update({"title": title, "means": means, "did": did, "todo": todo,
+            c.update({"title": title, "means": means, "did": did, "todo": todo, "got_in": got_in,
                       "level_words": LEVEL_WORDS[level], "reviewed": rv,
                       "agents": sorted(agents.items(), key=lambda x: -x[1])[:6],
                       "signs": tagset[:6],
@@ -812,7 +924,9 @@ def register_watch_security(app, G):
         rows = [
             ("Evidence seals unbroken", chain.get("intact") is True,
              "Checked %d records. Every seal matches." % chain.get("checked", 0) if chain.get("intact") else
-             ("A seal does not match at record %s. Press Prepare attorney package to save a copy now, and tell me." % chain.get("break_at")
+             (("Every record's own seal matches, so no record was changed. In %d place%s two records were written at the same moment, so their links are out of order. That was a timing fault in how records were saved, and it is fixed." % (chain.get("order_count", 0), "" if chain.get("order_count", 0) == 1 else "s"))
+              if (chain.get("intact") is False and chain.get("content_ok")) else
+              ("A record's contents do not match its seal at record %s. Open the seal case to save an attorney package and tell The Watch what you know." % chain.get("break_at"))
               if chain.get("intact") is False else "No records yet.")),
             ("Evidence kept on the saved disk", disk_ok,
              "Records survive restarts." if disk_ok else "Records are on a temporary folder and would be lost on restart."),
@@ -832,16 +946,30 @@ def register_watch_security(app, G):
              ("Level %s, %s." % (ew.get("level"), ew.get("name", ""))) if ew else "Early warning is not reporting."),
         ]
         watching = [
-            "7 decoy doors and the fake-key tripwire",
+            "7 trap pages and the fake-key alarm",
             "Hunts for secret files, AI tool settings, code history, cloud keys, backups and hosting settings",
             "Word-list scans (25+ missing pages a minute from one address)",
             "Commands hidden in web addresses",
             "Unusual request kinds and known attack programs",
             "Robots pretending to be Google or other search engines",
-            "Wrong and right sign-ins at The Watch and the partner door, and team links",
+            "Wrong and right sign-ins at The Watch and the partner sign-in, and team links",
             "Speed limits and daily spending limits",
         ]
-        return [{"name": n, "ok": bool(o), "line": l} for n, o, l in rows], watching
+        ids = ["seal", "disk", "password", "keeper", "keys", "pushover", "address-header", "early-warning"]
+        fixes = {
+            "seal": "Open the seal case. It names the record, saves an attorney package, and lets you mark it as looked at.",
+            "disk": "In Render: your InnerLight service > Disks > add a disk mounted at /var/data, then save.",
+            "password": "In Render: your InnerLight service > Environment > ADMIN_KEY > Edit, type a password of 16 or more characters, Save changes. Render restarts the site, which takes about a minute. Sign in again with the new password, then press Check again.",
+            "keeper": "In Render: your InnerLight service > Environment > Add Environment Variable. Name it AHP_UNIFIED_SECRET and give it a long random value of 32 or more characters, then Save changes.",
+            "keys": "In Render: your InnerLight service > Environment. Check that both AHP_DATA_SECRET and AHP_PEPPER are there.",
+            "pushover": "In Render: your InnerLight service > Environment. Add PUSHOVER_APP_TOKEN and PUSHOVER_USER_KEY from your Pushover account.",
+            "address-header": "This one is set by the hosting network, not by you. If it stays red, tell The Watch and it will be looked at.",
+            "early-warning": "Open the Early warning page from The Watch to see what raised the level.",
+        }
+        out = []
+        for (n, o, l), cid in zip(rows, ids):
+            out.append({"id": cid, "name": n, "ok": bool(o), "line": l, "fix": "" if o else fixes.get(cid, "")})
+        return out, watching
 
     def _range():
         r = request.args.get("range", "7d")
@@ -859,10 +987,20 @@ def register_watch_security(app, G):
         act = sum(1 for c in open_cases if c["level"] == ACT)
         look = sum(1 for c in open_cases if c["level"] == LOOK)
         if chain.get("intact") is False:
-            act += 1
+            # a changed record is serious; records only written out of order are a timing fault to note,
+            # and once the founder has looked at that note it stops asking for him
+            chain = dict(chain)
+            chain["id"] = hashlib.sha1(("chain|%s|%s" % (chain.get("break_ts"), chain.get("order_count"))).encode()).hexdigest()[:12]
+            chain["reviewed"] = _jload(REVIEW_FILE, {}).get(chain["id"])
+            if not chain["reviewed"]:
+                if chain.get("content_ok"):
+                    look += 1
+                else:
+                    act += 1
         with G["_HOSTILE_LOCK"]:
             now = time.time()
-            locked = sum(1 for h in G["_HOSTILE"].values() if h.get("block_until", 0) > now)
+            locked_ips = [k for k, h in G["_HOSTILE"].items() if h.get("block_until", 0) > now]
+            locked = len(locked_ips)
         robots = sum(1 for e in evs if str(e.get("reason", "")).startswith(("probe:", "honeypot:", "attack:", "odd-method", "scanner-tool", "lockout-hit", "honeytoken")))
         archives = []
         try:
@@ -873,7 +1011,18 @@ def register_watch_security(app, G):
         except Exception:  # noqa: BLE001
             pass
         lite = request.args.get("lite") == "1"
+        # activity over time, for the room's chart: hourly for a day, daily otherwise
+        step = 3600 if rkey == "24h" else 86400
+        nb = 24 if rkey == "24h" else (7 if rkey == "7d" else 30)
+        end = int(time.time() // step + 1) * step
+        start = end - nb * step
+        hist = [0] * nb
+        for e in evs:
+            i = int((e["_t"] - start) // step)
+            if 0 <= i < nb:
+                hist[i] += 1
         return jsonify({
+            "activity": {"start": start, "step": step, "counts": hist},
             "range": rkey,
             "act": act, "look": look,
             "level": ACT if act else (LOOK if look else REC),
@@ -883,7 +1032,10 @@ def register_watch_security(app, G):
             "cases": [] if lite else cases[:300],
             "cases_cut": max(0, len(cases) - 300),
             "chain": chain, "checks": checks, "watching": watching,
-            "glossary": GLOSSARY, "kb": G.get("SECURITY_KB", {}),
+            "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "locked_ips": locked_ips[:500],
+            "notes": {k[5:]: v[-5:] for k, v in _jload(REVIEW_FILE, {}).items() if k.startswith("note:") and isinstance(v, list)},
+            "glossary": GLOSSARY, "kb": dict(G.get("SECURITY_KB", {}), **PLAIN_KB),
             "archives": archives,
             "can_change": _admin(), "is_founder": _founder(),
             "push_act_now": bool(_jload(SETTINGS_FILE, {}).get("push_act_now")),
@@ -895,11 +1047,28 @@ def register_watch_security(app, G):
         if not _admin():
             return jsonify({"error": "auth"}), 403
         b = request.get_json(silent=True) or {}
-        cid = re.sub(r"[^a-f0-9]", "", str(b.get("id", "")))[:12]
+        raw_id = str(b.get("id", ""))
+        if re.fullmatch(r"check-[a-z-]{1,30}", raw_id):
+            cid = raw_id
+        elif not re.fullmatch(r"[a-f0-9]{1,40}", raw_id):
+            return jsonify({"error": "id"}), 400
+        else:
+            cid = re.sub(r"[^a-f0-9]", "", raw_id)[:12]
         if not cid:
             return jsonify({"error": "id"}), 400
+        note = " ".join(str(b.get("note", "")).split())[:1000]
         with FLOCK:
             d = _jload(REVIEW_FILE, {})
+            if note:
+                # "Tell The Watch": a dated note kept with the case, the seal note or the check
+                lst = d.get("note:" + cid)
+                lst = lst if isinstance(lst, list) else []
+                entry = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                         "by": "founder" if _founder() else (session.get("admin_label") or "admin"), "text": note}
+                lst.append(entry)
+                d["note:" + cid] = lst[-50:]
+                _jsave(REVIEW_FILE, d)
+                return jsonify({"status": "ok", "note": entry})
             if b.get("undo"):
                 d.pop(cid, None)
             else:
@@ -907,7 +1076,7 @@ def register_watch_security(app, G):
                           "by": "founder" if _founder() else (session.get("admin_label") or "admin"),
                           "was_me": bool(b.get("was_me"))}
             if len(d) > 5000:
-                for k in sorted(d, key=lambda k: d[k].get("at", ""))[:1000]:
+                for k in sorted((k for k in d if not k.startswith("note:")), key=lambda k: d[k].get("at", ""))[:1000]:
                     d.pop(k, None)
             _jsave(REVIEW_FILE, d)
         return jsonify({"status": "ok"})

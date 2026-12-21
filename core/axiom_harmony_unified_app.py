@@ -14846,7 +14846,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v47", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v48", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -14860,7 +14860,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16612,7 +16612,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v47")
+    return _info_page("Building in the open", inner, "updates-v48")
 
 
 @app.route("/console")
@@ -18771,6 +18771,84 @@ def _sec_chain_verify(lines):
         prev = r["hash"]
     return True, None
 
+def _sec_chain_detail(lines, limit=20):
+    """Explain a broken chain in plain terms (Dec 17 2026).
+
+    Two very different things can break the chain:
+      * "changed": a record's own seal no longer matches its contents, or a
+        line cannot be read. That means a record was altered or damaged.
+      * "order": the record's own seal matches, and the seal it points back
+        to belongs to a real record written moments before. Two records were
+        written at the same moment and landed out of order. Nothing changed.
+    Returns content_ok (no record changed), order_count, changed_count and the
+    first problems with their time, address and reason."""
+    seen = {}
+    for j, ln in enumerate(lines):
+        try:
+            h = json.loads(ln).get("hash")
+        except Exception:
+            continue
+        if h:
+            seen.setdefault(h, j)
+    seen.setdefault("genesis", 0)
+    prev = None
+    places = 0
+    last_order = None
+    problems = []
+    order_n = changed_n = 0
+    for i, ln in enumerate(lines):
+        try:
+            r = json.loads(ln)
+        except Exception:
+            changed_n += 1
+            if len(problems) < limit:
+                problems.append({"index": i, "kind": "changed", "ts": None, "ip": None, "reason": "unreadable line"})
+            prev = None
+            continue
+        if "hash" not in r:
+            prev = None
+            continue
+        expect = hashlib.sha256(
+            ((r.get("prev_hash") or "") + "|" + json.dumps(
+                {k: r[k] for k in sorted(r) if k != "hash"},
+                ensure_ascii=False, sort_keys=True)).encode("utf-8")).hexdigest()
+        if expect != r.get("hash"):
+            changed_n += 1
+            if len(problems) < limit:
+                problems.append({"index": i, "kind": "changed", "ts": r.get("ts"), "ip": r.get("ip"), "reason": r.get("reason")})
+        elif prev is not None and r.get("prev_hash") != prev:
+            near = seen.get(r.get("prev_hash"))
+            # points to a real record written moments before or after: an ordering slip, not a change
+            kind = "order" if (near is not None and abs(i - near) <= 50) else "changed"
+            if kind == "order":
+                order_n += 1
+                # one slip moves up to three links; count each cluster of nearby slips once
+                if last_order is None or i - last_order > 3:
+                    places += 1
+                last_order = i
+            else:
+                changed_n += 1
+            if len(problems) < limit:
+                problems.append({"index": i, "kind": kind, "ts": r.get("ts"), "ip": r.get("ip"), "reason": r.get("reason")})
+        prev = r.get("hash")
+    first = problems[0] if problems else {}
+    return {"content_ok": changed_n == 0, "order_count": places, "order_links": order_n, "changed_count": changed_n,
+            "problems": problems, "break_ts": first.get("ts"), "break_ip": first.get("ip"),
+            "break_kind": first.get("kind")}
+
+def _sec_chain_words(lines, intact, break_at):
+    """One line for the lawyer package about the seal check."""
+    if intact:
+        return "INTACT from earliest retained record"
+    d = _sec_chain_detail(lines)
+    if d["content_ok"]:
+        return ("Every record's own seal matches its contents (no record altered). Continuity: %d place%s where two "
+                "records were written at the same moment and recorded out of order; each points back to a real record "
+                "written moments earlier. The writer was corrected on Dec 17, 2026 so that new records are sealed one at a time."
+                % (d["order_count"], "" if d["order_count"] == 1 else "s"))
+    return ("BROKEN at record %s: %d place%s where a record was altered, removed or damaged"
+            % (break_at, d["changed_count"], "" if d["changed_count"] == 1 else "s"))
+
 def _security_log(reason, path=None, extra=None, fields=None):
     """Append one security event to the forensic JSONL evidence file.
     Records ONLY attacker/security metadata — never any user content, message,
@@ -18796,18 +18874,6 @@ def _security_log(reason, path=None, extra=None, fields=None):
             for _k, _v in fields.items():
                 if _k not in rec:
                     rec[_k] = _v
-        # TAMPER-EVIDENT CHAIN: each record carries the previous record's
-        # hash and its own SHA-256 over canonical content. Alter, insert, or
-        # delete any line and the chain breaks from that point forward —
-        # this is what turns a log into courtroom evidence.
-        rec["prev_hash"] = _SEC_CHAIN.get("last", "genesis")
-        rec["hash"] = hashlib.sha256(
-            (rec["prev_hash"] + "|" + json.dumps(
-                {k: rec[k] for k in sorted(rec) if k != "hash"},
-                ensure_ascii=False, sort_keys=True)).encode("utf-8")
-        ).hexdigest()
-        _SEC_CHAIN["last"] = rec["hash"]
-        line = json.dumps(rec, ensure_ascii=False)
     except Exception:
         return
     # update the in-memory quick counters
@@ -18822,6 +18888,23 @@ def _security_log(reason, path=None, extra=None, fields=None):
     except Exception:
         pass
     with _SECURITY_LOG_LOCK:
+        # TAMPER-EVIDENT CHAIN: each record carries the previous record's
+        # hash and its own SHA-256 over canonical content. Alter, insert, or
+        # delete any line and the chain breaks from that point forward —
+        # this is what turns a log into courtroom evidence.
+        # Sealed INSIDE the lock (fixed Dec 17 2026): sealing outside it let
+        # two requests at the same moment take the same "previous" seal and
+        # land in the file out of order, which looked like a broken chain.
+        try:
+            rec["prev_hash"] = _SEC_CHAIN.get("last", "genesis")
+            rec["hash"] = hashlib.sha256(
+                (rec["prev_hash"] + "|" + json.dumps(
+                    {k: rec[k] for k in sorted(rec) if k != "hash"},
+                    ensure_ascii=False, sort_keys=True)).encode("utf-8")
+            ).hexdigest()
+            line = json.dumps(rec, ensure_ascii=False)
+        except Exception:
+            return
         try:
             os.makedirs(os.path.dirname(_SECURITY_LOG_FILE), exist_ok=True)
         except Exception:
@@ -18829,6 +18912,7 @@ def _security_log(reason, path=None, extra=None, fields=None):
         try:
             with open(_SECURITY_LOG_FILE, "a", encoding="utf-8") as f:
                 f.write(line + "\n")
+            _SEC_CHAIN["last"] = rec["hash"]
             # size-cap rotation, checked by file size (cheap) instead of
             # reading the whole file on every write. The older half goes to a
             # compressed archive beside the file; nothing is thrown away.
@@ -27511,6 +27595,17 @@ def watch_legal_package():
         # good sign-ins are kept as evidence but are not attackers
         if not str(_r.get("reason", "")).startswith(_SEC_NOT_HOSTILE):
             recs.append(_r)
+    # ?ip= makes the package for one case's address only (from the Security room)
+    _scope_ip = ""
+    try:
+        import ipaddress as _ipa
+        _q = (request.args.get("ip") or "").strip()
+        if _q:
+            _scope_ip = str(_ipa.ip_address(_q))
+    except Exception:
+        _scope_ip = ""
+    if _scope_ip:
+        recs = [r for r in recs if str(r.get("ip", "")) == _scope_ip]
     by_ip = {}
     for r in recs:
         ip = r.get("ip", "?")
@@ -27537,6 +27632,8 @@ def watch_legal_package():
     span_first = min((r.get("ts", "") for r in recs), default="")
     span_last = max((r.get("ts", "") for r in recs), default="")
     prepared = utc_now()
+    if _scope_ip:
+        prepared += " &mdash; for one address only: %s" % _scope_ip
 
     exhibits = []
     letters = 0
@@ -27579,64 +27676,128 @@ def watch_legal_package():
                  d["first"], d["last"], d["events"], paths, conduct,
                  letter_owner, ip, d["first"], d["last"]))
 
+    import html as _hx
+    # Which case this is (from the Security room) and where Back goes.
+    try:
+        _case_no = int(request.args.get("case", "0"))
+    except Exception:
+        _case_no = 0
+    _back_id = re.sub(r"[^a-f0-9]", "", str(request.args.get("back", "")))[:12]
+    _back = "/watch/security" + (("#case-" + _back_id) if _back_id else "")
+    _case_label = ("Case %d" % _case_no) if (_scope_ip and _case_no > 0) else ""
+
+    # The time log: for one address, only the time spent on that address.
+    _sessions = ledger["sessions"]
+    if _scope_ip:
+        _sessions = [x for x in _sessions if x.get("ip") == _scope_ip]
+    _sess_secs = sum(int(x.get("seconds") or 0) for x in _sessions)
     sessions_rows = "".join(
         "<tr><td>%s</td><td>%s</td><td>%s</td><td style='text-align:right'>%s</td></tr>"
-        % (s["started"], s["ended"], s["ip"], s["seconds"]) for s in ledger["sessions"][:40])
+        % (x["started"], x["ended"], x["ip"], x["seconds"]) for x in _sessions[:60])
     internal_rows = "".join(
         "<tr><td>%s</td><td style='text-align:right'>%d</td></tr>" % (ip, d["events"])
         for ip, d in internal.items())
 
+    # Timeline: every record in time order with its own seal (FRE 902(14):
+    # matching hash values show a copy is an exact duplicate).
+    _tl_recs = [r for r in recs if not _ip_internal(str(r.get("ip", "")))]
+    _tl_cap = 2000 if _scope_ip else 500
+    _tl_cut = max(0, len(_tl_recs) - _tl_cap)
+    _tl_rows = "".join(
+        "<tr><td class='mono'>%s</td><td>%s</td><td>%s %s</td><td>%s</td><td style='text-align:center'>%s</td><td class='mono'>%s</td></tr>"
+        % (_hx.escape(str(r.get("ts", ""))), _hx.escape(str(r.get("ip", ""))), _hx.escape(str(r.get("method", ""))),
+           _hx.escape(str(r.get("path", ""))[:120]), _hx.escape(kbn(r.get("reason", ""))),
+           _hx.escape(str(r.get("status", "-"))), _hx.escape(str(r.get("hash", ""))))
+        for r in _tl_recs[-_tl_cap:])
+
+    if _scope_ip and _tl_recs:
+        _plain = ("%sThe address <b>%s</b> sent <b>%d</b> request%s to getinnerlight.com between <b>%s</b> and <b>%s</b> UTC. "
+                  "Every one is listed in Section II with its seal. The site answered each without giving access, "
+                  "and recorded it at the moment it happened." % (
+                      (_case_label + ". ") if _case_label else "", _scope_ip, len(_tl_recs),
+                      "" if len(_tl_recs) == 1 else "s", span_first, span_last))
+    elif _scope_ip:
+        _plain = "No attack records match the address <b>%s</b>." % _scope_ip
+    else:
+        _plain = ("This package covers every recorded case: <b>%d</b> records from <b>%d</b> outside addresses between "
+                  "<b>%s</b> and <b>%s</b> UTC." % (len(_tl_recs), len(hostile), span_first, span_last))
+
+    _cover_for = ("<br>For %s: the address %s" % (_case_label or "one case", _scope_ip)) if _scope_ip else "<br>For all recorded cases"
     body = """
 <div class="cover">
   <div class="priv">PRIVILEGED &amp; CONFIDENTIAL &mdash; ATTORNEY WORK PRODUCT<br>Prepared in anticipation of litigation</div>
   <h1>Incident &amp; Evidence Package</h1>
   <div class="who">God&rsquo;s Love for Us LLC &mdash; operator of InnerLight (getinnerlight.com)<br>
-  Prepared %s by the InnerLight evidence system</div>
-  <div class="toc">Contents: I. Incident Summary &middot; II. Evidence Integrity Certification &middot;
-  III. Attacker Exhibits &amp; Preservation Letters &middot; IV. Loss Documentation &middot;
-  V. Applicable Statutes &amp; Referral Paths &middot; VI. Requested Actions of Counsel &middot; Appendix</div>
+  Prepared %s by the InnerLight evidence system%s</div>
+  <div class="toc">Contents: I. Summary &middot; II. Timeline of Records &middot; III. Evidence Integrity &amp; Method &middot;
+  IV. Source Exhibits &amp; Preservation Letters &middot; V. Handling &amp; Time Log &middot; VI. Other Possible Explanations &middot;
+  VII. Applicable Statutes &amp; Referral Paths &middot; VIII. Requested Actions of Counsel &middot; Appendix</div>
 </div>
 
-<section><h2>I. INCIDENT SUMMARY</h2>
+<section><h2>I. SUMMARY</h2>
+<p>%s</p>
 <p>InnerLight is a free, anonymous crisis-support service. Between <b>%s</b> and
 <b>%s</b> (UTC), its defense systems documented <b>%d</b> security events from
-<b>%d</b> distinct external hostile sources. The conduct consists of repeated
+<b>%d</b> distinct external hostile source%s. The conduct consists of repeated
 unauthorized access attempts: probing decoy administrative interfaces, decoy
 credential files, and authentication surfaces, and continued attempts while
 locked out. No decoy is linked from any legitimate page; only automated attack
 tooling or deliberate intrusion attempts reach them. Each event was recorded at
-the moment it occurred into a tamper-evident log described in Section II.</p></section>
+the moment it occurred into a tamper-evident log described in Section III.</p></section>
 
-<section><h2>II. EVIDENCE INTEGRITY CERTIFICATION</h2>
-<p>Each record in the evidence log carries the SHA-256 hash of the preceding
-record and a SHA-256 hash of its own canonical content. Any alteration,
-insertion, or deletion breaks the chain visibly at the exact record affected.</p>
+<section><h2>II. TIMELINE OF RECORDS</h2>
+<p>Every record%s in time order (UTC). The last column is the record&rsquo;s own SHA-256 seal.
+Records are metadata only: no visitor&rsquo;s words are ever recorded.%s</p>
+<table class="conduct tl"><tr><th>Time (UTC)</th><th>Source</th><th>Request</th><th>Defense engaged</th><th>Answer</th><th>Seal (SHA-256)</th></tr>%s</table></section>
+
+<section><h2>III. EVIDENCE INTEGRITY &amp; METHOD</h2>
+<p><b>How records were collected.</b> The web application writes one record for each security event at the
+moment it happens: time, source address (from the hosting network&rsquo;s protected header where present),
+request method and path, the answer given, the defense engaged, and the program name the sender gave.
+<b>How records are sealed.</b> Each record carries the SHA-256 hash of the preceding record and a SHA-256
+hash of its own canonical content. Any alteration, insertion, or deletion breaks the chain visibly at the
+exact record affected. Making this package reads the records and changes none of them.</p>
 <table class="meta">
 <tr><th>Records in evidence file</th><td>%d</td></tr>
 <tr><th>Chain verification</th><td><b>%s</b></td></tr>
 <tr><th>Verification method</th><td>SHA-256 hash chain, verified from earliest retained record</td></tr>
 <tr><th>Package fingerprint</th><td class="mono">PKG_HASH_PLACEHOLDER</td></tr>
-</table></section>
+</table>
+<p><b>Certification.</b> Under Federal Rule of Evidence 902(13) and 902(14), records generated by an electronic
+process, and copies identified by matching hash values, can be self-authenticating when accompanied by a
+written certification of a qualified person. This package supplies the hash values and the chain result;
+the certification itself must be made by a qualified person and is not part of this package.</p></section>
 
-<section><h2>III. ATTACKER EXHIBITS &amp; PRESERVATION LETTERS</h2>
-<p>%d exhibits follow, one per external hostile source, ordered by event count.
+<section><h2>IV. SOURCE EXHIBITS &amp; PRESERVATION LETTERS</h2>
+<p>%d exhibit%s follow%s, one per external hostile source, ordered by event count.
 Network ownership is drawn from public registration records (RDAP). An IP
 address is an investigative lead, not a person; identification of account
 holders proceeds through counsel via preservation demand and subpoena.</p></section>
 %s
 
-<section><h2>IV. LOSS DOCUMENTATION</h2>
-<p>%s</p>
+<section><h2>V. HANDLING &amp; TIME LOG</h2>
+<p>Who handled the evidence and when: each session below was recorded by the system while the founder
+worked in the Security room%s. %s</p>
 <table class="conduct"><tr><th>Session start</th><th>End</th><th>Target</th><th>Seconds</th></tr>%s</table>
-<p><b>Total documented response time: %s hours</b> (%d seconds) across %d sessions.
+<p><b>Total documented response time%s: %.2f hours</b> (%d seconds) across %d session%s.
 Machine-side defense engagements: %d documented events. Rates to be applied by counsel.</p></section>
 
-<section><h2>V. APPLICABLE STATUTES &amp; REFERRAL PATHS</h2>
+<section><h2>VI. OTHER POSSIBLE EXPLANATIONS</h2>
+<ul>
+<li>An address can be shared by many people (a workplace, a mobile carrier, a public network) or rented by the hour
+from a hosting company or a privacy service. The account holder may not be the person who sent the requests.</li>
+<li>Some automated scanners are run by researchers or security companies that survey the whole internet. The pattern
+of requests (decoys, credential files, continued attempts while locked out) is recorded so counsel can weigh this.</li>
+<li>A wrong-password record can be the owner mistyping. Sign-ins the owner confirmed as their own are excluded from exhibits.</li>
+</ul></section>
+
+<section><h2>VII. APPLICABLE STATUTES &amp; REFERRAL PATHS</h2>
 <pre class="stat">%s</pre></section>
 
-<section><h2>VI. REQUESTED ACTIONS OF COUNSEL</h2>
+<section><h2>VIII. REQUESTED ACTIONS OF COUNSEL</h2>
 <ol>
 <li>Review this package and the underlying hash-chained evidence file.</li>
+<li>Arrange the written certification of a qualified person if the records are to be offered under FRE 902(13)/(14).</li>
 <li>Issue the enclosed preservation letters to the identified network owners.</li>
 <li>File FBI IC3 complaint (ic3.gov) and evaluate CISA incident report.</li>
 <li>Evaluate John Doe civil complaint(s) under CFAA &sect;1030(g) and Cal. Penal Code &sect;502(e), with ISP subpoenas to unmask account holders.</li>
@@ -27648,38 +27809,76 @@ Machine-side defense engagements: %d documented events. Rates to be applied by c
 (e.g., development probes, in-network infrastructure). They are excluded from
 actionable exhibits and included here only for completeness of the record.</p>
 <table class="conduct"><tr><th>Address</th><th>Events</th></tr>%s</table></section>
-""" % (prepared, span_first, span_last, len(recs), len(hostile),
-       len(lines), ("INTACT from earliest retained record" if intact else ("BROKEN at record %s" % break_at)),
-       len(exhibits), "".join(exhibits),
-       ledger["basis"], sessions_rows, ledger["total_hours"], ledger["total_seconds"],
-       len(ledger["sessions"]), len(recs), _LEGAL_STATUTES, internal_rows or "<tr><td colspan=2>none</td></tr>")
+""" % (prepared, _cover_for,
+       _plain, span_first, span_last, len(recs), len(hostile), "" if len(hostile) == 1 else "s",
+       (" for this address" if _scope_ip else ""),
+       ((" The %d oldest records are not repeated here; they are in the evidence file." % _tl_cut) if _tl_cut else ""),
+       _tl_rows or "<tr><td colspan=6>none</td></tr>",
+       len(lines), _sec_chain_words(lines, intact, break_at),
+       len(exhibits), "" if len(exhibits) == 1 else "s", "s" if len(exhibits) == 1 else "",
+       "".join(exhibits),
+       (" on this address" if _scope_ip else ""), ledger["basis"], sessions_rows or "<tr><td colspan=4>No sessions recorded yet.</td></tr>",
+       (" on this address" if _scope_ip else ""), _sess_secs / 3600.0, _sess_secs, len(_sessions), "" if len(_sessions) == 1 else "s",
+       len(recs), _LEGAL_STATUTES, internal_rows or "<tr><td colspan=2>none</td></tr>")
 
     pkg_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
     body = body.replace("PKG_HASH_PLACEHOLDER", pkg_hash)
+
+    # Screen-only bar at the top: names the case, puts the actions first.
+    # It is added after the fingerprint and never prints.
+    if _scope_ip:
+        _for = ("This package is for <b>%s</b>: the address <b>%s</b> (%d record%s, %s to %s UTC)."
+                % (_case_label or "one case", _scope_ip, len(recs), "" if len(recs) == 1 else "s",
+                   (span_first or "-")[:19].replace("T", " "), (span_last or "-")[:19].replace("T", " ")))
+        if recs and not hostile:
+            _for = ("The address <b>%s</b> belongs to InnerLight's own hosting network, so it gets no exhibit. "
+                    "Its %d record%s listed in the Appendix." % (_scope_ip, len(recs), " is" if len(recs) == 1 else "s are"))
+        elif not recs:
+            _for = ("No saved attack records match the address <b>%s</b>, so this package has no exhibit "
+                    "for it. Its records may have been sign-ins, which are kept but are not attacks." % _scope_ip)
+    else:
+        _for = "This package is for <b>all cases</b> (%d record%s from %d address%s)." % (
+            len(recs), "" if len(recs) == 1 else "s", len(hostile), "" if len(hostile) == 1 else "es")
+    topbar = ('<div class="topbar"><div class="tb-in"><div class="tb-for">%s</div>'
+              '<div class="tb-btns"><button class="tb-btn tb-main" onclick="window.print()">Print or save as PDF</button>'
+              '<a class="tb-btn" href="%s">&larr; Back to %s</a>%s</div>'
+              '<div class="tb-note">Your lawyer reads everything below this bar. The bar itself does not print.</div></div></div>'
+              % (_for, _back, (_case_label or "Security"),
+                 ('<a class="tb-btn" href="/watch/legal/package?back=room">Package for all cases</a>' if _scope_ip else "")))
 
     return """<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incident &amp; Evidence Package &mdash; InnerLight</title>
 <style>
- body { font-family: Georgia, 'Times New Roman', serif; color:#1a1a1a; background:#f2efe9; margin:0; }
+ body { font-family: Georgia, 'Times New Roman', serif; color:#1a1a1a; background:#eef0f6; margin:0; }
+ .topbar { background:#ffffff; border-bottom:2px solid #c9cdf5; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+ .tb-in { max-width:820px; margin:0 auto; padding:12px 16px; }
+ .tb-for { font-size:16px; color:#1b2559; line-height:1.4; }
+ .tb-btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+ .tb-btn { display:inline-flex; align-items:center; min-height:46px; border-radius:12px; padding:10px 14px; font-size:15px; font-weight:800;
+           border:2px solid #c9cdf5; background:#fff; color:#4b2fd6; text-decoration:none; cursor:pointer; font-family:inherit; }
+ .tb-main { background:#e0338f; border-color:#e0338f; color:#fff; }
+ .tb-note { font-size:13px; color:#55608a; margin-top:6px; }
  .page { max-width: 820px; margin: 0 auto; background:#fff; padding: 56px 64px; box-shadow: 0 0 30px rgba(0,0,0,.15); }
- .priv { text-align:center; font-size:12px; letter-spacing:.12em; color:#7a1f1f; border:1.5px solid #7a1f1f; padding:8px; margin-bottom:28px; }
+ .priv { text-align:center; font-size:12px; letter-spacing:.12em; color:#8a1538; border:1.5px solid #8a1538; padding:8px; margin-bottom:28px; }
  h1 { text-align:center; font-size:26px; letter-spacing:.04em; margin:6px 0 10px; }
  .who, .toc { text-align:center; font-size:13px; color:#444; line-height:1.7; }
  .toc { margin-top:14px; font-style:italic; }
  h2 { font-size:15px; letter-spacing:.08em; border-bottom:1.5px solid #1a1a1a; padding-bottom:5px; margin:34px 0 12px; }
  h3 { font-size:13px; letter-spacing:.05em; margin:18px 0 8px; }
  p, li { font-size:13.5px; line-height:1.75; }
- table { border-collapse: collapse; width:100%%; font-size:12.5px; margin:8px 0; }
+ table { border-collapse: collapse; width:100%; font-size:12.5px; margin:8px 0; }
  .meta th { text-align:left; width:250px; color:#444; font-weight:normal; }
- .meta th, .meta td, .conduct th, .conduct td { border:1px solid #cfc9bd; padding:6px 10px; }
- .conduct th { background:#efe9dc; text-align:left; }
- .letter { border:1px solid #cfc9bd; background:#faf8f3; padding:14px 18px; font-size:12.5px; line-height:1.8; }
- .stat { white-space: pre-wrap; font-family: Georgia, serif; font-size:12.5px; line-height:1.7; background:#faf8f3; border:1px solid #cfc9bd; padding:14px; }
+ .meta th, .meta td, .conduct th, .conduct td { border:1px solid #c8ccd8; padding:6px 10px; }
+ .conduct th { background:#eef0f6; text-align:left; }
+ .letter { border:1px solid #c8ccd8; background:#f7f8fb; padding:14px 18px; font-size:12.5px; line-height:1.8; }
+ .stat { white-space: pre-wrap; font-family: Georgia, serif; font-size:12.5px; line-height:1.7; background:#f7f8fb; border:1px solid #c8ccd8; padding:14px; }
  .mono { font-family: monospace; font-size:11px; word-break: break-all; }
  .exhibit { page-break-before: always; }
- @media print { body { background:#fff; } .page { box-shadow:none; padding:24px 8px; } }
-</style></head><body><div class="page">""" + body + "</div></body></html>"
+ .tl td, .tl th { font-size:11px; padding:4px 6px; vertical-align:top; }
+ @media (max-width:600px) { .page { padding: 28px 18px; } .meta th { width:auto; } }
+ @media print { body { background:#fff; } .topbar { display:none; } .page { box-shadow:none; padding:24px 8px; } }
+</style></head><body>""" + topbar + """<div class="page">""" + body + "</div></body></html>"
 
 @app.route("/api/admin/legal/evidence")
 def api_admin_legal_evidence():
@@ -27740,7 +27939,8 @@ def api_admin_legal_evidence():
     return jsonify({
         "prepared": utc_now(),
         "loss_documentation": _legal_ledger(),
-        "chain": {"records": len(lines), "intact": intact, "first_break_index": break_at},
+        "chain": dict({"records": len(lines), "intact": intact, "first_break_index": break_at},
+                       **({} if intact else {"detail": _sec_chain_detail(lines)})),
         "dossiers": dossiers,
         "statutes": _LEGAL_STATUTES,
         "narrative": ("InnerLight is a free crisis-support service operated by God's Love "
