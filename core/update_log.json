@@ -2548,6 +2548,13 @@
    "kind": "Rebuilt",
    "what": "Make a song was rebuilt from scratch. The song starts as soon as it opens and changes right away, at the same place, when you tap anything. There are now 16 feelings in four groups (Rest, Warmth, Light and Dream) plus Pick for me, up to 3 instruments on the tune and up to 3 on the voice that sings with it, from 28 instruments, ready blends, and a Hear button on every instrument. Play, New song, Save, Undo and Talk to a person sit at the top, the parts of the song are big tabs with tiles, saved songs are in My songs, and stars are given for trying things and never taken away. Before any sound plays, the site now checks that sound is really coming out of the speakers, and if the sound path has stopped (for example after the speakers or headphones change), it rebuilds it by itself. Made music now plays as loud as the songs, and the volume slider goes 4 dB higher at the top and starts 12 dB louder. The gentle redirect toward a real person after the first song, sooner after each song, and the 15-minute rest are unchanged. Every new word is in all 14 languages.",
    "why": "The founder found that no music played in Make a song, that its Hear buttons made no sound, that it offered only 4 feelings and one instrument per part, and that the music at its loudest was far too low. The site's records showed the instruments reached his computer and the songs started, so the sound was stopping on the way to the speakers; the browser does not always tell a page when that happens. Made music was also measured 5 to 10 dB softer than the songs. Research on browser sound, music and feelings, blending several instruments, live previews, and choices under stress shaped every part. It runs in the visitor's own browser at no cost."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "The Watch: all-time totals for Sessions and Human handoffs",
+   "kind": "Added",
+   "what": "The Sessions and Human handoffs numbers in At a glance on the founder's Watch now each show a second line with the total since the first day the site recorded, and that date. The 14-day number is now labeled Last 14 days. Pressing either number opens a window with both totals and a sentence ready to copy for an application, with a Copy button. The sentence says plainly what is counted: a session is one visit, so a person who comes back counts again, and a handoff is a tap toward a real person such as a provider or 988.",
+   "why": "The founder needs numbers since launch for a state fund application. Standard web measurement defines a session as one visit, separate from unique people, and research on digital mental health tools asks that every count say what it counts and from when."
   }
  ]
 }

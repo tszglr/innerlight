@@ -380,9 +380,21 @@ def _fmt(v, unit):
     return str(int(v))
 
 
-def glance_tiles(totals):
-    """The six numbers. Each is a button. totals: key -> formatted text."""
+def _since_label(key, long=False):
+    try:
+        import datetime as _dt
+        d = _dt.date(int(key[0:4]), int(key[5:7]), int(key[8:10]))
+        return d.strftime("%B " if long else "%b ") + str(d.day) + (d.strftime(", %Y") if long else "")
+    except Exception:
+        return str(key)
+
+
+def glance_tiles(totals, alltime=None):
+    """The six numbers. Each is a button. totals: key -> formatted text.
+    alltime (Dec 22 2026): key -> (count, first day recorded), shown under the
+    14-day number as an all-time total since that first day."""
     e = _h.escape
+    alltime = alltime or {}
     out = ['<a class="num w-kpi" href="#open=sec-live" data-kpi="live" style="--kc:var(--look)">'
            '<span class="go">&rsaquo;</span><span class="n"><span id="kpi-live-n">0</span></span>'
            '<span class="t">Live right now</span><span class="kpi-s">people in a session</span></a>']
@@ -390,16 +402,26 @@ def glance_tiles(totals):
     for key, label, sub, col, unit, how, line, rel in GLANCE:
         out.append('<a class="num w-kpi" href="#n=%s" data-kpi="%s" style="--kc:%s">'
                    '<span class="go">&rsaquo;</span><span class="n"><span id="%s">%s</span></span>'
-                   '<span class="t">%s</span><span class="kpi-s">%s</span></a>'
-                   % (key, key, col, ids[key], totals.get(key, "&mdash;"), e(label), e(sub)))
+                   '<span class="t">%s</span><span class="kpi-s">%s</span>%s</a>'
+                   % (key, key, col, ids[key], totals.get(key, "&mdash;"), e(label), e(sub),
+                      ('<span class="kpi-all">All time: <b>{:,}</b> since {}</span>'.format(alltime[key][0], e(_since_label(alltime[key][1])))
+                       if key in alltime and alltime[key][1] else "")))
     return "".join(out)
 
 
-def glance_views(days, series, totals, extra=None):
+ALLTIME_LINE = {
+    "sess": "Since {since}, InnerLight has held {n} sessions. A session is one visit, so a person who came back twice counts twice.",
+    "hand": "Since {since}, people tapped toward a real person {n} times: a provider, 988 or another human bridge.",
+}
+
+
+def glance_views(days, series, totals, extra=None, alltime=None):
     """One window for each number: the 14 days, newest first, each with a bar,
-    then the tools that hold the full detail."""
+    then the tools that hold the full detail. With alltime, the window also
+    opens with the all-time total and one plain sentence ready to copy."""
     e = _h.escape
     extra = extra or {}
+    alltime = alltime or {}
     out = []
     for key, label, sub, col, unit, how, line, rel in GLANCE:
         vals = series.get(key, {})
@@ -414,21 +436,35 @@ def glance_views(days, series, totals, extra=None):
                         '<b class="g-v">%s</b></div>' % (_day_label(d), w, _fmt(v, unit) if v is not None else "&mdash;"))
         if not rows:
             rows.append('<div class="w-calm">Nothing recorded in the last 14 days yet.</div>')
-        tot_word = "Total" if how == "sum" else "Average across the 14 days"
+        tot_word = "Last 14 days" if how == "sum" else "Average across the 14 days"
         links = "".join(_row(_BYID[t]) for t in rel if t in _BYID)
         out.append(
             '<div class="w-view g-view" id="v-n-%s" style="--tc:%s" role="dialog" aria-modal="true" aria-labelledby="gt-%s">'
             '<div class="t-head"><a class="t-back" href="#today" data-back="1">&lsaquo; The Watch</a>'
             '<div class="t-title"><div><h1 id="gt-%s">%s</h1><p>%s</p></div></div></div>'
             '<div class="t-body">'
-            '<div class="g-total"><span>%s</span><b>%s</b></div>'
+            '<div class="g-total"><span>%s</span><b>%s</b></div>%s'
             '<section class="panel"><div class="ph"><h2>Day by day</h2><span class="sub">Newest first. Counts only, never names.</span></div>'
             '<div class="g-days">%s</div>%s</section>'
             '<section class="panel"><div class="ph"><h2>The full detail</h2><span class="sub">The tools that hold everything behind this number.</span></div>'
             '<div class="w-rows">%s</div></section></div></div>'
-            % (key, col, key, key, e(label), e(line), tot_word, totals.get(key, "&mdash;"), "".join(rows),
+            % (key, col, key, key, e(label), e(line), tot_word, totals.get(key, "&mdash;"), _alltime_box(key, alltime), "".join(rows),
                extra.get(key, ""), links))
     return "".join(out)
+
+
+def _alltime_box(key, alltime):
+    if key not in alltime or not alltime[key][1]:
+        return ""
+    e = _h.escape
+    n, first = alltime[key]
+    sent = ALLTIME_LINE.get(key, "").format(since=_since_label(first, True), n="{:,}".format(n))
+    return ('<div class="g-total g-all"><span>All time, since %s</span><b>%s</b></div>'
+            '<section class="panel g-copy"><div class="ph"><h2>Ready to copy</h2>'
+            '<span class="sub">For an application or a report. Counted from the first day the site recorded.</span></div>'
+            '<p class="g-sent" id="g-sent-%s">%s</p>'
+            '<button type="button" class="b sm" data-copy="g-sent-%s">Copy this sentence</button></section>'
+            % (e(_since_label(first, True)), "{:,}".format(n), key, e(sent), key))
 
 
 def top_bar():
@@ -522,6 +558,10 @@ _SHELL_CSS = r"""
  a.num{ display:block; text-decoration:none; color:var(--ink); }
  a.num .n{ color:var(--kc); }
  a.num .kpi-s{ display:block; font-size:12.5px; color:var(--faint); }
+ a.num .kpi-all{ display:block; font-size:12.5px; color:var(--soft); margin-top:4px; padding-top:4px; border-top:1px solid var(--line); }
+ a.num .kpi-all b{ color:var(--ink); }
+ .g-total.g-all{ border-color:var(--ok); }
+ .g-sent{ font-size:15.5px; margin:0 0 10px; background:var(--panel2); border-radius:12px; padding:10px 12px; }
  a.num:hover{ border-color:var(--kc); }
  a.num .dot{ display:none; }
  /* every room and tool, in tiles */
@@ -642,6 +682,14 @@ JS = r"""
   var byId = {}; DATA.tools.forEach(function(t){ byId[t.id] = t; });
   function $(id){ return document.getElementById(id); }
   function store(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+  // Copy this sentence (all-time totals, Dec 22 2026)
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-copy]') : null; if(!b) return;
+    var el = $(b.getAttribute('data-copy')); if(!el) return;
+    var txt = el.textContent, done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy this sentence'; }, 2200); };
+    try{ navigator.clipboard.writeText(txt).then(done, function(){ selectIt(el); }); }catch(e){ selectIt(el); }
+    function selectIt(n){ try{ var r = document.createRange(); r.selectNodeContents(n); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selected: press Copy'; }catch(e2){} }
+  });
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 
   /* hello and date */
