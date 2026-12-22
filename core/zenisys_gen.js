@@ -705,6 +705,35 @@
     }
     if (S.fx === 'ocean' && exclude.indexOf('ocean') === -1) for (b = 0; b < bars; b += 8) push('ocean', b * BPB, 16, 0, 0.5, 'fx');
 
+    // the person's extra instruments (the song creator): up to two more on the tune and two more on the voice with it.
+    // Each extra plays the same line, softer than the one before it (followers sit softer than the lead), inside its own range.
+    // A plucked or struck extra under a held line plays an octave up, as a sparkle, where it fits.
+    var moreOf = function (list, not) { return (Array.isArray(list) ? list : []).filter(function (x, i, a) { return usable(x) && a.indexOf(x) === i && x !== not; }).slice(0, 2); };
+    var tuneMore = moreOf(ob.melodyMore, band.melody), voiceMore = moreOf(ob.secondMore, band.counter);
+    var layerOn = function (part, base, extras) {
+      if (!extras.length) return;
+      var src = ev.filter(function (e) { return e.part === part && (part !== 'melody' || e.inst === base || e.inst === band.melody2); });
+      var held = base && INST[base] && INST[base].sus;
+      extras.forEach(function (x, k) {
+        var R = INST[x].range, up = held && !INST[x].sus ? 12 : 0, cut = dbv(k === 0 ? -6 : -8);
+        src.forEach(function (e) {
+          var n = e.midi + up;
+          if (up && n > R[1]) n -= 12;
+          while (n < R[0]) n += 12;
+          while (n > R[1]) n -= 12;
+          if (n < R[0]) return;
+          if (part === 'counter') {   // the voice with it stays below the tune
+            var top = null; ev.forEach(function (m) { if (m.part === 'melody' && Math.abs(m.t - e.t) < 0.01) top = top == null ? m.midi : Math.max(top, m.midi); });
+            if (top != null && n >= top) n -= 12;
+            if (n < R[0]) return;
+          }
+          push(x, e.t, e.dur, n, e.vel * cut, part);
+        });
+      });
+    };
+    layerOn('melody', band.melody, tuneMore);
+    layerOn('counter', band.counter, voiceMore);
+
     // ----- shape and safety -----
     // section loudness, smoothed so nothing jumps
     var secDbAtBar = [];
@@ -747,13 +776,15 @@
       tempoBias: bias, density: densityUser, brightness: bright };
     if (opts.band) recipe.band = { melody: ob.melody || null, pad: ob.pad || null, bass: ob.bass || null, color: ob.color || null };
     if (opts.band && ob.second) recipe.band.second = ob.second;
+    if (opts.band && tuneMore.length) recipe.band.melodyMore = tuneMore.slice();
+    if (opts.band && voiceMore.length) recipe.band.secondMore = voiceMore.slice();
     Object.keys(ext).forEach(function (k) { if (ext[k] != null) recipe[k] = ext[k]; });
     return {
       v: 2, engine: ENGINE, seed: seed, lane: laneName, style: styleName, name: S.name, levelDb: S.level || 0, mode: 'major', key: key,
       bpm: +bpm.toFixed(2), endBpm: +endBpm.toFixed(2), bars: bars, form: form.map(function (f) { return f[0]; }),
       progression: chordsByBar.map(function (c) { return c.tok; }), band: band, insts: Object.keys(insts),
       length: +secOf(totalBeats).toFixed(3), events: out, recipe: recipe,
-      band: { melody: band.melody, pad: padInst, bass: band.bass, color: band.color, second: band.counter || null },
+      band: { melody: band.melody, pad: padInst, bass: band.bass, color: band.color, second: band.counter || null, melodyMore: tuneMore.slice(), secondMore: voiceMore.slice() },
       parts: out.reduce(function (o, e) { o[e.part] = 1; return o; }, {})
     };
   }
@@ -865,13 +896,15 @@
     list.forEach(function (g) { try { g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.linearRampToValueAtTime(0.0001, now + sec); } catch (e) {} });
     if (!keep) setTimeout(function () { list.forEach(function (g) { try { g.disconnect(); } catch (e) {} }); }, sec * 1000 + 500);
   }
+  var MAKEUP_DB = 5;
   function Player(ctx, dest, base, more) {
     this.ctx = ctx; this.dest = dest;
     this.base = (base || '/audio/inst/').replace(/\/?$/, '/');
     this.more = more || ['manifest.json', 'manifest2.json'];   // the first instruments, then the orchestra
     this.man = null; this.buffers = {}; this.loading = {}; this.fileBase = {};
     // master: a gentle low cut and high cut (no rumble, no harsh highs), then the room
-    this.out = ctx.createGain(); this.out.gain.value = 1;
+    // made music is written softer than the songs (about -21 to -26 LUFS): 5 dB of makeup brings it near the songs' -16 LUFS
+    this.out = ctx.createGain(); this.out.gain.value = Math.pow(10, MAKEUP_DB / 20);
     this.hp = ctx.createBiquadFilter ? ctx.createBiquadFilter() : null;
     this.lp = ctx.createBiquadFilter ? ctx.createBiquadFilter() : null;
     var tail = this.out;
@@ -882,7 +915,7 @@
     // a safety ceiling: it only acts if a rare chord would come within 3 dB of the top, so nothing can ever jump out
     this.limit = ctx.createDynamicsCompressor ? ctx.createDynamicsCompressor() : null;
     if (this.limit) {
-      try { this.limit.threshold.value = -4; this.limit.knee.value = 2; this.limit.ratio.value = 20; this.limit.attack.value = 0.003; this.limit.release.value = 0.3; } catch (e) {}
+      try { this.limit.threshold.value = -2; this.limit.knee.value = 2; this.limit.ratio.value = 20; this.limit.attack.value = 0.003; this.limit.release.value = 0.3; } catch (e) {}
       tail.connect(this.limit); tail = this.limit;
     }
     tail.connect(dest);
@@ -1015,7 +1048,7 @@
     this.piece = piece; this.pieceGain = fades; this.roleGains = roles; this.t0 = now; this.cursor = 0;
     this.session.index++; this.session.bpm = piece.endBpm; this.session.key = piece.key;
     this.history.push(piece.recipe); if (this.history.length > 50) this.history.shift();
-    if (this.onpiece) try { this.onpiece(piece); } catch (e) {}
+    if (this.onpiece && !this._quiet) try { this.onpiece(piece); } catch (e) {}
     try { if (root.dispatchEvent && root.CustomEvent) root.dispatchEvent(new root.CustomEvent('zg-piece', { detail: piece.recipe })); } catch (e) {}
   };
   Player.prototype.tick = function () {
@@ -1101,6 +1134,21 @@
     return p;
   };
   // one made piece between his songs. near = {key: the song's key as 0-11, minor: true|false, bpm: the song's beat}
+  // the song creator: swap in a changed version of the song that is playing, at the same place, with a short soft crossfade.
+  // Nothing starts over: the new version picks up the same distance through the song, on the next beat.
+  Player.prototype.morph = function (p, fade) {
+    if (!this.piece || !this.playing) return this.playPrepared(p, this.single && this.single.onEnding);
+    var ctx = this.ctx, old = this.piece, el = Math.max(0, ctx.currentTime + 0.12 - this.t0);
+    var at = Math.min(el * (p.length / Math.max(1, old.length)), Math.max(0, p.length - 10));
+    var beat = 60 / Math.max(40, p.bpm || 60); at = Math.ceil(at / beat) * beat;
+    var sg = this.single; this.single = sg ? { onEnding: sg.onEnding, fired: sg.fired } : null;
+    this._quiet = true; try { this.begin(p, fade != null ? fade : 1.2); } finally { this._quiet = false; }
+    this.t0 = this.t0 - at;
+    var ev = p.events, i = 0; while (i < ev.length && ev[i].time < at) i++; this.cursor = i;
+    return p;
+  };
+  // how far the song has played, 0 to 1 (for the line under the Play button)
+  Player.prototype.progress = function () { if (!this.piece || !this.playing) return 0; return clamp((this.ctx.currentTime - this.t0) / Math.max(1, this.piece.length), 0, 1); };
   // the piece starts in a key close to the song (same, or one step round the circle) and never faster than the song or the session
   Player.prototype.playOne = function (lane, near, onEnding) {
     var self = this;
