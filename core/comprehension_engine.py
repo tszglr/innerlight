@@ -131,10 +131,89 @@ def _api_error(e):
 PAGE_TRANSLATION_ON = False
 
 
+# ---- Daily spending limit for page translation (Dec 23, 2026) ----
+# Before the pause, a language the model could not yet write well kept being
+# paid for. Two guards now sit on top of the Dec 16 retry limits:
+#   1. a daily limit on what page translation may spend (it counts the word
+#      pieces each reply reports, at the published price), kept on the lasting
+#      disk, so no bad day can run up the bill; and
+#   2. a rest for any language whose parts keep failing (see _LANG_REST below).
+# Crisis chats and the hand-off to live help are never counted or stopped here.
+# The limit is a suggestion for the founder to change: PAGE_DAILY_LIMIT_USD.
+PAGE_DAILY_LIMIT_USD = float(os.environ.get("IL_TRANSLATE_DAILY_USD", "1.00") or 1.0)
+_PRICE_PER_MTOK = {"in": 2.00, "out": 10.00}   # the translation model's published price (US $)
+_SPEND = {"day": "", "usd": 0.0, "calls": 0}
+_SPEND_LOCK = threading.Lock()
+_SPEND_DIR = "/var/data" if os.path.isdir("/var/data") else "/tmp/il_i18n"
+
+
+def _spend_path():
+    return os.path.join(_SPEND_DIR, "i18n_spend.json")
+
+
+def _today():
+    return _time.strftime("%Y-%m-%d", _time.gmtime())
+
+
+def _spend_load():
+    if _SPEND["day"]:
+        return
+    try:
+        with open(_spend_path(), encoding="utf-8") as f:
+            got = json.load(f)
+        if isinstance(got, dict) and got.get("day"):
+            _SPEND.update({"day": str(got["day"]), "usd": float(got.get("usd", 0)), "calls": int(got.get("calls", 0))})
+    except Exception:
+        pass
+
+
+def _spend_add(data):
+    """Add one translation reply's cost to today's total."""
+    u = (data or {}).get("usage") or {}
+    usd = ((u.get("input_tokens", 0) or 0) + (u.get("cache_creation_input_tokens", 0) or 0)) * _PRICE_PER_MTOK["in"] / 1e6 \
+        + (u.get("output_tokens", 0) or 0) * _PRICE_PER_MTOK["out"] / 1e6
+    with _SPEND_LOCK:
+        _spend_load()
+        if _SPEND["day"] != _today():
+            _SPEND.update({"day": _today(), "usd": 0.0, "calls": 0})
+        before = _SPEND["usd"]
+        _SPEND["usd"] = round(_SPEND["usd"] + usd, 5)
+        _SPEND["calls"] += 1
+        if before < PAGE_DAILY_LIMIT_USD <= _SPEND["usd"]:
+            print("[comprehension] page translation reached today's limit ($%.2f); "
+                  "it waits until tomorrow (UTC)" % PAGE_DAILY_LIMIT_USD)
+        try:
+            os.makedirs(_SPEND_DIR, exist_ok=True)
+            with open(_spend_path() + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(_SPEND, f)
+            os.replace(_spend_path() + ".tmp", _spend_path())
+        except Exception:
+            pass
+
+
+def spend_today():
+    """Today's page-translation spending, for The Watch: {day, usd, calls, limit}."""
+    with _SPEND_LOCK:
+        _spend_load()
+        if _SPEND["day"] != _today():
+            return {"day": _today(), "usd": 0.0, "calls": 0, "limit": PAGE_DAILY_LIMIT_USD}
+        return dict(_SPEND, limit=PAGE_DAILY_LIMIT_USD)
+
+
+def over_daily_limit():
+    return spend_today()["usd"] >= PAGE_DAILY_LIMIT_USD
+
+
+def account_paused():
+    """True only while the AI account itself has a problem, or today's page
+    translation limit is used up (not the founder's on/off switch)."""
+    return _time.time() < _API_PAUSE_UNTIL or over_daily_limit()
+
+
 def api_paused():
-    """True while page translation is paused: switched off by the founder, or
-    paused because of an account problem."""
-    return (not PAGE_TRANSLATION_ON) or _time.time() < _API_PAUSE_UNTIL
+    """True while page translation is paused: switched off by the founder,
+    paused because of an account problem, or today's limit is used up."""
+    return (not PAGE_TRANSLATION_ON) or account_paused()
 
 
 def api_last_error():
@@ -593,6 +672,10 @@ def judge_html_with_notes(src_html, out_html, ui_lang):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.loads(r.read().decode("utf-8"))
+        _spend_add(data)
+        if data.get("stop_reason") == "refusal":
+            print(f"[comprehension] judge declined ({ui_lang}); part not scored")
+            return None, []
         text = ""
         for p in data.get("content", []):
             if p.get("type") == "text":
@@ -657,10 +740,14 @@ def _ask_page_model(system, user_text, ui_lang, timeout=180):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8"))
         _meter(data)
+        _spend_add(data)
         if data.get("stop_reason") == "max_tokens":
             # Truncated output is a hard failure: a half-written part must
             # never be treated as a translation.
             print(f"[comprehension] page translation truncated ({ui_lang}); needs chunking")
+            return None
+        if data.get("stop_reason") == "refusal":
+            print(f"[comprehension] page translation declined by the model ({ui_lang}); part kept in English")
             return None
         out = ""
         for p in data.get("content", []):
@@ -902,6 +989,64 @@ def _tries_note(lang, sha, score, ok):
             print(f"[comprehension] tries save failed ({lang}): {str(e)[:100]}")
 
 
+# ---- A rest for a language that keeps failing (Dec 23, 2026) ----
+# The Dec 16 limit gives each part 2 rounds. But every push adds new parts
+# (the newest Updates entry), so a language the model cannot yet write to the
+# 0.8 bar (Tongan scored 0.05 to 0.50) still paid for 2 rounds of every new
+# part, every push. Now, when a language's last _LANG_REST_AFTER tries in a row
+# all fell short, the language rests for _LANG_REST_DAYS: no new parts are
+# sent. After the rest, one part is tried; a pass ends the rest, a miss starts
+# a new one. Parts already translated keep showing the whole time.
+_LANG_REST_AFTER = 6
+_LANG_REST_DAYS = 7
+_LANG_STREAK = None        # lang -> {"miss": n, "rest_until": t}
+
+
+def _streak_path():
+    return os.path.join(_CHUNK_DIR, "i18n_lang_rest.json")
+
+
+def _streaks():
+    global _LANG_STREAK
+    if _LANG_STREAK is None:
+        try:
+            with open(_streak_path(), encoding="utf-8") as f:
+                got = json.load(f)
+            _LANG_STREAK = got if isinstance(got, dict) else {}
+        except Exception:
+            _LANG_STREAK = {}
+    return _LANG_STREAK
+
+
+def _streak_note(lang, ok):
+    with _CHUNK_LOCK:
+        st = _streaks()
+        rec = st.get(lang) or {"miss": 0, "rest_until": 0}
+        if ok:
+            rec = {"miss": 0, "rest_until": 0}
+        else:
+            rec["miss"] = int(rec.get("miss", 0)) + 1
+            if rec["miss"] >= _LANG_REST_AFTER:
+                rec["rest_until"] = _time.time() + _LANG_REST_DAYS * 86400
+                rec["miss"] = _LANG_REST_AFTER - 1   # after the rest, one more miss starts a new rest
+                print(f"[comprehension] {lang}: {_LANG_REST_AFTER} tries in a row fell short; "
+                      f"resting {_LANG_REST_DAYS} days before trying again")
+        st[lang] = rec
+        try:
+            os.makedirs(_CHUNK_DIR, exist_ok=True)
+            with open(_streak_path() + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(st, f)
+            os.replace(_streak_path() + ".tmp", _streak_path())
+        except Exception as e:
+            print(f"[comprehension] rest save failed ({lang}): {str(e)[:100]}")
+
+
+def language_resting(lang):
+    """True while a language is resting after repeated misses."""
+    rec = _streaks().get(lang) or {}
+    return _time.time() < float(rec.get("rest_until", 0) or 0)
+
+
 def translate_html_chunked_partial(html, ui_lang, threshold=0.8):
     """Translate a page of ANY size part by part, and put the page together
     from whatever parts passed the bar. A part that did not pass (yet) stays
@@ -937,7 +1082,7 @@ def translate_html_chunked_partial(html, ui_lang, threshold=0.8):
                 english.append([i + 1, rec[2]])
                 out_parts.append(ch)
                 continue
-            if api_paused() or _time.time() - rec[1] < _CHUNK_RETRY_AFTER:
+            if api_paused() or language_resting(ui_lang) or _time.time() - rec[1] < _CHUNK_RETRY_AFTER:
                 waiting += 1
                 english.append([i + 1, rec[2]])
                 out_parts.append(ch)
@@ -946,9 +1091,11 @@ def translate_html_chunked_partial(html, ui_lang, threshold=0.8):
             if out:
                 _chunk_save(ui_lang, sha, out)
                 _tries_note(ui_lang, sha, score, True)
+                _streak_note(ui_lang, True)
             else:
                 if score is not None or not api_paused():
                     _tries_note(ui_lang, sha, score, False)
+                    _streak_note(ui_lang, False)
                 n = (tries.get(sha) or [0])[0]
                 if n >= _CHUNK_MAX_ROUNDS:
                     stopped += 1

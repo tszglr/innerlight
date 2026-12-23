@@ -2569,6 +2569,13 @@
    "kind": "Fixed",
    "what": "Every 988, 911 and other phone button on the site was a phone-call link. A phone dials it, but a computer has no phone to dial, so on a computer the red 988 button did nothing. Now every number button goes through one shared Help now helper. On a phone, it still calls right away, and if the call does not open, the choices come up on their own. On a computer or tablet, the button opens the choices at the top of the screen: chat with 988 in a new tab, call or text 988 from your phone by pointing its camera at a code, call from the computer if it can make calls, and 911 for danger. More ways are listed too: Veterans, Deaf and hard of hearing, Spanish, and Crisis Text Line. Every word is written in all 14 site languages, so it costs nothing to run.",
    "why": "A person reaching for help must never press a button that does nothing. The founder found this on his own computer."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Provider sign-up in every language, steadier translations, nature sounds you can choose, and Tongan resting until February 12",
+   "kind": "Improved",
+   "what": "The provider sign-up page now has every one of InnerLight's languages. Every word on it was translated, including the choices, the review step and the error messages, while the answers a provider sends still arrive in English so they can be checked. A language shows only after the site's own checker passes its whole translation; until then that language sees the page in English. Translations also got two new safeguards: a language that keeps failing rests for a week instead of being retried every half hour, and the site stops asking for translations once a set daily spending amount is reached. The nature sounds on the home page now keep playing when a visitor changes the language. The leaf button now opens a choice of eight nature sounds, and a visitor can pick up to three to play together, or let the sound follow the photo. Tongan, the one language the translation kept failing on, is off every language menu until February 12, 2027. Until then a Tongan link shows the page in English, and on that day Tongan comes back on its own.",
+   "why": "The founder noticed the provider sign-up page was only in English and asked for it in every language, asked that the known translation problem be fixed quickly without wasting credit, and noticed the birds and other nature sounds stopped as soon as the language changed. He asked that the sound never stop and that visitors can choose more than one nature sound. He chose to take the language that does not work off the site until February 12."
   }
  ]
 }

@@ -1308,9 +1308,9 @@ PUBLIC_PAGE = """
             <a href="#" onclick="setLang('bn');return false;" data-langbtn="bn" style="text-decoration:none;">বাংলা</a>
             <span>&middot;</span>
             <a href="#" onclick="setLang('tl');return false;" data-langbtn="tl" style="text-decoration:none;">Tagalog</a>
-            <span>&middot;</span>
+            {% if not il_lang_off('to') %}<span>&middot;</span>
             <a href="#" onclick="setLang('to');return false;" data-langbtn="to" style="text-decoration:none;">lea faka-Tonga</a>
-            <span>&middot;</span>
+            {% endif %}            <span>&middot;</span>
             <a href="#" onclick="setLang('sw');return false;" data-langbtn="sw" style="text-decoration:none;">Kiswahili</a>
             <span>&middot;</span>
             <a href="#" onclick="setLang('am');return false;" data-langbtn="am" style="text-decoration:none;">&#4768;&#4635;&#4653;&#4763;</a>
@@ -6119,6 +6119,9 @@ PUBLIC_PAGE = """
         try { var _ac=document.getElementById('il-anchor-x'); if (_ac && typeof _ilan==='function') _ac.textContent=_ilan('close'); } catch(e){}
         // the arrival greeting is rendered word-by-word in the chosen language
         try { if (typeof renderGateGreeting === 'function') renderGateGreeting(false); } catch(e){}
+        // the nature sound keeps playing in every language (Dec 23, 2026)
+        try { if (window.ZN && ZN.heal) { setTimeout(ZN.heal, 300); setTimeout(ZN.heal, 1500); } } catch(e){}
+        try { var _zp=document.getElementById('zn-picker'); if (_zp && _zp.style.display==='block' && window.ZN) { _zp.style.display='none'; ZN.openPicker(); } } catch(e){}
         var btns = document.querySelectorAll('[data-langbtn]');
         for (var k=0;k<btns.length;k++){
           btns[k].style.fontWeight = (btns[k].getAttribute('data-langbtn')===code) ? '700' : '400';
@@ -6140,12 +6143,16 @@ PUBLIC_PAGE = """
         if (mn) mn.style.display = 'none';
       } catch(e){}
     }
+    // Languages taken off the site for now, by the founder's choice (Dec 23, 2026).
+    var IL_LANG_OFF = JSON.parse('{{ il_langs_off_json()|safe }}' || '[]');
+    window.IL_LANG_OFF = IL_LANG_OFF;
     function toggleLangMenu(){
       var mn = document.getElementById('lang-menu');
       if (!mn) return;
       if (mn.style.display === 'block') { mn.style.display = 'none'; return; }
       if (!mn.childNodes.length) {
         Object.keys(NATIVE_NAMES).forEach(function(code){
+          if (IL_LANG_OFF.indexOf(code) >= 0) return;
           var b = document.createElement('button');
           b.textContent = NATIVE_NAMES[code];
           b.setAttribute('data-langbtn-menu', code);
@@ -6166,6 +6173,7 @@ PUBLIC_PAGE = """
       var saved = 'en';
       try { saved = sessionStorage.getItem('il_lang') || 'en'; } catch(e){}
       if (saved === 'en') { try { document.cookie = 'il_lang=en;path=/;max-age=0'; } catch(e){} }
+      if ((window.IL_LANG_OFF || []).indexOf(saved) >= 0) saved = 'en';
       applyLang(saved);
     })();
 
@@ -6748,6 +6756,20 @@ PUBLIC_PAGE = """
         "vp.other": "Other voices",
         "vp.test": "This is the voice I will use.",
         "scn.aria": "Background scene",
+        "zn.title": "Nature sounds",
+        "zn.help": "Pick one or more. They play together.",
+        "zn.auto": "The sound of the photo",
+        "zn.on": "Sound on",
+        "zn.off": "Sound off",
+        "zn.close": "Done",
+        "zn.garden": "Garden birds",
+        "zn.coast_garden": "Birds by the sea",
+        "zn.pacific": "Ocean waves",
+        "zn.canopy": "Wind in the trees",
+        "zn.evening": "Evening birds",
+        "zn.rain": "Rain on leaves",
+        "zn.mist": "Morning mist",
+        "zn.night": "Night crickets",
         "s988": "You are not alone. If you need immediate support, you can reach the 988 Suicide and Crisis Lifeline anytime by calling or texting 988. I am staying right here with you.",
         "empty": "I didn't catch anything yet — take your time, and share whenever you're ready.",
         "interrupted": "Something interrupted the connection for a moment — please say that again.",
@@ -6823,6 +6845,20 @@ PUBLIC_PAGE = """
         "vp.other": "Otras voces",
         "vp.test": "Esta es la voz que usaré.",
         "scn.aria": "Escena de fondo",
+        "zn.title": "Sonidos de la naturaleza",
+        "zn.help": "Elija uno o varios. Suenan juntos.",
+        "zn.auto": "El sonido de la foto",
+        "zn.on": "Sonido activado",
+        "zn.off": "Sonido apagado",
+        "zn.close": "Listo",
+        "zn.garden": "Pájaros del jardín",
+        "zn.coast_garden": "Pájaros junto al mar",
+        "zn.pacific": "Olas del mar",
+        "zn.canopy": "Viento en los árboles",
+        "zn.evening": "Pájaros al atardecer",
+        "zn.rain": "Lluvia sobre las hojas",
+        "zn.mist": "Neblina de la mañana",
+        "zn.night": "Grillos de noche",
         "s988": "No estás solo/a. Si necesitas apoyo inmediato, puedes comunicarte con la Línea 988 de Suicidio y Crisis en cualquier momento, llamando o enviando un mensaje al 988. Me quedo aquí contigo.",
         "empty": "Aún no escuché nada — tómate tu tiempo, y comparte cuando quieras.",
         "interrupted": "Algo interrumpió la conexión un momento — por favor, dilo otra vez.",
@@ -6898,6 +6934,20 @@ PUBLIC_PAGE = """
         "vp.other": "其他语音",
         "vp.test": "我将使用这个声音。",
         "scn.aria": "背景场景",
+        "zn.title": "大自然的声音",
+        "zn.help": "可以选一个或多个，它们会一起播放。",
+        "zn.auto": "照片里的声音",
+        "zn.on": "声音开",
+        "zn.off": "声音关",
+        "zn.close": "完成",
+        "zn.garden": "花园鸟鸣",
+        "zn.coast_garden": "海边鸟鸣",
+        "zn.pacific": "海浪",
+        "zn.canopy": "林间风声",
+        "zn.evening": "傍晚鸟鸣",
+        "zn.rain": "雨打树叶",
+        "zn.mist": "清晨薄雾",
+        "zn.night": "夜晚蟋蟀",
         "s988": "你并不孤单。如果你需要即时支持，随时可以拨打或发短信至 988，联系 988 自杀与危机生命线。我就在这里陪着你。",
         "empty": "我还没有听到什么——慢慢来，准备好了再分享。",
         "interrupted": "连接被打断了一下——请再说一遍。",
@@ -6973,6 +7023,20 @@ PUBLIC_PAGE = """
         "vp.other": "अन्य आवाज़ें",
         "vp.test": "मैं यही आवाज़ इस्तेमाल करूँगा।",
         "scn.aria": "पृष्ठभूमि दृश्य",
+        "zn.title": "प्रकृति की आवाज़ें",
+        "zn.help": "एक या कई चुनें। वे साथ में बजेंगी।",
+        "zn.auto": "तस्वीर की आवाज़",
+        "zn.on": "आवाज़ चालू",
+        "zn.off": "आवाज़ बंद",
+        "zn.close": "हो गया",
+        "zn.garden": "बगीचे की चिड़ियाँ",
+        "zn.coast_garden": "समुद्र किनारे की चिड़ियाँ",
+        "zn.pacific": "समुद्र की लहरें",
+        "zn.canopy": "पेड़ों में हवा",
+        "zn.evening": "शाम की चिड़ियाँ",
+        "zn.rain": "पत्तों पर बारिश",
+        "zn.mist": "सुबह की धुंध",
+        "zn.night": "रात के झींगुर",
         "s988": "आप अकेले नहीं हैं। अगर आपको तुरंत सहारे की ज़रूरत है, तो आप कभी भी 988 पर कॉल या संदेश करके 988 सुसाइड एंड क्राइसिस लाइफ़लाइन से जुड़ सकते हैं। मैं यहीं आपके साथ हूँ।",
         "empty": "मुझे अभी कुछ नहीं मिला — अपना समय लीजिए, जब तैयार हों तब साझा करें।",
         "interrupted": "कनेक्शन एक पल के लिए बाधित हुआ — कृपया वह दोबारा कहें।",
@@ -7048,6 +7112,20 @@ PUBLIC_PAGE = """
         "vp.other": "ਹੋਰ ਆਵਾਜ਼ਾਂ",
         "vp.test": "ਮੈਂ ਇਹੀ ਆਵਾਜ਼ ਵਰਤਾਂਗਾ।",
         "scn.aria": "ਪਿਛੋਕੜ ਦ੍ਰਿਸ਼",
+        "zn.title": "ਕੁਦਰਤ ਦੀਆਂ ਆਵਾਜ਼ਾਂ",
+        "zn.help": "ਇੱਕ ਜਾਂ ਵੱਧ ਚੁਣੋ। ਇਹ ਇਕੱਠੀਆਂ ਵੱਜਣਗੀਆਂ।",
+        "zn.auto": "ਤਸਵੀਰ ਦੀ ਆਵਾਜ਼",
+        "zn.on": "ਆਵਾਜ਼ ਚਾਲੂ",
+        "zn.off": "ਆਵਾਜ਼ ਬੰਦ",
+        "zn.close": "ਹੋ ਗਿਆ",
+        "zn.garden": "ਬਾਗ਼ ਦੇ ਪੰਛੀ",
+        "zn.coast_garden": "ਸਮੁੰਦਰ ਕੰਢੇ ਦੇ ਪੰਛੀ",
+        "zn.pacific": "ਸਮੁੰਦਰ ਦੀਆਂ ਲਹਿਰਾਂ",
+        "zn.canopy": "ਰੁੱਖਾਂ ਵਿੱਚ ਹਵਾ",
+        "zn.evening": "ਸ਼ਾਮ ਦੇ ਪੰਛੀ",
+        "zn.rain": "ਪੱਤਿਆਂ ਉੱਤੇ ਮੀਂਹ",
+        "zn.mist": "ਸਵੇਰ ਦੀ ਧੁੰਦ",
+        "zn.night": "ਰਾਤ ਦੇ ਬਿੰਡੇ",
         "s988": "ਤੁਸੀਂ ਇਕੱਲੇ ਨਹੀਂ ਹੋ। ਜੇ ਤੁਹਾਨੂੰ ਤੁਰੰਤ ਸਹਾਰੇ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਕਦੇ ਵੀ 988 ਉੱਤੇ ਕਾਲ ਜਾਂ ਸੁਨੇਹਾ ਭੇਜ ਕੇ 988 ਸੁਸਾਈਡ ਐਂਡ ਕ੍ਰਾਈਸਿਸ ਲਾਈਫ਼ਲਾਈਨ ਨਾਲ ਜੁੜ ਸਕਦੇ ਹੋ। ਮੈਂ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।",
         "empty": "ਮੈਨੂੰ ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ — ਆਪਣਾ ਸਮਾਂ ਲਵੋ, ਜਦੋਂ ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਸਾਂਝਾ ਕਰੋ।",
         "interrupted": "ਕੁਨੈਕਸ਼ਨ ਇੱਕ ਪਲ ਲਈ ਰੁਕ ਗਿਆ — ਕਿਰਪਾ ਕਰਕੇ ਉਹ ਦੁਬਾਰਾ ਕਹੋ।",
@@ -7123,6 +7201,20 @@ PUBLIC_PAGE = """
         "vp.other": "অন্যান্য কণ্ঠ",
         "vp.test": "আমি এই কণ্ঠই ব্যবহার করব।",
         "scn.aria": "পটভূমি দৃশ্য",
+        "zn.title": "প্রকৃতির শব্দ",
+        "zn.help": "এক বা একাধিক বেছে নিন। সেগুলো একসাথে বাজবে।",
+        "zn.auto": "ছবির শব্দ",
+        "zn.on": "শব্দ চালু",
+        "zn.off": "শব্দ বন্ধ",
+        "zn.close": "হয়ে গেছে",
+        "zn.garden": "বাগানের পাখি",
+        "zn.coast_garden": "সমুদ্রতীরের পাখি",
+        "zn.pacific": "সমুদ্রের ঢেউ",
+        "zn.canopy": "গাছে বাতাস",
+        "zn.evening": "সন্ধ্যার পাখি",
+        "zn.rain": "পাতায় বৃষ্টি",
+        "zn.mist": "ভোরের কুয়াশা",
+        "zn.night": "রাতের ঝিঁঝিঁ পোকা",
         "s988": "আপনি একা নন। তাৎক্ষণিক সহায়তা দরকার হলে, যেকোনো সময় 988 নম্বরে কল বা টেক্সট করে 988 সুইসাইড অ্যান্ড ক্রাইসিস লাইফলাইনে পৌঁছাতে পারেন। আমি এখানেই আপনার সাথে আছি।",
         "empty": "আমি এখনও কিছু পাইনি — সময় নিন, প্রস্তুত হলে ভাগ করুন।",
         "interrupted": "সংযোগ এক মুহূর্তের জন্য বাধা পেয়েছে — দয়া করে আবার বলুন।",
@@ -7198,6 +7290,20 @@ PUBLIC_PAGE = """
         "vp.other": "Iba pang boses",
         "vp.test": "Ito ang boses na gagamitin ko.",
         "scn.aria": "Background na tanawin",
+        "zn.title": "Mga tunog ng kalikasan",
+        "zn.help": "Pumili ng isa o higit pa. Sabay-sabay silang tutunog.",
+        "zn.auto": "Ang tunog ng larawan",
+        "zn.on": "Naka-on ang tunog",
+        "zn.off": "Naka-off ang tunog",
+        "zn.close": "Tapos na",
+        "zn.garden": "Mga ibon sa hardin",
+        "zn.coast_garden": "Mga ibon sa tabing-dagat",
+        "zn.pacific": "Mga alon sa dagat",
+        "zn.canopy": "Hangin sa mga puno",
+        "zn.evening": "Mga ibon sa takipsilim",
+        "zn.rain": "Ulan sa mga dahon",
+        "zn.mist": "Hamog sa umaga",
+        "zn.night": "Mga kuliglig sa gabi",
         "s988": "Hindi ka nag-iisa. Kung kailangan mo ng agarang suporta, maaari mong maabot ang 988 Suicide and Crisis Lifeline anumang oras sa pagtawag o pag-text sa 988. Nandito lang ako kasama mo.",
         "empty": "Wala pa akong nakuha — huwag magmadali, magbahagi kapag handa ka na.",
         "interrupted": "May sandaling gumambala sa koneksyon — pakisabi muli.",
@@ -7273,6 +7379,20 @@ PUBLIC_PAGE = """
         "vp.other": "Ngaahi leʻo kehe",
         "vp.test": "Ko e leʻo eni te u ngāueʻakí.",
         "scn.aria": "Fakatātā ʻi mui",
+        "zn.title": "Ngaahi longoaʻa ʻo e natula",
+        "zn.help": "Fili ha taha pe lahi ange. ʻOku nau ongo fakataha.",
+        "zn.auto": "Ko e longoaʻa ʻo e fakatātā",
+        "zn.on": "Longoaʻa: ʻoku ongo",
+        "zn.off": "Longoaʻa: tāpuni",
+        "zn.close": "ʻOsi",
+        "zn.garden": "Ngaahi manupuna ʻi he ngoue",
+        "zn.coast_garden": "Ngaahi manupuna ʻi he matātahi",
+        "zn.pacific": "Ngaahi peau ʻo e tahi",
+        "zn.canopy": "Matangi ʻi he ngaahi ʻakau",
+        "zn.evening": "Ngaahi manupuna ʻi he efiafi",
+        "zn.rain": "ʻUha ʻi he ngaahi lau",
+        "zn.mist": "Kakapu ʻo e pongipongi",
+        "zn.night": "Ngaahi kelikali ʻi he pō",
         "s988": "ʻOku ʻikai te ke tokotaha pē. Kapau ʻokú ke fiemaʻu ha poupou fakavavevave, te ke lava ʻo aʻu ki he 988 Suicide and Crisis Lifeline ʻi ha taimi pē ʻaki hoʻo telefoni pe fai ha pōpoaki ki he 988. ʻOku ou nofo ʻi heni pē mo koe.",
         "empty": "ʻOku teʻeki ke u maʻu ha meʻa — fai māmālie pē, pea vahevahe ʻi hoʻo mateuteú.",
         "interrupted": "Naʻe ʻi ai ha meʻa naʻe motuhi ai e fehokotakí — kātaki ʻo toe lea ʻaki ia.",
@@ -7347,6 +7467,20 @@ PUBLIC_PAGE = """
         "vp.other": "Sauti nyingine",
         "vp.test": "Hii ndiyo sauti nitakayotumia.",
         "scn.aria": "Mandhari ya nyuma",
+        "zn.title": "Sauti za asili",
+        "zn.help": "Chagua moja au zaidi. Zitacheza pamoja.",
+        "zn.auto": "Sauti ya picha",
+        "zn.on": "Sauti imewashwa",
+        "zn.off": "Sauti imezimwa",
+        "zn.close": "Imekamilika",
+        "zn.garden": "Ndege wa bustanini",
+        "zn.coast_garden": "Ndege wa pwani",
+        "zn.pacific": "Mawimbi ya bahari",
+        "zn.canopy": "Upepo mitini",
+        "zn.evening": "Ndege wa jioni",
+        "zn.rain": "Mvua juu ya majani",
+        "zn.mist": "Ukungu wa asubuhi",
+        "zn.night": "Nyenje wa usiku",
         "empty": "Sijapata chochote bado — chukua muda wako, na shiriki utakapokuwa tayari.",
         "lg.based": "Kwa kuzingatia ulichoshiriki, haya ndiyo yanayofaa kujua kuhusu {issue}:",
         "lg.rights": "Haki zako",
@@ -7422,6 +7556,20 @@ PUBLIC_PAGE = """
         "vp.other": "ሌሎች ድምፆች",
         "vp.test": "የምጠቀመው ድምፅ ይህ ነው።",
         "scn.aria": "የጀርባ ትዕይንት",
+        "zn.title": "የተፈጥሮ ድምፆች",
+        "zn.help": "አንድ ወይም ከዚያ በላይ ይምረጡ። አብረው ይሰማሉ።",
+        "zn.auto": "የፎቶው ድምፅ",
+        "zn.on": "ድምፅ በርቷል",
+        "zn.off": "ድምፅ ጠፍቷል",
+        "zn.close": "ዝጋ",
+        "zn.garden": "የአትክልት ስፍራ ወፎች",
+        "zn.coast_garden": "የባሕር ዳር ወፎች",
+        "zn.pacific": "የባሕር ማዕበል",
+        "zn.canopy": "በዛፎች መካከል ነፋስ",
+        "zn.evening": "የምሽት ወፎች",
+        "zn.rain": "በቅጠሎች ላይ ዝናብ",
+        "zn.mist": "የጠዋት ጭጋግ",
+        "zn.night": "የሌሊት ፌንጣዎች",
         "empty": "እስካሁን ምንም አልሰማሁም — ጊዜዎን ይውሰዱ፣ ዝግጁ ሲሆኑ ያካፍሉ።",
         "lg.based": "ካካፈሉት በመነሳት፣ ስለ {issue} ማወቅ የሚገባው ይህ ነው:",
         "lg.rights": "መብቶችዎ",
@@ -7497,6 +7645,20 @@ PUBLIC_PAGE = """
         "vp.other": "Sauran muryoyi",
         "vp.test": "Wannan ita ce muryar da zan yi amfani da ita.",
         "scn.aria": "Yanayin baya",
+        "zn.title": "Sautin yanayi",
+        "zn.help": "Zaɓi ɗaya ko fiye. Za su yi ƙara tare.",
+        "zn.auto": "Sautin hoton",
+        "zn.on": "Sauti a kunne",
+        "zn.off": "Sauti a kashe",
+        "zn.close": "An gama",
+        "zn.garden": "Tsuntsayen lambu",
+        "zn.coast_garden": "Tsuntsayen bakin teku",
+        "zn.pacific": "Raƙuman teku",
+        "zn.canopy": "Iska a cikin bishiyoyi",
+        "zn.evening": "Tsuntsayen yamma",
+        "zn.rain": "Ruwan sama a kan ganye",
+        "zn.mist": "Hazo na safe",
+        "zn.night": "Sautin gyare na dare",
         "empty": "Ban ji kome ba tukuna — ɗauki lokacinka, ka raba duk lokacin da ka shirya.",
         "lg.based": "Bisa abin da ka raba, ga abin da ya kamata a sani game da {issue}:",
         "lg.rights": "Haƙƙoƙinka",
@@ -7573,6 +7735,20 @@ PUBLIC_PAGE = """
         "vp.other": "Другие голоса",
         "vp.test": "Этим голосом я буду говорить.",
         "scn.aria": "Фоновая сцена",
+        "zn.title": "Звуки природы",
+        "zn.help": "Выберите один или несколько. Они звучат вместе.",
+        "zn.auto": "Звук фотографии",
+        "zn.on": "Звук включён",
+        "zn.off": "Звук выключен",
+        "zn.close": "Готово",
+        "zn.garden": "Птицы в саду",
+        "zn.coast_garden": "Птицы у моря",
+        "zn.pacific": "Морские волны",
+        "zn.canopy": "Ветер в деревьях",
+        "zn.evening": "Вечерние птицы",
+        "zn.rain": "Дождь по листьям",
+        "zn.mist": "Утренний туман",
+        "zn.night": "Ночные сверчки",
         "s988": "Вы не одни. Если нужна немедленная поддержка, вы в любой момент можете связаться с Линией 988 — позвоните или напишите 988. Я остаюсь здесь, с вами.",
         "empty": "Я пока ничего не расслышал — не торопитесь и поделитесь, когда будете готовы.",
         "interrupted": "Связь на мгновение прервалась — пожалуйста, скажите это ещё раз.",
@@ -7648,6 +7824,20 @@ PUBLIC_PAGE = """
         "vp.other": "Інші голоси",
         "vp.test": "Цим голосом я говоритиму.",
         "scn.aria": "Фонова сцена",
+        "zn.title": "Звуки природи",
+        "zn.help": "Оберіть один або кілька. Вони звучать разом.",
+        "zn.auto": "Звук світлини",
+        "zn.on": "Звук увімкнено",
+        "zn.off": "Звук вимкнено",
+        "zn.close": "Готово",
+        "zn.garden": "Птахи в саду",
+        "zn.coast_garden": "Птахи біля моря",
+        "zn.pacific": "Морські хвилі",
+        "zn.canopy": "Вітер у деревах",
+        "zn.evening": "Вечірні птахи",
+        "zn.rain": "Дощ по листю",
+        "zn.mist": "Ранковий туман",
+        "zn.night": "Нічні цвіркуни",
         "s988": "Ви не самі. Якщо потрібна негайна підтримка, ви будь-коли можете звернутися до Лінії 988 — зателефонуйте або напишіть 988. Я залишаюся тут, з вами.",
         "empty": "Я поки нічого не розчув — не поспішайте і поділіться, коли будете готові.",
         "interrupted": "Зв'язок на мить перервався — будь ласка, скажіть це ще раз.",
@@ -7723,6 +7913,20 @@ PUBLIC_PAGE = """
         "vp.other": "Ostali glasovi",
         "vp.test": "Ovim glasom ću govoriti.",
         "scn.aria": "Pozadinska scena",
+        "zn.title": "Zvuci prirode",
+        "zn.help": "Izaberite jedan ili više. Sviraju zajedno.",
+        "zn.auto": "Zvuk fotografije",
+        "zn.on": "Zvuk uključen",
+        "zn.off": "Zvuk isključen",
+        "zn.close": "Gotovo",
+        "zn.garden": "Ptice u bašti",
+        "zn.coast_garden": "Ptice uz more",
+        "zn.pacific": "Morski talasi",
+        "zn.canopy": "Vjetar u drveću",
+        "zn.evening": "Večernje ptice",
+        "zn.rain": "Kiša po lišću",
+        "zn.mist": "Jutarnja magla",
+        "zn.night": "Noćni cvrčci",
         "s988": "Niste sami. Ako vam treba hitna podrška, u bilo kojem trenutku možete se obratiti Liniji 988 — nazovite ili pošaljite poruku na 988. Ostajem ovdje, s vama.",
         "empty": "Još ništa nisam čuo — ne žurite i podijelite kad budete spremni.",
         "interrupted": "Veza se na trenutak prekinula — molim vas, recite to ponovo.",
@@ -14294,8 +14498,11 @@ function _spSpeakBrowser(text, finish) {
   utter.rate = 0.95 - 0.13 * ar;   // ~0.95 when calm, ~0.82 when activated
   utter.pitch = 0.97;              // a touch lower = warmer, less robotic
   utter.volume = 0.95;
-  utter.onend = finish;
-  utter.onerror = finish;
+  // On iPhone the phone's own voice can interrupt the page's sound; bring the
+  // nature sound back as soon as the line ends (Dec 23, 2026).
+  var _znHeal = function(){ try { if (window.ZN && ZN.heal) { ZN.heal(); setTimeout(ZN.heal, 600); } } catch(e){} };
+  utter.onend = function(){ finish(); _znHeal(); };
+  utter.onerror = function(){ finish(); _znHeal(); };
   try { speechSynthesis.speak(utter); } catch(e){ finish(); }
 }
 // Immediately silence everything and clear anything waiting (voice turned off,
@@ -16485,7 +16692,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v55", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v56", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -16499,7 +16706,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -16539,7 +16746,7 @@ def _warm_boot_translations():
                 time.sleep(60)
                 waited += 60
 
-        for lg in _WARM_ORDER:
+        for lg in [x for x in _WARM_ORDER if not _lang_off(x)]:
             for key in _WARM_PAGES:
                 try:
                     if not _page_needs_work(lg, key):
@@ -16560,7 +16767,7 @@ def _warm_boot_translations():
                 lg, len(_PAGE_I18N.get(lg, {})), len(_WARM_PAGES)))
         # Second pass: anything that failed transiently gets one more try —
         # priority order again, African languages first.
-        for lg in _WARM_ORDER:
+        for lg in [x for x in _WARM_ORDER if not _lang_off(x)]:
             for key in _WARM_PAGES:
                 if not _page_needs_work(lg, key):
                     continue
@@ -16580,9 +16787,9 @@ def _warm_boot_translations():
             os.remove(os.path.join(_PAGE_CACHE_DIR, "warm.lock"))
         except Exception:
             pass
-        missing = [(lg, k) for lg in _WARM_ORDER for k in _WARM_PAGES if k not in _PAGE_I18N.get(lg, {})]
+        missing = [(lg, k) for lg in _WARM_ORDER if not _lang_off(lg) for k in _WARM_PAGES if k not in _PAGE_I18N.get(lg, {})]
         partial = [(lg, k, "%d/%d" % (r.get("done", 0), r.get("total", 0)))
-                   for lg in _WARM_ORDER for k, r in _PAGE_PARTIAL.get(lg, {}).items() if k in _WARM_PAGES]
+                   for lg in _WARM_ORDER if not _lang_off(lg) for k, r in _PAGE_PARTIAL.get(lg, {}).items() if k in _WARM_PAGES]
         print("[InnerLight] warm-boot complete; still pending: %s" % (missing if missing else "none"))
         print("[InnerLight] warm-boot: partly translated pages (parts done/total): %s" % (partial if partial else "none"))
     threading.Thread(target=_work, daemon=True).start()
@@ -16661,8 +16868,34 @@ _INFO_CHROME = {
     "bs": {"back": "&larr; Nazad na InnerLight", "about": "O nama", "how": "Kako radi", "research": "Istraživanje", "safety": "Sigurnost i krizni protokol", "privacy": "Vaša privatnost", "contact": "Kontakt", "resources": "Prava pomoć", "stories": "Kako izgleda posjeta", "updates": "Novosti", "terms": "Uslovi korištenja"},
 }
 
+# ---- Languages taken off the site for a while (Dec 23, 2026) ----
+# The founder's choice: "the language that does not work we will remove it
+# from the language until feb 12". Tongan is off every language menu, and a
+# link or saved choice for it shows English, until February 12, 2027
+# (Pacific time). On that day it comes back on its own; nothing else changes.
+_LANG_OFF_UNTIL = {"to": (2027, 2, 12)}
+
+def _lang_off(lg):
+    until = _LANG_OFF_UNTIL.get(lg)
+    if not until:
+        return False
+    try:
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    except Exception:
+        today = (datetime.now(timezone.utc) - timedelta(hours=8)).date()
+    return (today.year, today.month, today.day) < until
+
+def _langs_off():
+    return [lg for lg in _LANG_OFF_UNTIL if _lang_off(lg)]
+
+app.jinja_env.globals["il_lang_off"] = _lang_off
+app.jinja_env.globals["il_langs_off_json"] = lambda: json.dumps(_langs_off())
+
 def _info_lang():
     lg = (request.args.get("lang") or request.cookies.get("il_lang") or "en")
+    if _lang_off(lg):
+        return "en"
     return lg if lg == "en" or lg in _PAGE_LANGS else "en"
 
 # ---- INFO PAGES: day / evening looks (Dec 2026) ----------------------------
@@ -16695,7 +16928,7 @@ _INFO_PICKER = """      <a href="?lang=en" onclick="try{document.cookie='il_lang
       <a href="?lang=pa" onclick="try{document.cookie='il_lang=pa;path=/';sessionStorage.setItem('il_lang','pa')}catch(e){}" style="{{ 'font-weight:700;' if lang=='pa' else '' }}">ਪੰਜਾਬੀ</a>
       <a href="?lang=bn" onclick="try{document.cookie='il_lang=bn;path=/';sessionStorage.setItem('il_lang','bn')}catch(e){}" style="{{ 'font-weight:700;' if lang=='bn' else '' }}">বাংলা</a>
       <a href="?lang=tl" onclick="try{document.cookie='il_lang=tl;path=/';sessionStorage.setItem('il_lang','tl')}catch(e){}" style="{{ 'font-weight:700;' if lang=='tl' else '' }}">Tagalog</a>
-      <a href="?lang=to" onclick="try{document.cookie='il_lang=to;path=/';sessionStorage.setItem('il_lang','to')}catch(e){}" style="{{ 'font-weight:700;' if lang=='to' else '' }}">lea faka-Tonga</a>
+      {% if not il_lang_off('to') %}<a href="?lang=to" onclick="try{document.cookie='il_lang=to;path=/';sessionStorage.setItem('il_lang','to')}catch(e){}" style="{{ 'font-weight:700;' if lang=='to' else '' }}">lea faka-Tonga</a>{% endif %}
       <a href="?lang=sw" onclick="try{document.cookie='il_lang=sw;path=/';sessionStorage.setItem('il_lang','sw')}catch(e){}" style="{{ 'font-weight:700;' if lang=='sw' else '' }}">Kiswahili</a>
       <a href="?lang=am" onclick="try{document.cookie='il_lang=am;path=/';sessionStorage.setItem('il_lang','am')}catch(e){}" style="{{ 'font-weight:700;' if lang=='am' else '' }}">&#4768;&#4635;&#4653;&#4763;</a>
       <a href="?lang=ha" onclick="try{document.cookie='il_lang=ha;path=/';sessionStorage.setItem('il_lang','ha')}catch(e){}" style="{{ 'font-weight:700;' if lang=='ha' else '' }}">Hausa</a>
@@ -18251,7 +18484,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v55")
+    return _info_page("Building in the open", inner, "updates-v56")
 
 
 @app.route("/console")
@@ -30261,9 +30494,10 @@ def admin_provider_scores():
     return jsonify({"providers": out})
 
 JOIN_PAGE = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="@@HTMLLANG@@"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3F6F2">
 <title>Join InnerLight as a Provider</title>
+@@JT@@
 <link rel="preload" as="image" href="/scenes/hero/photo_22_chilis.jpg">
 @@LOOK@@
 <style>
@@ -30409,8 +30643,8 @@ JOIN_PAGE = r"""<!doctype html>
     <section class="jf-step" data-step="4" data-name="Experience">
       <h3>Your experience</h3>
       <div class="row">
-        <div><label for="yrs">Years in this field <span class="req">*</span></label><select id="yrs"><option value="">Choose</option><option>Less than 1</option><option>1 to 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option></select></div>
-        <div><label for="yrs_crisis">Years helping people in crisis <span class="req">*</span></label><select id="yrs_crisis"><option value="">Choose</option><option>None yet</option><option>Less than 1</option><option>1 to 2</option><option>3 to 5</option><option>6 to 10</option><option>More than 10</option></select></div>
+        <div><label for="yrs">Years in this field <span class="req">*</span></label><select id="yrs"><option value="">Choose</option><option value="Less than 1">Less than 1</option><option value="1 to 2">1 to 2</option><option value="3 to 5">3 to 5</option><option value="6 to 10">6 to 10</option><option value="More than 10">More than 10</option></select></div>
+        <div><label for="yrs_crisis">Years helping people in crisis <span class="req">*</span></label><select id="yrs_crisis"><option value="">Choose</option><option value="None yet">None yet</option><option value="Less than 1">Less than 1</option><option value="1 to 2">1 to 2</option><option value="3 to 5">3 to 5</option><option value="6 to 10">6 to 10</option><option value="More than 10">More than 10</option></select></div>
       </div>
       <label for="current">Where you work now, and your role</label>
       <input id="current" placeholder="e.g. Staff therapist at a community clinic">
@@ -30440,7 +30674,7 @@ JOIN_PAGE = r"""<!doctype html>
     <section class="jf-step" data-step="6" data-name="Availability">
       <h3>Availability and background</h3>
       <label for="hours">Hours a week you could give <span class="req">*</span></label>
-      <select id="hours"><option value="">Choose</option><option>1 to 3</option><option>4 to 8</option><option>9 to 15</option><option>16 or more</option></select>
+      <select id="hours"><option value="">Choose</option><option value="1 to 3">1 to 3</option><option value="4 to 8">4 to 8</option><option value="9 to 15">9 to 15</option><option value="16 or more">16 or more</option></select>
       <label>When you are usually free</label>
       <div class="jf-pills" id="when-pills"></div>
       <label>Help you can offer at low or no cost</label>
@@ -30477,6 +30711,10 @@ JOIN_PAGE = r"""<!doctype html>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  // Words shown on screen come from JT (this page's language); answers sent to the
+  // review team always stay in English, so the founder reads every application the same way.
+  var JT = window.JT || {};
+  function T(s){ return Object.prototype.hasOwnProperty.call(JT, s) ? JT[s] : s; }
   var STEPS = Array.prototype.slice.call(document.querySelectorAll('.jf-step'));
   var cur = 1, KEY = 'il-join-draft';
   var LEGAL = {housing_attorney:1,family_attorney:1,criminal_attorney:1,civil_attorney:1,legal_aid:1};
@@ -30497,7 +30735,7 @@ JOIN_PAGE = r"""<!doctype html>
 
   function pills(box, list, name){
     box.innerHTML = list.map(function(t){
-      return '<label class="jf-pill"><input type="checkbox" name="' + name + '" value="' + t.replace(/"/g,'&quot;') + '"><span>' + t + '</span></label>';
+      return '<label class="jf-pill"><input type="checkbox" name="' + name + '" value="' + t.replace(/"/g,'&quot;') + '"><span>' + T(t) + '</span></label>';
     }).join('');
   }
   function picked(name){ return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(i){ return i.value; }); }
@@ -30505,22 +30743,22 @@ JOIN_PAGE = r"""<!doctype html>
   function licBox(v){
     v = v || {};
     var d = document.createElement('div'); d.className = 'jf-item';
-    var opts = LIC_TYPES[side()].map(function(t){ return '<option' + (t===v.type?' selected':'') + '>' + t + '</option>'; }).join('');
-    d.innerHTML = '<div class="jf-item-h">License <button type="button" class="jf-x" aria-label="Remove this license">Remove</button></div>'
-      + '<label>Type</label><select class="l-type"><option value="">Choose</option>' + opts + '</select>'
-      + '<div class="row"><div><label>Number</label><input class="l-num" placeholder="As printed on your license"></div>'
-      + '<div><label>State</label><input class="l-state" maxlength="20" placeholder="e.g. CA"></div></div>'
-      + '<label>Expires</label><input class="l-exp" type="month">';
+    var opts = LIC_TYPES[side()].map(function(t){ return '<option value="' + t.replace(/"/g,'&quot;') + '"' + (t===v.type?' selected':'') + '>' + T(t) + '</option>'; }).join('');
+    d.innerHTML = '<div class="jf-item-h">' + T('License') + ' <button type="button" class="jf-x" aria-label="' + T('Remove this license') + '">' + T('Remove') + '</button></div>'
+      + '<label>' + T('Type') + '</label><select class="l-type"><option value="">' + T('Choose') + '</option>' + opts + '</select>'
+      + '<div class="row"><div><label>' + T('Number') + '</label><input class="l-num" placeholder="' + T('As printed on your license') + '"></div>'
+      + '<div><label>' + T('State') + '</label><input class="l-state" maxlength="20" placeholder="' + T('e.g. CA') + '"></div></div>'
+      + '<label>' + T('Expires') + '</label><input class="l-exp" type="month">';
     d.querySelector('.l-num').value = v.number || ''; d.querySelector('.l-state').value = v.state || ''; d.querySelector('.l-exp').value = v.expires || '';
     $('lic-list').appendChild(d);
   }
   function certBox(v){
     v = v || {};
     var d = document.createElement('div'); d.className = 'jf-item';
-    d.innerHTML = '<div class="jf-item-h">Certification <button type="button" class="jf-x" aria-label="Remove this certification">Remove</button></div>'
-      + '<label>Name</label><input class="c-name" placeholder="e.g. Certified Trauma Professional">'
-      + '<div class="row"><div><label>Given by</label><input class="c-by" placeholder="Organization"></div>'
-      + '<div><label>Year</label><input class="c-year" inputmode="numeric" maxlength="4" placeholder="e.g. 2023"></div></div>';
+    d.innerHTML = '<div class="jf-item-h">' + T('Certification') + ' <button type="button" class="jf-x" aria-label="' + T('Remove this certification') + '">' + T('Remove') + '</button></div>'
+      + '<label>' + T('Name') + '</label><input class="c-name" placeholder="' + T('e.g. Certified Trauma Professional') + '">'
+      + '<div class="row"><div><label>' + T('Given by') + '</label><input class="c-by" placeholder="' + T('Organization') + '"></div>'
+      + '<div><label>' + T('Year') + '</label><input class="c-year" inputmode="numeric" maxlength="4" placeholder="' + T('e.g. 2023') + '"></div></div>';
     d.querySelector('.c-name').value = v.name || ''; d.querySelector('.c-by').value = v.by || ''; d.querySelector('.c-year').value = v.year || '';
     $('cert-list').appendChild(d);
   }
@@ -30557,8 +30795,8 @@ JOIN_PAGE = r"""<!doctype html>
       if(!d.years) out.push('your years in this field');
       if(!d.years_crisis) out.push('your years helping people in crisis');
     } else if(n === 5){
-      [['story_why','what brought you to this work'],['story_time','a time you helped someone'],['story_bring','what you would bring']].forEach(function(q){
-        if(d[q[0]].length < 60) out.push(q[1] + ' (a couple of sentences)');
+      [['story_why','what brought you to this work (a couple of sentences)'],['story_time','a time you helped someone (a couple of sentences)'],['story_bring','what you would bring (a couple of sentences)']].forEach(function(q){
+        if(d[q[0]].length < 60) out.push(q[1]);
       });
     } else if(n === 6){
       if(!d.hours) out.push('hours a week');
@@ -30570,26 +30808,27 @@ JOIN_PAGE = r"""<!doctype html>
     return out;
   }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function list(a){ return a && a.length ? a.map(esc).join(', ') : '<i>none given</i>'; }
+  function list(a){ return a && a.length ? a.map(function(x){ return esc(T(x)); }).join(', ') : '<i>' + T('none given') + '</i>'; }
   function review(){
-    var d = data(), lic = d.no_license ? 'No license. ' + esc(d.no_license_why) :
-      d.licenses.map(function(l){ return esc(l.type) + ' #' + esc(l.number) + ' (' + esc(l.state) + (l.expires ? ', expires ' + esc(l.expires) : '') + ')'; }).join('<br>');
+    var d = data(), lic = d.no_license ? T('No license.') + ' ' + esc(d.no_license_why) :
+      d.licenses.map(function(l){ return esc(T(l.type)) + ' #' + esc(l.number) + ' (' + esc(l.state) + (l.expires ? ', ' + T('Expires') + ': ' + esc(l.expires) : '') + ')'; }).join('<br>');
+    var L = function(k){ return '<br>' + T(k) + ': '; };
     var role = $('role').options[$('role').selectedIndex].text;
     var B = [
-      [1,'About you', esc(d.contact) + ', ' + esc(role) + '<br>' + esc(d.org) + '<br>' + esc(d.reach) + '<br>States: ' + esc(d.states) + (d.languages ? '<br>Languages: ' + esc(d.languages) : '')],
-      [2,'Licenses', lic + (d.npi ? '<br>NPI ' + esc(d.npi) : '')],
-      [3,'Training', list(d.trainings.concat(d.certifications.map(function(c){ return c.name + (c.by ? ' (' + c.by + (c.year ? ', ' + c.year : '') + ')' : ''); })))],
-      [4,'Experience', esc(d.years) + ' years in the field, ' + esc(d.years_crisis) + ' with people in crisis' + (d.current ? '<br>' + esc(d.current) : '') + '<br>Places: ' + list(d.settings) + '<br>People: ' + list(d.populations)],
-      [5,'Your story', '<b>Why:</b> ' + esc(d.story_why) + '<br><b>A time you helped:</b> ' + esc(d.story_time) + '<br><b>What you bring:</b> ' + esc(d.story_bring) + (d.story_care ? '<br><b>Care for yourself:</b> ' + esc(d.story_care) : '')],
-      [6,'Availability', esc(d.hours) + ' hours a week<br>Free times: ' + list(d.when) + '<br>Low or no cost: ' + list(d.low_cost) + '<br>License record question: ' + (d.discipline === 'yes' ? 'Yes. ' + esc(d.discipline_why) : 'No')]
+      [1,T('About you'), esc(d.contact) + ', ' + esc(role) + '<br>' + esc(d.org) + '<br>' + esc(d.reach) + L('States') + esc(d.states) + (d.languages ? L('Languages') + esc(d.languages) : '')],
+      [2,T('Licenses'), lic + (d.npi ? '<br>NPI ' + esc(d.npi) : '')],
+      [3,T('Training'), list(d.trainings.concat(d.certifications.map(function(c){ return c.name + (c.by ? ' (' + c.by + (c.year ? ', ' + c.year : '') + ')' : ''); })))],
+      [4,T('Experience'), T('Years in this field') + ': ' + esc(T(d.years)) + L('Years helping people in crisis') + esc(T(d.years_crisis)) + (d.current ? '<br>' + esc(d.current) : '') + L('Places') + list(d.settings) + L('People') + list(d.populations)],
+      [5,T('Your story'), '<b>' + T('Why:') + '</b> ' + esc(d.story_why) + '<br><b>' + T('A time you helped:') + '</b> ' + esc(d.story_time) + '<br><b>' + T('What you bring:') + '</b> ' + esc(d.story_bring) + (d.story_care ? '<br><b>' + T('Care for yourself:') + '</b> ' + esc(d.story_care) : '')],
+      [6,T('Availability'), T('Hours a week') + ': ' + esc(T(d.hours)) + L('Free times') + list(d.when) + L('Low or no cost') + list(d.low_cost) + L('License record question') + (d.discipline === 'yes' ? T('Yes') + '. ' + esc(d.discipline_why) : T('No'))]
     ];
     $('jf-review').innerHTML = B.map(function(b){
-      return '<div class="jf-rbox"><div class="jf-item-h">' + b[1] + ' <button type="button" class="jf-x" data-goto="' + b[0] + '">Change</button></div><div class="jf-rtext">' + b[2] + '</div></div>';
+      return '<div class="jf-rbox"><div class="jf-item-h">' + b[1] + ' <button type="button" class="jf-x" data-goto="' + b[0] + '">' + T('Change') + '</button></div><div class="jf-rtext">' + b[2] + '</div></div>';
     }).join('');
   }
   function chips(){
     $('jf-chips').innerHTML = STEPS.map(function(s, i){
-      var n = i + 1; return '<span class="' + (n === cur ? 'on' : (n < cur ? 'done' : '')) + '">' + n + '. ' + s.getAttribute('data-name') + '</span>';
+      var n = i + 1; return '<span class="' + (n === cur ? 'on' : (n < cur ? 'done' : '')) + '">' + n + '. ' + T(s.getAttribute('data-name')) + '</span>';
     }).join('');
     $('jf-bar').style.width = Math.round(cur / STEPS.length * 100) + '%';
   }
@@ -30597,7 +30836,7 @@ JOIN_PAGE = r"""<!doctype html>
     cur = Math.max(1, Math.min(STEPS.length, n));
     STEPS.forEach(function(s, i){ s.classList.toggle('on', i + 1 === cur); });
     $('jf-back').style.visibility = cur === 1 ? 'hidden' : 'visible';
-    $('jf-next').textContent = cur === STEPS.length ? 'Send my application' : 'Next';
+    $('jf-next').textContent = cur === STEPS.length ? T('Send my application') : T('Next');
     $('jf-err').textContent = '';
     var rd = document.querySelector('.jf-ready'); if(rd) rd.style.display = cur === 1 ? '' : 'none';
     if(cur === STEPS.length) review();
@@ -30629,7 +30868,7 @@ JOIN_PAGE = r"""<!doctype html>
     $('nolic').parentNode.style.display = NOLIC_OK[$('role').value] ? '' : 'none';
     if(!NOLIC_OK[$('role').value]) $('nolic').checked = false;
     Array.prototype.forEach.call(document.querySelectorAll('#lic-list .l-type'), function(sel){
-      var v = sel.value; sel.innerHTML = '<option value="">Choose</option>' + LIC_TYPES[sd].map(function(t){ return '<option' + (t===v?' selected':'') + '>' + t + '</option>'; }).join('');
+      var v = sel.value; sel.innerHTML = '<option value="">' + T('Choose') + '</option>' + LIC_TYPES[sd].map(function(t){ return '<option value="' + t.replace(/"/g,'&quot;') + '"' + (t===v?' selected':'') + '>' + T(t) + '</option>'; }).join('');
     });
     toggles();
   }
@@ -30640,7 +30879,7 @@ JOIN_PAGE = r"""<!doctype html>
     $('disc-wrap').classList.toggle('jf-hide', !(dr && dr.value === 'yes'));
     Array.prototype.forEach.call(document.querySelectorAll('.jf-count'), function(c){
       var t = $(c.getAttribute('data-for')), n = t.value.trim().length, min = +t.getAttribute('data-min');
-      c.textContent = n >= min ? 'Thank you' : (n ? 'A little more, please' : '');
+      c.textContent = n >= min ? T('Thank you') : (n ? T('A little more, please') : '');
       c.classList.toggle('good', n >= min);
     });
   }
@@ -30661,26 +30900,26 @@ JOIN_PAGE = r"""<!doctype html>
     if(t.id === 'jf-back'){ go(cur - 1); return; }
     if(t.id === 'jf-next'){
       var p = problems(cur);
-      if(p.length){ $('jf-err').textContent = cur === STEPS.length ? 'Please tick the box to confirm what you wrote is true.' : 'Please add ' + p.join(', ') + '.'; return; }
+      if(p.length){ $('jf-err').textContent = cur === STEPS.length ? T('Please tick the box to confirm what you wrote is true.') : T('Please add:') + ' ' + p.map(T).join('; '); return; }
       if(cur < STEPS.length){ go(cur + 1); return; }
       submitJoin();
     }
   });
   function submitJoin(){
-    var btn = $('jf-next'); btn.textContent = 'Sending…'; btn.disabled = true;
+    var btn = $('jf-next'); btn.textContent = T('Sending…'); btn.disabled = true;
     fetch('/api/join', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data())})
       .then(function(r){ return r.json(); }).then(function(d){
         if(d && d.ok){ try{ sessionStorage.removeItem(KEY); }catch(e){}
           $('form-card').style.display = 'none'; $('ok-card').style.display = 'block'; window.scrollTo(0, 0); }
-        else { $('jf-err').textContent = (d && d.error === 'rate') ? 'Too many tries from here just now. Please try again in an hour.' : 'Something went wrong. Please try again.'; btn.textContent = 'Send my application'; btn.disabled = false; }
-      }).catch(function(){ $('jf-err').textContent = 'Could not connect. Your answers are still here. Please try again.'; btn.textContent = 'Send my application'; btn.disabled = false; });
+        else { $('jf-err').textContent = (d && d.error === 'rate') ? T('Too many tries from here just now. Please try again in an hour.') : T('Something went wrong. Please try again.'); btn.textContent = T('Send my application'); btn.disabled = false; }
+      }).catch(function(){ $('jf-err').textContent = T('Could not connect. Your answers are still here. Please try again.'); btn.textContent = T('Send my application'); btn.disabled = false; });
   }
   go(start);
 })();
 </script></body></html>"""
-# The join page wears the same day / evening looks as the other pages (no language menu: the form is English).
+# The join page wears the same day / evening looks as the other pages, and since
+# Dec 23, 2026 the same language menu: its words come from join_i18n (see /join).
 JOIN_PAGE = (JOIN_PAGE.replace("@@LOOK@@", _INFO_LOOK_HEAD)
-             .replace("@@TOP@@", _INFO_TOP.replace('<details class="il-lang"><summary aria-label="Language">&#127760; @@LANGNAME@@</summary><div class="il-lang-list">@@PICKER@@</div></details>', ''))
              .replace("@@JUMP@@", _INFO_JUMP_JS))
 
 _JOIN_PICKS = {
@@ -30740,11 +30979,29 @@ def _join_application(d):
         "reach": plain("reach", 120), "notes": _join_text(d.get("notes"), 800),
     }
 
+import join_i18n
+
 @app.route("/join")
 def public_join_page():
     """Public provider sign-up front door. Shows ONLY the sign-up form —
-    never the Watch or any proprietary background."""
-    return JOIN_PAGE
+    never the Watch or any proprietary background. Since Dec 23, 2026 it
+    speaks every site language that passed the quality check (join_i18n);
+    answers still reach the review team in English."""
+    lang = _info_lang()
+    html, shown = join_i18n.render(JOIN_PAGE, lang, comprehension_engine)
+    top = (_INFO_TOP.replace("@@PICKER@@", render_template_string(_INFO_PICKER, lang=lang))
+           .replace("@@LANGNAME@@", _INFO_LANG_NAMES.get(lang, "English")))
+    html = html.replace("@@TOP@@", top)
+    if shown != "en":
+        # links to the other pages keep the visitor's language
+        q = "?lang=" + shown
+        html = re.sub(r'(<nav class="il-foot"[^>]*>.*?</nav>)',
+                      lambda m: re.sub(r'href="(/[a-z-]*)"', lambda h: 'href="%s%s"' % (h.group(1), q), m.group(1)),
+                      html, count=1, flags=re.S)
+        html = html.replace('<a class="back" href="/">', '<a class="back" href="/%s">' % q, 1)
+    return html
+
+join_i18n.judge_all_soon(tuple(x for x in _PAGE_LANGS if not _lang_off(x)), JOIN_PAGE, comprehension_engine)
 
 @app.route("/api/join", methods=["POST"])
 def api_public_join():
