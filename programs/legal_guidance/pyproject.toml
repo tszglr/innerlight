@@ -3,7 +3,7 @@ name = "innerlight-legal-guidance"
 version = "1.0.0"
 description = "Legal guidance and CRASH / VEIL, by Toshay Zeigler (God's Love for Us LLC), as its own program"
 requires-python = ">=3.10"
-dependencies = ["flask>=3.1"]
+dependencies = ["flask>=3.1", "innerlight-ahp>=1.0"]   # AHP: owned by Toshay Zeigler, used under his license
 
 [project.scripts]
 innerlight-legal-guidance = "legal_guidance.__main__:main"
@@ -16,7 +16,7 @@ root_packages = ["legal_guidance"]
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Legal guidance stands alone: uses only the foundation programs' front doors"
+name = "Legal guidance stands alone: uses only AHP's front door and the foundation programs' front doors"
 type = "forbidden"
 source_modules = ["legal_guidance"]
 forbidden_modules = ["numpy", "requests"]

@@ -2555,6 +2555,13 @@
    "kind": "Added",
    "what": "The Sessions and Human handoffs numbers in At a glance on the founder's Watch now each show a second line with the total since the first day the site recorded, and that date. The 14-day number is now labeled Last 14 days. Pressing either number opens a window with both totals and a sentence ready to copy for an application, with a Copy button. The sentence says plainly what is counted: a session is one visit, so a person who comes back counts again, and a handoff is a tap toward a real person such as a provider or 988.",
    "why": "The founder needs numbers since launch for a state fund application. Standard web measurement defines a session as one visit, separate from unique people, and research on digital mental health tools asks that every count say what it counts and from when."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Every part of InnerLight as its own program: AHP is the built-in encryption",
+   "kind": "New",
+   "what": "AHP, the Axiom Harmony Protocol, now has one shared doorway that every InnerLight program uses to seal and open what it keeps. AHP is always the built-in lock. A program may add another lock only by naming it, every sealed record says which lock sealed it, and AHP can never be replaced. AHP's own lock recipe is unchanged, so every record the live site already keeps still opens. As the first program to use it, legal guidance now seals every letter draft it keeps with AHP before saving it. The live site does not use these programs yet, so visitors see no change.",
+   "why": "The founder asked that the standalone programs depend on AHP's encryption, able to use other locks where they need them, with AHP as the gold standard. AHP is the founder's own work, used by the company under his license."
   }
  ]
 }
