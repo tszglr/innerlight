@@ -2562,6 +2562,13 @@
    "kind": "New",
    "what": "AHP, the Axiom Harmony Protocol, now has one shared doorway that every InnerLight program uses to seal and open what it keeps. AHP is always the built-in lock. A program may add another lock only by naming it, every sealed record says which lock sealed it, and AHP can never be replaced. AHP's own lock recipe is unchanged, so every record the live site already keeps still opens. As the first program to use it, legal guidance now seals every letter draft it keeps with AHP before saving it. The live site does not use these programs yet, so visitors see no change.",
    "why": "The founder asked that the standalone programs depend on AHP's encryption, able to use other locks where they need them, with AHP as the gold standard. AHP is the founder's own work, used by the company under his license."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "The 988 button now reaches help on every device",
+   "kind": "Fixed",
+   "what": "Every 988, 911 and other phone button on the site was a phone-call link. A phone dials it, but a computer has no phone to dial, so on a computer the red 988 button did nothing. Now every number button goes through one shared Help now helper. On a phone, it still calls right away, and if the call does not open, the choices come up on their own. On a computer or tablet, the button opens the choices at the top of the screen: chat with 988 in a new tab, call or text 988 from your phone by pointing its camera at a code, call from the computer if it can make calls, and 911 for danger. More ways are listed too: Veterans, Deaf and hard of hearing, Spanish, and Crisis Text Line. Every word is written in all 14 site languages, so it costs nothing to run.",
+   "why": "A person reaching for help must never press a button that does nothing. The founder found this on his own computer."
   }
  ]
 }
