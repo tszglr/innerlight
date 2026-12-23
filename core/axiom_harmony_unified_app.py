@@ -16649,7 +16649,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v62", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v63", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -16663,7 +16663,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v62": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18442,7 +18442,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v62")
+    return _info_page("Building in the open", inner, "updates-v63")
 
 
 @app.route("/console")
@@ -22592,24 +22592,14 @@ def admin_live():
     })
 
 ZENISYS_LAB_ROOM = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenisys Studio</title>
+<html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Zenisys Lab - The Watch - InnerLight</title>
+<script>try{var t=localStorage.getItem('il-sec-theme');if(t==='day'||t==='night')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <style>
- *{box-sizing:border-box} body{margin:0;font-family:'Gill Sans','Segoe UI',sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#1a2740,#0a1120 60%,#070a14);color:#dfe6ff;min-height:100vh;}
- .wrap{max-width:900px;margin:0 auto;padding:24px 14px 90px;}
- .back{color:#8a97cf;text-decoration:none;font-size:13px;}
- h1{font-size:24px;letter-spacing:.04em;margin:8px 0 2px;background:linear-gradient(90deg,#9f8cff,#2fc4c9);-webkit-background-clip:text;background-clip:text;color:transparent;}
- .sub{color:#8a97cf;font-size:13px;margin-bottom:16px;}
- .panel{background:rgba(13,22,40,.7);border:1px solid #24314f;border-radius:16px;padding:16px;margin:12px 0;}
- h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7f8fd8;margin:0 0 12px;}
  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
- .chip{background:rgba(109,93,240,.12);border:1px solid #3a4a8a;color:#dfe6ff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px;transition:all .15s;}
- .chip:hover{background:rgba(109,93,240,.25);} .chip.on{background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;border-color:#8f7dff;}
  /* start overlay */
- #startgate{position:fixed;inset:0;background:rgba(5,10,20,.94);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:24px;}
- #startgate h2{font-size:26px;color:#9f8cff;letter-spacing:.02em;} #startgate p{color:#aab6e8;font-size:15px;max-width:420px;}
- #startgate .go{margin-top:20px;background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;border:0;border-radius:999px;padding:18px 44px;font-size:18px;font-weight:800;cursor:pointer;}
  /* piano — grid of white keys with black keys absolutely placed */
  .piano{position:relative;height:180px;margin:10px 0;user-select:none;-webkit-user-select:none;touch-action:none;}
  .whites{display:flex;height:100%;}
@@ -22621,95 +22611,147 @@ ZENISYS_LAB_ROOM = r"""<!doctype html>
  .bkey{position:absolute;top:0;width:2.9%;height:60%;background:linear-gradient(#333,#0a0a0a);border:1px solid #000;border-radius:0 0 4px 4px;z-index:3;cursor:pointer;transform:translateX(-50%);}
  .bkey.press{background:linear-gradient(#6d5df0,#4a3fc0);} .bkey.guide{background:linear-gradient(#2fc9a0,#1c9e63);}
  .bkey .lbl{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:#ddd;font-size:11px;font-weight:800;}
- label{display:block;font-size:11.5px;color:#9ccbe8;margin-bottom:5px;} input[type=range]{width:100%;accent-color:#6d5df0;}
- .rbtn{border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:14px;cursor:pointer;}
- .rec-start{background:#e05a5a;color:#fff;} .rec-stop{background:#f0c040;color:#1a1200;}
- .enrich{background:linear-gradient(90deg,#6d5df0,#2fc4c9);color:#fff;} .save{color:#9f8cff;text-decoration:none;font-weight:700;font-size:14px;}
  .dot{width:11px;height:11px;border-radius:50%;background:#555;display:inline-block;} .dot.live{background:#ff4a4a;animation:blink 1s infinite;} @keyframes blink{50%{opacity:.3;}}
- .hint{font-size:12px;color:#8a97cf;line-height:1.6;margin-top:8px;} .status{font-size:13px;color:#8a97cf;}
- .doorways a{display:inline-block;margin:6px 10px 0 0;color:#9f8cff;text-decoration:none;border:1px solid #35418a;border-radius:10px;padding:9px 16px;font-size:13px;}
  .knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;}
+
+/* Zenisys Lab, rebuilt Dec 23 2026 in the Security room's look.
+   Top: Record, the fill styles, Enrich, Play it back and Save, all the way at
+   the top. Then the piano with the instruments beside it, then chords, drums
+   and shape as tiles side by side. The instruments, the piano and the way a
+   recording is filled into a song are kept as they were. */
+*{box-sizing:border-box}
+:root,[data-theme="night"]{--bg:#0b1026;--bg2:#0f1633;--panel:#141c40;--panel2:#1b2452;--line:#2b3672;--ink:#eef1ff;--soft:#aab4e8;--faint:#7f8ac4;
+  --act:#ff4d8d;--act-bg:rgba(255,77,141,.14);--look:#5b9dff;--ok:#34e0a1;--ok-bg:rgba(52,224,161,.13);--accent:#22d3ee;--accent-bg:rgba(34,211,238,.13);
+  --violet:#a78bfa;--violet-bg:rgba(167,139,250,.15);--gold:#ffd23f;--btn:#232e66;--btn-ink:#eef1ff;--shadow:0 6px 24px rgba(0,0,0,.35)}
+[data-theme="day"]{--bg:#eef2ff;--bg2:#e6ebff;--panel:#ffffff;--panel2:#f4f6ff;--line:#d5dbf5;--ink:#121a40;--soft:#4c5788;--faint:#6b75a6;
+  --act:#d1135a;--act-bg:#ffe6ef;--look:#2563eb;--ok:#0f8a5f;--ok-bg:#e1f6ec;--accent:#0e7490;--accent-bg:#ddf5fa;--violet:#6d28d9;--violet-bg:#efe8ff;
+  --gold:#ca8a04;--btn:#eef1ff;--btn-ink:#1d2766;--shadow:0 4px 18px rgba(18,26,64,.08)}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.45;min-height:100vh;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.top-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:54px;flex-wrap:wrap}
+.zback{color:var(--accent);font-weight:800;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.top h1{font-size:21px;margin:0 6px 0 4px;white-space:nowrap}
+.grow{flex:1}
+.ibtn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:13.5px;cursor:pointer;padding:0 12px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.recbar{background:var(--bg2);border-bottom:1px solid var(--line)}
+.recbar .in2{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 16px 60px}
+.zrow{display:grid;gap:14px;margin:0 0 14px}
+.zrow>*{min-width:0}
+.r1{grid-template-columns:1fr 300px;align-items:start}
+.r2{grid-template-columns:1.3fr 1fr 1fr;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+h2{font-size:17px;margin:0 0 10px;color:var(--ink);letter-spacing:0;text-transform:none}
+.sub2{color:var(--soft);font-size:13.5px;font-weight:600;margin-left:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;transition:background .15s}
+.chip:hover{filter:brightness(1.08)}
+.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+#insts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#insts .chip{justify-content:center}
+#drumpads .chip{min-width:84px;justify-content:center}
+.rbtn{border:1px solid transparent;border-radius:12px;padding:10px 20px;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}
+.rec-start{background:var(--act);color:#fff} .rec-stop{background:var(--gold);color:#0b1026}
+.enrich{background:var(--violet);color:#0b1026}
+[data-theme="day"] .enrich{color:#fff}
+.save{color:var(--violet);font-weight:800}
+.status{font-size:14px;color:var(--soft)}
+label{display:block;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:5px}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:30px}
+.hint{font-size:13.5px;color:var(--soft);line-height:1.55;margin-top:8px}
+.lbl2{font-size:13.5px;color:var(--soft);font-weight:800}
+.wkey .nm{color:#6d28d9}
+.knobs{grid-template-columns:1fr}
+#startgate{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:24px}
+#startgate h2{font-size:26px;color:var(--ink)} #startgate p{color:var(--soft);font-size:16px;max-width:420px}
+#startgate .go{margin-top:20px;background:var(--accent);color:#071029;border:0;border-radius:14px;padding:16px 40px;font-size:18px;font-weight:800;cursor:pointer}
+@media (max-width:1000px){ .r1,.r2{grid-template-columns:1fr} #insts{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:540px){ #insts{grid-template-columns:1fr 1fr} .top h1{font-size:18px} }
 </style></head><body>
 <div id="startgate" onclick="this.style.display='none';this.style.pointerEvents='none';window.__zenTapped=true;if(window.__zenUnlock)window.__zenUnlock();">
-  <h2>Zenisys Studio</h2>
-  <p>Tap anywhere to turn the sound on. Browsers require one tap before any instrument can play.</p>
+  <h2>Zenisys Lab</h2>
+  <p>Tap anywhere to turn the sound on. Browsers need one tap before any instrument can play.</p>
   <button class="go" onclick="event.stopPropagation();document.getElementById('startgate').style.display='none';document.getElementById('startgate').style.pointerEvents='none';window.__zenTapped=true;if(window.__zenUnlock)window.__zenUnlock();">Tap to start playing</button>
 </div>
+<div class="top"><div class="top-in">
+ <a class="zback" href="/watch">&#8249; The Watch</a>
+ <h1>Zenisys Lab</h1>
+ <span class="status">Play, record, and let Zenisys fill your notes into a fuller song.</span>
+ <span class="grow"></span>
+ <a class="ibtn" href="/watch/studio">Soundboard</a>
+ <a class="ibtn" href="/zenisys/lab" target="_blank" rel="noopener">Lab instrument</a>
+ <a class="ibtn" href="/zenisys" target="_blank" rel="noopener">Standalone Zenisys</a>
+ <button class="ibtn" id="theme" type="button" aria-label="Switch between night and day colors">Day colors</button>
+</div>
+<!-- record, enrich, play back and save: all the way at the top -->
+<div class="recbar"><div class="in2">
+ <button id="rec-btn" class="rbtn rec-start">&#9679; Record</button>
+ <span class="dot" id="rec-dot"></span><span class="status" id="rec-status">not recording</span>
+ <span class="lbl2" style="margin-left:6px">Fill style:</span>
+ <button class="chip estyle on" data-style="gentle">Gentle</button>
+ <button class="chip estyle" data-style="fuller">Fuller</button>
+ <button class="chip estyle" data-style="cinematic">Cinematic</button>
+ <button class="chip estyle" data-style="upbeat">Upbeat</button>
+ <button id="enrich-btn" class="rbtn enrich">&#10024; Enrich</button>
+ <button id="play-btn" class="chip">&#9654; Play it back</button>
+ <span id="save-wrap"></span>
+</div>
+<div class="in2" style="padding-top:0"><span class="hint" id="enrich-status" style="margin-top:0">Record a melody, then Enrich adds chords, bass, drums and a pad in your key.</span></div>
+</div></div>
+
 <div class="wrap">
- <a class="back" href="/admin#zenisyslab">&larr; back to The Watch</a>
- <h1>ZENISYS STUDIO</h1>
- <div class="sub">Play with your keyboard (letters are on the keys) or by tapping. Record, then let Zenisys fill your notes into a fuller song. Save what you make.</div>
-
- <div class="panel"><h2>Instrument</h2>
-   <div class="row" id="insts"></div>
-   <div class="status" id="inst-status" style="margin-top:8px;">Piano ready.</div>
- </div>
-
- <div class="panel"><h2>The piano &mdash; your keyboard letters are on the keys</h2>
+ <div class="zrow r1">
+  <section class="panel">
+   <h2>The piano <span class="sub2">your keyboard letters are on the keys</span></h2>
    <div class="piano" id="piano"><div class="whites" id="whites"></div></div>
    <div class="row" style="margin-top:10px;">
-     <button class="chip" id="octdown">&minus; octave down</button>
+     <button class="chip" id="octdown">&minus; Octave down</button>
      <span class="status" id="oct-label">Octaves 4-5</span>
-     <button class="chip" id="octup">+ octave up</button>
+     <button class="chip" id="octup">+ Octave up</button>
      <button class="chip" id="learn-btn">&#10024; Learn a melody</button>
      <span class="status" id="learn-status"></span>
    </div>
-   <div class="hint">Your keyboard plays TWO octaves. Lower row <b>Z X C V B N M</b> = C D E F G A B, with <b>S D G H J</b> the black keys above them. Upper row <b>Q W E R T Y U</b> = the next octave up, with <b>2 3 5 6 7</b> its black keys. Every key shows its note name; use &minus;/+ to shift octaves. Click or tap any key on the full keyboard too.</div>
+   <div class="hint">Your keyboard plays two octaves. Lower row <b>Z X C V B N M</b> is C D E F G A B, with <b>S D G H J</b> the black keys above them. Upper row <b>Q W E R T Y U</b> is the next octave up, with <b>2 3 5 6 7</b> its black keys. Use &minus; and + to shift octaves, or tap any key.</div>
+  </section>
+  <section class="panel">
+   <h2>Instrument</h2>
+   <div id="insts"></div>
+   <div class="status" id="inst-status" style="margin-top:8px;">Piano ready.</div>
+  </section>
  </div>
 
- <div class="panel"><h2>Chords &amp; progressions &mdash; learn by genre</h2>
+ <div class="zrow r2">
+  <section class="panel">
+   <h2>Chords and progressions <span class="sub2">learn by genre</span></h2>
    <div class="row" id="genre-bar" style="margin-bottom:10px;"></div>
-   <div class="row" style="margin-bottom:8px;"><span style="font-size:12px;color:#9ccbe8;">Key:</span><span class="row" id="key-bar"></span></div>
+   <div class="row" style="margin-bottom:8px;"><span class="lbl2">Key:</span><span class="row" id="key-bar"></span></div>
    <div class="row" id="chord-bar" style="margin-bottom:12px;"></div>
-   <div style="font-size:12px;color:#8a97cf;margin-bottom:10px;" id="chord-name">Pick a genre, then tap a chord &mdash; the keys light and play. Tap a progression to walk your fingers through it.</div>
+   <div class="hint" id="chord-name" style="margin:0 0 10px">Pick a genre, then tap a chord: the keys light and play. Tap a progression to walk your fingers through it.</div>
    <div class="row" id="prog-bar"></div>
- </div>
-
- <div class="panel"><h2>Drums &amp; beat</h2>
-   <div class="row" id="drumpads"></div>
-   <div class="row" style="margin-top:12px;"><span style="font-size:12px;color:#9ccbe8;">Beat:</span>
+  </section>
+  <section class="panel">
+   <h2>Drums and beat</h2>
+   <div class="row" style="margin-bottom:10px"><button class="chip" id="beat-play">&#9654; Play beat</button><button class="chip" id="beat-stop">&#9632; Stop</button></div>
+   <div class="row" style="margin-bottom:10px"><span class="lbl2">Beat:</span>
      <button class="chip beat-preset on" data-beat="none">Off</button>
      <button class="chip beat-preset" data-beat="soft">Soft</button>
      <button class="chip beat-preset" data-beat="lofi">Lo-fi</button>
      <button class="chip beat-preset" data-beat="rock">Rock</button>
      <button class="chip beat-preset" data-beat="hiphop">Hip-hop</button>
-     <button class="chip" id="beat-play">&#9654; Play beat</button>
-     <button class="chip" id="beat-stop">&#9632; Stop</button>
    </div>
- </div>
-
- <div class="panel"><h2>Record &middot; enrich &middot; save</h2>
-   <div class="row">
-     <button id="rec-btn" class="rbtn rec-start">&#9679; Record</button>
-     <span class="dot" id="rec-dot"></span><span class="status" id="rec-status">not recording</span>
-   </div>
-   <div class="row" style="margin-top:12px;"><span style="font-size:12px;color:#9ccbe8;">Fill into a fuller song:</span>
-     <button class="chip estyle on" data-style="gentle">Gentle</button>
-     <button class="chip estyle" data-style="fuller">Fuller</button>
-     <button class="chip estyle" data-style="cinematic">Cinematic</button>
-     <button class="chip estyle" data-style="upbeat">Upbeat</button>
-   </div>
-   <div class="row" style="margin-top:12px;">
-     <button id="enrich-btn" class="rbtn enrich">&#10024; Enrich</button>
-     <button id="play-btn" class="chip">&#9654; Play it back</button>
-     <span id="save-wrap"></span>
-   </div>
-   <div class="hint" id="enrich-status">Record a melody, then Enrich adds chords, bass, drums and a pad in your key.</div>
- </div>
-
- <div class="panel"><h2>Shape</h2>
+   <div class="row" id="drumpads"></div>
+  </section>
+  <section class="panel">
+   <h2>Shape</h2>
    <div class="knobs">
-     <div><label>Reverb</label><input id="k-verb" type="range" min="0" max="100" value="30"></div>
-     <div><label>Volume</label><input id="k-vol" type="range" min="0" max="100" value="75"></div>
-     <div><label>Tempo (BPM)</label><input id="k-bpm" type="range" min="50" max="120" value="72"></div>
+     <div><label for="k-verb">Reverb</label><input id="k-verb" type="range" min="0" max="100" value="30"></div>
+     <div><label for="k-vol">Volume</label><input id="k-vol" type="range" min="0" max="100" value="75"></div>
+     <div><label for="k-bpm">Tempo (beats a minute)</label><input id="k-bpm" type="range" min="50" max="120" value="72"></div>
    </div>
+  </section>
  </div>
-
- <div class="panel doorways"><h2>Doorways</h2>
-   <a href="/watch/studio">The Soundboard (music made live)</a>
-   <a href="/zenisys/lab" target="_blank" rel="noopener">The Lab instrument</a>
-   <a href="/zenisys" target="_blank" rel="noopener">Standalone Zenisys</a>
- </div>
+ <p class="status">Nothing in the Lab changes what visitors hear.</p>
 </div>
 <script>
 "use strict";
@@ -23019,8 +23061,10 @@ document.getElementById('play-btn').addEventListener('click', async function(){ 
 // ============ init ============
 buildPiano(); buildChords();
 window.addEventListener('resize', buildPiano);
-</script></body></html>
-"""
+</script><script>
+(function(){ var b=document.getElementById('theme'); function lab(){ b.textContent=document.documentElement.getAttribute('data-theme')==='day'?'Night colors':'Day colors'; }
+ b.addEventListener('click',function(){ var t=document.documentElement.getAttribute('data-theme')==='day'?'night':'day'; document.documentElement.setAttribute('data-theme',t); try{localStorage.setItem('il-sec-theme',t);}catch(e){} lab(); }); lab(); })();
+</script></body></html>"""
 
 SIM_ROOM = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23176,16 +23220,12 @@ def watch_sim_room():
 # person (every part's level, the room, the blend with his songs, which
 # instruments, his three calm channels) and replays any saved piece.
 ZENISYS_STUDIO_ROOM = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenisys Studio - The Watch</title>
+<html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Zenisys Soundboard - The Watch - InnerLight</title>
+<script>try{var t=localStorage.getItem('il-sec-theme');if(t==='day'||t==='night')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
  *{box-sizing:border-box;min-width:0}
- body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#eef4ff 0%,#f4efff 45%,#e9fbf8 100%);color:#1b2559;min-height:100vh;font-size:16px;line-height:1.5}
- .wrap{max-width:1440px;margin:0 auto;padding:12px 14px 110px}
- .back{color:#2f6bff;text-decoration:none;font-size:14px;font-weight:700}
- h1{font-size:28px;margin:8px 0 2px;background:linear-gradient(90deg,#6a3df0,#2f6bff,#00b3a4);-webkit-background-clip:text;background-clip:text;color:transparent}
- .sub{color:#3d4a86;font-size:15px;margin:4px 0 12px}
- .safe{display:inline-block;background:#e3fbf4;color:#00705f;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
  button{font:inherit}
  .btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#6a3df0,#2f6bff);min-height:44px}
  .btn.alt{background:linear-gradient(90deg,#00b3a4,#2fc4c9)} .btn.pink{background:linear-gradient(90deg,#ff3d8b,#ff7ac2)} .btn.quiet{background:#e9edff;color:#2a1f8f} .btn.green{background:linear-gradient(90deg,#00b37a,#2fd18f)}
@@ -23197,27 +23237,12 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
  .chip.on{background:linear-gradient(90deg,#6a3df0,#2f6bff);color:#fff;border-color:#6a3df0}
  .chip.out{background:#ffe9f0;border-color:#ff8fb1;color:#b3134c;text-decoration:line-through}
  .what{font-size:14px;color:#3d4a86;margin:2px 0 0}
- details.box{background:#fff;border:2px solid #d6dcff;border-radius:18px;margin:14px 0;box-shadow:0 4px 18px rgba(47,107,255,.08)}
- details.box>summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;align-items:flex-start;gap:12px}
- details.box>summary::-webkit-details-marker{display:none}
- details.box>summary .sign{flex:none;display:inline-flex;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6a3df0,#00b3a4);color:#fff;align-items:center;justify-content:center;font-size:20px;font-weight:800}
- details.box>summary b{display:block;font-size:18px;color:#3b2bb8}
- details.box>summary span.what{display:block}
- .in{padding:0 18px 18px}
  .note{background:#f3f0ff;border-radius:12px;padding:10px 14px;font-size:14.5px;color:#2a1f8f;margin:8px 0}
  .readout{background:linear-gradient(135deg,#f3f0ff,#e8fbff);border:1px solid #d6dcff;border-radius:12px;padding:12px;font-size:14.5px;margin-top:12px}
  .ok{color:#00806f;font-weight:700} .no{color:#d0124f;font-weight:700}
  /* sound check bar */
- #bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #d6dcff;box-shadow:0 2px 12px rgba(47,107,255,.10)}
- #bar .in2{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
  #dot{width:18px;height:18px;border-radius:50%;background:#b8c0e0;flex:none;box-shadow:0 0 0 4px rgba(184,192,224,.3)}
  #dot.green{background:#00c48c;box-shadow:0 0 0 4px rgba(0,196,140,.25)} #dot.amber{background:#ffb800;box-shadow:0 0 0 4px rgba(255,184,0,.25)} #dot.red{background:#ff3d6e;box-shadow:0 0 0 4px rgba(255,61,110,.25)} #dot.blue{background:#2f7bff;box-shadow:0 0 0 4px rgba(47,123,255,.25)}
- #bartext{font-weight:700;font-size:15px;flex:1 1 260px}
- #barmeter{width:120px;height:12px;border-radius:6px;background:#e7eaf8;overflow:hidden;flex:none}
- #barmeter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#00c48c,#ffd60a 80%,#ff3d6e);transform-origin:left;transform:scaleX(0)}
- #bar .btn{padding:8px 14px;font-size:14px;min-height:40px}
- #gate{position:fixed;inset:0;background:rgba(238,244,255,.98);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
- #gate h2{font-size:28px;color:#3b2bb8;margin:0 0 8px} #gate p{color:#3d4a86;max-width:440px;font-size:17px}
  .tips li{margin:4px 0}
  /* style cards */
  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -23310,7 +23335,7 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
  .chip.inst{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px}
  .chip.inst em{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;background:#eef0ff;color:#3b2bb8}
  .chip.inst em.sug{background:#d9f8ec;color:#00705f}
- .chip.inst em.calm.soft{background:#fff4cc;color:#7a5a00} .chip.inst em.calm.spark{background:#ffe3fb;color:#8a1a7a} .chip.inst em.calm.care{background:#ffe3e8;color:#9a1035}
+ .chip.inst em.calm.soft{background:var(--gold-bg);color:var(--gold)} .chip.inst em.calm.spark{background:#ffe3fb;color:#8a1a7a} .chip.inst em.calm.care{background:#ffe3e8;color:#9a1035}
  .chip.inst.on em{background:rgba(255,255,255,.85)}
  .band details.more{margin-top:8px} .band details.more summary{cursor:pointer;font-weight:800;color:#2f6bff;min-height:32px;padding:6px 0}
  .band .fam{margin:6px 0} .band .fam b{display:block;font-size:13px;color:#5a63a0;margin-bottom:4px}
@@ -23338,8 +23363,134 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
  .fd label{display:flex;justify-content:space-between;font-size:14.5px;font-weight:800;color:#2a1f8f}
  .fd input{width:100%;accent-color:#6a3df0}
  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+
+/* Zenisys Soundboard, rebuilt Dec 23 2026 in the Security room's look.
+   Top: the sound light and Play, Next song, Stop, all the way at the top,
+   with What visitors hear beside them. Then tiles you can press for every
+   other part, each opening its own window. The mixing board stays in view,
+   because it is the room's main tool. The sound engine and the board's
+   controls are kept as they were. */
+:root,[data-theme="night"]{--bg:#0b1026;--bg2:#0f1633;--panel:#141c40;--panel2:#1b2452;--line:#2b3672;--ink:#eef1ff;--soft:#aab4e8;--faint:#7f8ac4;
+  --act:#ff4d8d;--act-bg:rgba(255,77,141,.14);--look:#5b9dff;--look-bg:rgba(91,157,255,.15);--ok:#34e0a1;--ok-bg:rgba(52,224,161,.13);
+  --accent:#22d3ee;--accent-bg:rgba(34,211,238,.13);--violet:#a78bfa;--violet-bg:rgba(167,139,250,.15);--gold:#ffd23f;--gold-bg:rgba(255,210,63,.14);
+  --btn:#232e66;--btn-ink:#eef1ff;--shadow:0 6px 24px rgba(0,0,0,.35)}
+[data-theme="day"]{--bg:#eef2ff;--bg2:#e6ebff;--panel:#ffffff;--panel2:#f4f6ff;--line:#d5dbf5;--ink:#121a40;--soft:#4c5788;--faint:#6b75a6;
+  --act:#d1135a;--act-bg:#ffe6ef;--look:#2563eb;--look-bg:#e5eeff;--ok:#0f8a5f;--ok-bg:#e1f6ec;--accent:#0e7490;--accent-bg:#ddf5fa;
+  --violet:#6d28d9;--violet-bg:#efe8ff;--gold:#a16207;--gold-bg:#fff7d6;--btn:#eef1ff;--btn-ink:#1d2766;--shadow:0 4px 18px rgba(18,26,64,.08)}
+[data-theme="day"]{--gold:#ca8a04}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+html.lock,html.lock body{overflow:hidden}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+/* header and sound light */
+.top{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.top-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:54px;flex-wrap:wrap}
+.zback{color:var(--accent);font-weight:800;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.top h1{font-size:21px;margin:0 6px 0 4px;white-space:nowrap;color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+.grow{flex:1}
+.ibtn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:13.5px;cursor:pointer;padding:0 12px;white-space:nowrap}
+#bar{background:var(--bg2);border-bottom:1px solid var(--line)}
+#bar .in2{max-width:1440px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#dot{width:18px;height:18px;border-radius:50%;background:var(--faint);flex:none;box-shadow:0 0 0 4px rgba(127,138,196,.25)}
+#dot.green{background:var(--ok);box-shadow:0 0 0 4px var(--ok-bg)} #dot.amber{background:var(--gold);box-shadow:0 0 0 4px var(--gold-bg)} #dot.red{background:var(--act);box-shadow:0 0 0 4px var(--act-bg)}
+#bartext{font-weight:800;font-size:15px;flex:1 1 260px;color:var(--ink)}
+#barmeter{width:120px;height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;flex:none}
+#barmeter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--gold) 80%,var(--act));transform-origin:left;transform:scaleX(0)}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer}
+#gate h2{font-size:28px;color:var(--ink);margin:0 0 8px} #gate p{color:var(--soft);max-width:440px;font-size:17px}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 16px 60px}
+.zrow{display:grid;gap:14px;margin:0 0 14px}
+.zrow>*{min-width:0}
+.r1{grid-template-columns:1.5fr 1fr;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.ph h2{font-size:17px;margin:0}
+.ph .sub2{color:var(--soft);font-size:13.5px}
+.panel.visitor{border-color:var(--ok)}
+.panel.visitor .ph h2{color:var(--ok)}
+.safe2{display:inline-block;background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+/* buttons, chips and cards in the night look */
+.btn{border:1px solid transparent;border-radius:12px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;color:#071029;background:var(--accent);min-height:44px}
+.btn.alt{background:var(--violet);color:#0b1026} .btn.pink{background:var(--act);color:#fff} .btn.green{background:var(--ok);color:#06281c}
+.btn.quiet{background:var(--btn);color:var(--btn-ink);border-color:var(--line)}
+[data-theme="day"] .btn{color:#fff} [data-theme="day"] .btn.quiet{color:var(--btn-ink)}
+.btn.big{font-size:18px;padding:14px 26px}
+.playrow .btn{font-size:17px;min-height:52px;padding:10px 22px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:800;min-height:44px}
+.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.chip.out{background:var(--act-bg);border-color:var(--act);color:var(--act);text-decoration:line-through}
+.what{font-size:14px;color:var(--soft);margin:2px 0 0}
+.note{background:var(--panel2);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--ink);margin:8px 0}
+.readout{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14.5px;margin-top:12px;color:var(--ink)}
+.ok{color:var(--ok);font-weight:800} .no{color:var(--act);font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card{text-align:left;background:var(--panel2);border:1px solid var(--line);border-top:4px solid var(--faint);border-radius:14px;padding:9px 10px;min-width:0;overflow-wrap:anywhere;cursor:pointer;color:var(--ink)}
+.card b{display:block;font-size:15px;color:var(--ink)} .card span{font-size:13px;color:var(--soft)}
+.card.on{border-color:var(--accent);border-top-color:var(--accent);background:var(--accent-bg)}
+.rnd{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);font-weight:900;font-size:20px;cursor:pointer}
+.vol label{color:var(--ink)!important}
+.vol input{accent-color:var(--accent)}
+.legend{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.legend b{color:var(--ink)!important}
+.legend dt{color:var(--accent)} .legend dd{color:var(--soft)}
+.steps span{background:var(--panel2);color:var(--soft)}
+.steps span.done{background:var(--ok-bg);color:var(--ok)} .steps span.now{background:var(--accent);color:#071029}
+.lesson h3{color:var(--ink)}
+.band .role{background:var(--panel2);border:1px solid var(--line)}
+.band .rh b{color:var(--ink)}
+.chip.inst em{background:var(--panel);color:var(--soft)}
+.chip.inst em.sug{background:var(--ok-bg);color:var(--ok)}
+.chip.inst em.calm.soft{background:var(--gold-bg);color:var(--gold)} .chip.inst em.calm.spark{background:var(--violet-bg);color:var(--violet)} .chip.inst em.calm.care{background:var(--act-bg);color:var(--act)}
+.chip.inst.on em{background:var(--panel)}
+.band details.more summary{color:var(--accent)}
+.band .fam b{color:var(--soft)}
+.stars .off{color:var(--line)}
+.grade li{background:var(--panel2);border:1px solid var(--line)} .grade li b{color:var(--ink)}
+.mix5 .one{background:var(--panel2);border:1px solid var(--line)} .mix5 .one.focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+th{color:var(--soft);border-bottom:1px solid var(--line)} td{border-bottom:1px solid var(--line)}
+.star{color:var(--faint)} .star.on{color:var(--gold)}
+.fd{background:var(--panel2);border:1px solid var(--line)} .fd label{color:var(--ink)} .fd input{accent-color:var(--accent)}
+.bigrange{accent-color:var(--accent)}
+.readout.ex.green{border-left:6px solid var(--ok)} .readout.ex.blue{border-left:6px solid var(--look)} .readout.ex.amber{border-left:6px solid var(--gold)} .readout.ex.no{border-left:6px solid var(--act)}
+.btn:focus-visible,.chip:focus-visible,.knob:focus-visible,.ftrack:focus-visible,.card:focus-visible,.ztile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* the tiles you can press */
+.ztiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ztile{display:block;text-align:left;border:1px solid var(--line);border-top:4px solid var(--faint);background:var(--panel);color:var(--ink);border-radius:16px;padding:11px 12px;cursor:pointer;min-height:104px;position:relative;box-shadow:var(--shadow)}
+.ztile .n{display:block;font-size:26px;font-weight:900;line-height:1.1}
+.ztile .t{display:block;font-size:14px;font-weight:800;margin-top:2px}
+.ztile .s{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.ztile .go{position:absolute;right:10px;top:8px;color:var(--faint);font-size:20px}
+.ztile.lesson{border-top-color:var(--accent)} .ztile.lesson .n{color:var(--accent)}
+.ztile.feel{border-top-color:var(--violet)} .ztile.feel .n{color:var(--violet)}
+.ztile.inst{border-top-color:var(--act)} .ztile.inst .n{color:var(--act)}
+.ztile.calm{border-top-color:var(--look)} .ztile.calm .n{color:var(--look)}
+.ztile.saved{border-top-color:var(--gold)} .ztile.saved .n{color:var(--gold)}
+.ztile.help{border-top-color:var(--ok)} .ztile.help .n{color:var(--ok)}
+/* the board panel */
+.boardp .console{margin-top:4px}
+.viewrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* windows */
+.view{position:fixed;inset:0;z-index:60;background:rgba(5,8,22,.55);display:flex;justify-content:flex-end}
+.win{width:min(900px,100%);max-width:100%;height:100%;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.35)}
+.winhead{background:var(--bg2);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 0 0}
+.winhead .in3{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:54px}
+.winhead .ttl{flex:1;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbody{flex:1;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 40px}
+.wsec>.lead{color:var(--soft);font-size:14.5px;margin:0 0 10px}
+@media (max-width:1100px){ .ztiles{grid-template-columns:repeat(3,minmax(0,1fr))} .r1{grid-template-columns:1fr} }
+@media (max-width:540px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} .ztiles{grid-template-columns:repeat(2,minmax(0,1fr))} .top h1{font-size:18px} }
 </style></head><body class="simple">
-<div id="gate" role="button" tabindex="0"><h2>Zenisys Studio</h2><p>Tap to turn on sound. You will hear one soft chime, so you know the sound works.</p><button class="btn big" type="button">Turn on sound</button></div>
+<div id="gate" role="button" tabindex="0"><h2>Zenisys Soundboard</h2><p>Tap to turn on sound. You will hear one soft chime, so you know the sound works.</p><button class="btn big" type="button">Turn on sound</button></div>
+<div class="top"><div class="top-in">
+ <a class="zback" href="/watch">&#8249; The Watch</a>
+ <h1>Zenisys Soundboard</h1>
+ <span class="safe2">Safe to try. Only What visitors hear changes the site.</span>
+ <span class="grow"></span>
+ <a class="ibtn" href="/watch/lab" style="display:inline-flex;align-items:center;text-decoration:none">Zenisys Lab</a>
+ <button class="ibtn" id="theme" type="button" aria-label="Switch between night and day colors">Day colors</button>
+</div>
 <div id="bar"><div class="in2">
  <span id="dot"></span><span id="bartext">Sound is off. Tap "Turn on sound".</span>
  <span id="barmeter" title="Sound leaving this page"><i id="barlevel"></i></span>
@@ -23347,37 +23498,43 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
  <button class="btn quiet" id="restartbtn" type="button">Restart sound</button>
  <button class="btn quiet" id="undobtn" type="button" disabled>Undo</button>
  <button class="btn quiet" id="redobtn" type="button" disabled>Redo</button>
-</div></div>
+</div></div></div>
+
 <div class="wrap">
- <a class="back" href="/admin#zenisyslab">&larr; Back to The Watch</a>
- <h1>Zenisys Studio</h1>
- <div class="sub">Make calm music, shape how it sounds, and choose what visitors hear. <span class="safe">Everything here is safe to try.</span> Only the green box near the bottom changes what visitors hear, and it always asks first.</div>
- <details class="box" id="hearbox"><summary><span class="sign">?</span><span><b>Hearing nothing?</b><span class="what">Four quick things to check. The light at the top tells you what the page sees.</span></span></summary><div class="in">
-  <ol class="tips">
-   <li>Turn up your computer or phone volume.</li>
-   <li>On an iPhone, flip the small switch on the side so it is not on silent.</li>
-   <li>Make sure this browser tab is not muted. In Chrome, right-click the tab and choose "Unmute site" if you see it.</li>
-   <li>Check that the right speakers or headphones are chosen on your computer.</li>
-  </ol>
-  <div class="note">If the bar at the top moves but you hear nothing, the music is leaving this page, and one of the four things above is stopping it. If the bar never moves while music plays, the page shows a red light and tries to fix it by itself.</div>
- </div></details>
- <div class="row" style="margin:8px 0 4px"><button class="chip on" id="vsimple" type="button">Simple view</button><button class="chip" id="vstudio" type="button">Studio view: show every control</button></div>
- <div class="what" id="viewsay">Simple view shows the main controls. Studio view adds the tone dials and the finer settings. You can switch any time.</div>
- <details class="box" id="lessonbox" open><summary><span class="sign">1</span><span><b>Make a song with me</b><span class="what">A short, fun lesson in 7 easy steps. You make a calm song and it gets up to 5 stars. Nothing you do here changes what visitors hear.</span></span></summary><div class="in lesson" id="lesson"></div></details>
+ <!-- 1. listen and what visitors hear, all the way at the top -->
+ <div class="zrow r1">
+  <section class="panel" id="listenbox" aria-labelledby="h-listen">
+   <div class="row playrow">
+    <button class="btn" id="play" type="button">Play</button>
+    <button class="btn alt" id="next" type="button">Next song</button>
+    <button class="btn quiet" id="stop" type="button">Stop</button>
+    <span class="vol"><button class="rnd" id="voldn" type="button" aria-label="Softer">&minus;</button><label for="vol" style="font-weight:800">Your volume</label><input type="range" id="vol" min="0" max="100" value="80"><button class="rnd" id="volup" type="button" aria-label="Louder">+</button></span>
+   </div>
+   <div class="readout" id="now">Nothing playing yet.</div>
+   <div class="ph" style="margin-top:12px"><h2 id="h-listen">Pick a kind of music</h2><span class="sub2">Every piece is brand new. Only you hear it.</span></div>
+   <div class="cards" id="styles"></div>
+  </section>
+  <section class="panel visitor" id="visitbox" aria-labelledby="h-visit">
+   <div class="ph"><h2 id="h-visit">What visitors hear</h2><span class="sub2">The only place that changes the site. It shows what will change and asks first.</span></div>
+   <div id="visit"></div>
+  </section>
+ </div>
 
- <details class="box" id="listenbox"><summary><span class="sign">2</span><span><b>Listen</b><span class="what">Pick a kind of music and press Play. Every piece is brand new. Only you hear it.</span></span></summary><div class="in">
-  <div class="cards" id="styles"></div>
-  <div class="row" style="margin-top:12px">
-   <button class="btn" id="play" type="button">Play</button>
-   <button class="btn alt" id="next" type="button">Next song</button>
-   <button class="btn quiet" id="stop" type="button">Stop</button>
-   <span class="vol"><button class="rnd" id="voldn" type="button" aria-label="Softer">&minus;</button><label for="vol" style="font-weight:800;color:#2a1f8f">Your volume</label><input type="range" id="vol" min="0" max="100" value="80"><button class="rnd" id="volup" type="button" aria-label="Louder">+</button></span>
-  </div>
-  <div class="what">Play starts the music. Next song writes a new piece. Stop fades it out. Your volume is only for you.</div>
-  <div class="readout" id="now">Nothing playing yet.</div>
- </div></details>
+ <!-- 2. every other part, as tiles you can press -->
+ <div class="ztiles" role="group" aria-label="Parts of the Soundboard">
+  <button class="ztile lesson" data-open="w-lesson"><span class="go">&#8250;</span><span class="n" id="tn-lesson">7</span><span class="t">Make a song with me</span><span class="s" id="ts-lesson">steps, up to 5 stars</span></button>
+  <button class="ztile feel" data-open="w-feel"><span class="go">&#8250;</span><span class="n" id="tn-feel">&#8212;</span><span class="t">The feel and the blend</span><span class="s">settings: fullness, pace, nature</span></button>
+  <button class="ztile inst" data-open="w-inst"><span class="go">&#8250;</span><span class="n" id="tn-inst">&#8212;</span><span class="t">Instruments left out</span><span class="s">tap any to leave it out</span></button>
+  <button class="ztile calm" data-open="w-calm"><span class="go">&#8250;</span><span class="n" id="tn-calm">&#8212;</span><span class="t">Calm channels picked</span><span class="s">kinds of music in the Calm lane</span></button>
+  <button class="ztile saved" data-open="w-saved"><span class="go">&#8250;</span><span class="n" id="tn-saved">&#8212;</span><span class="t">Saved songs</span><span class="s" id="ts-saved">play any again, star favorites</span></button>
+  <button class="ztile help" data-open="w-help"><span class="go">&#8250;</span><span class="n">4</span><span class="t">Hearing nothing?</span><span class="s">quick things to check</span></button>
+ </div>
 
- <details class="box" id="boardbox"><summary><span class="sign">3</span><span><b>Soundboard</b><span class="what">A studio mixing board: one channel for each part of the band. Move a fader or turn a dial and you hear it at once. Only you hear it until you use the green box.</span></span></summary><div class="in">
+ <!-- 3. the board itself, the room's main tool -->
+ <section class="panel boardp" id="boardbox" aria-labelledby="h-board">
+  <div class="ph"><h2 id="h-board">The mixing board</h2><span class="sub2">One channel for each part of the band. You hear every move at once. Only you hear it until you use What visitors hear.</span><span class="grow"></span>
+   <div class="viewrow"><button class="chip on" id="vsimple" type="button">Simple view</button><button class="chip" id="vstudio" type="button">Studio view: every control</button></div></div>
+  <div class="what" id="viewsay">Simple view shows the main controls. Studio view adds the tone dials and the finer settings. You can switch any time.</div>
   <div class="console">
    <div class="ctop">
     <span style="font-weight:800">Start from:</span>
@@ -23390,26 +23547,39 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
    <div class="strips" id="strips"></div>
    <div id="detail" aria-live="off"></div>
   </div>
-  <div class="legend"><b style="color:#3b2bb8;font-size:16px">What each control does</b>
+  <div class="legend"><b style="font-size:16px">What each control does</b>
    <dl id="legend"></dl></div>
- </div></details>
+ </section>
+</div>
 
- <details class="box adv" id="feelbox"><summary><span class="sign">4</span><span><b>The feel and the blend with your songs</b><span class="what">Fullness, pace, how your songs and made pieces take turns, and the nature sounds. Safe to try: each one has an Undo.</span></span></summary><div class="in"><div class="grid2" id="feel"></div></div></details>
-
- <details class="box" id="instbox"><summary><span class="sign">5</span><span><b>Instruments: leave any out</b><span class="what">Tap an instrument to leave it out. Tap it again to bring it back.</span></span></summary><div class="in">
-  <div class="note">A crossed-out pink instrument is left out of every new piece. The open trumpet is never used, because it is too bright for calm music.</div>
-  <div class="row" id="insts"></div>
- </div></details>
-
- <details class="box" id="calmbox"><summary><span class="sign">6</span><span><b>Your three calm channels</b><span class="what">Choose which kinds of music take turns in the Calm lane. They start as Symphony, Spa and Pops.</span></span></summary><div class="in"><div class="row" id="calmpick"></div></div></details>
-
- <details class="box visitor" id="visitbox"><summary><span class="sign">&#10003;</span><span><b>What visitors hear</b><span class="what">This is the only place that changes the site for visitors. It shows you what will change and asks before it does anything.</span></span></summary><div class="in" id="visit"></div></details>
-
- <details class="box" id="savedbox"><summary><span class="sign">&#9835;</span><span><b>Saved songs</b><span class="what">Every piece made for anyone is kept, so you can play any of them again. Tap the star to keep a favorite at the top.</span></span></summary><div class="in">
-  <div class="readout" id="madestats">Loading&hellip;</div>
-  <div class="row" style="margin:10px 0"><button class="chip on" id="fall" type="button">Show all</button><button class="chip" id="fkept" type="button">Show only starred</button></div>
-  <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Style</th><th>Key</th><th>Beat</th><th>Length</th><th></th><th>Star</th></tr></thead><tbody id="madelist"></tbody></table></div>
- </div></details>
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+ <div class="win">
+  <div class="winhead"><div class="in3">
+   <button class="btn quiet" data-close type="button" style="min-height:40px;padding:6px 12px">&#8249; Back to the Soundboard</button>
+   <div class="ttl" id="vt"></div>
+  </div></div>
+  <div class="wbody" id="vb">
+   <div class="wsec" id="w-lesson" data-title="Make a song with me" hidden><p class="lead">A short, fun lesson in 7 easy steps. You make a calm song and it gets up to 5 stars. Nothing you do here changes what visitors hear.</p><div class="lesson" id="lesson"></div></div>
+   <div class="wsec adv-ok" id="w-feel" data-title="The feel and the blend with your songs" hidden><p class="lead">Fullness, pace, how your songs and made pieces take turns, and the nature sounds. Safe to try: each one has an Undo.</p><div class="grid2" id="feel"></div></div>
+   <div class="wsec" id="w-inst" data-title="Instruments: leave any out" hidden><p class="lead">Tap an instrument to leave it out. Tap it again to bring it back.</p>
+    <div class="note">A crossed-out pink instrument is left out of every new piece. The open trumpet is never used, because it is too bright for calm music.</div>
+    <div class="row" id="insts"></div></div>
+   <div class="wsec" id="w-calm" data-title="Your three calm channels" hidden><p class="lead">Choose which kinds of music take turns in the Calm lane. They start as Symphony, Spa and Pops.</p><div class="row" id="calmpick"></div></div>
+   <div class="wsec" id="w-saved" data-title="Saved songs" hidden><p class="lead">Every piece made for anyone is kept, so you can play any of them again. Tap the star to keep a favorite at the top.</p>
+    <div class="row" style="margin:0 0 10px"><button class="chip on" id="fall" type="button">Show all</button><button class="chip" id="fkept" type="button">Show only starred</button></div>
+    <div class="readout" id="madestats" style="margin-top:0">Loading&hellip;</div>
+    <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>When</th><th>Style</th><th>Key</th><th>Beat</th><th>Length</th><th></th><th>Star</th></tr></thead><tbody id="madelist"></tbody></table></div></div>
+   <div class="wsec" id="w-help" data-title="Hearing nothing?" hidden><p class="lead">Four quick things to check. The light at the top tells you what the page sees.</p>
+    <ol class="tips">
+     <li>Turn up your computer or phone volume.</li>
+     <li>On an iPhone, flip the small switch on the side so it is not on silent.</li>
+     <li>Make sure this browser tab is not muted. In Chrome, right-click the tab and choose "Unmute site" if you see it.</li>
+     <li>Check that the right speakers or headphones are chosen on your computer.</li>
+    </ol>
+    <div class="note">If the bar at the top moves but you hear nothing, the music is leaving this page, and one of the four things above is stopping it. If the bar never moves while music plays, the page shows a red light and tries to fix it by itself.</div>
+    <div class="row"><button class="btn quiet" type="button" data-click="chimebtn">Play a test chime</button><button class="btn quiet" type="button" data-click="restartbtn">Restart sound</button></div></div>
+  </div>
+ </div>
 </div>
 <script src="/zenisys/gen.js"></script>
 <script>
@@ -24391,8 +24561,55 @@ ZENISYS_STUDIO_ROOM = r"""<!doctype html>
   window.__studio = { S: function(){ return S; }, SERVER: function(){ return SERVER; }, grade: grade, lesson: lesson, diff: diff, posToDb: posToDb, dbToPos: dbToPos, volDb: volDb,
     gen: function(){ return gen; }, flatCurve: flatCurve, curveOf: curveOf, drawCurve: drawCurve, select: select, sel: function(){ return selected; }, ex: function(){ return ex; }, lessonRecipe: lessonRecipe, aud: aud, CTRL: CTRL, ROLES: ROLES, CALM: CALM, ctx: function(){ return ctx; }, bar: function(){ return bar; }, drawLesson: drawLesson, past: function(){ return past; }, checkBar: checkBar, rebuild: rebuild };
 })();
-</script></body></html>
-"""
+</script>
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  // night and day, the same switch as every Watch room
+  try{ var t = localStorage.getItem('il-sec-theme'); if(t === 'day' || t === 'night') document.documentElement.setAttribute('data-theme', t); }catch(e){}
+  function lab(){ $('theme').textContent = document.documentElement.getAttribute('data-theme') === 'day' ? 'Night colors' : 'Day colors'; }
+  $('theme').addEventListener('click', function(){ var nt = document.documentElement.getAttribute('data-theme') === 'day' ? 'night' : 'day'; document.documentElement.setAttribute('data-theme', nt); try{ localStorage.setItem('il-sec-theme', nt); }catch(e){} lab(); });
+  lab();
+  // windows: the parts live inside them all the time, so the sound engine keeps working
+  var open = null;
+  function show(id){
+    var w = $(id); if(!w) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.wsec'), function(x){ x.hidden = x !== w; });
+    $('vt').textContent = w.getAttribute('data-title') || '';
+    $('view').hidden = false; document.documentElement.classList.add('lock'); $('vb').scrollTop = 0; open = id;
+    try{ history.replaceState(null, '', '#' + id.replace('w-', '')); }catch(e){}
+    var c = $('view').querySelector('[data-close]'); if(c) c.focus();
+  }
+  function hide(){ $('view').hidden = true; document.documentElement.classList.remove('lock'); open = null; try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-open],[data-close],[data-click]') : null; if(!t) return;
+    if(t.hasAttribute('data-open')){ show(t.getAttribute('data-open')); return; }
+    if(t.hasAttribute('data-close')){ hide(); return; }
+    if(t.hasAttribute('data-click')){ var b = $(t.getAttribute('data-click')); if(b) b.click(); }
+  });
+  $('view').addEventListener('click', function(e){ if(e.target === $('view')) hide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && open) hide(); });
+  var h = location.hash.replace('#', ''); if(h && $('w-' + h)) setTimeout(function(){ show('w-' + h); }, 300);
+  // the numbers on the tiles, read from what each part shows
+  function count(){
+    var ins = document.querySelectorAll('#insts .chip.out').length;
+    $('tn-inst').textContent = document.querySelectorAll('#insts .chip').length ? ins : '\u2014';
+    var cp = document.querySelectorAll('#calmpick .on').length;
+    $('tn-calm').textContent = document.querySelectorAll('#calmpick button, #calmpick .chip').length ? cp : '\u2014';
+    var rows = document.querySelectorAll('#madelist .star').length;
+    $('tn-saved').textContent = rows;
+    var starred = document.querySelectorAll('#madelist .star.on').length;
+    $('ts-saved').textContent = starred ? (starred + ' starred') : 'play any again, star favorites';
+    var feel = document.querySelectorAll('#feel input[type=range], #feel .fd').length;
+    $('tn-feel').textContent = document.querySelectorAll('#feel .fd').length || feel || '\u2014';
+    var st = document.querySelectorAll('#lesson .steps span').length, dn = document.querySelectorAll('#lesson .steps span.done').length;
+    if(st){ $('tn-lesson').textContent = dn + ' of ' + st; $('ts-lesson').textContent = 'steps done, up to 5 stars'; }
+  }
+  setInterval(count, 1500); setTimeout(count, 600);
+})();
+</script>
+</body></html>"""
 
 @app.route("/watch/studio")
 def watch_studio_room():
