@@ -2611,6 +2611,13 @@
    "kind": "Privacy",
    "what": "The care page now says that the words a person sends open only for the professional who accepts their request, and the waiting screen says the professional who accepted the request will join the private video room. Before, both said \"the person who answers\". The change is made in all 13 site languages, and in Tongan for its return on February 12, 2027.",
    "why": "InnerLight connects a person directly to the provider, with no one in between. The founder asked that every page say so plainly, so no one could read these lines as a go-between."
+  },
+  {
+   "date": "2026-12-24",
+   "title": "New, easier-to-read fonts",
+   "kind": "Design",
+   "what": "The welcome words and headings now use Literata, a warm book-style font made for reading on screens, and all other text uses Atkinson Hyperlegible Next, a font made for people with low vision. The same fonts are used by day and in the evening, on the landing page, the information pages and the provider sign-up page. Letters a font does not have, such as Russian and Ukrainian letters in the text font and the Hausa letters, now come from a matching font, and Hindi, Punjabi, Bengali and Amharic each get a matching font that loads only when that language is on screen. An English visitor now downloads about a third less font data.",
+   "why": "The founder did not like the old landing page font and chose these from four options. Before this, Russian and Ukrainian showed in the phone's own font because the old fonts had no letters for them."
   }
  ]
 }
