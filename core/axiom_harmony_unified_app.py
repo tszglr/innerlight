@@ -533,6 +533,48 @@ def system_audit() -> Dict[str, Any]:
     }
 
 
+# The landing page and the pages that share its looks use these fonts
+# (Dec 24, 2026, the founder's pick: Literata headings, Atkinson Hyperlegible
+# Next for all other words). Each file holds one part of the alphabet and
+# unicode-range lets the phone fetch only the parts on screen.
+_IL_FONT_FACES = """@font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-latin.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2007-200B, U+2010, U+2012-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2042, U+2044, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-latinext.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0100-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BC, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0300-0304, U+0306-030C, U+030F, U+0311-0312, U+031B, U+0323-0324, U+0326-0328, U+032E, U+0331, U+1E80-1E85, U+1EF2-1EF3, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2113; }
+  @font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-cyrillic.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9, U+2116; }
+  @font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-italic-latin.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2007-200B, U+2010, U+2012-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2042, U+2044, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-italic-latinext.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap;
+    unicode-range:U+0100-0130, U+0132-0151, U+0154-017E, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01C4-01DC, U+01E6-01E7, U+01EA-01EB, U+01FA-021B, U+022A-022D, U+0230-0233, U+0237, U+0251, U+0259, U+0261, U+02B9-02BC, U+02BE-02BF, U+02C7-02CC, U+02D8-02D9, U+02DB, U+02DD, U+0300-0304, U+0306-030C, U+030F, U+0311-0312, U+031B, U+0323-0324, U+0326-0328, U+032E, U+0331, U+1E80-1E85, U+1EF2-1EF3, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2113; }
+  @font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-italic-cyrillic.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap;
+    unicode-range:U+0401-044F, U+0451-045F, U+0462-0463, U+046A-046B, U+0490-0493, U+0496-0497, U+049A-049B, U+04A2-04A3, U+04AE-04B1, U+04BA-04BB, U+04D8-04D9, U+04E8-04E9, U+2116; }
+  @font-face { font-family:"IL Atkinson Next"; src:url("/scenes/fonts/il-atkinson-next-latin.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00AC, U+00AE-00B4, U+00B6-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+  @font-face { font-family:"IL Atkinson Next"; src:url("/scenes/fonts/il-atkinson-next-latinext.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+0100-0107, U+010A-0113, U+0116-011B, U+011E-0123, U+0126-0127, U+012A-012B, U+012E-0130, U+0132-0133, U+0136-0137, U+0139-013E, U+0141-0148, U+0150-0151, U+0154-0155, U+0158-015B, U+015E-0165, U+016A-016B, U+016E-017E, U+0192, U+0218-021B, U+0237, U+02C7, U+02C9, U+02D8-02D9, U+02DB, U+02DD, U+0300-0304, U+0306-0308, U+030A-030C, U+0312, U+0326-0328, U+1E80-1E85, U+1EF2-1EF3, U+20B9, U+2113; }
+  @font-face { font-family:"IL Atkinson Next"; src:url("/scenes/fonts/il-atkinson-next-italic-latin.woff2") format("woff2"); font-weight:400 700; font-style:italic; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00AC, U+00AE-00B4, U+00B6-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+  @font-face { font-family:"IL Atkinson Next"; src:url("/scenes/fonts/il-atkinson-next-italic-latinext.woff2") format("woff2"); font-weight:400 700; font-style:italic; font-display:swap;
+    unicode-range:U+0100-0107, U+010A-0113, U+0116-011B, U+011E-0123, U+0126-0127, U+012A-012B, U+012E-0130, U+0132-0133, U+0136-0137, U+0139-013E, U+0141-0148, U+0150-0151, U+0154-0155, U+0158-015B, U+015E-0165, U+016A-016B, U+016E-017E, U+0192, U+0218-021B, U+0237, U+02C7, U+02C9, U+02D8-02D9, U+02DB, U+02DD, U+0300-0304, U+0306-0308, U+030A-030C, U+0312, U+0326-0328, U+1E80-1E85, U+1EF2-1EF3, U+20B9, U+2113; }
+  @font-face { font-family:"IL Fill"; src:url("/scenes/fonts/il-fill-latin.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+014C-014D, U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257, U+02BB-02BC; }
+  @font-face { font-family:"IL Fill"; src:url("/scenes/fonts/il-fill-cyrillic.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+0400-045F, U+0490-0491; }
+  @font-face { font-family:"IL Fill Serif"; src:url("/scenes/fonts/il-fill-serif.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257, U+0400, U+0450; }
+  @font-face { font-family:"IL Devanagari"; src:url("/scenes/fonts/il-devanagari.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0900-0963, U+0966-097F; }
+  @font-face { font-family:"IL Devanagari"; src:url("/scenes/fonts/il-danda.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0964-0965; }
+  @font-face { font-family:"IL Bengali"; src:url("/scenes/fonts/il-bengali.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0980-09FF; }
+  @font-face { font-family:"IL Gurmukhi"; src:url("/scenes/fonts/il-gurmukhi.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0A00-0A7F; }
+  @font-face { font-family:"IL Ethiopic"; src:url("/scenes/fonts/il-ethiopic.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+1200-139F; }"""
+
+
 PUBLIC_PAGE = """
 <!doctype html>
 <html lang="en">
@@ -1076,7 +1118,12 @@ PUBLIC_PAGE = """
        look "Lantern at Night" (night-blue with an amber light) from 5 PM to 5 AM.
        The clock picks the look on its own; the sun/moon button switches it for
        this visit only, so the next visit follows the clock again.
-       Fonts are self-hosted from /scenes/fonts (SIL Open Font License). -->
+       Fonts are self-hosted from /scenes/fonts (SIL Open Font License).
+       Since Dec 24, 2026 (the founder's pick, option 2): headings in Literata and
+       all other words in Atkinson Hyperlegible Next, the same in both looks.
+       Letters those two lack come from Noto Sans / Noto Serif ("IL Fill"), and
+       Hindi, Punjabi, Bengali and Amharic from Noto script fonts that the phone
+       fetches only when that script is on screen. Chinese uses the phone's fonts. -->
   <script>
   (function(){
     try {
@@ -1105,13 +1152,7 @@ PUBLIC_PAGE = """
   }
   </script>
   <style id="il-looks">
-    @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-weight:400; font-display:swap; }
-    @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible-bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
-    @font-face { font-family:"IL Serif"; src:url("/scenes/fonts/il-serif.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
-    @font-face { font-family:"IL Serif"; src:url("/scenes/fonts/il-serif-italic.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap; }
-    @font-face { font-family:"IL Fraunces"; src:url("/scenes/fonts/fraunces.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
-    @font-face { font-family:"IL Fraunces"; src:url("/scenes/fonts/fraunces-italic.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap; }
-    @font-face { font-family:"IL Nunito"; src:url("/scenes/fonts/nunito.woff2") format("woff2"); font-weight:200 1000; font-display:swap; }
+    /*@@IL_FONT_FACES@@*/
 
     /* ---- Day: Still Water ---- */
     html[data-il-theme="day"] {
@@ -1121,8 +1162,9 @@ PUBLIC_PAGE = """
       --il-glass-text:#F1F5F2; --il-glass-muted:#D2E0DA; --il-danger:#A3372F; --il-on-danger:#FFFFFF;
       --il-veil:linear-gradient(180deg, rgba(243,246,242,.62) 0%, rgba(243,246,242,.34) 13%, rgba(243,246,242,0) 26%, rgba(243,246,242,0) 100%);
       --il-halo:0 1px 2px rgba(255,255,255,.95), 0 2px 12px rgba(255,255,255,.7);
-      --il-serif:"IL Serif", Georgia, "Times New Roman", serif;
-      --il-sans:"IL Atkinson", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --il-serif:"IL Literata", "IL Fill Serif", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", Georgia, "Times New Roman", serif;
+      --il-sans:"IL Atkinson Next", "IL Fill", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --il-names:"IL Atkinson Next", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     }
     /* ---- Evening: Lantern at Night ---- */
     html[data-il-theme="evening"] {
@@ -1132,8 +1174,9 @@ PUBLIC_PAGE = """
       --il-glass-text:#EAF2EE; --il-glass-muted:#D2D4E4; --il-danger:#F09A8F; --il-on-danger:#0F1626;
       --il-veil:linear-gradient(180deg, rgba(15,22,38,.66) 0%, rgba(15,22,38,.36) 13%, rgba(15,22,38,0) 26%, rgba(15,22,38,0) 100%);
       --il-halo:0 1px 2px rgba(8,12,24,.9), 0 2px 12px rgba(8,12,24,.7);
-      --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
-      --il-sans:"IL Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --il-serif:"IL Literata", "IL Fill Serif", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", Georgia, "Times New Roman", serif;
+      --il-sans:"IL Atkinson Next", "IL Fill", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --il-names:"IL Atkinson Next", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     }
     html[data-il-theme] body { background:var(--il-page); color:var(--il-ink); font-family:var(--il-sans); }
 
@@ -1157,8 +1200,10 @@ PUBLIC_PAGE = """
     /* The welcome screen's top row sits below the switch and 988 button. */
     html[data-il-theme] .gate-content { padding-top:calc(env(safe-area-inset-top, 0px) + 60px); }
     html[data-il-theme] .gate-brand, html[data-il-theme] .gate-line { font-family:var(--il-serif); }
-    html[data-il-theme] .gate-panel, html[data-il-theme] .gate-sub, html[data-il-theme] .gate-links,
-    html[data-il-theme] #lang-toggle { font-family:var(--il-sans); }
+    html[data-il-theme] .gate-panel, html[data-il-theme] .gate-sub, html[data-il-theme] .gate-links { font-family:var(--il-sans); }
+    /* Language names: our Latin font, then the phone's own fonts. Each name is
+       in its own script, so the script fonts would otherwise all be fetched. */
+    html[data-il-theme] #lang-toggle { font-family:var(--il-names); }
     html[data-il-theme] .gate-tagline { font-family:var(--il-serif); font-style:normal; font-size:16.5px; color:var(--il-glass-text); }
     html[data-il-theme] .gate-button, html[data-il-theme] #welcome-gate[data-time="night"] .gate-button {
       display:block; width:100%; max-width:420px; margin:0 auto; min-height:58px; padding:14px 24px;
@@ -1212,7 +1257,7 @@ PUBLIC_PAGE = """
     html[data-il-theme] button[onclick="openFeedback()"] { color:var(--il-accent) !important; background:var(--il-page) !important;
       border-radius:999px !important; padding:6px 14px !important; }
     html[data-il-theme] .scene-picker { background:var(--il-panel); border:1px solid var(--il-line); }
-    html[data-il-theme] #lang-pill { font-family:var(--il-sans); }
+    html[data-il-theme] #lang-pill, html[data-il-theme] #lang-menu { font-family:var(--il-names); }
     /* ============ PORTAL ARRIVAL + LIVING PHOTOS (Dec 11, 2026, founder approved) ============
        The founder's own photo fills the screen and moves gently (drawn live from
        the same photo). The greeting sits high and the "Tap to begin" panel sits
@@ -15389,6 +15434,7 @@ async function continueInnerLight() { return continueConversation(); }
 </body>
 </html>
 """
+PUBLIC_PAGE = PUBLIC_PAGE.replace("/*@@IL_FONT_FACES@@*/", _IL_FONT_FACES.replace("\n  ", "\n    "))
 
 
 PAGE = """
@@ -16875,26 +16921,24 @@ function ilLookLabel(){
 }
 </script>
 <style>
-  @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible.woff2") format("woff2"); font-weight:400; font-display:swap; }
-  @font-face { font-family:"IL Atkinson"; src:url("/scenes/fonts/atkinson-hyperlegible-bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
-  @font-face { font-family:"IL Serif"; src:url("/scenes/fonts/il-serif.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
-  @font-face { font-family:"IL Fraunces"; src:url("/scenes/fonts/fraunces.woff2") format("woff2"); font-weight:500 600; font-display:swap; }
-  @font-face { font-family:"IL Nunito"; src:url("/scenes/fonts/nunito.woff2") format("woff2"); font-weight:200 1000; font-display:swap; }
+  /*@@IL_FONT_FACES@@*/
   * { margin:0; padding:0; box-sizing:border-box; }
   html, html[data-il-theme="day"] {
     --il-page:#F3F6F2; --il-ink:#14231F; --il-muted:#435650; --il-panel:#FFFFFF; --il-line:#D3DED8;
     --il-primary:#1F5F57; --il-on-primary:#FFFFFF; --il-soft:#E4ECE7; --il-danger:#A3372F; --il-on-danger:#FFFFFF;
     --il-shade:linear-gradient(180deg, rgba(243,246,242,0) 45%, rgba(243,246,242,.9) 100%);
-    --il-serif:"IL Serif", Georgia, "Times New Roman", serif;
-    --il-sans:"IL Atkinson", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --il-serif:"IL Literata", "IL Fill Serif", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", Georgia, "Times New Roman", serif;
+    --il-sans:"IL Atkinson Next", "IL Fill", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --il-names:"IL Atkinson Next", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --paper:#FFFFFF; --head:#1F5F57; --mark:#6C4BD8;
   }
   html[data-il-theme="evening"] {
     --il-page:#0F1626; --il-ink:#EAF2EE; --il-muted:#C2C4D6; --il-panel:#18223A; --il-line:#2C3858;
     --il-primary:#F2B65A; --il-on-primary:#0F1626; --il-soft:#1E2944; --il-danger:#F09A8F; --il-on-danger:#0F1626;
     --il-shade:linear-gradient(180deg, rgba(15,22,38,.25) 0%, rgba(15,22,38,.35) 45%, rgba(15,22,38,.95) 100%);
-    --il-serif:"IL Fraunces", Georgia, "Times New Roman", serif;
-    --il-sans:"IL Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --il-serif:"IL Literata", "IL Fill Serif", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", Georgia, "Times New Roman", serif;
+    --il-sans:"IL Atkinson Next", "IL Fill", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --il-names:"IL Atkinson Next", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --paper:#F1F6F3; --head:#2B3A63; --mark:#6C4BD8;
   }
   /* Older page parts use these names; inside the light reading card they keep working in both looks. */
@@ -16918,6 +16962,8 @@ function ilLookLabel(){
   .il-lang-list { position:absolute; right:0; top:46px; width:200px; max-height:60vh; overflow:auto; background:var(--il-panel);
     border:1px solid var(--il-line); border-radius:16px; padding:6px; box-shadow:0 12px 30px rgba(0,0,0,.22); }
   .il-lang-list a { display:block; padding:9px 12px; border-radius:10px; color:var(--il-ink); text-decoration:none; font-size:15px; }
+  /* Language names: our Latin font, then the phone's own fonts (see the landing page). */
+  .il-lang summary, .il-lang-list { font-family:var(--il-names); }
   .il-lang-list a:hover { background:var(--il-soft); }
   /* The founder's photo at the top of each page. */
   .il-hero { position:relative; height:clamp(190px, 34vh, 300px); overflow:hidden; }
@@ -16982,6 +17028,7 @@ function ilLookLabel(){
   .il-copy { margin-top:20px; font-size:13px; color:var(--il-muted); text-align:center; }
   @media (min-width:700px) { .il-foot { grid-template-columns:repeat(3, 1fr); } .il-paper { padding:34px 38px 28px; } }
 </style>"""
+_INFO_LOOK_HEAD = _INFO_LOOK_HEAD.replace("/*@@IL_FONT_FACES@@*/", _IL_FONT_FACES)
 _INFO_TOP = """<header id="il-top">
   <a class="il-home" href="/">InnerLight</a>
   <div class="il-r">
