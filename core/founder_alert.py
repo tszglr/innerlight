@@ -57,6 +57,7 @@ WORDS = ["river", "cedar", "harbor", "lantern", "meadow", "willow", "summit",
          "anchor", "garden", "beacon", "orchard", "island", "maple", "compass",
          "sparrow", "valley", "ember", "breeze", "pebble", "clover"]
 
+RETENTION_S = 30 * 24 * 60 * 60   # alert records are deleted after 30 days
 REAL_EXPIRE_S = 15 * 60       # Pushover keeps repeating for up to 15 minutes
 TEST_EXPIRE_S = 10 * 60
 REDIAL_AFTER_S = 75           # place the call again this long after the last one began
@@ -152,8 +153,12 @@ def register_founder_alert(app, G):
             return {"alerts": {}, "checks": {}}
 
     def _save(d):
-        # keep the newest 300 alerts
+        # Every alert record is deleted after 30 days (Dec 24 2026), and at
+        # most the newest 300 are kept.
         al = d.get("alerts", {})
+        cut = time.time() - RETENTION_S
+        for k in [k for k, v in al.items() if float((v or {}).get("created", 0) or 0) < cut]:
+            al.pop(k, None)
         if len(al) > 300:
             for k in sorted(al, key=lambda k: al[k].get("created", 0))[:len(al) - 300]:
                 al.pop(k, None)
@@ -372,7 +377,7 @@ def register_founder_alert(app, G):
             _call_stop_all(a)
 
     # ------------------------------------------------------------ public api (python)
-    def start_alert(kind, rid=None, pro="", side="care", room_url=None, test_code=""):
+    def start_alert(kind, rid=None, pro="", side="care", room_url=None, test_code="", word=None):
         """kind: 'real' (a visitor asked for a person), 'test' (the founder's
         own phone check) or 'lab' (a Crisis Test Lab request; never rings
         unless the founder opted in, and then it is marked TEST)."""
@@ -382,7 +387,7 @@ def register_founder_alert(app, G):
         a = {"id": aid, "pid": pid, "cbkey": secrets.token_urlsafe(12),
              "kind": "test" if kind in ("test", "lab") else "real", "lab": kind == "lab",
              "rid": rid, "pro": (pro or "")[:60], "side": side, "room": room_url,
-             "test_code": test_code[:8], "word": secrets.choice(WORDS),
+             "test_code": test_code[:8], "word": (word if word in WORDS else secrets.choice(WORDS)),
              "code": "".join(secrets.choice("123456789") for _ in range(3)),
              "created": time.time(), "state": "ringing" if (st["pushover"] or st["call"]) else "not_set_up",
              "ways": {"pushover": st["pushover"], "call": st["call"]},
@@ -494,7 +499,7 @@ def register_founder_alert(app, G):
         vchk = d["checks"].get("video") or {}
         video = {"state": "not_tested", "detail": "Never tested. Press Test the video room."}
         if not _env("DAILY_API_KEY"):
-            video = {"state": "backup", "detail": "The video service key is missing, so rooms use the free backup."}
+            video = {"state": "backup", "detail": "The video service key is missing, so no private video room can be made. Requests still ring, and people are offered phone help."}
         elif vchk.get("confirmed_at") and time.time() - vchk["confirmed_at"] < READY_FOR_S:
             video = {"state": "ready", "confirmed_at": vchk["confirmed_at"],
                      "detail": "You joined a test room and said you could see and hear it."}
@@ -506,7 +511,16 @@ def register_founder_alert(app, G):
                                 if vchk.get("joined_at") else "Open the test room on your phone.")}
         return {"phone": phone, "video": video}
 
+    def prune():
+        """Delete alert records older than 30 days. Returns how many."""
+        with LOCK:
+            d = _load()
+            before = len(d.get("alerts", {}))
+            _save(d)
+            return before - len(d.get("alerts", {}))
+
     G["_founder_alert_start"] = start_alert
+    G["_founder_alert_prune"] = prune
     G["_founder_alert_find_rid"] = find_by_rid
     G["_founder_alert_readiness"] = readiness
 
@@ -632,19 +646,31 @@ def register_founder_alert(app, G):
                "set_up": a["state"] != "not_set_up",
                "sent": True, "ringing": bool(ringing), "seen": bool(a.get("seen_at")),
                "in_room": bool(a.get("in_room_at")), "ended": a.get("state") == "unanswered"}
-        # "In the room": ask the video service whether two people are there.
-        if a.get("seen_at") and not a.get("in_room_at") and a.get("room") and _env("DAILY_API_KEY"):
-            last = float(a.get("presence_checked", 0))
-            if now - last > 8:
-                name = a["room"].rstrip("/").rsplit("/", 1)[-1]
-                code, body = _presence(name)
+        # Dec 24 2026: "In the room" is decided by proof, not by a count. The
+        # connect module asks the video service who is there and answers yes
+        # only when the user id of the responder or the provider who answered
+        # is present. It also says when an on-call provider accepted, which
+        # means a real person has seen the request and is on the way.
+        hook = G.get("_connect_alert_extra")
+        if hook and a.get("rid") and a["kind"] == "real":
+            try:
+                ex = hook(a["rid"]) or {}
+            except Exception:
+                ex = {}
+            if ex.get("accepted"):
+                out["seen"] = True
+                out["ended"] = False
+                out["accepted_role"] = ex.get("accepted_role") or ""
+            if ex.get("in_room") and not a.get("in_room_at"):
                 def upd(x):
-                    x["presence_checked"] = now
-                    if code == 200 and int(body.get("total_count") or 0) >= 2:
+                    if not x.get("in_room_at"):
                         x["in_room_at"] = now
-                        _event(x, "Both people are in the video room")
-                b = _update(a["id"], upd)
-                out["in_room"] = bool(b and b.get("in_room_at"))
+                        _event(x, "The person who answered is in the video room")
+                _update(a["id"], upd)
+                out["in_room"] = True
+            if out["in_room"]:
+                out["seen"] = True
+                out["ended"] = False
         return jsonify(out)
 
     def _presence(name):

@@ -220,7 +220,10 @@ def fingerprint(value: str) -> str:
 
 
 def encryption_key(scope: str) -> str:
-    secret = os.environ.get("AHP_DATA_SECRET", app.secret_key)
+    # Without AHP_DATA_SECRET this falls back to the same value as before Dec
+    # 24 2026 (the session key while the site starts, then the value derived
+    # from ADMIN_KEY), so nothing already sealed stops opening.
+    secret = os.environ.get("AHP_DATA_SECRET", globals().get("_DATA_FALLBACK_SECRET", app.secret_key))
     return f"axiom-harmony-unified::{scope}::{secret}"
 
 
@@ -15664,7 +15667,7 @@ CLINICAL_HANDOFF_PAGE = r"""
       <p><b>Your information is protected.</b> InnerLight treats what you share as confidential health information. We aim to follow the privacy standards set by HIPAA &mdash; the U.S. health-privacy law &mdash; which means your information is not shared with anyone unless you give clear permission, and is kept encrypted.</p>
       <p><b>You decide what is shared.</b> Nothing on this page is sent to any professional until you choose to send it. You can close this page and nothing goes out.</p>
       <p><b>What we are not.</b> InnerLight is a support and connection tool. It does not diagnose conditions or prescribe medication. Any diagnosis or treatment comes only from the licensed professional you connect with.</p>
-      <p><b>Encryption.</b> Your conversation is encrypted, and the raw details are not displayed on any public page. Only the summary you approve is prepared for the professional.</p>
+      <p><b>Encryption.</b> The words you choose to send from this page are sealed with InnerLight&rsquo;s own encryption before they are stored. They are opened only for the person who answers your request, and they are deleted after 30 days. The raw details are never shown on any public page. Only the summary you approve is prepared for the professional.</p>
       <p><b>Quality review.</b> De-identified notes about conversations, with emails, phone numbers and contact details removed, may be reviewed by InnerLight's founder to improve how people are routed to help. Names and places are removed before any automatic review. These notes are never sold, never advertised with, and never shown publicly.</p>
     </details>
 
@@ -15784,7 +15787,7 @@ CLINICAL_HANDOFF_PAGE = r"""
         + '<p class="u" style="white-space:pre-wrap;">' + esc(summaryText) + '</p>';
       document.getElementById('status').innerHTML = LEAVE_WORD ? GATE_T.leaveSending : 'Reaching a human for you\u2026';
       fetch('/api/connect/request', {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({kind:'care', pro: (LEAVE_WORD ? 'Left word (care, no one on call)' : pickedPro), summary: summaryText, hp:'', elapsed: (Date.now()-PAGE_OPEN_TS)})})
+        body: JSON.stringify({kind:'care', pro: (LEAVE_WORD ? 'Left word (care, no one on call)' : pickedPro), summary: summaryText, hp:''})})
       .then(r=>r.json()).then(function(d){
         if (LEAVE_WORD){
           document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
@@ -16282,7 +16285,7 @@ LEGAL_HANDOFF_PAGE = r"""
       }
       document.getElementById('status').innerHTML = LEAVE_WORD ? GATE_T.leaveSending : 'Reaching a human for you\u2026';
       fetch('/api/connect/request', {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({kind:'legal', pro: (LEAVE_WORD ? 'Left word (legal, no one on call)' : (pickedPro||'legal help')), summary: summaryText})})
+        body: JSON.stringify({kind:'legal', pro: (LEAVE_WORD ? 'Left word (legal, no one on call)' : (pickedPro||'legal help')), summary: summaryText, hp:''})})
       .then(r=>r.json()).then(function(d){
         if (LEAVE_WORD){
           document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
@@ -16413,11 +16416,11 @@ _CSP = "; ".join([
     "font-src 'self' data:",
     # the on-device model fetches wasm/weights from jsdelivr AND the MediaPipe
     # face models from storage.googleapis.com; blob: for workers.
-    "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.daily.co https://*.daily.co https://meet.jit.si blob:",
+    "connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.daily.co https://*.daily.co blob:",
     # video rooms may be framed by their own SDKs.
-    "frame-src https://*.daily.co https://meet.jit.si",
+    "frame-src https://*.daily.co",
     "worker-src 'self' blob:",
-    "child-src blob: https://*.daily.co https://meet.jit.si",
+    "child-src blob: https://*.daily.co",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -18449,6 +18452,10 @@ def _demo_token():
     NOT the admin key and cannot be reversed into it. Visiting /demo/<token>
     turns on demo mode for THAT visitor's session only."""
     key = os.environ.get("ADMIN_KEY", "").encode("utf-8")
+    if not key:
+        # Dec 24 2026: with no ADMIN_KEY the link would be built from an empty
+        # key that anyone could compute, so there is no demonstration link.
+        return ""
     return hmac.new(key, b"innerlight-demo-link::v1", hashlib.sha256).hexdigest()[:40]
 
 def _demo_sides():
@@ -18504,18 +18511,164 @@ def _inject_demo(html):
         out = out + override
     return out
 
+# DIRECT PATH, WAITING SCREEN (Dec 24 2026): one small script added to every
+# handoff page, in every language, after the page's own script. It keeps the
+# page's own Answer Bridge exactly as it is, and adds beneath it what is new:
+# which professional accepted ("A therapist accepted"), the person's own room
+# link once a room that could not be made at first is ready, and, after a real
+# visit, an optional anonymous rating. Words are written in here for English,
+# Spanish and Chinese (the languages the handoff pages are written in), so it
+# never calls a translation service.
+CONNECT_VISIT_SCRIPT = r"""<script>
+(function(){
+  var LANG = '@@CVLANG@@';
+  var T = {
+    en: {
+      accepted: 'A {role} accepted your request and is joining you.',
+      acceptedName: '{name}, a {role}, accepted your request and is joining you.',
+      inRoom: 'They are in your private video room now.',
+      preparing: 'Your private video room is still being made. The person who answers will join you as soon as it is ready, and your own link will appear right here. If you cannot wait, you can call or text <a href="tel:988">988</a> at any hour.',
+      ready: 'Your private video room is ready.',
+      join: 'Join your private video room',
+      onlyYou: 'This link is only for you. Please do not share it.',
+      rateQ: 'If you would like, tell us how your time with them went (optional and anonymous).',
+      rateScale: '1 = not helpful, 5 = very helpful',
+      rateThanks: 'Thank you. Your answer is anonymous.',
+      directIntro: 'Your request for a <b>{role}</b> is in. Every {role} on call right now has been alerted, and the first one to accept joins you.',
+      backup: ' An InnerLight responder is alerted at the same moment as a backup, so a real person is coming either way.'
+    },
+    es: {
+      accepted: 'Aceptó tu solicitud: {role}. Ya viene a reunirse contigo.',
+      acceptedName: '{name} ({role}) aceptó tu solicitud y ya viene a reunirse contigo.',
+      inRoom: 'Ya está en tu sala de video privada.',
+      preparing: 'Tu sala de video privada todavía se está preparando. La persona que responda se unirá contigo en cuanto esté lista, y tu propio enlace aparecerá aquí mismo. Si no puedes esperar, puedes llamar o enviar un mensaje de texto al <a href="tel:988">988</a> a cualquier hora.',
+      ready: 'Tu sala de video privada está lista.',
+      join: 'Entra a tu sala de video privada',
+      onlyYou: 'Este enlace es solo para ti. Por favor, no lo compartas.',
+      rateQ: 'Si quieres, cuéntanos cómo te fue con esta persona (opcional y anónimo).',
+      rateScale: '1 = no me ayudó, 5 = me ayudó mucho',
+      rateThanks: 'Gracias. Tu respuesta es anónima.',
+      directIntro: 'Tu solicitud ya está enviada (<b>{role}</b>). Se avisó a cada profesional de este tipo que está de turno ahora mismo, y el primero que acepte se reunirá contigo.',
+      backup: ' Al mismo tiempo se avisa a una persona de InnerLight como respaldo, así que una persona real viene en camino de todas formas.'
+    },
+    zh: {
+      accepted: '一位{role}已接受你的请求，正在来与你会面。',
+      acceptedName: '{name}（{role}）已接受你的请求，正在来与你会面。',
+      inRoom: '对方现在已经在你的私人视频房间里。',
+      preparing: '你的私人视频房间仍在准备中。回应你的人会在房间准备好后立即加入，你自己的链接会出现在这里。如果你等不了，可以随时拨打或发短信到 <a href="tel:988">988</a>。',
+      ready: '你的私人视频房间已准备好。',
+      join: '进入你的私人视频房间',
+      onlyYou: '这个链接只属于你，请不要分享。',
+      rateQ: '如果你愿意，可以告诉我们这次交流对你有没有帮助（可选，匿名）。',
+      rateScale: '1 = 没有帮助，5 = 非常有帮助',
+      rateThanks: '谢谢。你的回答是匿名的。',
+      directIntro: '你的请求（<b>{role}</b>）已发送。现在值班的每一位这类专业人员都已收到通知，第一位接受的人会来与你会面。',
+      backup: '同时也会通知一位 InnerLight 回应人员作为后备，所以无论如何都会有真人来。'
+    }
+  };
+  var L = T[LANG] || T.en;
+  function esc(t){ var d = document.createElement('div'); d.textContent = (t == null ? '' : String(t)); return d.innerHTML; }
+  function roleName(role, fallback){
+    var b = role ? document.querySelector('.pro-btn[data-role="' + role + '"] b') : null;
+    return (b && b.textContent) || fallback || '';
+  }
+  function box(){
+    var b = document.getElementById('il-visit');
+    if (b) return b;
+    var st = document.getElementById('status');
+    if (!st || !st.parentNode) return null;
+    b = document.createElement('div');
+    b.id = 'il-visit';
+    b.setAttribute('aria-live', 'polite');
+    b.style.cssText = 'margin:14px auto 0;max-width:560px;text-align:left;font-size:15px;line-height:1.55;';
+    st.parentNode.insertBefore(b, st.nextSibling);
+    return b;
+  }
+  function watch(d){
+    if (!d || !d.visit) return;
+    var started = Date.now(), timer = null, last = null, rated = false, busy = false;
+    function draw(s){
+      var b = box();
+      if (!b || !s) return;
+      var h = '';
+      if (s.accepted){
+        var rl = String(roleName(s.role, s.role_label)).toLowerCase();
+        var line = (s.name ? L.acceptedName.replace('{name}', esc(s.name)) : L.accepted).replace('{role}', esc(rl));
+        h += '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;margin:8px 0;color:#065f46;font-weight:700;">' + line + '</div>';
+      }
+      if (s.in_room) h += '<div style="margin:6px 0;color:#065f46;">&#10003; ' + L.inRoom + '</div>';
+      if (!s.room_ready){
+        h += '<p style="font-size:14.5px;margin:10px 0;">' + L.preparing + '</p>';
+      } else if (!d.room && s.join){
+        h += '<p style="margin:10px 0 6px;">' + L.ready + '</p>'
+          + '<a href="' + esc(s.join) + '" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;">' + L.join + '</a>'
+          + '<div style="font-size:12.5px;color:#64748b;margin-top:4px;">' + L.onlyYou + '</div>';
+      }
+      if (s.connected && !s.rated && !rated){
+        h += '<div style="margin:14px 0 4px;font-size:14px;">' + L.rateQ + '</div><div>';
+        for (var i = 1; i <= 5; i++){
+          h += '<button type="button" data-il-rate="' + i + '" style="margin:3px;padding:9px 15px;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#1e293b;font-weight:700;cursor:pointer;">' + i + '</button>';
+        }
+        h += '</div><div style="font-size:12px;color:#64748b;">' + L.rateScale + '</div>';
+      } else if (rated){
+        h += '<div style="margin:12px 0;font-size:14px;color:#065f46;">' + L.rateThanks + '</div>';
+      }
+      b.innerHTML = h;
+    }
+    function poll(){
+      fetch('/api/connect/visit', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pass: d.visit})})
+        .then(function(r){ return r.json(); }).then(function(s){
+          if (!s || !s.found) return;
+          last = s; draw(s);
+        }).catch(function(){});
+      if (Date.now() - started > 3 * 60 * 60 * 1000 && timer){ clearInterval(timer); timer = null; }
+    }
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      var n = t && t.getAttribute ? t.getAttribute('data-il-rate') : null;
+      if (!n || busy || rated) return;
+      busy = true;
+      fetch('/api/feedback/provider', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pass: d.visit, rating: parseInt(n, 10)})})
+        .then(function(){ rated = true; busy = false; draw(last); }).catch(function(){ busy = false; });
+    });
+    timer = setInterval(poll, 5000); poll();
+  }
+  if (typeof window.ilBridge === 'function'){
+    var orig = window.ilBridge;
+    window.ilBridge = function(d, introHtml){
+      try {
+        if (d && !d.room && window.BRIDGE_T){ window.BRIDGE_T.roomNote = L.preparing; window.BRIDGE_T.fallback = L.preparing; }
+        if (d && d.direct){
+          var pb = document.querySelector('.pro-btn.picked b');
+          var rn = String((pb && pb.textContent) || d.role_label || '').toLowerCase();
+          if (rn) introHtml = L.directIntro.replace(/\{role\}/g, esc(rn)) + (d.alert ? L.backup : '');
+        }
+      } catch (e) {}
+      orig(d, introHtml);
+      try { watch(d); } catch (e) {}
+    };
+  }
+})();
+</script>"""
+
 def _handoff_page(page_key, en_tpl):
     lang = _info_lang()
     tpl = en_tpl
+    used = "en"
     if lang != "en":
         t = _HANDOFF_I18N.get(lang, {}).get(page_key)
         if t:
             tpl = t
+            used = lang
     html = render_template_string(tpl)
     # DEMO ONLY: never for a real visitor. Sample data + banner appear solely
     # when this session was explicitly put in demo mode for this side.
     if page_key in _demo_sides():
         html = _inject_demo(html)
+    else:
+        add = CONNECT_VISIT_SCRIPT.replace("@@CVLANG@@", used if used in ("en", "es", "zh") else "en")
+        cut = html.rfind("</body>")
+        html = (html[:cut] + add + html[cut:]) if cut >= 0 else (html + add)
     return html
 
 
@@ -20427,16 +20580,66 @@ def _is_test_req():
     except Exception:
         return False
 
+import ipaddress as _ipaddress
+
+# Addresses that belong to the hosting path itself, never to a visitor: private
+# and internal networks (the host's own load balancers), and the published
+# ranges of the edge network in front of the host (Cloudflare,
+# cloudflare.com/ips). More can be added with IL_TRUSTED_PROXY_CIDRS
+# (comma-separated), without a code change.
+_TRUSTED_PROXY_NETS = [_ipaddress.ip_network(n) for n in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "100.64.0.0/10",
+    "169.254.0.0/16", "::1/128", "fc00::/7", "fe80::/10",
+    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22",
+    "141.101.64.0/18", "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20",
+    "197.234.240.0/22", "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
+    "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22",
+    "2400:cb00::/32", "2606:4700::/32", "2803:f800::/32", "2405:b500::/32",
+    "2405:8100::/32", "2a06:98c0::/29", "2c0f:f248::/32")]
+for _n in os.environ.get("IL_TRUSTED_PROXY_CIDRS", "").split(","):
+    try:
+        if _n.strip():
+            _TRUSTED_PROXY_NETS.append(_ipaddress.ip_network(_n.strip(), strict=False))
+    except Exception:
+        print("[InnerLight] IL_TRUSTED_PROXY_CIDRS entry not understood:", _n[:60])
+
+def _ip_trusted_hop(s):
+    try:
+        a = _ipaddress.ip_address(s)
+    except Exception:
+        return False
+    return any(a in n for n in _TRUSTED_PROXY_NETS if n.version == a.version)
+
+def _clean_ip(s):
+    s = str(s or "").strip().strip('"')
+    if s.startswith("[") and "]" in s:          # [v6]:port
+        s = s[1:s.index("]")]
+    elif s.count(":") == 1 and "." in s:         # v4:port
+        s = s.split(":", 1)[0]
+    try:
+        return str(_ipaddress.ip_address(s))
+    except Exception:
+        return ""
+
 def _client_ip():
-    # Dec 17 2026 (security room rebuild): the leftmost X-Forwarded-For entry is
-    # whatever the visitor typed, so a robot could pick its own address. The
-    # hosting network's edge sets CF-Connecting-IP itself; it is used when it
-    # agrees with the forwarded chain. Otherwise this works exactly as before.
+    # Dec 24 2026 (rebuilt): each proxy on the way in ADDS the address it saw
+    # to the END of X-Forwarded-For, and anything to the left of that may have
+    # been typed by the visitor (a robot could pick any address it likes and
+    # get a fresh limit each time). So the chain is read from the RIGHT: the
+    # connection's own address first, then each forwarded entry, skipping only
+    # the hosting path's own hops (private networks and the edge network's
+    # published ranges). The first address that is not one of those is the
+    # real visitor. Nothing a visitor types can move it.
     xff = request.headers.get("X-Forwarded-For", "")
-    cf = (request.headers.get("CF-Connecting-IP") or request.headers.get("True-Client-IP") or "").strip()
-    if cf and xff and cf in [x.strip() for x in xff.split(",")]:
-        return cf[:45]
-    return ((xff or request.remote_addr or "?").split(",")[0].strip())[:45]
+    chain = [c for c in (_clean_ip(x) for x in xff.split(",")) if c] if xff else []
+    peer = _clean_ip(request.remote_addr)
+    hops = chain + ([peer] if peer else [])
+    for h in reversed(hops):
+        if not _ip_trusted_hop(h):
+            return h[:45]
+    # Every hop is the hosting path's own (or nothing was sent): the leftmost
+    # hop is the furthest one known; with no chain this is the peer itself.
+    return ((hops[0] if hops else (request.remote_addr or "?")))[:45]
 
 def _rate_ok(scope, limit, window_sec):
     """Sliding-window per-IP limiter. Returns True if allowed."""
@@ -20467,7 +20670,10 @@ _BUDGET_CAPS = {
     "claude":   int(os.environ.get("CAP_CLAUDE_PER_DAY",   "1500")),
     "deepgram": int(os.environ.get("CAP_DEEPGRAM_PER_DAY", "300")),
     "voice":    int(os.environ.get("CAP_VOICE_PER_DAY",    "600")),
-    "connect":  int(os.environ.get("CAP_CONNECT_PER_DAY",  "60")),
+    # Dec 24 2026: a generous site-wide safety cap only. Each address has its
+    # own limits on the connect path (3 an hour, 8 a day), so one bad actor can
+    # no longer use up the day for real people.
+    "connect":  int(os.environ.get("CAP_CONNECT_PER_DAY",  "500")),
     "memory":   int(os.environ.get("CAP_MEMORY_PER_DAY",   "300")),
 }
 
@@ -21071,7 +21277,7 @@ def _legacy_memory_secret():
     # that is the value derived from ADMIN_KEY (app.secret_key). It is read
     # here on purpose, NOT from AHP_DATA_SECRET, so setting AHP's own secret
     # never stops older stories from opening.
-    return os.environ.get("AHP_LEGACY_DATA_SECRET") or app.secret_key
+    return os.environ.get("AHP_LEGACY_DATA_SECRET") or _DATA_FALLBACK_SECRET
 
 _MEMORY_MOVE = {"started": False, "done": False, "moved": 0, "left_as_is": 0, "total_old": 0}
 
@@ -21249,9 +21455,28 @@ def _reach_record(kind, via):
     except Exception:
         pass
 
-app.secret_key = hashlib.sha256(
+# The value data was always sealed with when AHP_DATA_SECRET is not set (and
+# the secret older saved stories were locked with). Kept exactly as it was, so
+# nothing already stored stops opening. With ADMIN_KEY set, this is also the
+# session key, exactly as before.
+_DATA_FALLBACK_SECRET = hashlib.sha256(
     ("innerlight-founder-session::" + os.environ.get("ADMIN_KEY", "unset")).encode()
 ).hexdigest()
+
+def _admin_key_set():
+    return bool(os.environ.get("ADMIN_KEY", "").strip())
+
+if _admin_key_set():
+    app.secret_key = _DATA_FALLBACK_SECRET
+else:
+    # Dec 24 2026: with no ADMIN_KEY, the old session key was built from the
+    # word "unset", which anyone can compute, so anyone could have made a
+    # founder, team or provider sign-in cookie. Now the session key is random
+    # for this run, no admin, team, provider or demonstration sign-in is
+    # given out, and the log says so plainly.
+    app.secret_key = secrets.token_hex(32)
+    print("[InnerLight] WARNING: ADMIN_KEY is not set. Founder, team, provider and "
+          "demonstration sign-ins are refused until it is set in the hosting dashboard.", flush=True)
 
 # Start the one-time save-code move as soon as the site starts (it runs in the
 # background and does nothing unless AHP_DATA_SECRET and AHP_PEPPER are set).
@@ -21507,7 +21732,11 @@ def _grants_db():
     return conn
 
 def _grant_hash(code):
-    key = os.environ.get("ADMIN_KEY", "unset").encode()
+    key = os.environ.get("ADMIN_KEY", "").strip().encode()
+    if not key:
+        # No guessable fallback: with no ADMIN_KEY, no team or admin link works.
+        print("[InnerLight] WARNING: a team/admin access link was refused because ADMIN_KEY is not set.", flush=True)
+        return "refused-no-admin-key::" + secrets.token_hex(16)
     return hmac.new(key, ("grant::" + code).encode(), hashlib.sha256).hexdigest()
 
 def _grant_check(code):
@@ -27639,88 +27868,59 @@ def connect_request():
                         "notified": False})
     _il_test = _is_test_req()
     _il_code = "".join(ch for ch in request.headers.get("X-IL-Test-Code", "") if ch.isalnum())[:8] if _il_test else ""
-    if not _rate_ok("connect", 3, 3600) or not _budget_ok("connect"):
+    # FLOOD LIMITS (Dec 24 2026): each address gets its own limits (3 an hour,
+    # 8 a day) and the whole site has only a generous safety cap, so one bad
+    # actor can never use up the day for real people.
+    if (not _rate_ok("connect", 3, 3600) or not _rate_ok("connect-day", 8, 86400)
+            or not _budget_ok("connect")):
         return _gentle_429()
     _cd = request.get_json(silent=True) or {}
-    # Bot traps: honeypot field must be empty; a real person spends real time
-    # before asking for a human (bots hit instantly).
+    # Bot trap: the hidden field must be empty. (The old rule that turned
+    # away anyone who asked for a person within 20 seconds of opening the
+    # page was removed on Dec 24 2026: a person in crisis may ask at once.)
     if str(_cd.get("hp", "")):
         _abuse_mark(); return jsonify({"status": "ok"})  # silently swallow bots
-    try:
-        if int(_cd.get("elapsed", 999999)) < 20000:
-            _abuse_mark(); return _gentle_429()
-    except Exception:
-        pass
-    data = request.get_json(silent=True) or {}
+    data = _cd
     kind = "legal" if data.get("kind") == "legal" else "care"
     pro = _scrub(str(data.get("pro", ""))[:60])
+    role = _connect_role_for(data.get("role"), pro, kind)
     summary = _scrub(str(data.get("summary", ""))[:1500])
     rid = secrets.token_urlsafe(6)
     room = ("InnerLight-TEST-" + _il_code + "-" + rid) if _il_test else ("InnerLight-" + rid)
-    # ---- VIDEO ROOM: Daily.co when key present (true one-click, no login,
-    # no prejoin, no app nag) -> the crisis-speed standard. Jitsi fallback. ----
-    guest_url = responder_url = room_url = None
-    daily_key = os.environ.get("DAILY_API_KEY", "").strip()
-    if daily_key:
-        try:
-            import urllib.request as _dr
-            payload = json.dumps({
-                "name": room.lower(),
-                "privacy": "public",
-                "properties": {
-                    "enable_prejoin_ui": False,
-                    "enable_knocking": False,
-                    "start_video_off": False,
-                    "start_audio_off": False,
-                    "exp": int(time.time()) + (2*60*60 if _il_test else 3*60*60),
-                    "eject_at_room_exp": True,
-                    "max_participants": 4
-                }
-            }).encode("utf-8")
-            req0 = _dr.Request("https://api.daily.co/v1/rooms", data=payload,
-                               headers={"Authorization": "Bearer " + daily_key,
-                                        "Content-Type": "application/json"})
-            with _dr.urlopen(req0, timeout=8) as r0:
-                info = json.loads(r0.read().decode("utf-8"))
-                room_url = info.get("url")
-                guest_url = room_url
-                responder_url = room_url
-        except Exception as e:
-            print("[InnerLight] Daily room creation failed, falling back to Jitsi:", e)
-            room_url = None
-    if not room_url:
-        fast = ("#config.prejoinPageEnabled=false"
-                "&config.prejoinConfig.enabled=false"
-                "&config.disableDeepLinking=true")
-        room_url = "https://meet.jit.si/" + room
-        guest_url = room_url + fast + '&userInfo.displayName=%22Guest%22'
-        responder_url = room_url + fast + '&userInfo.displayName=%22InnerLight%20Responder%22'
-    entry = {"id": rid, "when": time.strftime("%Y-%m-%d %H:%M:%S"), "kind": kind,
-             "pro": pro or "unspecified", "room": room_url,
-             "guest_room": guest_url, "responder_room": responder_url,
-             "summary": summary}
+    try:
+        import founder_alert as _fa_words
+        word = secrets.choice(_fa_words.WORDS)
+    except Exception:
+        word = "river"
+    # ---- PRIVATE VIDEO ROOM, ONE PASS PER PERSON (Dec 24 2026): a private
+    # room only pass holders can enter; this visitor's own pass is made now,
+    # the responder's and provider's only when they open their own pages.
+    # There is no public-room fallback: if the room cannot be made yet, the
+    # request still rings everyone and the room is made as soon as it can be.
+    # The visitor's words are sealed with AHP before anything is written. ----
+    try:
+        entry, visit_pass, guest_url = _cd_new_visit(rid, room.lower(), kind, pro, role, summary, word,
+                                                      test=_il_test, test_code=_il_code)
+    except Exception as e:
+        # Never let a fault here stop the founder alert below: keep only the
+        # kind of help and the time (no words, no room) and carry on.
+        print("[connect-direct] visit could not be prepared:", str(e)[:160])
+        entry = {"id": rid, "ts": time.time(), "when": time.strftime("%Y-%m-%d %H:%M:%S"), "kind": kind,
+                 "pro": pro or "unspecified", "role": role, "word": word, "room": None,
+                 "summary_state": "withheld"}
+        visit_pass, guest_url = None, None
     if _il_test:
         # TEST request: kept only in the Test Lab's own log. Never in the real
-        # connect log, never credited to partners.
-        entry["test"] = True
-        entry["test_code"] = _il_code
+        # connect log, never credited to partners, never rings a provider.
         try:
             _test_lab_log_connect(entry)
         except Exception as e:
             print("[test-lab] connect log failed:", str(e)[:100])
     else:
-        with _CONNECT_LOCK:
-            try:
-                with open(_CONNECT_FILE) as f:
-                    log = json.load(f)
-            except Exception:
-                log = []
-            log = (log + [entry])[-100:]
-            try:
-                with open(_CONNECT_FILE, "w") as f:
-                    json.dump(log, f)
-            except Exception:
-                pass
+        try:
+            _cd_append(entry)
+        except Exception as e:
+            print("[connect-direct] could not save the request:", str(e)[:160])
         # PARTNER PORTAL: credit a 'transfer' to every ACTIVE partner whose side
         # and role cover this need — counts only, never any user text or summary.
         _partner_write_transfers(kind, pro)
@@ -27734,10 +27934,21 @@ def connect_request():
     if (not _il_test) or _ring_test:
         try:
             alert = _founder_alert_start("lab" if _il_test else "real", rid=rid, pro=pro or "person",
-                                         side=kind, room_url=guest_url, test_code=_il_code)
+                                         side=kind, room_url=entry.get("room"), test_code=_il_code,
+                                         word=word)
         except Exception as e:
             print("[founder-alert] could not start:", str(e)[:160])
             alert = None
+    # DIRECT PATH (Dec 24 2026): at the same moment, every vetted provider on
+    # call in the role this person chose is told, with no visitor words: they
+    # see it in their portal, and those with a Pushover key get a phone alert.
+    # The first to accept meets the person; the founder stays the backup.
+    providers_told = 0
+    if not _il_test:
+        try:
+            providers_told = _cd_ring(entry)
+        except Exception as e:
+            print("[connect-direct] could not tell providers:", str(e)[:160])
     # ntfy stays as an EXTRA push only. It can never turn a sign green and it
     # never carries the visitor's own words.
     topic = os.environ.get("NTFY_TOPIC", "").strip()
@@ -27748,8 +27959,7 @@ def connect_request():
         try:
             import urllib.request as _ur
             base = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
-            brief_link = (base + "/responder/" + rid) if base else responder_url
-            word = (alert or {}).get("word", "")
+            brief_link = base + "/responder/" + rid
             if _il_test:
                 body_txt = (f"THIS IS A TEST. No real person is waiting.\n\n"
                             f"Test person {_il_code} wants: {pro or 'help'} ({kind})\n\n"
@@ -27768,7 +27978,9 @@ def connect_request():
         except Exception as e:
             print("[InnerLight] ntfy extra push failed:", str(e)[:120])
             notified = False
-    out = {"status": "ok", "room": guest_url, "notified": notified}
+    out = {"status": "ok", "room": guest_url, "notified": notified, "visit": visit_pass,
+           "room_pending": not bool(guest_url), "direct": bool(providers_told), "word": word,
+           "role_label": dict((r, l) for _s, r, l in _PROVIDER_ROLES).get(role, "") if providers_told else ""}
     if alert:
         # The Answer Bridge: the page asks /api/alert/status/<alert> for what
         # really happened, and shows the same word the responder sees.
@@ -27778,7 +27990,37 @@ def connect_request():
     if _il_test:
         out["rid"] = rid
         out["test"] = True
-    return jsonify(out)
+    resp = jsonify(out)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+# Which provider role a request is for. The handoff pages send the label the
+# person tapped (in their own language); every page's own data-role /
+# data-pro pairs map that label back to the one language-neutral role key.
+_ROLE_BY_PRO = {}
+
+def _connect_role_map():
+    if _ROLE_BY_PRO:
+        return _ROLE_BY_PRO
+    pages = [CLINICAL_HANDOFF_PAGE, LEGAL_HANDOFF_PAGE]
+    for _lg, d in _HANDOFF_I18N.items():
+        pages.extend(v for v in (d or {}).values() if isinstance(v, str))
+    for pg in pages:
+        for r, lbl in re.findall(r'data-role="([a-z_]+)" data-pro="([^"]+)"', pg):
+            _ROLE_BY_PRO[lbl.strip().lower()] = r
+    for _sd, r, lbl in _PROVIDER_ROLES:
+        _ROLE_BY_PRO.setdefault(lbl.lower(), r)
+    return _ROLE_BY_PRO
+
+def _connect_role_for(role, pro, kind):
+    valid = {r: sd for sd, r, _l in _PROVIDER_ROLES}
+    side = "legal" if kind == "legal" else "clinical"
+    r = str(role or "").strip()
+    if r in valid and valid[r] == side:
+        return r
+    r = _connect_role_map().get(str(pro or "").strip().lower(), "")
+    return r if valid.get(r) == side else ""
 
 @app.route("/responder/<rid>")
 def responder_brief(rid):
@@ -27797,13 +28039,26 @@ def responder_brief(rid):
             match = None
     if not match:
         return "<h2 style='font-family:Arial;padding:40px;'>That request was not found.</h2>", 404
-    summary_html = (match.get("summary") or "No summary was captured for this request.").replace("<", "&lt;").replace("\n", "<br>")
+    # Dec 24 2026: the words are opened from their AHP seal only here, for
+    # the signed-in responder, and the responder gets their own one-time pass
+    # into the private room (never the visitor's link).
+    _words, _note = _cd_words(match)
+    summary_html = (_words or _note).replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>")
+    try:
+        _room_link = _cd_link(rid, "responder")
+    except Exception:
+        _room_link = None
+    _accepted = ""
+    if match.get("accepted_by"):
+        _accepted = ("An on-call " + (dict((r, l) for _s, r, l in _PROVIDER_ROLES).get(match.get("role"), "professional")).lower()
+                     + " accepted this person at " + time.strftime("%H:%M", time.localtime(float(match.get("accepted_at") or 0)))
+                     + ". You are the backup.")
     try:
         _al = _founder_alert_find_rid(rid)
     except Exception:
         _al = None
-    word = (_al or {}).get("word", "")
-    return render_template_string("""
+    word = (_al or {}).get("word", "") or match.get("word", "")
+    _brief_html = render_template_string("""
 <!doctype html><html><head><title>Responder Briefing — InnerLight</title>
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -27827,11 +28082,17 @@ def responder_brief(rid):
  <div class="why">{{ summary_html|safe }}</div>
 </div>
 <div class="card" style="text-align:center;">
- <a class="join" href="{{ room }}" target="_blank">Join the video now</a>
- <div class="meta">Private room for this person only. You already know why they're here.</div>
+ {% if accepted %}<div class="meta" style="font-size:14px;color:#047857;margin-bottom:10px;">{{ accepted }}</div>{% endif %}
+ {% if room %}<a class="join" href="{{ room }}" target="_blank" rel="noopener">Join the video now</a>
+ <div class="meta">Private room for this person only. This link is yours alone. You already know why they're here.</div>
+ {% else %}<div class="meta" style="font-size:14px;">The private video room is still being made. Refresh this page in a moment and your own link will be here.</div>{% endif %}
 </div>
 </body></html>""", pro=(("TEST · " if match.get("test") else "") + str(match.get("pro") or "")), kind=match.get("kind"), when=match.get("when"),
-    room=match.get("responder_room", match.get("room")), summary_html=summary_html, word=word)
+    room=_room_link, summary_html=summary_html, word=word, accepted=_accepted)
+    _brief_resp = make_response(_brief_html)
+    _brief_resp.headers["Cache-Control"] = "no-store"
+    _brief_resp.headers["Referrer-Policy"] = "no-referrer"
+    return _brief_resp
 
 # ============ RESILIENT HANDOFF DESTINATIONS ============
 # Every critical handoff has an ordered chain of ways in. Before a person is
@@ -29204,6 +29465,18 @@ def admin_connects():
         if isinstance(c, dict):
             c = dict(c)
             c["when_pt"] = live_now.server_when_to_pacific(c.get("when", ""))
+            # Dec 24 2026: words stay sealed in this list. The briefing page
+            # opens them for the signed-in responder, with their own room pass.
+            st = c.get("summary_state")
+            for k in ("summary_sealed", "pass_hash", "visitor_uid", "responder_uid", "provider_uid",
+                      "guest_room", "responder_room"):
+                c.pop(k, None)
+            c["summary"] = ("Sealed with InnerLight's own encryption. Open the briefing to read it." if st == "sealed"
+                            else "Not kept: the encryption key was not set on the server." if st == "withheld"
+                            else ("Sealed. Open the briefing to read it." if c.get("summary") else ""))
+            c["room"] = "/responder/" + str(c.get("id", ""))
+            if c.get("accepted_by"):
+                c["summary"] += " Accepted by an on-call provider."
         out.append(c)
     return jsonify({"status": "ok", "connects": out})
 
@@ -30182,12 +30455,31 @@ PROVIDER_PORTAL_PAGE = r"""<!doctype html>
 <div class="wrap">
   <div class="top"><div><h1>Provider Portal</h1><div class="org">{{ prov['org'] }} &middot; {{ prov['role'].replace('_',' ') }}</div></div></div>
 
+  <div class="card" id="waiting-card">
+    <h2>People waiting for you now</h2>
+    <div id="waiting"><div class="muted">{{ 'No one is waiting right now. This updates by itself.' if online else 'Turn on your availability below to receive people.' }}</div></div>
+  </div>
+
   <div class="card">
     <h2>Your availability</h2>
     <div class="toggle">
       <div class="sw {{ 'on' if online else '' }}" id="sw" onclick="toggleOnline()"><div class="dot"></div></div>
       <div><b id="sw-label">{{ 'You are ONLINE — reachable now' if online else 'You are offline' }}</b><div class="muted">Turn this on only when you are truly available to receive someone right now.</div></div>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>Alerts on your phone</h2>
+    <p class="muted" style="margin-top:0;">When someone asks for your kind of help while you are on call, InnerLight can alert your phone through the free-to-try Pushover app. The alert never includes anything the person wrote: only the kind of help, a matching word, and a link to accept. The first professional to accept meets them. Your key is sealed with InnerLight's own encryption.</p>
+    <p class="muted">To set it up: install Pushover on your phone, open it, and copy the <b>user key</b> shown at the top (about 30 letters and numbers). Paste it here and press Save.</p>
+    <div class="muted" id="push-state"><b>{{ 'Phone alerts are on.' if has_push else 'Phone alerts are off.' }}</b></div>
+    <label for="push-key">Your Pushover user key</label>
+    <input id="push-key" autocomplete="off" placeholder="{{ 'Saved (paste a new key to change it)' if has_push else 'Paste your user key' }}">
+    <label for="disp-name">First name shown to the person (optional)</label>
+    <input id="disp-name" autocomplete="off" maxlength="30" value="{{ display_name or '' }}" placeholder="For example: Dana">
+    <button onclick="saveAlerts(false)">Save</button>
+    {% if has_push %}<button onclick="saveAlerts(true)" style="background:#5b6b78;margin-left:6px;">Turn phone alerts off</button>{% endif %}
+    <div id="push-msg" class="muted" style="margin-top:8px;"></div>
   </div>
 
   <div class="card">
@@ -30225,6 +30517,36 @@ function toggleOnline(){
       if(d&&d.ok){ sw.classList.toggle('on',d.online); document.getElementById('sw-label').textContent=d.online?'You are ONLINE — reachable now':'You are offline'; }
     });
 }
+function esc(t){ var d=document.createElement('div'); d.textContent=t==null?'':String(t); return d.innerHTML; }
+function loadWaiting(){
+  fetch('/api/provider/waiting',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+    var box=document.getElementById('waiting'); if(!box||!d) return;
+    var h='';
+    (d.mine||[]).forEach(function(m){
+      h+='<div style="margin:8px 0;"><a href="/provider/visit/'+encodeURIComponent(m.id)+'" style="color:#1c9e63;font-weight:700;">Open the visit you accepted ('+esc(m.label)+')</a></div>';
+    });
+    (d.waiting||[]).forEach(function(w){
+      h+='<div style="margin:10px 0;padding:12px;border:1.5px solid #cfe0d9;border-radius:12px;">'
+        +'<b>Someone is waiting for a '+esc(String(w.label).toLowerCase())+'</b>'
+        +'<div class="muted">Their word: <b>'+esc(w.word)+'</b> &middot; waiting '+esc(w.minutes)+' min</div>'
+        +'<a href="/provider/accept/'+encodeURIComponent(w.id)+'" style="display:inline-block;margin-top:8px;background:#1c9e63;color:#fff;border-radius:999px;padding:10px 20px;font-weight:700;text-decoration:none;">Open to accept</a></div>';
+    });
+    if(h) box.innerHTML=h;
+    else box.innerHTML='<div class="muted">No one is waiting right now. This updates by itself.</div>';
+  }).catch(function(){});
+}
+loadWaiting(); setInterval(loadWaiting, 8000);
+function saveAlerts(off){
+  var body={display_name:document.getElementById('disp-name').value};
+  var k=document.getElementById('push-key').value.trim();
+  if(off){ body.pushover=''; } else if(k){ body.pushover=k; }
+  fetch('/api/provider/alerts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json();}).then(function(d){
+      document.getElementById('push-msg').textContent=(d&&d.message)||'';
+      if(d&&d.ok){ document.getElementById('push-key').value='';
+        if(off||k){ document.getElementById('push-state').innerHTML='<b>'+(off?'Phone alerts are off.':'Phone alerts are on.')+'</b>'; } }
+    }).catch(function(){ document.getElementById('push-msg').textContent='That did not save. Please try again.'; });
+}
 function logSession(){
   fetch('/api/provider/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     people_seen:parseInt(document.getElementById('people').value,10)||1,
@@ -30258,10 +30580,37 @@ def _portal_db():
         "CREATE TABLE IF NOT EXISTS provider_feedback ("
         "id INTEGER PRIMARY KEY AUTOINCREMENT, provider_id INTEGER, "
         "rating INTEGER, comment TEXT, created_at TEXT NOT NULL)")
+    # Dec 24 2026: when each sign-in code was issued (codes end 60 days later
+    # unless issued again), the provider's own Pushover key (sealed with AHP)
+    # and the first name they choose to show. A code issued before this
+    # change is counted from today, so nobody is locked out now.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(provider_accounts)").fetchall()}
+    for col in ("issued_at", "pushover_sealed", "display_name"):
+        if col not in cols:
+            conn.execute("ALTER TABLE provider_accounts ADD COLUMN %s TEXT" % col)
+    conn.execute("UPDATE provider_accounts SET issued_at=? WHERE issued_at IS NULL OR issued_at=''",
+                 (utc_now(),))
+    conn.commit()
     return conn
 
+_PROVIDER_CODE_DAYS = 60
+
+def _provider_code_live(issued_at):
+    try:
+        t = datetime.fromisoformat(str(issued_at))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+    except Exception:
+        return False
+    return datetime.now(timezone.utc) - t < timedelta(days=_PROVIDER_CODE_DAYS)
+
 def _portal_hash(code):
-    key = os.environ.get("ADMIN_KEY", "unset").encode()
+    """None when ADMIN_KEY is missing: there is no guessable fallback, so no
+    provider code can be issued or used until it is set."""
+    key = os.environ.get("ADMIN_KEY", "").strip().encode()
+    if not key:
+        print("[InnerLight] WARNING: provider sign-in refused because ADMIN_KEY is not set.", flush=True)
+        return None
     return hmac.new(key, ("portal::" + code).encode(), hashlib.sha256).hexdigest()
 
 def _provider_score(pid, conn):
@@ -30286,41 +30635,70 @@ def admin_provider_issue():
             if not prov or prov["status"] != "vetted":
                 return jsonify({"error": "provider must be vetted first"}), 400
             code = secrets.token_urlsafe(14)
+            h = _portal_hash(code)
+            if not h:
+                return jsonify({"error": "ADMIN_KEY is not set, so provider sign-in codes cannot be made."}), 409
+            old = conn.execute("SELECT pushover_sealed, display_name FROM provider_accounts WHERE provider_id=?",
+                               (pid,)).fetchone()
             conn.execute("DELETE FROM provider_accounts WHERE provider_id=?", (pid,))
-            conn.execute("INSERT INTO provider_accounts (provider_id, code_hash, online, created_at) "
-                         "VALUES (?,?,0,?)", (pid, _portal_hash(code), utc_now()))
+            conn.execute("INSERT INTO provider_accounts (provider_id, code_hash, online, created_at, issued_at, "
+                         "pushover_sealed, display_name) VALUES (?,?,0,?,?,?,?)",
+                         (pid, h, utc_now(), utc_now(), old["pushover_sealed"] if old else None,
+                          old["display_name"] if old else None))
             conn.commit()
         finally:
             conn.close()
     return jsonify({"ok": True, "code": code, "url": "/provider/" + code, "org": prov["org"]})
 
 def _portal_provider():
-    """Return the logged-in provider row from session, or None."""
+    """Return the logged-in provider row from session, or None. Dec 24 2026:
+    the session holds only while ADMIN_KEY is set, the provider's code is the
+    current one (a new code ends older sign-ins) and it has not run out."""
     pid = session.get("provider_pid")
-    if not pid:
+    if not pid or not _admin_key_set():
         return None
     with _ONCALL_LOCK:
         conn = _portal_db()
         try:
-            return conn.execute("SELECT * FROM vetted_providers WHERE id=?", (pid,)).fetchone()
+            acct = conn.execute("SELECT id, issued_at FROM provider_accounts WHERE provider_id=?", (pid,)).fetchone()
+            if (not acct or str(session.get("provider_acct", "")) != str(acct["id"])
+                    or not _provider_code_live(acct["issued_at"])):
+                return None
+            return conn.execute("SELECT * FROM vetted_providers WHERE id=? AND status='vetted'", (pid,)).fetchone()
         finally:
             conn.close()
 
 @app.route("/provider/<code>")
 def provider_login(code):
+    """Dec 24 2026: the code is traded for a session cookie and the page moves
+    at once to /provider, so the code leaves the address bar (and is never
+    sent on to another site). Codes end 60 days after they are issued."""
+    def _no(msg, status):
+        r = make_response("<div style='font-family:Georgia,serif;max-width:520px;margin:80px auto;text-align:center;color:#1d4a44;'>"
+                          "<h2>" + msg + "</h2><p>Please contact the InnerLight team.</p></div>", status)
+        r.headers["Cache-Control"] = "no-store"
+        r.headers["Referrer-Policy"] = "no-referrer"
+        return r
     h = _portal_hash(str(code)[:80])
+    if not h:
+        return _no("Provider sign-in is switched off right now.", 503)
     with _ONCALL_LOCK:
         conn = _portal_db()
         try:
-            acct = conn.execute("SELECT provider_id FROM provider_accounts WHERE code_hash=?", (h,)).fetchone()
+            acct = conn.execute("SELECT id, provider_id, issued_at FROM provider_accounts WHERE code_hash=?", (h,)).fetchone()
         finally:
             conn.close()
     if not acct:
-        return ("<div style='font-family:Georgia,serif;max-width:520px;margin:80px auto;text-align:center;color:#1d4a44;'>"
-                "<h2>This provider link is not valid.</h2><p>Please contact the InnerLight team.</p></div>"), 403
+        return _no("This provider link is not valid.", 403)
+    if not _provider_code_live(acct["issued_at"]):
+        return _no("This provider link has run out (links last 60 days). Ask for a new one.", 403)
     session["provider_pid"] = acct["provider_id"]
+    session["provider_acct"] = acct["id"]
     session.permanent = False
-    return redirect("/provider")
+    r = redirect("/provider")
+    r.headers["Cache-Control"] = "no-store"
+    r.headers["Referrer-Policy"] = "no-referrer"
+    return r
 
 @app.route("/provider")
 def provider_portal():
@@ -30334,11 +30712,18 @@ def provider_portal():
             online = bool(acct["online"]) if acct else False
             seen = conn.execute("SELECT COALESCE(SUM(people_seen),0) s, COUNT(*) c FROM provider_sessions WHERE provider_id=?", (prov["id"],)).fetchone()
             score, nrate = _provider_score(prov["id"], conn)
+            al = conn.execute("SELECT pushover_sealed, display_name FROM provider_accounts WHERE provider_id=?",
+                              (prov["id"],)).fetchone()
         finally:
             conn.close()
-    return render_template_string(PROVIDER_PORTAL_PAGE, prov=prov, online=online,
+    r = make_response(render_template_string(PROVIDER_PORTAL_PAGE, prov=prov, online=online,
                                   total_people=seen["s"], total_sessions=seen["c"],
-                                  score=score, nrate=nrate)
+                                  score=score, nrate=nrate,
+                                  has_push=bool(al and al["pushover_sealed"]),
+                                  display_name=(al["display_name"] if al else "") or ""))
+    r.headers["Cache-Control"] = "no-store"
+    r.headers["Referrer-Policy"] = "no-referrer"
+    return r
 
 @app.route("/api/provider/toggle", methods=["POST"])
 def provider_toggle():
@@ -30352,11 +30737,17 @@ def provider_toggle():
         try:
             conn.execute("UPDATE provider_accounts SET online=? WHERE provider_id=?", (online, prov["id"]))
             conn.commit()
+            # Dec 24 2026: the role stays on while ANY vetted provider in it is
+            # on call (one provider going off no longer hides the others).
+            role_on = conn.execute(
+                "SELECT COUNT(*) c FROM provider_accounts a JOIN vetted_providers v ON v.id=a.provider_id "
+                "WHERE a.online=1 AND v.role=? AND v.status='vetted' AND v.is_sample=0",
+                (prov["role"],)).fetchone()["c"]
             # reflect into the on-call board so the founder Watch shows it live
             try:
                 oc = _oncall_db()
                 oc.execute("UPDATE provider_availability SET available=?, updated_at=? WHERE role=?",
-                           (online, utc_now(), prov["role"]))
+                           (1 if (online or role_on) else 0, utc_now(), prov["role"]))
                 oc.commit(); oc.close()
             except Exception:
                 pass
@@ -30389,15 +30780,24 @@ def provider_log():
 @app.route("/api/feedback/provider", methods=["POST"])
 def provider_feedback_submit():
     """A person (anonymous) rates a provider they were connected to. Never
-    tied to any identity; feeds the provider's score which shapes referrals."""
+    tied to any identity; feeds the provider's score which shapes referrals.
+    Dec 24 2026: accepted only with the visitor's own visit pass, from a
+    visit where both they and that provider were really in the room, and
+    only once per visit."""
     if not _rate_ok("provfb", 20, 3600):
         return jsonify({"error": "rate"}), 429
     data = request.get_json(silent=True) or {}
     try:
-        pid = int(data.get("provider_id", 0))
         rating = max(1, min(5, int(data.get("rating", 0))))
     except Exception:
         return jsonify({"error": "bad input"}), 400
+    try:
+        _want = int(data.get("provider_id") or 0) or None
+    except Exception:
+        return jsonify({"error": "bad input"}), 400
+    pid, _why = _cd_claim_rating(str(data.get("pass", ""))[:80], _want)
+    if not pid:
+        return jsonify({"error": "not accepted", "reason": _why}), (409 if _why == "already" else 403)
     comment = _partner_scrub(data.get("comment", ""), 300).strip()
     with _ONCALL_LOCK:
         conn = _portal_db()
@@ -31237,6 +31637,17 @@ try:
     _register_test_lab(app, globals())
 except Exception as _tle:
     print("[test-lab] not loaded:", str(_tle)[:200])
+
+# ===========================================================================
+# CONNECT DIRECT (Dec 24 2026): sealed handoff words, private rooms with one
+# pass per person, the direct path to on-call providers (first accept wins),
+# presence by user id, ratings only from real visits, 30-day deletion.
+# ===========================================================================
+try:
+    import connect_direct as _connect_direct
+    _connect_direct.register(app, globals())
+except Exception as _cde:
+    print("[connect-direct] not loaded:", str(_cde)[:200])
 
 # ===========================================================================
 # VOICES ROOM (founder only): hear every voice offered in every language and
