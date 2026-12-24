@@ -535,6 +535,7 @@ def page_inner():
         '<p class="ilst-hint">Tap a need to see the stories that fit it. Tap a story to read it.</p>'
         '<div class="ilst-chips" role="group" aria-label="Show stories about" hidden>%s</div>' % "".join(chips) +
         '<p class="ilst-count" id="ilst-count" aria-live="polite"></p>'
+        '<p hidden id="ilst-tpl"><span data-k="all">Showing all {n} stories.</span><span data-k="one">Showing 1 story: {label}.</span><span data-k="some">Showing {n} stories: {label}.</span></p>'
         '<div class="ilst-grid">%s</div></section>' % tiles +
         '<p class="ilst-fallback">If you are in danger right now, or no one is on call in the kind of help you choose: '
         'call or text <a href="tel:988">988</a>, call <a href="tel:911">911</a>, or call <a href="tel:211">211</a> '
@@ -697,12 +698,18 @@ SCRIPT = """<script>
       if (!keep && t.classList.contains('is-open')) setOpen(t, false);
       t.hidden = !keep; if (keep) n++;
     });
-    if (count) count.textContent = need === 'all' ? ('Showing all ' + n + ' stories.') : ('Showing ' + n + (n === 1 ? ' story' : ' stories') + ': ' + label + '.');
+    if (count) {
+      var k = need === 'all' ? 'all' : (n === 1 ? 'one' : 'some');
+      var tp = null;
+      try { var box = document.getElementById('ilst-tpl'); tp = box && box.querySelector ? box.querySelector('[data-k="' + k + '"]') : null; } catch (e) { tp = null; }
+      var tx = tp ? tp.textContent : (k === 'all' ? 'Showing all {n} stories.' : 'Showing {n} stories: {label}.');
+      count.textContent = tx.split('{n}').join(String(n)).split('{label}').join(label);
+    }
   }
   chips.forEach(function(c){
     c.addEventListener('click', function(){
       chips.forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
-      show(c.getAttribute('data-need'), c.getAttribute('data-label') || 'All');
+      show(c.getAttribute('data-need'), (c.textContent || '').trim() || c.getAttribute('data-label') || 'All');
     });
   });
   show('all', 'All');
