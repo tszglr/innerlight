@@ -539,6 +539,7 @@ PUBLIC_PAGE = """
   <meta name="creator" content="Toshay S. Zeigler">
   <meta name="company" content="God's Love for Us LLC">
   <meta name="zenisys-feel-lex" content="{{ feel_lex }}">
+  <meta name="il-welcome" content="{{ welcome_json }}">
   <meta name="theme-color" content="#14231f">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="/scenes/app_icon_192.png">
@@ -8038,6 +8039,90 @@ PUBLIC_PAGE = """
     }
     // Word-by-word cinematic fade, like a film title. Chinese fades character by
     // character. Re-runs (faster) whenever the language changes.
+    // ---- Welcome lines: a large library, shown in a no-repeat rotation ----
+    // (Dec 23, 2026, the founder's ask). Greeting + reassurance + closing are
+    // drawn from shuffled decks kept on this device (line numbers only), so
+    // nothing repeats until a whole deck has been seen. Lines that share a
+    // theme (breath, quiet, rest...) are never shown together, and about one
+    // welcome in three closes by naming real people who can help.
+    var IL_WEL = (function(){
+      try { var m = document.querySelector('meta[name="il-welcome"]'); return m && m.content ? JSON.parse(m.content) : null; } catch(e){ return null; }
+    })();
+    var IL_WEL_TXT = { en: IL_WEL ? IL_WEL.en : null };
+    var IL_WEL_LOADING = {};
+    function _welShuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function _welState(){
+      var st = null;
+      try { st = JSON.parse(localStorage.getItem('il_welcome') || 'null'); } catch(e){}
+      if (!st || st.v !== (IL_WEL && IL_WEL.v)) st = { v: IL_WEL && IL_WEL.v, d: {}, n: 0, last: {} };
+      return st;
+    }
+    function _welSave(st){ try { localStorage.setItem('il_welcome', JSON.stringify(st)); } catch(e){} }
+    // Take the next line from a deck: the first one that fits (right time of
+    // day, no shared theme); the ones skipped stay at the front for next time.
+    function _welDraw(st, key, items, fits){
+      var deck = (st.d[key] || []).filter(function(id){ return items.hasOwnProperty(id); });
+      var recent = (st.r && st.r[key]) || [];
+      if (!deck.length) {
+        // a fresh shuffle; the lines seen most recently go to the back
+        deck = _welShuffle(Object.keys(items));
+        deck = deck.filter(function(id){ return recent.indexOf(id) < 0; }).concat(deck.filter(function(id){ return recent.indexOf(id) >= 0; }));
+      }
+      var keep = Math.min(12, Math.floor(Object.keys(items).length / 3));
+      for (var i = 0; i < deck.length; i++) {
+        if (fits(items[deck[i]])) {
+          var id = deck.splice(i, 1)[0]; st.d[key] = deck; st.last[key] = id;
+          st.r = st.r || {}; st.r[key] = recent.concat([id]).slice(-keep);
+          return id;
+        }
+      }
+      // nothing left in this deck fits: take a fitting line not seen lately
+      var all = Object.keys(items).filter(function(id){ return fits(items[id]); });
+      var fresh = all.filter(function(id){ return recent.indexOf(id) < 0; });
+      var pool = fresh.length ? fresh : all;
+      var pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : Object.keys(items)[0];
+      st.d[key] = deck; st.last[key] = pick;
+      st.r = st.r || {}; st.r[key] = recent.concat([pick]).slice(-keep);
+      return pick;
+    }
+    function _welPick(slot){
+      if (!IL_WEL || !IL_WEL.meta) return null;
+      var M = IL_WEL.meta, st = _welState();
+      var gSlot = {}, gAny = {}, V = {}, CH = {}, CN = {};
+      M.g.forEach(function(r){ (r[1] === slot ? gSlot : (r[1] === 'any' ? gAny : {}))[r[0]] = r; });
+      M.v.forEach(function(r){ V[r[0]] = r; });
+      M.c.forEach(function(r){ (r[1] === 'human' ? CH : CN)[r[0]] = r; });
+      var slotOk = function(s){ return s === 'any' || s === slot || (s === 'day' && (slot === 'morning' || slot === 'afternoon')) || (s === 'late' && (slot === 'evening' || slot === 'night')); };
+      var useSlot = Object.keys(gSlot).length && Math.random() < 0.4;
+      var g = useSlot ? _welDraw(st, 'g_' + slot, gSlot, function(){ return true; }) : _welDraw(st, 'g_any', gAny, function(){ return true; });
+      var gt = (gSlot[g] || gAny[g] || [0, 0, []])[2];
+      var clash = function(tags, used){ for (var i = 0; i < tags.length; i++) if (used.indexOf(tags[i]) >= 0) return true; return false; };
+      var v = _welDraw(st, 'v', V, function(r){ return slotOk(r[1]) && !clash(r[2], gt); });
+      var used = gt.concat((V[v] || [0, 0, []])[2]);
+      st.n = (st.n || 0) + 1;
+      var human = (st.n % 3 === 0);
+      var c = human ? _welDraw(st, 'ch', CH, function(r){ return !clash(r[2], used); })
+                    : _welDraw(st, 'cn', CN, function(r){ return !clash(r[2], used); });
+      _welSave(st);
+      return [g, v, c];
+    }
+    function _welText(lang, ids){
+      var T = IL_WEL_TXT[lang], E = IL_WEL_TXT.en;
+      if (!E || !ids) return null;
+      return ids.map(function(id){ return (T && T[id]) || E[id]; }).join('|');
+    }
+    function _welLoad(lang, done){
+      if (lang === 'en' || IL_WEL_TXT[lang] || IL_WEL_LOADING[lang]) return;
+      IL_WEL_LOADING[lang] = true;
+      try {
+        fetch('/welcome-lines/' + lang + '.json?v=' + encodeURIComponent((IL_WEL && IL_WEL.v) || ''))
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(d){ IL_WEL_LOADING[lang] = false; if (d) { IL_WEL_TXT[lang] = d; if (done) done(); } })
+          .catch(function(){ IL_WEL_LOADING[lang] = false; });
+      } catch(e){ IL_WEL_LOADING[lang] = false; }
+    }
+    window.IL_WELCOME = { pick: _welPick, text: _welText };
+
     function renderGateGreeting(first) {
       var el = document.getElementById('gate-greeting');
       if (!el || !window._gateSlot) return;
@@ -8045,6 +8130,17 @@ PUBLIC_PAGE = """
       var lang = window._ilLang || 'en';
       var dict = GATE_GREETINGS[lang] || GATE_GREETINGS.en;
       var text = dict[slot] || GATE_GREETINGS.en[slot];
+      try {
+        if (!window._welIds) window._welIds = _welPick(slot);
+        if (window._welIds) {
+          if (lang !== 'en' && !IL_WEL_TXT[lang]) {
+            _welLoad(lang, function(){ if ((window._ilLang || 'en') === lang) renderGateGreeting(false); });
+            // until this language's lines arrive, keep the old greeting in this language
+          } else {
+            text = _welText(lang, window._welIds) || text;
+          }
+        }
+      } catch(e){}
       var t = first ? 1.5 : 0.25;
       var wordGap = (lang === 'zh') ? 0.24 : 0.48;
       var lineGap = (lang === 'zh') ? 1.1 : 1.4;
@@ -16363,7 +16459,40 @@ except Exception:
 
 @app.route("/")
 def index():
-    return render_template_string(PUBLIC_PAGE, feel_lex=_FEEL_LEX_JSON)
+    return render_template_string(PUBLIC_PAGE, feel_lex=_FEEL_LEX_JSON, welcome_json=_WELCOME_JSON)
+
+
+# ---- Welcome lines (Dec 23, 2026) ------------------------------------------
+# The founder asked for many more calming welcome messages, chosen at random,
+# with many different closing reassurances. Each welcome is three lines: a
+# greeting (by time of day or any time), a reassurance and a closing, drawn
+# from a library of 228 lines in every site language. The page keeps a
+# shuffled deck of each kind on the device (line numbers only, nothing about
+# the person), so a returning visitor goes through the whole deck before any
+# line repeats. About one welcome in three closes by naming real people who
+# can help. English ships inside the page; other languages load on demand.
+_WELCOME_DIR = Path(__file__).resolve().parent / "welcome_lines"
+try:
+    _WELCOME_META = json.loads((_WELCOME_DIR / "meta.json").read_text(encoding="utf-8"))
+    _WELCOME_EN = json.loads((_WELCOME_DIR / "en.json").read_text(encoding="utf-8"))
+    _WELCOME_JSON = json.dumps({"v": _WELCOME_META.get("v", ""), "meta": _WELCOME_META["meta"], "en": _WELCOME_EN},
+                               ensure_ascii=False, separators=(",", ":"))
+except Exception as _e:
+    print("[InnerLight] welcome lines not loaded: %s" % str(_e)[:100])
+    _WELCOME_JSON = ""
+
+
+@app.route("/welcome-lines/<lang>.json")
+def welcome_lines_json(lang):
+    from flask import send_file
+    if not re.fullmatch(r"[a-z]{2}", lang or ""):
+        return ("not found", 404)
+    f = _WELCOME_DIR / ("%s.json" % lang)
+    if not f.exists():
+        return ("not found", 404)
+    resp = send_file(str(f), mimetype="application/json", conditional=True)
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return resp
 
 
 @app.route("/manifest.json")
@@ -16488,7 +16617,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v57", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v58", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -16502,7 +16631,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18280,7 +18409,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v57")
+    return _info_page("Building in the open", inner, "updates-v58")
 
 
 @app.route("/console")
