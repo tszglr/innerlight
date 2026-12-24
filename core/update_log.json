@@ -2597,6 +2597,13 @@
    "kind": "Improved",
    "what": "When a person asks for a professional, InnerLight now rings every vetted provider who is on call in that role (crisis-trained counselor, therapist, psychiatrist or attorney), on their own phone, and the first to accept joins the person directly. No one else is ever in between: not InnerLight staff, not the founder. The provider's alert holds no words the person wrote; only the provider who accepts can open what the person chose to share, for that one visit. Each visit gets a private room with a one-time pass for each person, and the video goes straight between the two devices, encrypted end to end. What a person shares is sealed with AHP, InnerLight's own encryption, and deleted after 30 days. Ten security gaps were repaired or replaced: sealed records, private rooms, provider sign-in links that expire and leave the address bar, presence checked by pass, flood limits that cannot be tricked, no 20-second rule for real people, deletion on a clock, sealed provider notes, and ratings only from real visits. If no provider is free, the page says so plainly and offers 988, 911 and 211. The founder receives only a once-a-day report of counts, never names or words.",
    "why": "The founder's rule: InnerLight is a direct connection to the provider, never through an intermediary, and no one may ever be in between a person and their provider. He also made it permanent that every security gap must be repaired, replaced or fixed, in that order."
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Asking for a professional now works in every language",
+   "kind": "Translation",
+   "what": "The pages where a person asks for a counselor, therapist, psychiatrist or attorney, and the waiting screen while the professional is being reached, now read in Hindi, Punjabi, Bengali, Tagalog, Swahili, Amharic, Hausa, Russian, Ukrainian and Bosnian, as well as English, Spanish and Chinese. Tongan is written and ready, and comes back with the rest of Tongan on February 12, 2027. Every line was translated by hand at no cost, and each page now tells the browser which language it is in.",
+   "why": "A person in crisis should be able to reach a real professional in their own language. Before this, these pages showed only English, Spanish or Chinese."
   }
  ]
 }
