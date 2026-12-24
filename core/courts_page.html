@@ -1,130 +1,147 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Court records search - The Watch</title>
+<title>Court records search - The Watch - InnerLight</title>
+<script>try{var t=localStorage.getItem('il-sec-theme');if(t==='day'||t==='night')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/watch/night.css">
 <style>
- *{box-sizing:border-box}
- body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1b2559;font-size:17px;line-height:1.5;
-   background:linear-gradient(165deg,#eef0ff,#e3f6ff 55%,#f3fff9);min-height:100vh}
- .wrap{max-width:780px;margin:0 auto;padding:0 16px 70px}
- .back{display:inline-block;margin:14px 0 0;color:#1f6fd1;font-weight:700;text-decoration:none;font-size:16px;padding:8px 0}
- h1{margin:6px 0 4px;font-size:30px;color:#3b2fd6}
- .what{font-size:18px;margin:0 0 12px}
- .keyline{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 14px;color:#33406e}
- .dot{width:12px;height:12px;border-radius:50%;background:#8a94c4;flex:none}.dot.on{background:#12a86b}.dot.off{background:#e0245e}
- .box{background:#fff;border-radius:20px;border:1px solid #dfe3ff;box-shadow:0 8px 26px rgba(59,47,214,.08);padding:18px;margin:0 0 16px}
- .box h2{margin:0 0 10px;font-size:20px;color:#2b2f7a}
- .q{width:100%;font-size:19px;padding:15px 16px;border-radius:16px;border:2px solid #cfd6ff;color:#1b2559;outline:none}
- .q:focus{border-color:#6d4dff}
- .kinds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
- .kind{border:2px solid #cfd6ff;background:#fff;color:#3b2fd6;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer;min-height:44px}
- .kind.on{background:#3b2fd6;color:#fff;border-color:#3b2fd6}
- .toggle{display:flex;gap:12px;align-items:flex-start;padding:12px 0 4px;cursor:pointer}
- .toggle input{flex:none;width:28px;height:28px;margin:2px 0 0;accent-color:#6d4dff}
- .small{font-size:15px;color:#4a5a8a}
- details{margin:10px 0 0;border-top:1px solid #eef0ff;padding-top:8px}
- summary{cursor:pointer;font-weight:800;color:#1f6fd1;padding:8px 0;font-size:16px;min-height:44px}
- .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
- .grid label{font-size:14px;font-weight:700;color:#33406e;display:block}
- .grid select,.grid input[type=date],.grid input[type=text]{width:100%;font-size:16px;padding:11px;border-radius:12px;border:1.5px solid #cfd6ff;color:#1b2559;background:#fff;min-height:44px}
- .full{grid-column:1 / -1}
- .big{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-size:21px;font-weight:900;cursor:pointer;color:#fff;
-   background:linear-gradient(90deg,#6d4dff,#1fb6ff);box-shadow:0 10px 28px rgba(109,77,255,.3);margin:14px 0 4px}
- .big:disabled{opacity:.6;cursor:wait}
- .recent{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
- .chip{border:0;background:#eef0ff;color:#3b2fd6;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:40px}
- .msg{border-radius:16px;padding:14px 16px;margin:0 0 14px;font-size:16px;display:none}
- .msg.err{display:block;background:#fff0f5;border:2px solid #ff9ec2;color:#8a1340}
- .msg.info{display:block;background:#effaff;border:2px solid #9fdcff;color:#0b4a6f}
- .count{font-weight:800;color:#2b2f7a;margin:4px 0 10px}
- .card{background:#fff;border-radius:18px;border:1px solid #dfe3ff;padding:16px;margin:0 0 12px;box-shadow:0 4px 14px rgba(59,47,214,.05)}
- .card h3{margin:0 0 4px;font-size:19px;line-height:1.3}
- .card h3 a{color:#3b2fd6;text-decoration:none}
- .meta{font-size:15px;color:#4a5a8a;margin:0 0 6px}
- .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
- .tag{background:#f1edff;color:#4b2fd6;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
- .tag.cited{background:#e6fff4;color:#0d7a4f}
- .snip{font-size:16px;margin:6px 0 8px;color:#1b2559}
- .snip mark{background:#fff1a8;color:#1b2559;border-radius:4px;padding:0 2px}
- .doc{border-top:1px solid #eef0ff;padding:8px 0}
- .doc b{color:#2b2f7a}
- .free{color:#0d7a4f;font-weight:700}.notfree{color:#8a6a00;font-weight:700}
- .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
- .act{border:2px solid #cfd6ff;background:#fff;color:#3b2fd6;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
- .act.main{background:#3b2fd6;color:#fff;border-color:#3b2fd6}
- .more{display:none;width:100%;border:2px solid #cfd6ff;background:#fff;color:#3b2fd6;border-radius:16px;padding:14px;font-size:18px;font-weight:800;cursor:pointer}
- .usage{font-size:14px;color:#4a5a8a;margin:8px 0 0}
- .foot{font-size:14px;color:#4a5a8a;margin-top:24px}
- .foot a{color:#1f6fd1}
- #reader{display:none;position:fixed;inset:0;background:rgba(20,24,60,.55);z-index:50}
- #reader .panel{position:absolute;inset:16px;max-width:820px;margin:0 auto;background:#fff;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
- #reader .top{padding:14px 16px;border-bottom:1px solid #eef0ff;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
- #reader .top b{flex:1 1 100%;color:#2b2f7a;font-size:17px}
- #reader .find{flex:1;min-width:150px;font-size:16px;padding:10px;border-radius:12px;border:1.5px solid #cfd6ff}
- #reader .body{padding:16px 18px;overflow:auto;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.6;flex:1}
- #reader mark{background:#fff1a8}
- #reader mark.cur{background:#ffb3d6}
- @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
-</style></head><body><div class="wrap">
-<a class="back" href="/admin">&lsaquo; The Watch</a>
-<h1>Court records search</h1>
-<p class="what">Search real court opinions, federal court filings and oral arguments, straight from CourtListener.</p>
-<div class="keyline"><span class="dot" id="dot"></span><span id="keytext">Checking your CourtListener connection&hellip;</span></div>
+/* Court records search, rebuilt Dec 24 2026 in the Security room's look.
+   Top: the search box and its button, with the kind of record beside them.
+   Then numbers you can press about the results. Then every result as a tile,
+   and each record opens in its own window with its actions at the top. */
+.r1{grid-template-columns:1.6fr 1fr;align-items:start}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{min-width:0;overflow-wrap:anywhere}
+.num.good .n{color:var(--ok)} .num.vio .n{color:var(--violet)} .num.cyan .n{color:var(--accent)}
+.qrow{display:flex;gap:8px;align-items:stretch}
+.qrow .q{flex:1;min-width:0;font-size:18px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:inherit}
+.qrow .q:focus{outline:2px solid var(--accent);outline-offset:1px}
+.qrow .b{min-height:52px;font-size:16px;padding:8px 18px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.kind{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--soft);font-weight:800;font-size:14.5px;cursor:pointer;padding:0 14px}
+.kind.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.optgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.optgrid label{display:block;font-size:12.5px;font-weight:800;color:var(--soft);margin-bottom:3px}
+.optgrid .wide{grid-column:span 2}
+.optgrid select,.optgrid input{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:0 10px;font:inherit;font-size:14.5px}
+.optline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.switch .small{display:block;font-weight:600}
+.switch input{accent-color:var(--accent);flex:none}
+.keyline{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft)}
+.kdot{width:12px;height:12px;border-radius:50%;background:var(--faint);flex:none}
+.kdot.on{background:var(--ok)} .kdot.off{background:var(--act)}
+.msg{border-radius:14px;padding:12px 14px;margin:0 0 12px;font-weight:700}
+.msg.err{background:var(--act-bg);color:var(--act);border:1px solid var(--act)}
+.recent{display:flex;flex-direction:column;gap:6px}
+.recent button{display:block;width:100%;text-align:left;white-space:normal;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:9px 11px;cursor:pointer;font-size:14px;font-weight:700;min-height:44px;overflow-wrap:anywhere}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{cursor:pointer}
+.tile.cited{border-top-color:var(--ok)} .tile.docket{border-top-color:var(--violet)} .tile.audio{border-top-color:var(--look)} .tile.op{border-top-color:var(--accent)}
+.tile .tt{font-size:15.5px}
+.tile .snip{font-size:14px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.snip mark,.rbody mark{background:var(--accent-bg);color:var(--ink);border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--accent)}
+.rbody mark.cur{background:var(--act-bg);box-shadow:inset 0 -2px 0 var(--act)}
+.tile .acts{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+.tile .chips{align-items:flex-start}
+.tile .acts .b{width:auto;flex:1 1 auto}
+.chip.cite{background:var(--ok-bg);color:var(--ok)} .chip.free{background:var(--ok-bg);color:var(--ok)} .chip.nf{background:var(--panel);color:var(--soft)}
+.more{width:100%;margin-top:12px}
+.wacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wacts .wn-in{flex:1 1 200px;min-height:44px}
+.rbody{white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow-wrap:anywhere}
+.doc{border-top:1px solid var(--line);padding:9px 0;font-size:14.5px;overflow-wrap:anywhere}
+.doc:first-child{border-top:0}
+.foot{font-size:13px;color:var(--soft);margin-top:16px}
+@media (max-width:1000px){ .r1{grid-template-columns:1fr} .optgrid{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){ .grid{grid-template-columns:1fr} .nums{grid-template-columns:repeat(2,minmax(0,1fr))} .qrow{flex-direction:column} .optgrid .wide{grid-column:span 2} }
+</style></head><body>
 
-<div class="msg" id="msg"></div>
+<div id="main">
+ <div class="top"><div class="top-in">
+  <a class="back" href="/watch">&#8249; The Watch</a>
+  <h1>Court records search</h1>
+  <span class="keyline"><span class="kdot" id="dot"></span><span id="keytext">Checking the CourtListener connection&hellip;</span></span>
+  <span class="grow"></span>
+  <a class="ibtn" href="/admin/study" style="display:inline-flex;align-items:center;text-decoration:none">Founder's Study</a>
+  <button class="ibtn" id="theme" aria-label="Switch between night and day colors">Day colors</button>
+ </div></div>
 
-<div class="box">
-  <input class="q" id="q" type="search" autocomplete="off" placeholder="Example: landlord retaliation after a tenant complains about mold" aria-label="What are you looking for">
-  <div class="kinds" id="kinds">
-    <button type="button" class="kind on" data-k="o">Case law</button>
-    <button type="button" class="kind" data-k="r">Filings and dockets</button>
-    <button type="button" class="kind" data-k="oa">Oral arguments</button>
-  </div>
-  <div class="small" id="kindline">Court opinions: what judges decided and why.</div>
-  <label class="toggle" id="meaningrow"><input type="checkbox" id="meaning" checked>
-    <span><b>Search by meaning</b><br><span class="small">Finds cases that mean what you typed, even when the judges used other words. Put words in "quotes" when they must appear exactly.</span></span></label>
-  <details id="opts"><summary>More choices: court, dates, order</summary>
-    <div class="grid">
-      <div class="full"><label for="court">Court</label><select id="court"></select></div>
-      <div class="full"><label for="court2">Or type court codes (for example: ca9 cal)</label><input type="text" id="court2" autocomplete="off"></div>
-      <div><label for="after">From date</label><input type="date" id="after"></div>
-      <div><label for="before">To date</label><input type="date" id="before"></div>
-      <div class="full"><label for="order">Order</label><select id="order"></select></div>
-      <div class="full" id="unpubrow"><label class="toggle" style="padding:4px 0"><input type="checkbox" id="unpub"><span>Also show unpublished opinions <span class="small">(decisions courts did not publish as precedent)</span></span></label></div>
+ <div class="wrap">
+  <div class="msg err" id="msg" hidden></div>
+  <!-- 1. search, all the way at the top -->
+  <div class="row r1">
+   <section class="panel" aria-labelledby="h-search">
+    <h2 id="h-search" style="position:absolute;left:-9999px">Search</h2>
+    <div class="qrow">
+     <input class="q" id="q" type="search" autocomplete="off" placeholder="Example: landlord retaliation after a tenant complains about mold" aria-label="What are you looking for">
+     <button class="b main" id="go" type="button">Search court records</button>
     </div>
-  </details>
-  <button class="big" id="go" type="button">Search court records</button>
-  <div class="recent" id="recent"></div>
-  <div class="usage" id="usage"></div>
+    <div class="kinds" id="kinds" role="group" aria-label="Kind of record">
+     <button type="button" class="kind on" data-k="o">Case law</button>
+     <button type="button" class="kind" data-k="r">Filings and dockets</button>
+     <button type="button" class="kind" data-k="oa">Oral arguments</button>
+    </div>
+    <div class="small" id="kindline">Court opinions: what judges decided and why.</div>
+    <label class="switch" id="meaningrow"><input type="checkbox" id="meaning" checked>
+     <span>Search by meaning<span class="small">Finds cases that mean what you typed, even in other words. Put words in "quotes" when they must appear exactly.</span></span></label>
+    <div class="optgrid">
+     <div class="wide"><label for="court">Court</label><select id="court"></select></div>
+     <div class="wide"><label for="court2">Or court codes (for example: ca9 cal)</label><input type="text" id="court2" autocomplete="off"></div>
+     <div><label for="after">From date</label><input type="date" id="after"></div>
+     <div><label for="before">To date</label><input type="date" id="before"></div>
+     <div class="wide"><label for="order">Order</label><select id="order"></select></div>
+    </div>
+    <div class="optline" id="unpubrow"><label class="switch" style="min-height:40px"><input type="checkbox" id="unpub"><span>Also show unpublished opinions<span class="small">decisions courts did not publish as precedent</span></span></label></div>
+   </section>
+   <div class="side">
+    <section class="panel" aria-labelledby="h-recent">
+     <div class="ph"><h2 id="h-recent">Recent searches</h2><span class="sub">press one to run it again</span></div>
+     <div class="recent" id="recent"></div>
+     <div class="small" id="usage" style="margin-top:8px"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-about">
+     <div class="ph"><h2 id="h-about">Where records come from</h2></div>
+     <div class="small">Court records come from <a href="https://www.courtlistener.com/" target="_blank" rel="noopener">CourtListener</a>, a free legal research project of Free Law Project. Every result opens the real record. Your search words go only to CourtListener, and the key stays on the server.</div>
+    </section>
+   </div>
+  </div>
+
+  <!-- 2. numbers you can press -->
+  <div class="nums" id="nums" role="group" aria-label="Numbers you can press" hidden></div>
+
+  <!-- 3. results as tiles -->
+  <section class="panel board" id="board" aria-labelledby="h-res">
+   <div class="ph"><h2 id="h-res">Results <span id="count"></span></h2><span class="grow"></span><span id="fline"></span></div>
+   <div class="grid" id="results"><div class="empty">Type what you are looking for at the top and press Search court records.</div></div>
+   <button class="b more" id="more" type="button" hidden>Show more results</button>
+  </section>
+  <p class="foot">Nothing here is legal advice. Nothing here is shown to visitors.</p>
+ </div>
 </div>
 
-<div id="count" class="count"></div>
-<div id="results"></div>
-<button class="more" id="more" type="button">Show more results</button>
-
-<p class="foot">Court records come from <a href="https://www.courtlistener.com/" target="_blank" rel="noopener">CourtListener</a>, a free legal research project of Free Law Project. Every result opens the real record. Your search words go only to CourtListener, and your key never leaves the server.</p>
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+ <div class="win">
+  <div class="winhead"><div class="in">
+   <button class="b sm ghost" data-close>&#8249; Back to the search</button>
+   <div class="ttl" id="vt">Record</div>
+  </div></div>
+  <div class="wbody" id="vb"></div>
+ </div>
 </div>
-
-<div id="reader" role="dialog" aria-modal="true" aria-label="Read the opinion"><div class="panel">
-  <div class="top"><b id="rtitle">Opinion</b>
-    <input class="find" id="rfind" type="search" placeholder="Find words in this opinion">
-    <button class="act" id="rnext" type="button">Next</button>
-    <a class="act" id="rlink" href="#" target="_blank" rel="noopener">Open on CourtListener</a>
-    <button class="act main" id="rclose" type="button">Close</button></div>
-  <div class="body" id="rbody">Loading&hellip;</div>
-</div></div>
 
 <script>
 (function(){
+  'use strict';
   var $ = function(id){ return document.getElementById(id); };
   var kind = "o", cursor = "", lastBody = null, busy = false, readerText = "", hits = [], hitAt = -1;
+  var R = [], resKind = "o", total = 0, show = "all", meaningUsed = false;
   var KLINE = {o:"Court opinions: what judges decided and why.",
     r:"Federal court cases from PACER: the docket and the papers filed in it.",
     oa:"Recordings of lawyers arguing before appeals courts."};
 
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function safeUrl(u){ u = String(u || ""); return u.indexOf("https://www.courtlistener.com/") === 0 ? u : "https://www.courtlistener.com/"; }
-  function say(kindOf, text){ var m = $("msg"); m.className = "msg " + kindOf; m.textContent = text; if(!text){ m.className = "msg"; } }
+  function say(text){ var m = $("msg"); m.textContent = text || ""; m.hidden = !text; }
   function niceDate(d){ if(!d) return ""; var p = String(d).slice(0,10).split("-"); if(p.length !== 3) return d;
     var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return M[+p[1]-1] + " " + (+p[2]) + ", " + p[0]; }
   function usageLine(u){ if(!u) return; $("usage").textContent = "Searches this hour: " + u.this_hour + " of " + u.per_hour + ". Today: " + u.today + "."; }
@@ -140,8 +157,8 @@
   }
 
   function loadStatus(){
-    fetch("/api/courts/status").then(function(r){ return r.json(); }).then(function(d){
-      $("dot").className = "dot " + (d.on ? "on" : "off");
+    fetch("/api/courts/status", {credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(d){
+      $("dot").className = "kdot " + (d.on ? "on" : "off");
       $("keytext").textContent = d.on ? "Connected to CourtListener with your key." : "No CourtListener key is set on the server yet, so searches cannot run.";
       var c = $("court"); c.innerHTML = "";
       (d.courts || []).forEach(function(p){ var o = document.createElement("option"); o.value = p[0]; o.textContent = p[1]; c.appendChild(o); });
@@ -154,50 +171,64 @@
   function recentList(){ try { return JSON.parse(localStorage.getItem("il-court-recent") || "[]"); } catch(e){ return []; } }
   function remember(q){ var a = recentList().filter(function(x){ return x !== q; }); a.unshift(q); a = a.slice(0,6);
     try { localStorage.setItem("il-court-recent", JSON.stringify(a)); } catch(e){} drawRecent(); }
-  function drawRecent(){ var box = $("recent"); box.innerHTML = ""; recentList().forEach(function(q){
-    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q;
-    b.onclick = function(){ $("q").value = q; run(false); }; box.appendChild(b); }); }
+  function drawRecent(){ var box = $("recent"); box.innerHTML = ""; var a = recentList();
+    if(!a.length){ box.innerHTML = '<div class="small">Your last six searches show here.</div>'; return; }
+    a.forEach(function(q){ var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+      b.onclick = function(){ $("q").value = q; run(false); }; box.appendChild(b); }); }
 
-  function caseCard(r){
-    var h = '<div class="card"><h3><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.name || "Untitled case") + '</a></h3>';
-    var meta = [r.court, niceDate(r.date)];
-    if(r.docket){ meta.push("Docket " + r.docket); }
-    h += '<div class="meta">' + esc(meta.filter(Boolean).join(" \u00b7 ")) + '</div><div class="tags">';
-    (r.cites || []).forEach(function(c){ h += '<span class="tag">' + esc(c) + '</span>'; });
-    if(typeof r.cited_by === "number"){ h += '<span class="tag cited">Cited by ' + r.cited_by + (r.cited_by === 1 ? " case" : " cases") + '</span>'; }
-    if(r.status && r.status !== "Published"){ h += '<span class="tag">' + esc(r.status) + '</span>'; }
-    h += '</div>';
-    if(r.snippet){ h += '<div class="snip">' + r.snippet + '</div>'; }
-    h += '<div class="acts">';
-    if(r.opinion_id){ h += '<button type="button" class="act main" data-read="' + r.opinion_id + '" data-name="' + esc(r.name) + '" data-url="' + esc(safeUrl(r.url)) + '">Read it here</button>'; }
-    h += '<a class="act" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Open on CourtListener</a>';
-    var topic = r.name + ((r.cites && r.cites[0]) ? ", " + r.cites[0] : "");
-    h += '<a class="act" href="/admin/study?topic=' + encodeURIComponent(topic) + '">Study this case</a></div></div>';
-    return h;
+  // ---- what a result is, for the numbers you can press
+  function citedMuch(r){ return typeof r.cited_by === "number" && r.cited_by >= 10; }
+  function freeDocs(r){ return (r.docs || []).some(function(d){ return d.available; }); }
+  function unpublished(r){ return r.status && r.status !== "Published"; }
+  function filters(){
+    if(resKind === "r") return [["all","shown here","vio",function(){ return true; }],["free","with a free paper in the archive","good",freeDocs]];
+    if(resKind === "oa") return [["all","shown here","vio",function(){ return true; }]];
+    return [["all","shown here","vio",function(){ return true; }],["cited","cited by 10 or more cases","good",citedMuch],["unpub","not published as precedent","cyan",unpublished]];
   }
-  function docketCard(r){
-    var h = '<div class="card"><h3><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.name || "Untitled case") + '</a></h3>';
-    var meta = [r.court, r.date ? "Filed " + niceDate(r.date) : "", r.docket ? "Docket " + r.docket : ""];
-    h += '<div class="meta">' + esc(meta.filter(Boolean).join(" \u00b7 ")) + '</div>';
-    if(r.status || r.judge){ h += '<div class="meta">' + esc([r.status, r.judge ? "Judge: " + r.judge : ""].filter(Boolean).join(" \u00b7 ")) + '</div>'; }
-    (r.docs || []).forEach(function(d){
-      h += '<div class="doc"><b>' + (d.number ? "Paper #" + esc(d.number) + ": " : "") + '</b>' + esc(d.what || "Filed paper") +
-        (d.date ? ' <span class="small">(' + esc(niceDate(d.date)) + ')</span>' : '') + '<br>' +
-        (d.available ? '<span class="free">Free copy in the archive.</span> ' : '<span class="notfree">Not yet in the free archive.</span> ') +
-        '<a href="' + esc(safeUrl(d.url)) + '" target="_blank" rel="noopener">Open this paper</a>' +
-        (d.snippet ? '<div class="snip">' + d.snippet + '</div>' : '') + '</div>';
+  function drawNums(){
+    if(!R.length && !total){ $("nums").hidden = true; return; }
+    var h = '<button class="num look" data-show="all"><span class="go">&#8250;</span><span class="n">' + total.toLocaleString() + '</span><span class="t">' + (total === 1 ? "record" : "records") + ' found' + (meaningUsed ? " by meaning" : "") + '</span></button>';
+    filters().forEach(function(f){
+      var n = R.filter(f[3]).length;
+      h += '<button class="num ' + (n ? f[2] : "zero") + (show === f[0] && f[0] !== "all" ? " on" : "") + '" data-show="' + f[0] + '"><span class="go">&#8250;</span><span class="n">' + n + '</span><span class="t">' + esc(f[1]) + '</span></button>';
     });
-    if(r.more_docs){ h += '<div class="small">More papers matched; open the docket to see them all.</div>'; }
-    h += '<div class="acts"><a class="act main" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Open the docket</a></div></div>';
-    return h;
+    $("nums").innerHTML = h; $("nums").hidden = false;
   }
-  function audioCard(r){
-    var h = '<div class="card"><h3><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">' + esc(r.name || "Untitled argument") + '</a></h3>';
-    h += '<div class="meta">' + esc([r.court, r.date ? "Argued " + niceDate(r.date) : "", r.docket ? "Docket " + r.docket : ""].filter(Boolean).join(" \u00b7 ")) + '</div>';
-    if(r.judge){ h += '<div class="meta">' + esc("Judges: " + r.judge) + '</div>'; }
-    if(r.snippet){ h += '<div class="snip">' + r.snippet + '</div>'; }
-    h += '<div class="acts"><a class="act main" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Listen on CourtListener</a></div></div>';
-    return h;
+
+  function tileOf(r, i){
+    var meta, chips = "", cls, acts;
+    if(resKind === "r"){
+      cls = "docket"; meta = [r.court, r.date ? "Filed " + niceDate(r.date) : "", r.docket ? "Docket " + r.docket : ""];
+      var nd = (r.docs || []).length, nf = (r.docs || []).filter(function(d){ return d.available; }).length;
+      if(nd){ chips += '<span class="chip">' + nd + (nd === 1 ? " paper matched" : " papers matched") + '</span>'; }
+      if(nf){ chips += '<span class="chip free">' + nf + ' free</span>'; }
+      acts = '<button class="b sm main" data-open="' + i + '">See the papers</button><a class="b sm" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Open the docket</a>';
+    } else if(resKind === "oa"){
+      cls = "audio"; meta = [r.court, r.date ? "Argued " + niceDate(r.date) : "", r.docket ? "Docket " + r.docket : ""];
+      acts = '<a class="b sm main" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Listen on CourtListener</a>';
+    } else {
+      cls = citedMuch(r) ? "cited" : "op"; meta = [r.court, niceDate(r.date), r.docket ? "Docket " + r.docket : ""];
+      (r.cites || []).slice(0,2).forEach(function(c){ chips += '<span class="chip">' + esc(c) + '</span>'; });
+      if(typeof r.cited_by === "number"){ chips += '<span class="chip cite">Cited by ' + r.cited_by + '</span>'; }
+      if(unpublished(r)){ chips += '<span class="chip nf">' + esc(r.status) + '</span>'; }
+      acts = (r.opinion_id ? '<button class="b sm main" data-open="' + i + '">Read it here</button>' : '') +
+        '<a class="b sm" href="/admin/study?topic=' + encodeURIComponent(r.name + ((r.cites && r.cites[0]) ? ", " + r.cites[0] : "")) + '">Study this case</a>';
+    }
+    return '<div class="tile ' + cls + '" data-open="' + i + '" role="button" tabindex="0">' +
+      (chips ? '<div class="chips">' + chips + '</div>' : '') +
+      '<div class="tt">' + esc(r.name || "Untitled") + '</div>' +
+      '<div class="mt">' + esc(meta.filter(Boolean).join(" \u00b7 ")) + '</div>' +
+      (r.judge ? '<div class="mt">' + esc((resKind === "oa" ? "Judges: " : "Judge: ") + r.judge) + '</div>' : '') +
+      (r.snippet ? '<div class="snip">' + r.snippet + '</div>' : '') +
+      '<div class="acts">' + acts + '</div></div>';
+  }
+  function drawResults(){
+    var f = filters().filter(function(x){ return x[0] === show; })[0] || filters()[0];
+    var idx = []; R.forEach(function(r, i){ if(f[3](r)) idx.push(i); });
+    $("count").innerHTML = R.length ? '<span>' + R.length + ' shown</span>' : '';
+    $("fline").innerHTML = show !== "all" ? '<button class="b sm" data-show="all">Show every result</button>' : '';
+    if(!R.length){ return; }
+    $("results").innerHTML = idx.length ? idx.map(function(i){ return tileOf(R[i], i); }).join("") : '<div class="empty">None of the results shown here fit this number.</div>';
   }
 
   function body(){
@@ -210,60 +241,93 @@
   function run(more){
     if(busy) return;
     var b = more && lastBody ? lastBody : body();
-    if(!String(b.q || "").trim()){ say("err", "Type what you are looking for first."); $("q").focus(); return; }
+    if(!String(b.q || "").trim()){ say("Type what you are looking for first."); $("q").focus(); return; }
     var send = {}; for(var k in b){ send[k] = b[k]; } send.cursor = more ? cursor : "";
-    busy = true; $("go").disabled = true; $("go").textContent = "Searching\u2026"; $("more").style.display = "none"; say("", "");
-    if(!more){ $("results").innerHTML = ""; $("count").textContent = ""; }
-    fetch("/api/courts/search", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(send)})
+    busy = true; $("go").disabled = true; $("go").textContent = "Searching\u2026"; $("more").hidden = true; say("");
+    if(!more){ R = []; total = 0; show = "all"; $("results").innerHTML = '<div class="empty">Searching&hellip;</div>'; }
+    fetch("/api/courts/search", {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"}, body: JSON.stringify(send)})
     .then(function(r){ return r.json(); }).then(function(d){
       usageLine(d.usage);
-      if(d.error){ say("err", d.error); return; }
-      lastBody = b; cursor = d.next || "";
+      if(d.error){ say(d.error); if(!more){ $("results").innerHTML = '<div class="empty">No results.</div>'; } return; }
+      lastBody = b; cursor = d.next || ""; resKind = d.kind || b.kind; meaningUsed = !!d.meaning;
       if(!more){ remember(String(b.q).trim()); }
-      var n = d.count || 0;
-      $("count").textContent = n === 0 ? "No records matched. Try other words, or turn on Search by meaning." :
-        (n.toLocaleString() + (n === 1 ? " record" : " records") + " found" + (d.meaning ? " by meaning" : "") + ".");
-      var f = d.kind === "r" ? docketCard : (d.kind === "oa" ? audioCard : caseCard);
-      $("results").insertAdjacentHTML("beforeend", (d.results || []).map(f).join(""));
-      $("more").style.display = cursor ? "block" : "none";
-    }).catch(function(){ say("err", "The search could not reach the server. Please try again."); })
+      total = d.count || 0;
+      R = R.concat(d.results || []);
+      if(!R.length){ $("results").innerHTML = '<div class="empty">No records matched. Try other words, or turn on Search by meaning.</div>'; }
+      drawNums(); drawResults();
+      $("more").hidden = !cursor;
+    }).catch(function(){ say("The search could not reach the server. Please try again."); })
     .then(function(){ busy = false; $("go").disabled = false; $("go").textContent = "Search court records"; });
   }
 
-  function drawReader(){
-    var words = $("rfind").value.trim();
-    if(!words){ $("rbody").innerHTML = esc(readerText); hits = []; hitAt = -1; return; }
-    var low = readerText.toLowerCase(), w = words.toLowerCase(), out = "", i = 0, j, n = 0;
-    while((j = low.indexOf(w, i)) !== -1 && n < 500){ out += esc(readerText.slice(i, j)) + '<mark>' + esc(readerText.slice(j, j + w.length)) + '</mark>'; i = j + w.length; n++; }
-    out += esc(readerText.slice(i)); $("rbody").innerHTML = out;
-    hits = $("rbody").querySelectorAll("mark"); hitAt = -1; jump();
-  }
-  function jump(){ if(!hits.length) return; if(hitAt >= 0){ hits[hitAt].className = ""; } hitAt = (hitAt + 1) % hits.length;
-    hits[hitAt].className = "cur"; hits[hitAt].scrollIntoView({block:"center"}); }
-  function openReader(id, name, url){
-    $("reader").style.display = "block"; $("rtitle").textContent = name || "Opinion"; $("rlink").href = url;
-    $("rbody").textContent = "Loading the opinion\u2026"; $("rfind").value = ""; readerText = "";
-    fetch("/api/courts/opinion/" + id).then(function(r){ return r.json(); }).then(function(d){
+  // ---- the window for one record
+  function openWin(){ $("view").hidden = false; document.body.classList.add("lock"); $("vb").scrollTop = 0; var c = $("view").querySelector("[data-close]"); if(c) c.focus(); }
+  function closeWin(){ $("view").hidden = true; document.body.classList.remove("lock"); }
+  function openRecord(i){
+    var r = R[i]; if(!r) return;
+    $("vt").textContent = r.name || "Record";
+    if(resKind === "r"){
+      var h = '<div class="wbox acts panel" style="margin-bottom:12px"><div class="wacts"><a class="b main" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Open the docket</a></div>' +
+        '<div class="small" style="margin-top:6px">' + esc([r.court, r.date ? "Filed " + niceDate(r.date) : "", r.docket ? "Docket " + r.docket : "", r.status, r.judge ? "Judge: " + r.judge : ""].filter(Boolean).join(" \u00b7 ")) + '</div></div>';
+      h += '<section class="panel"><div class="ph"><h2>Papers that matched</h2></div>' + ((r.docs || []).map(function(d){
+        return '<div class="doc"><b>' + (d.number ? "Paper #" + esc(d.number) + ": " : "") + '</b>' + esc(d.what || "Filed paper") +
+          (d.date ? ' <span class="small">(' + esc(niceDate(d.date)) + ')</span>' : '') + '<br>' +
+          (d.available ? '<span class="chip free">Free copy in the archive</span> ' : '<span class="chip nf">Not yet in the free archive</span> ') +
+          '<a href="' + esc(safeUrl(d.url)) + '" target="_blank" rel="noopener">Open this paper</a>' + (d.snippet ? '<div class="snip">' + d.snippet + '</div>' : '') + '</div>';
+      }).join("") || '<div class="small">No papers listed. Open the docket to see them all.</div>') +
+        (r.more_docs ? '<div class="small" style="margin-top:8px">More papers matched; open the docket to see them all.</div>' : '') + '</section>';
+      $("vb").innerHTML = h; openWin(); return;
+    }
+    if(!r.opinion_id){ window.open(safeUrl(r.url), "_blank", "noopener"); return; }
+    var topic = r.name + ((r.cites && r.cites[0]) ? ", " + r.cites[0] : "");
+    $("vb").innerHTML = '<div class="panel" style="margin-bottom:12px"><div class="wacts">' +
+      '<input class="wn-in" id="rfind" type="search" placeholder="Find words in this opinion" aria-label="Find words in this opinion">' +
+      '<button class="b" id="rnext" type="button">Next match</button>' +
+      '<a class="b" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Open on CourtListener</a>' +
+      '<a class="b main" href="/admin/study?topic=' + encodeURIComponent(topic) + '">Study this case</a></div>' +
+      '<div class="small" style="margin-top:6px">' + esc([r.court, niceDate(r.date), (r.cites || []).join(", "), typeof r.cited_by === "number" ? "Cited by " + r.cited_by : ""].filter(Boolean).join(" \u00b7 ")) + '</div></div>' +
+      '<div class="rbody" id="rbody">Loading the opinion&hellip;</div>';
+    openWin(); readerText = "";
+    $("rfind").addEventListener("input", drawReader); $("rnext").onclick = jump;
+    fetch("/api/courts/opinion/" + r.opinion_id, {credentials:"same-origin"}).then(function(x){ return x.json(); }).then(function(d){
+      if(!$("rbody")) return;
       if(d.error){ $("rbody").textContent = d.error; return; }
       readerText = d.text || "This opinion has no text in the archive yet. Open it on CourtListener to see the original.";
       if(d.cut){ readerText += "\n\n[This opinion is very long. The rest is on CourtListener.]"; }
       drawReader();
-    }).catch(function(){ $("rbody").textContent = "The opinion could not be loaded. Please try again."; });
+    }).catch(function(){ if($("rbody")) $("rbody").textContent = "The opinion could not be loaded. Please try again."; });
   }
+  function drawReader(){
+    var box = $("rbody"), f = $("rfind"); if(!box) return;
+    var words = f ? f.value.trim() : "";
+    if(!words){ box.innerHTML = esc(readerText); hits = []; hitAt = -1; return; }
+    var low = readerText.toLowerCase(), w = words.toLowerCase(), out = "", i = 0, j, n = 0;
+    while((j = low.indexOf(w, i)) !== -1 && n < 500){ out += esc(readerText.slice(i, j)) + '<mark>' + esc(readerText.slice(j, j + w.length)) + '</mark>'; i = j + w.length; n++; }
+    out += esc(readerText.slice(i)); box.innerHTML = out;
+    hits = box.querySelectorAll("mark"); hitAt = -1; jump();
+  }
+  function jump(){ if(!hits.length) return; if(hitAt >= 0){ hits[hitAt].className = ""; } hitAt = (hitAt + 1) % hits.length;
+    hits[hitAt].className = "cur"; if(hits[hitAt].scrollIntoView) hits[hitAt].scrollIntoView({block:"center"}); }
 
   document.addEventListener("click", function(e){
-    var t = e.target.closest ? e.target.closest("[data-read],.kind") : null; if(!t) return;
+    var t = e.target.closest ? e.target.closest("[data-open],[data-close],[data-show],.kind,a") : null; if(!t) return;
+    if(t.tagName === "A") return;
+    if(t.hasAttribute("data-close")){ closeWin(); return; }
     if(t.classList.contains("kind")){ setKind(t.getAttribute("data-k")); return; }
-    openReader(t.getAttribute("data-read"), t.getAttribute("data-name"), t.getAttribute("data-url"));
+    if(t.hasAttribute("data-show")){ show = t.getAttribute("data-show"); drawNums(); drawResults(); return; }
+    if(t.hasAttribute("data-open")){ openRecord(+t.getAttribute("data-open")); }
   });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !$("view").hidden){ closeWin(); return; }
+    if((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("tile")){ e.preventDefault(); openRecord(+e.target.getAttribute("data-open")); }
+  });
+  $("view").addEventListener("click", function(e){ if(e.target === $("view")) closeWin(); });
   $("go").onclick = function(){ run(false); };
   $("more").onclick = function(){ run(true); };
   $("q").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); run(false); } });
-  $("rclose").onclick = function(){ $("reader").style.display = "none"; };
-  $("rnext").onclick = jump;
-  $("rfind").addEventListener("input", drawReader);
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ $("reader").style.display = "none"; } });
-  loadStatus(); drawRecent();
+  function themeLabel(){ $("theme").textContent = document.documentElement.getAttribute("data-theme") === "day" ? "Night colors" : "Day colors"; }
+  $("theme").addEventListener("click", function(){ var nt = document.documentElement.getAttribute("data-theme") === "day" ? "night" : "day"; document.documentElement.setAttribute("data-theme", nt); try{ localStorage.setItem("il-sec-theme", nt); }catch(err){} themeLabel(); });
+  themeLabel(); loadStatus(); drawRecent();
   window.__courts = {setKind: setKind, body: body, run: run};
 })();
 </script></body></html>
