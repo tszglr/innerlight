@@ -15673,7 +15673,7 @@ CLINICAL_HANDOFF_PAGE = r"""
 
     <section class="ready">
       <h2 id="ready-title">Ready when you are</h2>
-      <p id="ready-sub">When you send this, InnerLight notifies the care side and prepares your approved summary so the professional can read it <i>before</i> they speak with you &mdash; so you don't have to start from the beginning.</p>
+      <p id="ready-sub">When you send this, your approved summary goes only to the professional who accepts your request, so they can read it <i>before</i> they speak with you &mdash; so you don't have to start from the beginning.</p>
       <p id="status" style="font-weight:700;color:var(--green);"></p>
       <button id="send-btn" onclick="sendToCare()">I&rsquo;m ready to meet them.</button>
       <p class="notyet"><a href="/" onclick="if(history.length>1){history.back();return false;}">Not yet &mdash; stay with me a little longer.</a></p>
@@ -15769,11 +15769,12 @@ CLINICAL_HANDOFF_PAGE = r"""
       timer = setInterval(poll, 4000); poll();
     }
     function sendToCare(){
-      if (!pickedPro && !LEAVE_WORD){
+      if (NONE_ON_CALL) return;
+      if (!pickedPro){
         document.getElementById('status').textContent = 'First, tap who you want to reach above \u2014 you choose, always.';
         return;
       }
-      const proName = LEAVE_WORD ? GATE_T.leaveWho : pickedPro;
+      const proName = pickedPro;
       const clarify = document.getElementById('clarify').value.trim();
       const add = document.getElementById('addnote').value.trim();
       let log=[]; try{ log=JSON.parse(sessionStorage.getItem('innerlight_convo')||'[]'); }catch(e){}
@@ -15783,33 +15784,31 @@ CLINICAL_HANDOFF_PAGE = r"""
         clarify ? 'THEY CLARIFIED: ' + clarify : '',
         add ? 'THEY ADDED: ' + add : ''].filter(Boolean).join('\n\n');
       const box = document.getElementById('convo-summary');
-      box.innerHTML = '<p class="a"><b>' + (LEAVE_WORD ? GATE_T.leaveSumLabel : ('The exact summary that goes to your ' + esc(pickedPro.toLowerCase()))) + '</b></p>'
+      box.innerHTML = '<p class="a"><b>' + ('The exact summary that goes to your ' + esc(pickedPro.toLowerCase())) + '</b></p>'
         + '<p class="u" style="white-space:pre-wrap;">' + esc(summaryText) + '</p>';
-      document.getElementById('status').innerHTML = LEAVE_WORD ? GATE_T.leaveSending : 'Reaching a human for you\u2026';
+      document.getElementById('status').innerHTML = 'Reaching a human for you\u2026';
       fetch('/api/connect/request', {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({kind:'care', pro: (LEAVE_WORD ? 'Left word (care, no one on call)' : pickedPro), summary: summaryText, hp:''})})
+        body: JSON.stringify({kind:'care', pro: pickedPro, summary: summaryText, hp:''})})
       .then(r=>r.json()).then(function(d){
-        if (LEAVE_WORD){
-          document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
-          return;
-        }
         ilBridge(d, 'Your request for a <b>' + esc(pickedPro.toLowerCase()) + '</b> is in. '
-          + 'While our professional network grows, an <b>InnerLight responder</b> \u2014 our founder, not a licensed '
-          + 'provider \u2014 will meet you first, stay with you, and help arrange the ' + esc(pickedPro.toLowerCase()) + ' you chose. '
+          + 'It goes only to the ' + esc(pickedPro.toLowerCase()) + ' who accepts it, and to no one else. '
+          + 'That professional joins you in a private video room made for this one visit. '
           + 'Above is the exact summary they will read.');
       }).catch(function(){
         document.getElementById('status').textContent = 'The connection request could not go through. If you need someone now, call or text 988.';
       });
       try{ fetch('/api/metrics/event',{method:'POST',headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({type:'handoff_click', value:'care:'+(LEAVE_WORD ? 'leaveword' : pickedPro), sid: sessionStorage.getItem('innerlight_sid')||'page'})}); }catch(e){}
+        body: JSON.stringify({type:'handoff_click', value:'care:'+pickedPro, sid: sessionStorage.getItem('innerlight_sid')||'page'})}); }catch(e){}
     }
     // ---- FOUNDER RULE GATE: only providers who are truly there are shown.
     // The buttons above start hidden; the server says who is really on call.
     // If no one is, the chooser becomes an honest, dead-end-free block. ----
     var GATE_SIDE = 'clinical';
-    var LEAVE_WORD = false;
+    var NONE_ON_CALL = false;
     var BLESS = "You are the best there is, the best there was, and the best there ever could be.";
     var GATE_T = {
+      danger: '<a class="gate-res" href="tel:211"><b>211 \u2014 free local help line</b><span>Call 211 (or visit 211.org) to find local services near you, any hour.</span></a>'
+        + '<p style="margin:12px 0 0;font-size:13.5px;color:var(--muted);">If you are in danger right now, call <a href="tel:911">911</a>.</p>',
       promise: 'They have read nothing \u2014 your story stays yours to tell.',
       promiseRole: 'Your {role} has read nothing \u2014 your story stays yours to tell.',
       introSub: 'You pick. Tap the kind of professional you want \u2014 your summary goes to them, and only when you say send.',
@@ -15820,14 +15819,6 @@ CLINICAL_HANDOFF_PAGE = r"""
       resources: '<a class="gate-res" href="tel:988"><b>988 Suicide &amp; Crisis Lifeline</b><span>Call or text 988 \u2014 free, 24/7, a trained human answers.</span></a>'
         + '<a class="gate-res" href="sms:741741"><b>Crisis Text Line</b><span>Text HOME to 741741 \u2014 a live, trained counselor, any hour.</span></a>'
         + '<a class="gate-res" href="https://findtreatment.gov/" target="_blank" rel="noopener"><b>Find licensed care near you</b><span>FindTreatment.gov \u2014 the federal directory of licensed mental-health facilities.</span></a>',
-      leaveNote: 'Below, you can also leave word. A real person will see this. This is not an instant connection, and we will never pretend it is.',
-      leaveTitle: 'Leave word for the next real person',
-      leaveLead: 'Review your words below and send them when you are ready. They will be waiting for the next real person who comes on call \u2014 not an instant connection, and we will never pretend it is.',
-      leaveBtn: 'Leave word for the next real person',
-      leaveWho: 'the next available care professional',
-      leaveSumLabel: 'The exact summary the next care professional will read',
-      leaveSending: 'Placing your words where the next real person will find them\u2026',
-      leaveDone: 'Your words are safely in. <b>A real person will see this.</b> This is not an instant connection, and we will never pretend it is. If you need someone this minute, call or text <b>988</b> \u2014 a trained human is there right now, around the clock.'
     };
     // ---- FOUNDER DESIGN: the introduction moment. The privacy promise is the
     // loudest line on the page, and it personalizes to the person they chose. ----
@@ -15861,17 +15852,18 @@ CLINICAL_HANDOFF_PAGE = r"""
         box.appendChild(note);
         return;
       }
-      LEAVE_WORD = true;
+      NONE_ON_CALL = true;
       var t = document.getElementById('chooser-title'); if (t){ t.textContent = GATE_T.emptyTitle; t.classList.add('quiet-title'); }
       var s = document.getElementById('chooser-sub'); if (s) s.textContent = GATE_T.emptyLead;
-      var inner = GATE_T.resources
-        + '<p style="margin:12px 0 0;font-size:13.5px;color:var(--muted);">' + GATE_T.leaveNote + '</p>';
+      var inner = GATE_T.resources + GATE_T.danger;
       if (!t){ inner = '<p style="font-weight:700;font-size:17px;color:var(--ink);margin:0 0 8px;">' + GATE_T.emptyTitle + '</p>'
         + '<p style="margin:0 0 12px;color:var(--muted);">' + GATE_T.emptyLead + '</p>' + inner; }
       box.innerHTML = '<div class="gate-empty">' + inner + '</div>';
-      var rt = document.getElementById('ready-title'); if (rt) rt.textContent = GATE_T.leaveTitle;
-      var rs = document.getElementById('ready-sub'); if (rs) rs.textContent = GATE_T.leaveLead;
-      var sb = document.getElementById('send-btn'); if (sb) sb.textContent = GATE_T.leaveBtn;
+      // Nothing can be sent while no one is on call: no request is made
+      // and no one is paged. The doors above are the honest way on.
+      var rd = document.querySelector('section.ready'); if (rd) rd.style.display = 'none';
+      var cv = document.getElementById('convo-summary');
+      var cp = (cv && cv.closest) ? cv.closest('section') : null; if (cp) cp.style.display = 'none';
       var cs = document.getElementById('choose-section'); if (cs) cs.style.display = 'none';
     }
     fetch('/api/providers/available').then(function(r){ return r.json(); }).then(function(d){
@@ -16041,7 +16033,7 @@ LEGAL_HANDOFF_PAGE = r"""
     <details class="panel rights">
       <summary>Your privacy &amp; your rights (tap to read)</summary>
       <p><b>About attorney-client privilege.</b> Once you formally engage an attorney, what you tell them about your case is generally protected by attorney-client privilege &mdash; meaning they cannot disclose it without your permission, with narrow legal exceptions. That privilege begins with the attorney, once you are their client.</p>
-      <p><b>Before that point.</b> What you share here with InnerLight is treated as private and is encrypted. InnerLight is not your attorney, and sharing with InnerLight is not the same as the attorney-client relationship. Privilege attaches once you engage the lawyer.</p>
+      <p><b>Before that point.</b> The words you choose to send from this page are sealed with InnerLight&rsquo;s own encryption before they are stored. They are opened only for the legal professional who accepts your request, and they are deleted after 30 days. InnerLight is not your attorney, and sharing with InnerLight is not the same as the attorney-client relationship. Privilege attaches once you engage the lawyer.</p>
       <p><b>You decide what is shared.</b> Nothing is sent to any legal professional until you choose to send it. You can close this page and nothing goes out.</p>
       <p><b>What we are not.</b> InnerLight provides legal <i>information</i> and <i>connection</i> to legal help. InnerLight itself does not provide legal advice or represent you. Legal advice comes only from the attorney or legal-aid professional you connect with.</p>
     </details>
@@ -16076,7 +16068,7 @@ LEGAL_HANDOFF_PAGE = r"""
       document.getElementById('pro-picked').textContent = 'You chose: ' + pickedPro + '.';
       var lbl = proLabel(btn);
       var send = document.getElementById('send-btn');
-      if (send && !LEAVE_WORD) send.textContent = GATE_T.readyRole.replace('{role}', lbl.toLowerCase());
+      if (send && !NONE_ON_CALL) send.textContent = GATE_T.readyRole.replace('{role}', lbl.toLowerCase());
       setPromise(lbl);
     }
   </script>
@@ -16268,32 +16260,27 @@ LEGAL_HANDOFF_PAGE = r"""
       timer = setInterval(poll, 4000); poll();
     }
     function sendToLegal(){
-      if (typeof pickedPro !== 'undefined' && !pickedPro && !LEAVE_WORD){
+      if (NONE_ON_CALL) return;
+      if (typeof pickedPro !== 'undefined' && !pickedPro){
         document.getElementById('status').textContent='First, tap the kind of legal help you want above \u2014 you choose, always.';
         return;
       }
       var summaryText = '';
-      if (LEAVE_WORD){
         var clarify = document.getElementById('clarify') ? document.getElementById('clarify').value.trim() : '';
         var addw = document.getElementById('addnote') ? document.getElementById('addnote').value.trim() : '';
         var lg=[]; try{ lg=JSON.parse(sessionStorage.getItem('innerlight_convo')||'[]'); }catch(e){}
         var said = lg.filter(function(t){ return t.role==='user'; }).map(function(t){ return t.text; }).join(' \u2022 ');
-        summaryText = ['WHO THIS GOES TO: ' + GATE_T.leaveWho,
+        summaryText = ['WHO THIS GOES TO: ' + (pickedPro||''),
           said ? 'IN THEIR OWN WORDS: ' + said : '',
           clarify ? 'THEY CLARIFIED: ' + clarify : '',
           addw ? 'THEY ADDED: ' + addw : ''].filter(Boolean).join('\n\n');
-      }
-      document.getElementById('status').innerHTML = LEAVE_WORD ? GATE_T.leaveSending : 'Reaching a human for you\u2026';
+      document.getElementById('status').innerHTML = 'Reaching a human for you\u2026';
       fetch('/api/connect/request', {method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({kind:'legal', pro: (LEAVE_WORD ? 'Left word (legal, no one on call)' : (pickedPro||'legal help')), summary: summaryText, hp:''})})
+        body: JSON.stringify({kind:'legal', pro: (pickedPro||'legal help'), summary: summaryText, hp:''})})
       .then(r=>r.json()).then(function(d){
-        if (LEAVE_WORD){
-          document.getElementById('status').innerHTML = GATE_T.leaveDone + '<br><br><span style="font-family:Georgia,serif;font-style:italic;color:#6d28d9;font-size:15px;display:inline-block;margin-top:2px;">' + BLESS + '</span>';
-          return;
-        }
-        ilBridge(d, 'Your request for a <b>' + (pickedPro||'legal professional').toLowerCase() + '</b> is in. '
-          + 'While our network grows, an <b>InnerLight responder</b> \u2014 our founder, not an attorney \u2014 will meet you first '
-          + 'and help arrange the right legal help.');
+        ilBridge(d, 'Your request for a <b>' + esc((pickedPro||'legal professional').toLowerCase()) + '</b> is in. '
+          + 'It goes only to the legal professional who accepts it, and to no one else. '
+          + 'They join you in a private video room made for this one visit, and they read your summary first.');
       }).catch(function(){
         document.getElementById('status').textContent='The connection request could not go through right now.';
       });
@@ -16302,9 +16289,11 @@ LEGAL_HANDOFF_PAGE = r"""
     // The buttons above start hidden; the server says who is really on call.
     // If no one is, the chooser becomes an honest, dead-end-free block. ----
     var GATE_SIDE = 'legal';
-    var LEAVE_WORD = false;
+    var NONE_ON_CALL = false;
     var BLESS = "You are the best there is, the best there was, and the best there ever could be.";
     var GATE_T = {
+      danger: '<a class="gate-res" href="tel:988"><b>988 Suicide &amp; Crisis Lifeline</b><span>Call or text 988 if this is weighing on you \u2014 free, any hour, a trained person answers.</span></a>'
+        + '<p style="margin:12px 0 0;font-size:13.5px;color:var(--muted);">If you are in danger right now, call <a href="tel:911">911</a>.</p>',
       promise: 'They have read nothing \u2014 your story stays yours to tell.',
       promiseRole: 'Your {role} has read nothing \u2014 your story stays yours to tell.',
       introSub: 'This is not a medical or telehealth connection. This path is about a legal issue. Tap the kind of legal help you want \u2014 your summary goes there only when you say send.',
@@ -16314,13 +16303,6 @@ LEGAL_HANDOFF_PAGE = r"""
       emptyLead: 'We will not pretend otherwise. Right now no attorney or legal-aid office is on call here \u2014 a button only appears when a real person is truly behind it. Everything else on this page \u2014 your state directories and the law-school clinics \u2014 is real and open right now, and so are the doors below.',
       resources: '<a class="gate-res" href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" target="_blank" rel="noopener"><b>Find your local legal-aid office</b><span>LSC.gov \u2014 the federal Legal Services Corporation directory of free legal-aid offices, always open.</span></a>'
         + '<a class="gate-res" href="tel:211"><b>211 \u2014 free local help line</b><span>Call 211 (or visit 211.org) \u2014 free, confidential help finding local legal and social services, 24/7.</span></a>',
-      leaveNote: 'Below, you can also leave word. A real person will see this. This is not an instant connection, and we will never pretend it is.',
-      leaveTitle: 'Leave word for the next real person',
-      leaveLead: 'Review your words below and send them when you are ready. They will be waiting for the next real person who comes on call \u2014 not an instant connection, and we will never pretend it is.',
-      leaveBtn: 'Leave word for the next real person',
-      leaveWho: 'the next available legal-aid partner',
-      leaveSending: 'Placing your words where the next real person will find them\u2026',
-      leaveDone: 'Your words are safely in. <b>A real person will see this.</b> This is not an instant connection, and we will never pretend it is. The directories above are open right now \u2014 and if your situation involves immediate danger, call 911.'
     };
     // ---- FOUNDER DESIGN: the introduction moment. The privacy promise is the
     // loudest line on the page, and it personalizes to the person they chose. ----
@@ -16354,17 +16336,18 @@ LEGAL_HANDOFF_PAGE = r"""
         box.appendChild(note);
         return;
       }
-      LEAVE_WORD = true;
+      NONE_ON_CALL = true;
       var t = document.getElementById('chooser-title'); if (t){ t.textContent = GATE_T.emptyTitle; t.classList.add('quiet-title'); }
       var s = document.getElementById('chooser-sub'); if (s) s.textContent = GATE_T.emptyLead;
-      var inner = GATE_T.resources
-        + '<p style="margin:12px 0 0;font-size:13.5px;color:var(--muted);">' + GATE_T.leaveNote + '</p>';
+      var inner = GATE_T.resources + GATE_T.danger;
       if (!t){ inner = '<p style="font-weight:700;font-size:17px;color:var(--ink);margin:0 0 8px;">' + GATE_T.emptyTitle + '</p>'
         + '<p style="margin:0 0 12px;color:var(--muted);">' + GATE_T.emptyLead + '</p>' + inner; }
       box.innerHTML = '<div class="gate-empty">' + inner + '</div>';
-      var rt = document.getElementById('ready-title'); if (rt) rt.textContent = GATE_T.leaveTitle;
-      var rs = document.getElementById('ready-sub'); if (rs) rs.textContent = GATE_T.leaveLead;
-      var sb = document.getElementById('send-btn'); if (sb) sb.textContent = GATE_T.leaveBtn;
+      // Nothing can be sent while no one is on call: no request is made
+      // and no one is paged. The doors above are the honest way on.
+      var rd = document.querySelector('section.ready'); if (rd) rd.style.display = 'none';
+      var cv = document.getElementById('convo-summary');
+      var cp = (cv && cv.closest) ? cv.closest('section') : null; if (cp) cp.style.display = 'none';
       var cs = document.getElementById('choose-section'); if (cs) cs.style.display = 'none';
     }
     fetch('/api/providers/available').then(function(r){ return r.json(); }).then(function(d){
@@ -18511,14 +18494,18 @@ def _inject_demo(html):
         out = out + override
     return out
 
-# DIRECT PATH, WAITING SCREEN (Dec 24 2026): one small script added to every
-# handoff page, in every language, after the page's own script. It keeps the
-# page's own Answer Bridge exactly as it is, and adds beneath it what is new:
-# which professional accepted ("A therapist accepted"), the person's own room
-# link once a room that could not be made at first is ready, and, after a real
-# visit, an optional anonymous rating. Words are written in here for English,
-# Spanish and Chinese (the languages the handoff pages are written in), so it
-# never calls a translation service.
+# DIRECT PATH, WAITING SCREEN (rebuilt Dec 24 2026): one small script added to
+# every handoff page, in every language, after the page's own script. It
+# shows only what really happened on the direct path: which professional
+# accepted, the person's own room link, and after a real visit an optional
+# anonymous rating. After 2 minutes with no accept it says plainly that no one
+# in that role is free right now, shows 988 / 911 / 211 small and calm, and
+# offers to ring another role on the same side that is on call, directly
+# again. If no one in the role was on call when they pressed send, nothing was
+# sent and no one was paged, and it says so. Nobody else is ever part of the
+# path. Words are written in here for English, Spanish and Chinese (the
+# languages the handoff pages are written in), so it never calls a
+# translation service.
 CONNECT_VISIT_SCRIPT = r"""<script>
 (function(){
   var LANG = '@@CVLANG@@';
@@ -18534,8 +18521,17 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       rateQ: 'If you would like, tell us how your time with them went (optional and anonymous).',
       rateScale: '1 = not helpful, 5 = very helpful',
       rateThanks: 'Thank you. Your answer is anonymous.',
-      directIntro: 'Your request for a <b>{role}</b> is in. Every {role} on call right now has been alerted, and the first one to accept joins you.',
-      backup: ' An InnerLight responder is alerted at the same moment as a backup, so a real person is coming either way.'
+      directIntro: 'Your request for a <b>{role}</b> is in. Every {role} on call right now was told, and only the first one who accepts receives your words. They join you in a private video room made for this one visit. No one else reads your words or joins.',
+      noAnswer: 'No {role} is free right now. We are sorry, and we will not pretend otherwise.',
+      noneNow: 'No {role} is on call at this moment, so nothing was sent and no one was paged. Your words stayed with you.',
+      helpNow: 'You do not have to wait alone:',
+      h988: 'Call or text <a href="tel:988">988</a>, any hour',
+      h911: 'In danger right now: call <a href="tel:911">911</a>',
+      h211: 'For local services: call <a href="tel:211">211</a>',
+      tryOther: 'Someone in another role is on call now. If you like, we can ring them instead, directly. Your words go only to the one who accepts.',
+      ringOther: 'Ring an on-call {role}',
+      rerouted: 'We are ringing every {role} on call now. Your words go only to the one who accepts.',
+      notNow: 'That did not go through. Please try again, or use the numbers above.'
     },
     es: {
       accepted: 'Aceptó tu solicitud: {role}. Ya viene a reunirse contigo.',
@@ -18548,8 +18544,17 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       rateQ: 'Si quieres, cuéntanos cómo te fue con esta persona (opcional y anónimo).',
       rateScale: '1 = no me ayudó, 5 = me ayudó mucho',
       rateThanks: 'Gracias. Tu respuesta es anónima.',
-      directIntro: 'Tu solicitud ya está enviada (<b>{role}</b>). Se avisó a cada profesional de este tipo que está de turno ahora mismo, y el primero que acepte se reunirá contigo.',
-      backup: ' Al mismo tiempo se avisa a una persona de InnerLight como respaldo, así que una persona real viene en camino de todas formas.'
+      directIntro: 'Tu solicitud ya está enviada (<b>{role}</b>). Se avisó a cada profesional de este tipo que está de turno ahora mismo, y solo el primero que acepte recibe tus palabras. Esa persona se une contigo en una sala de video privada creada solo para esta visita. Nadie más lee tus palabras ni entra.',
+      noAnswer: 'Ahora mismo no hay ningún profesional libre de este tipo ({role}). Lo sentimos, y no vamos a fingir lo contrario.',
+      noneNow: 'En este momento no hay ningún profesional de guardia de este tipo ({role}), así que no se envió nada y no se avisó a nadie. Tus palabras se quedaron contigo.',
+      helpNow: 'No tienes que esperar a solas:',
+      h988: 'Llama o envía un mensaje de texto al <a href="tel:988">988</a>, a cualquier hora',
+      h911: 'Si estás en peligro ahora mismo: llama al <a href="tel:911">911</a>',
+      h211: 'Para servicios locales: llama al <a href="tel:211">211</a>',
+      tryOther: 'Ahora hay de guardia un profesional de otro tipo. Si quieres, podemos avisarle a esa persona, directamente. Tus palabras van solo a quien acepte.',
+      ringOther: 'Avisar a: {role}',
+      rerouted: 'Estamos avisando ahora a cada profesional de guardia de este tipo ({role}). Tus palabras van solo a quien acepte.',
+      notNow: 'No se pudo enviar. Inténtalo de nuevo, o usa los números de arriba.'
     },
     zh: {
       accepted: '一位{role}已接受你的请求，正在来与你会面。',
@@ -18562,15 +18567,52 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       rateQ: '如果你愿意，可以告诉我们这次交流对你有没有帮助（可选，匿名）。',
       rateScale: '1 = 没有帮助，5 = 非常有帮助',
       rateThanks: '谢谢。你的回答是匿名的。',
-      directIntro: '你的请求（<b>{role}</b>）已发送。现在值班的每一位这类专业人员都已收到通知，第一位接受的人会来与你会面。',
-      backup: '同时也会通知一位 InnerLight 回应人员作为后备，所以无论如何都会有真人来。'
+      directIntro: '你的请求（<b>{role}</b>）已发送。现在值班的每一位这类专业人员都已收到通知，只有第一位接受的人会收到你的文字。对方会在专为这一次会面创建的私人视频房间里与你见面。没有其他任何人会读到你的文字或进入房间。',
+      noAnswer: '此刻没有空闲的{role}。我们很抱歉，也不会假装不是这样。',
+      noneNow: '此刻没有{role}在值班，所以什么都没有发送，也没有通知任何人。你的文字仍然只在你这里。',
+      helpNow: '你不必独自等待：',
+      h988: '随时拨打或发短信至 <a href="tel:988">988</a>',
+      h911: '如果你此刻有危险：请拨打 <a href="tel:911">911</a>',
+      h211: '需要本地服务：请拨打 <a href="tel:211">211</a>',
+      tryOther: '现在有另一类专业人员在值班。如果你愿意，我们可以直接通知他们。你的文字只会发给接受请求的那个人。',
+      ringOther: '通知值班的{role}',
+      rerouted: '我们正在通知每一位值班的{role}。你的文字只会发给接受请求的那个人。',
+      notNow: '没有发送成功。请再试一次，或使用上面的号码。'
     }
   };
   var L = T[LANG] || T.en;
+  // Every role's name as this page shows it, kept before the page hides the
+  // roles that are not on call, so another role can be named in this language.
+  var LABELS = {};
+  try {
+    var _bs = document.querySelectorAll('.pro-btn[data-role]');
+    for (var _i = 0; _i < _bs.length; _i++){
+      var _b = _bs[_i].querySelector('b');
+      LABELS[_bs[_i].getAttribute('data-role')] = (_b && _b.textContent) || _bs[_i].getAttribute('data-pro') || '';
+    }
+  } catch (e) {}
   function esc(t){ var d = document.createElement('div'); d.textContent = (t == null ? '' : String(t)); return d.innerHTML; }
   function roleName(role, fallback){
+    if (role && LABELS[role]) return LABELS[role];
     var b = role ? document.querySelector('.pro-btn[data-role="' + role + '"] b') : null;
     return (b && b.textContent) || fallback || '';
+  }
+  function lower(t){ return String(t || '').toLowerCase(); }
+  function helpLines(){
+    var li = 'margin:3px 0;font-size:14px;';
+    return '<div style="margin:6px 0 4px;font-size:14px;">' + L.helpNow + '</div>'
+      + '<div style="' + li + '">&#8226; ' + L.h988 + '</div>'
+      + '<div style="' + li + '">&#8226; ' + L.h911 + '</div>'
+      + '<div style="' + li + '">&#8226; ' + L.h211 + '</div>';
+  }
+  function otherButtons(list){
+    var h = '';
+    for (var i = 0; i < (list || []).length; i++){
+      var o = list[i];
+      h += '<button type="button" data-il-other="' + esc(o.role) + '" style="margin:4px 6px 0 0;padding:9px 16px;border-radius:999px;border:1px solid #c7d2fe;background:#eef2ff;color:#1e293b;font-weight:700;cursor:pointer;">'
+        + L.ringOther.replace('{role}', esc(lower(roleName(o.role, o.label)))) + '</button>';
+    }
+    return h ? ('<p style="margin:12px 0 4px;font-size:14px;">' + L.tryOther + '</p><div>' + h + '</div>') : '';
   }
   function box(){
     var b = document.getElementById('il-visit');
@@ -18584,17 +18626,51 @@ CONNECT_VISIT_SCRIPT = r"""<script>
     st.parentNode.insertBefore(b, st.nextSibling);
     return b;
   }
+  var calm = 'background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:10px 0;color:#1e293b;font-weight:400;';
+  // Nobody in the chosen role was on call when they pressed send: nothing
+  // was made and no one was paged. A tap on another on-call role sends their
+  // words again through the page's own send button, to that role only.
+  function noneOnCall(d){
+    var st = document.getElementById('status');
+    if (!st) return;
+    var rl = lower(roleName(d.asked_role, ''));
+    var h = '<div style="' + calm + '">' + L.noneNow.replace(/\{role\}/g, esc(rl)) + helpLines();
+    var others = [];
+    for (var i = 0; i < (d.others || []).length; i++){
+      if (document.querySelector('.pro-btn[data-role="' + d.others[i].role + '"]')) others.push(d.others[i]);
+    }
+    h += otherButtons(others) + '</div>';
+    st.innerHTML = h;
+  }
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var r = t && t.getAttribute ? t.getAttribute('data-il-other') : null;
+    if (!r || !window.__ilNone) return;
+    var btn = document.querySelector('.pro-btn[data-role="' + r + '"]');
+    if (!btn) return;
+    btn.style.display = 'block';
+    try { window.pickPro(btn); } catch (e) {}
+    var send = (typeof window.sendToCare === 'function') ? window.sendToCare : window.sendToLegal;
+    window.__ilNone = false;
+    if (typeof send === 'function') send();
+  });
   function watch(d){
     if (!d || !d.visit) return;
-    var started = Date.now(), timer = null, last = null, rated = false, busy = false;
+    var started = Date.now(), timer = null, last = null, rated = false, busy = false, moved = '', failed = false;
     function draw(s){
       var b = box();
       if (!b || !s) return;
       var h = '';
       if (s.accepted){
-        var rl = String(roleName(s.role, s.role_label)).toLowerCase();
+        var rl = lower(roleName(s.role, s.role_label));
         var line = (s.name ? L.acceptedName.replace('{name}', esc(s.name)) : L.accepted).replace('{role}', esc(rl));
         h += '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;margin:8px 0;color:#065f46;font-weight:700;">' + line + '</div>';
+      } else if (moved && !s.no_answer){
+        h += '<div style="' + calm + '">' + L.rerouted.replace(/\{role\}/g, esc(moved)) + '</div>';
+      } else if (s.no_answer){
+        var ar = lower(roleName(s.asked_role, s.asked_label));
+        h += '<div style="' + calm + '">' + L.noAnswer.replace(/\{role\}/g, esc(ar)) + helpLines()
+          + otherButtons(s.others) + (failed ? '<p style="font-size:13.5px;margin:8px 0 0;">' + L.notNow + '</p>' : '') + '</div>';
       }
       if (s.in_room) h += '<div style="margin:6px 0;color:#065f46;">&#10003; ' + L.inRoom + '</div>';
       if (!s.room_ready){
@@ -18625,6 +18701,18 @@ CONNECT_VISIT_SCRIPT = r"""<script>
     }
     document.addEventListener('click', function(ev){
       var t = ev.target;
+      var other = t && t.getAttribute ? t.getAttribute('data-il-other') : null;
+      if (other && !window.__ilNone && !busy){
+        busy = true;
+        fetch('/api/connect/reroute', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pass: d.visit, role: other})})
+          .then(function(r){ return r.json(); }).then(function(x){
+            busy = false;
+            if (x && x.ok){ failed = false; moved = lower(roleName(other, x.role_label)); if (last){ last.no_answer = false; last.others = []; } }
+            else { failed = true; }
+            draw(last); poll();
+          }).catch(function(){ busy = false; failed = true; draw(last); });
+        return;
+      }
       var n = t && t.getAttribute ? t.getAttribute('data-il-rate') : null;
       if (!n || busy || rated) return;
       busy = true;
@@ -18636,12 +18724,17 @@ CONNECT_VISIT_SCRIPT = r"""<script>
   if (typeof window.ilBridge === 'function'){
     var orig = window.ilBridge;
     window.ilBridge = function(d, introHtml){
+      if (d && d.status === 'none_on_call'){
+        window.__ilNone = true;
+        try { noneOnCall(d); } catch (e) {}
+        return;
+      }
       try {
         if (d && !d.room && window.BRIDGE_T){ window.BRIDGE_T.roomNote = L.preparing; window.BRIDGE_T.fallback = L.preparing; }
         if (d && d.direct){
           var pb = document.querySelector('.pro-btn.picked b');
-          var rn = String((pb && pb.textContent) || d.role_label || '').toLowerCase();
-          if (rn) introHtml = L.directIntro.replace(/\{role\}/g, esc(rn)) + (d.alert ? L.backup : '');
+          var rn = lower((pb && pb.textContent) || d.role_label || '');
+          if (rn) introHtml = L.directIntro.replace(/\{role\}/g, esc(rn));
         }
       } catch (e) {}
       orig(d, introHtml);
@@ -18650,6 +18743,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
   }
 })();
 </script>"""
+
 
 def _handoff_page(page_key, en_tpl):
     lang = _info_lang()
@@ -24763,6 +24857,40 @@ def admin_dashboard():
 
     {{ wh["sec-humanreq"]|safe }}
     <h2 class="ledger" data-sec="sec-humanreq">People who asked for a human</h2>
+    <div class="panel" id="connect-report" style="font-size:13.5px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <b style="color:#6a3df0;">Your end-of-day report</b>
+        <span id="cr-when" style="color:rgba(27,37,89,.66);"></span>
+        <label style="margin-left:auto;font-size:12.5px;">Send at <input id="cr-time" type="time" style="padding:4px 6px;border:1px solid rgba(47,107,255,.35);border-radius:8px;"></label>
+        <button type="button" id="cr-save" style="background:rgba(47,107,255,.12);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">Save time</button>
+      </div>
+      <div style="font-size:12px;color:rgba(27,37,89,.55);margin-bottom:8px;">Counts only. Requests go straight to the on-call providers; you are never paged for one, never given a room, and never shown anyone&rsquo;s words.</div>
+      <div id="cr-body">Loading&hellip;</div>
+    </div>
+    <script>
+    (function(){
+      function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+      function load(){
+        fetch('/api/admin/connect-report',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(d){
+          var b=document.getElementById('cr-body'); if(!b) return;
+          var t=document.getElementById('cr-time'); if(t && d.time) t.value=d.time;
+          var w=document.getElementById('cr-when'); if(w) w.textContent='Sent once a day at '+esc(d.time||'21:00')+' ('+esc(d.zone||'')+')'+(d.push_ready?' by Pushover, and kept here.':'. Pushover is not set up, so it is kept here only.');
+          var h='<div style="margin:4px 0 10px;"><b>Since the last report</b><pre style="white-space:pre-wrap;font-family:inherit;margin:4px 0 0;">'+esc(d.since_last||'')+'</pre></div>';
+          (d.reports||[]).forEach(function(r){
+            h+='<details style="margin:6px 0;"><summary><b>'+esc(r.day)+'</b> &mdash; '+esc(r.push==='sent'?'sent to your phone':(r.push==='not_set_up'?'kept here (Pushover not set up)':(r.push==='failed'?'could not be sent to your phone':r.push)))+'</summary><pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0;">'+esc(r.text)+'</pre></details>';
+          });
+          b.innerHTML=h;
+        }).catch(function(){ var b=document.getElementById('cr-body'); if(b) b.textContent='Could not load.'; });
+      }
+      var sv=document.getElementById('cr-save');
+      if(sv) sv.addEventListener('click',function(){
+        var t=document.getElementById('cr-time');
+        fetch('/api/admin/connect-report',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({time:t?t.value:''})})
+          .then(function(r){return r.json();}).then(function(){ load(); });
+      });
+      load();
+    })();
+    </script>
     <div class="panel" id="humanreq" style="font-size:13.5px;">Loading&hellip;</div>
     <script>
     (function(){
@@ -24784,7 +24912,7 @@ def admin_dashboard():
         var connects=(res[0]&&res[0].connects)||[];
         var reaches=(res[1]&&res[1].reaches)||[];
         var items=[];
-        connects.forEach(function(c){ items.push({when:c.when||'', shown:c.when_pt||c.when||'', t:'connect', kind:c.kind||'', pro:c.pro||'', summary:c.summary||'', room:c.room||''}); });
+        connects.forEach(function(c){ items.push({when:c.when||'', shown:c.when_pt||c.when||'', t:'connect', kind:c.kind||'', pro:c.pro||'', summary:c.summary||''}); });
         reaches.forEach(function(r){ items.push({when:r.when||'', shown:r.when_pt||r.when||'', t:'reach', kind:r.kind||''}); });
         if(!items.length){ el.textContent='No one has asked for a human yet.'; return; }
         // newest first (timestamps are YYYY-MM-DD HH:MM:SS, so string sort works)
@@ -24792,8 +24920,7 @@ def admin_dashboard():
         var rows = items.map(function(x){
           var accomplished, room='';
           if(x.t==='connect'){
-            accomplished = 'Reached '+esc(x.pro||kindLabel(x.kind))+' — live handoff opened';
-            if(x.room) room = ' <a href="'+esc(x.room)+'" target="_blank" style="color:#2f6bff;font-weight:700;">Join room</a>';
+            accomplished = 'Asked for '+esc(x.pro||kindLabel(x.kind))+' — sent directly to the on-call providers in that role';
           } else {
             accomplished = 'Reached the point of asking for '+kindLabel(x.kind);
           }
@@ -24818,9 +24945,9 @@ def admin_dashboard():
     <h2 class="ledger" id="oncall" data-sec="sec-oncall">On call right now</h2>
     <div class="panel">
     <div class="hint">The founder rule, kept: <b style="color:#6a3df0;">for anyone to click on a provider, they must be there and available.</b>
-    Every role below starts off. Turn a role on only while a real person is truly reachable behind it &mdash;
-    the clinical and legal handoff pages show exactly what is lit here, and nothing else. When everything is off,
-    those pages say so honestly and hold people with 988, Crisis Text Line, legal aid, and 211 instead.</div>
+    A role reaches the handoff pages only while a vetted provider in that role is on call in their own portal,
+    and a request goes straight to those providers and no one else &mdash; never to you. When no one is on call,
+    those pages say so honestly and hold people with 988, 911, Crisis Text Line, legal aid, and 211 instead.</div>
     <div style="margin:10px 0;padding:12px;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.18);border-radius:10px;">
       <span style="font-size:12px;color:rgba(106,61,240,.85);letter-spacing:.06em;text-transform:uppercase;">How people reach the pool</span>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;" id="pool-mode-bar">
@@ -27064,7 +27191,17 @@ def providers_available():
         rank = {t: i for i, t in enumerate(ACCESS_TIERS)}
         rows = sorted(rows, key=lambda r: rank.get(r["access_tier"] or "unknown", 99))
         tiers = {"clinical": {}, "legal": {}}
+        # Dec 24 2026 (direct path): a request goes only to vetted providers
+        # on call in that role, so a role is shown only while at least one of
+        # them is on call in their own portal. A role lit on the board with no
+        # such provider behind it is not shown.
+        try:
+            _real = set(_cd_roles_on_call())
+        except Exception:
+            _real = set()
         for r in rows:
+            if r["role"] not in _real:
+                continue
             if r["side"] in out:
                 out[r["side"]].append(r["role"])  # fastest real door FIRST
                 tiers[r["side"]][r["role"]] = r["access_tier"] or "unknown"
@@ -27527,14 +27664,12 @@ _FEEDBACK_FILE = os.environ.get("FEEDBACK_FILE", _DATA_DIR + "/innerlight_feedba
 _FEEDBACK_LOCK = threading.Lock()
 
 def _fb_load():
-    try:
-        with open(_FEEDBACK_FILE) as f: return json.load(f)
-    except Exception: return []
+    # Dec 24 2026: the feedback words are kept sealed with AHP (see
+    # SEALED FILES AT REST below).
+    return _sealed_read(_FEEDBACK_FILE, "feedback-file-v1", [])
 
 def _fb_save(d):
-    try:
-        with open(_FEEDBACK_FILE, "w") as f: json.dump(d, f)
-    except Exception as e: print("[InnerLight] feedback save failed:", e)
+    _sealed_write(_FEEDBACK_FILE, "feedback-file-v1", d)
 
 @app.route("/api/feedback", methods=["POST"])
 def feedback_submit():
@@ -27655,6 +27790,78 @@ def _scrub(text):
         out = pat.sub(repl, out)
     return out[:1200]
 
+# ===========================================================================
+# SEALED FILES AT REST (Dec 24 2026, security): files that hold a visitor's
+# own words (the recorded cases and the feedback words) are kept on disk only
+# as one AHP-sealed blob. They are opened in memory when read. With no
+# AHP_DATA_SECRET nothing new is written (plain text is never stored), and a
+# sealed file that cannot be opened is never overwritten, so nothing is lost.
+# A plain file from before this change is sealed the first time it is seen.
+# ===========================================================================
+_SEALED_CACHE = {}
+_SEALED_BROKEN = set()
+
+def _sealed_ok():
+    return bool(os.environ.get("AHP_DATA_SECRET", "").strip())
+
+def _sealed_read(path, scope, default):
+    import copy as _copy
+    try:
+        st = os.stat(path)
+    except Exception:
+        return _copy.deepcopy(default)
+    stamp = (st.st_mtime_ns, st.st_size)
+    got = _SEALED_CACHE.get(path)
+    if got and got[0] == stamp:
+        return _copy.deepcopy(got[1])
+    try:
+        with open(path) as f:
+            d = json.load(f)
+    except Exception:
+        return _copy.deepcopy(default)
+    if isinstance(d, dict) and "ahp_sealed" in d:
+        if not _sealed_ok():
+            _SEALED_BROKEN.add(path)
+            return _copy.deepcopy(default)
+        try:
+            d = decrypt_payload(scope, d["ahp_sealed"])
+            _SEALED_BROKEN.discard(path)
+        except Exception as e:
+            print("[InnerLight] a sealed file could not be opened (%s): %s" % (os.path.basename(path), str(e)[:80]))
+            _SEALED_BROKEN.add(path)
+            return _copy.deepcopy(default)
+    elif _sealed_ok() and d:
+        # a plain file from before sealing: seal it now
+        _sealed_write(path, scope, d)
+    if type(d) is not type(default):
+        return _copy.deepcopy(default)
+    _SEALED_CACHE[path] = (stamp, d)
+    return _copy.deepcopy(d)
+
+def _sealed_write(path, scope, data):
+    if not _sealed_ok():
+        print("[InnerLight] WARNING: AHP_DATA_SECRET is not set, so %s was not written "
+              "(visitor words are never stored plain)." % os.path.basename(path))
+        return False
+    if path in _SEALED_BROKEN:
+        print("[InnerLight] %s was not written: the sealed copy could not be opened." % os.path.basename(path))
+        return False
+    try:
+        blob = {"ahp_sealed": encrypt_payload(scope, data), "v": 1}
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(blob, f)
+        os.replace(tmp, path)
+        st = os.stat(path)
+        _SEALED_CACHE[path] = ((st.st_mtime_ns, st.st_size), json.loads(json.dumps(data)))
+        return True
+    except Exception as e:
+        print("[InnerLight] sealed write failed (%s): %s" % (os.path.basename(path), str(e)[:80]))
+        return False
+
+_CASES_SCOPE = "cases-file-v1"
+_FEEDBACK_SCOPE = "feedback-file-v1"
+
 @app.route("/api/case/record", methods=["POST"])
 def case_record():
     data = request.get_json(silent=True) or {}
@@ -27668,11 +27875,7 @@ def case_record():
     if any(w in low for w in _LEGAL_WORDS): tags.add("legal")
     if any(w in low for w in _MEDICAL_WORDS): tags.add("medical")
     with _CASES_LOCK:
-        try:
-            with open(_CASES_FILE) as f:
-                cases = json.load(f)
-        except Exception:
-            cases = {}
+        cases = _sealed_read(_CASES_FILE, _CASES_SCOPE, {})
         c = cases.setdefault(sid, {"when": time.strftime("%Y-%m-%d %H:%M"),
                                    "turns": [], "tags": []})
         c["turns"] = (c["turns"] + [{"r": role, "t": text}])[-40:]
@@ -27680,22 +27883,15 @@ def case_record():
         if len(cases) > 200:
             for k in sorted(cases.keys(), key=lambda k: cases[k].get("when", ""))[:len(cases)-200]:
                 cases.pop(k, None)
-        try:
-            with open(_CASES_FILE, "w") as f:
-                json.dump(cases, f)
-        except Exception:
-            pass
+        _sealed_write(_CASES_FILE, _CASES_SCOPE, cases)
     return jsonify({"status": "ok"})
 
 @app.route("/api/admin/cases")
 def admin_cases():
     if not _has_admin_access():
         return jsonify({"status": "locked"}), 403
-    try:
-        with open(_CASES_FILE) as f:
-            cases = json.load(f)
-    except Exception:
-        cases = {}
+    with _CASES_LOCK:
+        cases = _sealed_read(_CASES_FILE, _CASES_SCOPE, {})
     listing = []
     for i, (sid, c) in enumerate(sorted(cases.items(), key=lambda x: x[1].get("when", ""), reverse=True), 1):
         listing.append({"label": f"Case {i}", "when": c.get("when", ""), "tags": c.get("tags", []),
@@ -27704,11 +27900,7 @@ def admin_cases():
 
 
 def _cases_read_file():
-    try:
-        with open(_CASES_FILE) as f:
-            d = json.load(f)
-    except Exception:
-        d = {}
+    d = _sealed_read(_CASES_FILE, _CASES_SCOPE, {})
     return d if isinstance(d, dict) else {}
 
 def _cases_dict_load():
@@ -27845,24 +28037,26 @@ def admin_case_review_choose():
 
 
 # ===========================================================================
-# LIVE CONNECT — temporary founder-responder model.
-# When a person asks to connect, this: (1) creates a private video room,
-# (2) fires an instant push alert to the founder's phone (ntfy), and
-# (3) logs the request for the operations room. The person is told honestly
-# that an InnerLight responder meets them first while the professional
-# network grows. Set NTFY_TOPIC on Render to your secret topic name.
+# LIVE CONNECT — the DIRECT path (rebuilt Dec 24 2026, the founder's rule:
+# "there is never a liason to the provider it is just directly to the
+# provider no intermediary person"). A request for a person goes ONLY to the
+# vetted providers on call in the role the person chose. Nobody else is told
+# per request: no founder alert, no ntfy push, no briefing page, no join link
+# for anyone but the person and the provider who accepts. If no one in that
+# role is on call, no request is made, nothing is stored and no one is paged:
+# the person is shown 988, 911 and 211 instead. The founder gets one report a
+# day, counts only (connect_direct.py).
 # ===========================================================================
 _CONNECT_FILE = os.environ.get("CONNECT_FILE", _DATA_DIR + "/innerlight_connects.json")
+_CONNECT_STATS_FILE = os.environ.get("CONNECT_STATS_FILE", _DATA_DIR + "/innerlight_connect_stats.json")
 _CONNECT_LOCK = threading.Lock()
 
 @app.route("/api/connect/request", methods=["POST"])
 def connect_request():
     # DEMO ONLY (Principle 16): a session in demo mode never creates a real
-    # video room, never pages the founder via ntfy, and never writes real
-    # partner transfer events or connect-log rows. It returns a demo marker so
-    # the page shows its own demonstration confirmation. A real visitor (no
-    # demo_mode in session) never reaches this branch and behaves exactly as
-    # before. This runs before rate limits/bot traps so a live demo is smooth.
+    # video room, never pages anyone, and never writes real partner transfer
+    # events or connect-log rows. It returns a demo marker so the page shows
+    # its own demonstration confirmation.
     if _demo_sides():
         return jsonify({"status": "ok", "demo": True, "room": None,
                         "notified": False})
@@ -27875,43 +28069,66 @@ def connect_request():
             or not _budget_ok("connect")):
         return _gentle_429()
     _cd = request.get_json(silent=True) or {}
-    # Bot trap: the hidden field must be empty. (The old rule that turned
-    # away anyone who asked for a person within 20 seconds of opening the
-    # page was removed on Dec 24 2026: a person in crisis may ask at once.)
+    # Bot trap: the hidden field must be empty. (A person in crisis may ask
+    # for a person at once: there is no waiting rule.)
     if str(_cd.get("hp", "")):
         _abuse_mark(); return jsonify({"status": "ok"})  # silently swallow bots
     data = _cd
     kind = "legal" if data.get("kind") == "legal" else "care"
     pro = _scrub(str(data.get("pro", ""))[:60])
     role = _connect_role_for(data.get("role"), pro, kind)
+    side = "legal" if kind == "legal" else "clinical"
+    # NO ONE ON CALL IN THAT ROLE: nothing is made, nothing is stored, no one
+    # is paged. Only a count (kind of role and time, never words) is kept for
+    # the end-of-day report. The page shows 988, 911 and 211, and any other
+    # role on the same side that is on call right now.
+    if not _il_test:
+        try:
+            _on = _cd_roles_on_call(side)
+        except Exception as e:
+            print("[connect-direct] on-call check failed:", str(e)[:160])
+            _on = []
+        if not role or role not in _on:
+            try:
+                _cd_note_event("none_on_call", role)
+            except Exception:
+                pass
+            resp = jsonify({"status": "none_on_call", "room": None, "notified": False, "direct": False,
+                            "asked_role": role,
+                            "others": [{"role": r, "label": dict((k, l) for _s, k, l in _PROVIDER_ROLES).get(r, r)}
+                                       for r in _on if r != role]})
+            resp.headers["Cache-Control"] = "no-store"
+            return resp
     summary = _scrub(str(data.get("summary", ""))[:1500])
     rid = secrets.token_urlsafe(6)
     room = ("InnerLight-TEST-" + _il_code + "-" + rid) if _il_test else ("InnerLight-" + rid)
     try:
-        import founder_alert as _fa_words
-        word = secrets.choice(_fa_words.WORDS)
+        word = secrets.choice(_cd_words_list)
     except Exception:
         word = "river"
-    # ---- PRIVATE VIDEO ROOM, ONE PASS PER PERSON (Dec 24 2026): a private
-    # room only pass holders can enter; this visitor's own pass is made now,
-    # the responder's and provider's only when they open their own pages.
-    # There is no public-room fallback: if the room cannot be made yet, the
-    # request still rings everyone and the room is made as soon as it can be.
-    # The visitor's words are sealed with AHP before anything is written. ----
+    # ---- PRIVATE VIDEO ROOM FOR TWO, ONE PASS PER PERSON: a private room
+    # only pass holders can enter; this person's own pass is made now, the
+    # accepting provider's only when they open their own visit page. There
+    # is no public-room fallback. The words are sealed with AHP before
+    # anything is written. ----
     try:
         entry, visit_pass, guest_url = _cd_new_visit(rid, room.lower(), kind, pro, role, summary, word,
                                                       test=_il_test, test_code=_il_code)
     except Exception as e:
-        # Never let a fault here stop the founder alert below: keep only the
-        # kind of help and the time (no words, no room) and carry on.
+        # Keep only the kind of help and the time (no words, no room).
         print("[connect-direct] visit could not be prepared:", str(e)[:160])
-        entry = {"id": rid, "ts": time.time(), "when": time.strftime("%Y-%m-%d %H:%M:%S"), "kind": kind,
-                 "pro": pro or "unspecified", "role": role, "word": word, "room": None,
-                 "summary_state": "withheld"}
+        entry = {"id": rid, "ts": time.time(), "ring_at": time.time(), "when": time.strftime("%Y-%m-%d %H:%M:%S"),
+                 "kind": kind, "pro": pro or "unspecified", "role": role, "roles_tried": [role] if role else [],
+                 "side": side, "word": word, "room": None, "summary_state": "withheld"}
         visit_pass, guest_url = None, None
+        try:
+            _cd_note_event("visit_prepare_failed", role)
+        except Exception:
+            pass
+    providers_told = 0
     if _il_test:
         # TEST request: kept only in the Test Lab's own log. Never in the real
-        # connect log, never credited to partners, never rings a provider.
+        # connect log, never credited to partners, never rings anyone.
         try:
             _test_lab_log_connect(entry)
         except Exception as e:
@@ -27924,69 +28141,20 @@ def connect_request():
         # PARTNER PORTAL: credit a 'transfer' to every ACTIVE partner whose side
         # and role cover this need — counts only, never any user text or summary.
         _partner_write_transfers(kind, pro)
-    # FOUNDER ALERT (rebuilt Dec 2026): a real Pushover emergency alert AND a
-    # real phone call with a spoken 3-digit code. Counted as SEEN only when a
-    # person proves it (Acknowledge in Pushover, or the code typed on the
-    # call). A Test Lab request rings only if the founder ticked the box, and
-    # is then marked TEST everywhere. No visitor words are ever sent out.
-    alert = None
-    _ring_test = _il_test and request.headers.get("X-IL-Test-Ring") == "1"
-    if (not _il_test) or _ring_test:
-        try:
-            alert = _founder_alert_start("lab" if _il_test else "real", rid=rid, pro=pro or "person",
-                                         side=kind, room_url=entry.get("room"), test_code=_il_code,
-                                         word=word)
-        except Exception as e:
-            print("[founder-alert] could not start:", str(e)[:160])
-            alert = None
-    # DIRECT PATH (Dec 24 2026): at the same moment, every vetted provider on
-    # call in the role this person chose is told, with no visitor words: they
-    # see it in their portal, and those with a Pushover key get a phone alert.
-    # The first to accept meets the person; the founder stays the backup.
-    providers_told = 0
-    if not _il_test:
+        # DIRECT PATH: every vetted provider on call in this role is told, with
+        # no visitor words: they see it in their portal, and those with a
+        # Pushover key get a phone alert. The first to accept meets the person.
         try:
             providers_told = _cd_ring(entry)
         except Exception as e:
             print("[connect-direct] could not tell providers:", str(e)[:160])
-    # ntfy stays as an EXTRA push only. It can never turn a sign green and it
-    # never carries the visitor's own words.
-    topic = os.environ.get("NTFY_TOPIC", "").strip()
-    notified = False
-    if not ((not _il_test) or _ring_test):
-        topic = ""
-    if topic:
-        try:
-            import urllib.request as _ur
-            base = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
-            brief_link = base + "/responder/" + rid
-            if _il_test:
-                body_txt = (f"THIS IS A TEST. No real person is waiting.\n\n"
-                            f"Test person {_il_code} wants: {pro or 'help'} ({kind})\n\n"
-                            f"Briefing: {brief_link}")
-                hdrs = {"Title": f"TEST {_il_code}: {pro or 'someone'}", "Priority": "default",
-                        "Tags": "test_tube", "Click": brief_link}
-            else:
-                body_txt = (f"Wants: {pro or 'help'} ({kind})\n\n"
-                            + (f"Their word: {word.upper()}\n\n" if word else "")
-                            + f"Open the briefing, then join: {brief_link}")
-                hdrs = {"Title": f"InnerLight: {pro or 'someone'} is waiting", "Priority": "urgent",
-                        "Tags": "rotating_light", "Click": brief_link}
-            req = _ur.Request("https://ntfy.sh/" + topic, data=body_txt.encode("utf-8"), headers=hdrs)
-            _ur.urlopen(req, timeout=8)
-            notified = True
-        except Exception as e:
-            print("[InnerLight] ntfy extra push failed:", str(e)[:120])
-            notified = False
-    out = {"status": "ok", "room": guest_url, "notified": notified, "visit": visit_pass,
+            try:
+                _cd_note_event("provider_alert_failed", role)
+            except Exception:
+                pass
+    out = {"status": "ok", "room": guest_url, "notified": False, "visit": visit_pass,
            "room_pending": not bool(guest_url), "direct": bool(providers_told), "word": word,
            "role_label": dict((r, l) for _s, r, l in _PROVIDER_ROLES).get(role, "") if providers_told else ""}
-    if alert:
-        # The Answer Bridge: the page asks /api/alert/status/<alert> for what
-        # really happened, and shows the same word the responder sees.
-        out["alert"] = alert["pid"]
-        out["word"] = alert["word"]
-        out["alert_state"] = alert["state"]
     if _il_test:
         out["rid"] = rid
         out["test"] = True
@@ -28024,75 +28192,18 @@ def _connect_role_for(role, pro, kind):
 
 @app.route("/responder/<rid>")
 def responder_brief(rid):
-    if not _has_admin_access():
-        return render_template_string(LOGIN_PAGE), 200
-    try:
-        with open(_CONNECT_FILE) as f:
-            log = json.load(f)
-    except Exception:
-        log = []
-    match = next((c for c in log if c.get("id") == rid), None)
-    if not match:
-        try:
-            match = _test_lab_find_connect(rid)   # a Crisis Test Lab request
-        except Exception:
-            match = None
-    if not match:
-        return "<h2 style='font-family:Arial;padding:40px;'>That request was not found.</h2>", 404
-    # Dec 24 2026: the words are opened from their AHP seal only here, for
-    # the signed-in responder, and the responder gets their own one-time pass
-    # into the private room (never the visitor's link).
-    _words, _note = _cd_words(match)
-    summary_html = (_words or _note).replace("&", "&amp;").replace("<", "&lt;").replace("\n", "<br>")
-    try:
-        _room_link = _cd_link(rid, "responder")
-    except Exception:
-        _room_link = None
-    _accepted = ""
-    if match.get("accepted_by"):
-        _accepted = ("An on-call " + (dict((r, l) for _s, r, l in _PROVIDER_ROLES).get(match.get("role"), "professional")).lower()
-                     + " accepted this person at " + time.strftime("%H:%M", time.localtime(float(match.get("accepted_at") or 0)))
-                     + ". You are the backup.")
-    try:
-        _al = _founder_alert_find_rid(rid)
-    except Exception:
-        _al = None
-    word = (_al or {}).get("word", "") or match.get("word", "")
-    _brief_html = render_template_string("""
-<!doctype html><html><head><title>Responder Briefing — InnerLight</title>
-<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
- body{font-family:Arial;margin:0;padding:22px;color:#1e293b;
-      background:linear-gradient(160deg,#0f2447,#14346b 40%,#f8fafc 40.5%);}
- h1{color:#fff;font-size:20px;margin:0 0 4px;} .sub{color:#c7d6f5;font-size:13px;margin-bottom:18px;}
- .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(15,36,71,0.18);margin-bottom:16px;}
- .badge{display:inline-block;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:999px;
-        padding:5px 14px;font-size:13px;font-weight:700;margin-bottom:6px;}
- .why{font-size:16px;line-height:1.7;color:#1e293b;white-space:pre-wrap;}
- .join{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#1d4ed8,#7c3aed);color:#fff;
-       padding:16px 34px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;}
- .meta{font-size:12.5px;color:#64748b;margin-top:10px;}
-</style></head><body>
-<h1>Someone is waiting for you</h1>
-<div class="sub">Read this first — then join. They should never have to explain from zero.</div>
-<div class="card">
- <div class="badge">Wants: {{ pro }} &middot; {{ kind }} &middot; {{ when }}</div>
- {% if word %}<div style="font-size:15px;margin:8px 0 2px;">Their word: <b style="font-size:20px;letter-spacing:1px;color:#6d28d9;">{{ word|upper }}</b> &mdash; they see the same word, so you both know you found each other.</div>{% endif %}
- <h2 style="font-size:15px;color:#1e3a8a;margin:10px 0 6px;">Why they reached out</h2>
- <div class="why">{{ summary_html|safe }}</div>
-</div>
-<div class="card" style="text-align:center;">
- {% if accepted %}<div class="meta" style="font-size:14px;color:#047857;margin-bottom:10px;">{{ accepted }}</div>{% endif %}
- {% if room %}<a class="join" href="{{ room }}" target="_blank" rel="noopener">Join the video now</a>
- <div class="meta">Private room for this person only. This link is yours alone. You already know why they're here.</div>
- {% else %}<div class="meta" style="font-size:14px;">The private video room is still being made. Refresh this page in a moment and your own link will be here.</div>{% endif %}
-</div>
-</body></html>""", pro=(("TEST · " if match.get("test") else "") + str(match.get("pro") or "")), kind=match.get("kind"), when=match.get("when"),
-    room=_room_link, summary_html=summary_html, word=word, accepted=_accepted)
-    _brief_resp = make_response(_brief_html)
-    _brief_resp.headers["Cache-Control"] = "no-store"
-    _brief_resp.headers["Referrer-Policy"] = "no-referrer"
-    return _brief_resp
+    """RETIRED (Dec 24 2026). There is no responder and no founder briefing:
+    a person's words go only to the provider who accepts their visit. This
+    page never reads the connect log and never shows any words or room
+    link, for anyone, signed in or not."""
+    r = make_response("<!doctype html><html><head><meta name='robots' content='noindex,nofollow'>"
+                      "<title>InnerLight</title></head><body style='font-family:Georgia,serif;max-width:560px;"
+                      "margin:80px auto;padding:0 18px;color:#14231f;'><h2>This page is retired</h2>"
+                      "<p>Requests for a person now go only to the on-call provider who accepts them. "
+                      "Their words and their room are never shown here.</p></body></html>", 410)
+    r.headers["Cache-Control"] = "no-store"
+    r.headers["Referrer-Policy"] = "no-referrer"
+    return r
 
 # ============ RESILIENT HANDOFF DESTINATIONS ============
 # Every critical handoff has an ordered chain of ways in. Before a person is
@@ -29451,7 +29562,7 @@ def admin_connects():
         for i in range(14):
             k, pro = R.choice(kinds)
             sims.append({"when": time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() - i * 5400)),
-                         "kind": k, "pro": pro, "room": "#", "summary": "(simulated request \u2014 synthetic, never used in research)"})
+                         "kind": k, "pro": pro, "room": "", "state": "sent", "summary": "(simulated request \u2014 synthetic, never used in research)"})
         for c in sims:
             c["when_pt"] = live_now.server_when_to_pacific(c["when"])
         return jsonify({"connects": sims, "SIMULATED": True})
@@ -29460,24 +29571,33 @@ def admin_connects():
             log = json.load(f)
     except Exception:
         log = []
+    # Dec 24 2026 (the founder's rule: nobody in between): this list shows
+    # only non-identifying facts: when, the kind of help, the role asked for,
+    # and what happened (sent, accepted, connected, no answer). Never any
+    # words, never a room or a link, never a visit id, never a provider.
+    _labels = dict((r, l) for _s, r, l in _PROVIDER_ROLES)
+    _states = {"connected": "Connected: the person and the provider were both in the room.",
+               "accepted": "Accepted by an on-call provider.",
+               "no_answer": "No one in that role answered.",
+               "sent": "Sent to the on-call providers in that role."}
     out = []
+    now = time.time()
     for c in reversed(log):
-        if isinstance(c, dict):
-            c = dict(c)
-            c["when_pt"] = live_now.server_when_to_pacific(c.get("when", ""))
-            # Dec 24 2026: words stay sealed in this list. The briefing page
-            # opens them for the signed-in responder, with their own room pass.
-            st = c.get("summary_state")
-            for k in ("summary_sealed", "pass_hash", "visitor_uid", "responder_uid", "provider_uid",
-                      "guest_room", "responder_room"):
-                c.pop(k, None)
-            c["summary"] = ("Sealed with InnerLight's own encryption. Open the briefing to read it." if st == "sealed"
-                            else "Not kept: the encryption key was not set on the server." if st == "withheld"
-                            else ("Sealed. Open the briefing to read it." if c.get("summary") else ""))
-            c["room"] = "/responder/" + str(c.get("id", ""))
-            if c.get("accepted_by"):
-                c["summary"] += " Accepted by an on-call provider."
-        out.append(c)
+        if not isinstance(c, dict):
+            continue
+        if c.get("provider_seen_at") and c.get("visitor_seen_at"):
+            st = "connected"
+        elif c.get("accepted_by"):
+            st = "accepted"
+        elif now - float(c.get("ring_at") or c.get("ts") or now) >= 120:
+            st = "no_answer"
+        else:
+            st = "sent"
+        role = c.get("role") or ""
+        out.append({"when": c.get("when", ""), "when_pt": live_now.server_when_to_pacific(c.get("when", "")),
+                    "kind": c.get("kind", ""), "role": role, "pro": _labels.get(role, "a professional"),
+                    "state": st, "summary": _states[st], "room": "",
+                    "moved": bool(c.get("rerouted"))})
     return jsonify({"status": "ok", "connects": out})
 
 @app.route("/api/admin/reaches")
@@ -30552,8 +30672,11 @@ function logSession(){
     people_seen:parseInt(document.getElementById('people').value,10)||1,
     session_note:document.getElementById('note').value, billing_notes:document.getElementById('billing').value
   })}).then(function(r){return r.json();}).then(function(d){
-    if(d&&d.ok){ var ok=document.getElementById('log-ok'); ok.style.display='inline'; setTimeout(function(){ok.style.display='none';},2500);
+    var ok=document.getElementById('log-ok');
+    if(!ok.getAttribute('data-ok')) ok.setAttribute('data-ok', ok.textContent);
+    if(d&&d.ok){ ok.textContent=ok.getAttribute('data-ok'); ok.style.display='inline'; setTimeout(function(){ok.style.display='none';},2500);
       document.getElementById('note').value=''; document.getElementById('billing').value=''; document.getElementById('people').value='1'; }
+    else if(d&&d.message){ ok.textContent=d.message; ok.style.display='inline'; }
   });
 }
 </script></body></html>"""
@@ -30648,6 +30771,10 @@ def admin_provider_issue():
             conn.commit()
         finally:
             conn.close()
+    try:
+        _cd_note_oncall(pid, "", False)     # a new code starts off call
+    except Exception:
+        pass
     return jsonify({"ok": True, "code": code, "url": "/provider/" + code, "org": prov["org"]})
 
 def _portal_provider():
@@ -30753,6 +30880,11 @@ def provider_toggle():
                 pass
         finally:
             conn.close()
+    # On-call hours for the end-of-day report: role key and times only.
+    try:
+        _cd_note_oncall(prov["id"], prov["role"], bool(online))
+    except Exception:
+        pass
     return jsonify({"ok": True, "online": bool(online)})
 
 @app.route("/api/provider/log", methods=["POST"])
@@ -30765,13 +30897,24 @@ def provider_log():
         people = max(1, min(50, int(data.get("people_seen", 1))))
     except Exception:
         people = 1
-    billing = str(data.get("billing_notes", ""))[:800]
-    note = str(data.get("session_note", ""))[:800]
+    billing = str(data.get("billing_notes", ""))[:800].strip()
+    note = str(data.get("session_note", ""))[:800].strip()
+    # SECURITY GAP 9 (Dec 24 2026): session notes and billing notes are sealed
+    # with AHP before they are stored. The count of people seen stays plain.
+    # Session notes are deleted after 30 days; billing notes are kept (sealed)
+    # because payers may need them. With no AHP secret, no text is stored.
+    try:
+        billing_s = _cd_seal_db(billing, "provider-billing-v1:" + str(prov["id"]))
+        note_s = _cd_seal_db(note, "provider-note-v1:" + str(prov["id"]))
+    except Exception:
+        return jsonify({"ok": False, "message": "Your notes were not saved, because InnerLight's encryption key "
+                        "is not set on the server, and notes are never stored without it. The count of people "
+                        "you saw can be saved without notes."}), 409
     with _ONCALL_LOCK:
         conn = _portal_db()
         try:
             conn.execute("INSERT INTO provider_sessions (provider_id, seen_at, people_seen, billing_notes, session_note) "
-                         "VALUES (?,?,?,?,?)", (prov["id"], utc_now(), people, billing, note))
+                         "VALUES (?,?,?,?,?)", (prov["id"], utc_now(), people, billing_s, note_s))
             conn.commit()
         finally:
             conn.close()
@@ -30799,6 +30942,11 @@ def provider_feedback_submit():
     if not pid:
         return jsonify({"error": "not accepted", "reason": _why}), (409 if _why == "already" else 403)
     comment = _partner_scrub(data.get("comment", ""), 300).strip()
+    # A comment is the person's own words: sealed with AHP, or not kept.
+    try:
+        comment = _cd_seal_db(comment, "provider-feedback-v1:" + str(pid))
+    except Exception:
+        comment = None
     with _ONCALL_LOCK:
         conn = _portal_db()
         try:

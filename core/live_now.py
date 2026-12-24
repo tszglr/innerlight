@@ -65,9 +65,9 @@ def live_action(active: list, roles_on: int, reaches: list, now: float | None = 
 
     if recent and not roles_on:
         return done("red",
-                    "Someone asked for a person %s, and no one is on call." % ago,
-                    "They are being shown 988 and the other free lines. If you can take a handoff now, "
-                    "turn on your role in On call right now.",
+                    "Someone asked for a person %s, and no provider is on call." % ago,
+                    "Nothing was sent and no one was paged; they are being shown 988, 911 and 211. "
+                    "It will be counted in your end-of-day report.",
                     "sec-oncall")
     if recent:
         return done("amber",
@@ -85,7 +85,7 @@ def live_action(active: list, roles_on: int, reaches: list, now: float | None = 
     if n and not roles_on:
         return done("amber",
                     "%d %s here and no one is on call." % (n, _plural(n, "person is", "people are")),
-                    "Nothing is wrong yet. If you can take a handoff, turn on your role in On call right now.",
+                    "Nothing is wrong yet. If someone asks for a person, they are shown 988, 911 and 211.",
                     "sec-oncall")
     if n:
         return done("green",

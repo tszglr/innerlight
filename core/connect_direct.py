@@ -1,61 +1,60 @@
 """CONNECT DIRECT (Dec 24 2026): the direct, sealed path from a person who asks
-for a live human to the on-call professional who answers.
+for a live human to the on-call professional who answers. Nobody stands in
+between.
 
-Why this was built (a rebuild of the connect path, not a patch)
----------------------------------------------------------------
-Before this file, a request for a person:
-  * kept the visitor's words in the connect log as plain text,
-  * opened a PUBLIC video room (anyone with the address could walk in), with a
-    free public-room service as the fallback, and the same address was handed
-    to the visitor and to the responder,
-  * paged only the founder; on-call providers were never told anyone was
-    waiting, and never saw the summary the person chose to share,
-  * counted "in the room" as "two people are in the room", whoever they were.
+The founder's rule, in his own words, is absolute: "there is never a liason
+to the provider it is just directly to the provider no intermediary person"
+and "I will never jump on a call or allow anyone to be in in between for my
+clients that is an absolute violation of my users privacy". He also said:
+"you can notify me at the end of the day in a report not every call".
 
-What it does now
-----------------
-1. SEALED WORDS. The words a person chooses to send (their own words, what
-   they clarified, what they added) are sealed with AHP (the Axiom Harmony
-   Protocol, InnerLight's own encryption) before anything is written to disk.
-   They are opened only when shown to the person who answers: the founder on
-   the briefing page, or the provider who accepted that one visit. If the AHP
-   data secret is not set, the words are NOT stored at all (only the kind of
-   help, the time and the room), because plain text on disk is never allowed.
-   Every record is deleted after 30 days.
-2. PRIVATE ROOMS, ONE PASS PER PERSON. Rooms are private, expire after 3 hours
-   and hold at most 3 people. Each person (visitor, InnerLight responder,
-   provider) gets their own one-time pass (a meeting token) with their own
-   random user id, so no two people ever share a link. Passes are made when
-   needed and kept only in memory, never on disk. There is no public-room
-   fallback: if the video service cannot make a room, the request still rings
-   everyone, and the person is told plainly that their room is being made.
-3. A DIRECT PATH TO ON-CALL PROVIDERS. Every vetted provider who is on call in
-   the role the person chose sees the request in their portal, and those who
-   added a Pushover key get a phone alert at once. The alert carries no
-   visitor words: only the kind of help, the matching word and a link to the
-   accept page, which needs the provider's own sign-in. The first provider who
-   accepts gets the visit; everyone else sees "already answered, thank you".
-   The founder is alerted exactly as before, at the same moment, as backup.
-4. "IN THE ROOM" IS PROOF, NOT A COUNT. The room counts as joined only when
-   the user id of the responder or provider who answered is present.
-5. RATINGS ONLY FROM A REAL VISIT. A rating needs the visitor's own visit pass,
-   from a visit where both the visitor and that provider were in the room, and
-   is accepted once per visit.
+What it does
+------------
+1. DIRECT ONLY. A request for a person goes only to vetted providers who are
+   on call in the role the person chose. Nobody else is told per request: no
+   founder alert, no founder briefing, no join link for anyone else. If no
+   one in that role is on call, no request is made at all and no one is
+   paged; the person is shown the free lines (988, 911, 211) instead.
+2. SEALED WORDS. The words a person chooses to send are sealed with AHP (the
+   Axiom Harmony Protocol, InnerLight's own encryption) before anything is
+   written to disk, and are opened only on the visit page of the provider
+   who accepted that one visit. If the AHP data secret is not set, the words
+   are not stored at all. Every record is deleted after 30 days.
+3. PRIVATE ROOM FOR TWO. Rooms are private, expire after 3 hours and hold at
+   most 2 people: the person and the provider who accepted. Each gets their
+   own one-time pass with their own random user id. Passes are kept only in
+   memory. There is no public-room fallback.
+4. FIRST ACCEPT WINS. Every eligible provider sees the request in their
+   portal, and those who added a Pushover key get a phone alert with no
+   visitor words. The first to accept gets the visit.
+5. NO ANSWER. After 2 minutes with no accept, the person is told plainly that
+   no one in that role is free right now, shown 988 / 911 / 211, and offered
+   to ring another role on the same side that is on call, directly again.
+6. "IN THE ROOM" IS PROOF: the accepting provider's own user id is present.
+7. RATINGS ONLY FROM A REAL VISIT, once.
+8. ONE REPORT A DAY to the founder (default 9 PM US/Pacific, a setting):
+   counts only, never words, names, provider names or links. Sent by
+   Pushover with the founder's own settings, shown on The Watch, and
+   remembered so a restart never sends it twice.
 
-Every outside call goes through HTTP["fn"] (video service) or the founder
-alert's own HTTP hook (Pushover), so tests replace them and never touch a real
-service.
+Every outside call goes through HTTP["fn"] (video service) or PUSH["fn"]
+(Pushover), so tests replace them and never touch a real service.
 
 Keys this reads (set by the founder in the hosting dashboard, never in code):
   AHP_DATA_SECRET (and AHP_PEPPER, used automatically by AHP when present)
-  DAILY_API_KEY, PUSHOVER_APP_TOKEN, PUBLIC_BASE_URL
+  DAILY_API_KEY, PUSHOVER_APP_TOKEN, PUSHOVER_USER_KEY (the founder's own,
+  used only for the daily report), PUBLIC_BASE_URL,
+  CONNECT_REPORT_TIME (HH:MM, default 21:00), CONNECT_REPORT_TZ
+  (default America/Los_Angeles)
 """
 
+import fcntl
 import hashlib
 import hmac
 import json
 import os
 import secrets
+import sqlite3
 import threading
 import time
 import urllib.error
@@ -63,21 +62,40 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+try:
+    from zoneinfo import ZoneInfo
+except Exception:  # pragma: no cover
+    ZoneInfo = None
+
 RETENTION_S = 30 * 24 * 60 * 60      # every record is deleted after 30 days
 ROOM_LIFE_REAL_S = 3 * 60 * 60       # a real room lasts 3 hours, then everyone is ejected
 ROOM_LIFE_TEST_S = 2 * 60 * 60
-MAX_PEOPLE = 3                       # visitor, responder, provider
+MAX_PEOPLE = 2                       # the person and the provider who accepted: nobody else
 ACCEPT_WINDOW_S = ROOM_LIFE_REAL_S   # a provider can accept while the room can still exist
 VISIT_VIEW_S = 12 * 60 * 60          # the accepting provider can reread the summary this long
+NO_ANSWER_S = 2 * 60                 # after this long with no accept, say so and offer other doors
 ROOM_RETRY_S = 20                    # try again to make a missing room at most this often
 PRESENCE_EVERY_S = 8                 # ask the video service who is in the room at most this often
 PRUNE_EVERY_S = 6 * 60 * 60
+REPORT_EVERY_S = 60                  # how often the daily report clock is checked
+STATS_KEEP_S = 90 * 24 * 60 * 60     # counts (never words) kept for 90 days
 LOG_KEEP = 300                       # newest records kept (and never older than 30 days)
 SEAL_SCOPE = "connect-handoff-v1"
 PUSH_SCOPE = "provider-pushover-v1"
+NOTE_SCOPE = "provider-note-v1"
+BILL_SCOPE = "provider-billing-v1"
+FEEDBACK_SCOPE = "provider-feedback-v1"
+SEALED_PREFIX = "ahp1:"              # a sealed note in the database starts with this
+REPORT_TIME_DEFAULT = "21:00"
+REPORT_TZ_DEFAULT = "America/Los_Angeles"
 
 LABEL_VISITOR = "Guest"
-LABEL_RESPONDER = "InnerLight responder"
+
+# Calm, easy-to-say words. One is shown to the person waiting and to the
+# provider who accepts, so both know they found the right person.
+WORDS = ["river", "cedar", "harbor", "lantern", "meadow", "willow", "summit",
+         "anchor", "garden", "beacon", "orchard", "island", "maple", "compass",
+         "sparrow", "valley", "ember", "breeze", "pebble", "clover"]
 
 
 def _env(k):
@@ -115,6 +133,30 @@ def _real_http(method, path, body=None, timeout=8):
 HTTP = {"fn": _real_http}
 
 
+# ---------------------------------------------------------------- Pushover HTTP
+def _real_push(form, timeout=10):
+    data = urllib.parse.urlencode(form).encode("utf-8")
+    req = urllib.request.Request("https://api.pushover.net/1/messages.json", data=data, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read().decode("utf-8") or "{}")
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read().decode("utf-8") or "{}")
+        except Exception:
+            return e.code, {}
+    except Exception as e:
+        return 0, {"error": str(e)[:160]}
+
+
+PUSH = {"fn": _real_push}
+
+
+def _push(form):
+    code, body = PUSH["fn"](form)
+    return code == 200 and isinstance(body, dict) and body.get("status") == 1
+
+
 def _daily(method, path, body=None):
     return HTTP["fn"](method, path, body)
 
@@ -124,7 +166,7 @@ def video_on():
 
 
 def make_room(name, life_s):
-    """A PRIVATE room: only someone holding a pass for it can enter."""
+    """A PRIVATE room for two: only someone holding a pass for it can enter."""
     if not video_on():
         return None
     exp = int(time.time()) + int(life_s)
@@ -146,13 +188,11 @@ def make_room(name, life_s):
     return None
 
 
-def make_pass(room_name, uid, label, owner, exp):
+def make_pass(room_name, uid, label, exp):
     """One meeting token for one person. The name shown in the room is a role
-    label only, never a visitor's name."""
+    label only, never a visitor's name. Nobody is the room's owner."""
     props = {"room_name": room_name, "exp": int(exp), "eject_at_token_exp": True,
              "user_name": label, "user_id": uid}
-    if owner:
-        props["is_owner"] = True
     code, info = _daily("POST", "/meeting-tokens", {"properties": props})
     if code == 200 and info.get("token"):
         return str(info["token"])
@@ -175,21 +215,96 @@ def present_ids(room_name):
     return out
 
 
+# ---------------------------------------------------------------- report clock
+def report_zone():
+    name = _env("CONNECT_REPORT_TZ") or REPORT_TZ_DEFAULT
+    if ZoneInfo is not None:
+        try:
+            return ZoneInfo(name)
+        except Exception:
+            pass
+        try:
+            return ZoneInfo(REPORT_TZ_DEFAULT)
+        except Exception:
+            pass
+    return timezone(timedelta(hours=-8))
+
+
+def parse_hhmm(t):
+    try:
+        h, m = str(t or "").strip().split(":")
+        h, m = int(h), int(m)
+        if 0 <= h <= 23 and 0 <= m <= 59:
+            return h, m
+    except Exception:
+        pass
+    return None
+
+
+def report_moment(now, hhmm):
+    """(day label, report time as a timestamp) for the newest report time that
+    is not after `now`."""
+    tz = report_zone()
+    h, m = parse_hhmm(hhmm) or parse_hhmm(REPORT_TIME_DEFAULT)
+    local = datetime.fromtimestamp(now, tz)
+    at = local.replace(hour=h, minute=m, second=0, microsecond=0)
+    if at > local:
+        at = (local - timedelta(days=1)).replace(hour=h, minute=m, second=0, microsecond=0)
+    return at.strftime("%Y-%m-%d"), at.timestamp()
+
+
+def _fmt_role_counts(d, labels):
+    return ", ".join("%s %d" % (labels.get(k, k or "no role picked"), v)
+                     for k, v in sorted(d.items(), key=lambda kv: (-kv[1], kv[0])) if v)
+
+
+def report_text(rep, labels):
+    """The plain words of one daily report. Counts only."""
+    c = rep.get("counts") or {}
+    lines = ["People who asked for a person: %d" % c.get("requests", 0)]
+    if c.get("requests_by_role"):
+        lines.append("  by role: " + _fmt_role_counts(c["requests_by_role"], labels))
+    lines.append("Connected (person and provider both in the room): %d" % c.get("connected", 0))
+    lines.append("Accepted by a provider: %d" % c.get("accepted", 0))
+    lines.append("No one in that role answered: %d" % c.get("no_answer", 0))
+    lines.append("No provider in that role was on call (nothing sent): %d" % c.get("none_on_call", 0))
+    if c.get("none_on_call_by_role"):
+        lines.append("  by role: " + _fmt_role_counts(c["none_on_call_by_role"], labels))
+    lines.append("Moved to another on-call role at the person's choice: %d" % c.get("rerouted", 0))
+    avg = c.get("avg_minutes_to_accept")
+    lines.append("Average minutes to accept: " + ("%.1f" % avg if avg is not None else "none accepted"))
+    hrs = c.get("oncall_hours_by_role") or {}
+    lines.append("Provider on-call hours: " + (", ".join("%s %.1f" % (labels.get(k, k), v)
+                                                       for k, v in sorted(hrs.items()) if v > 0) or "none"))
+    rc, ra = c.get("ratings", 0), c.get("rating_average")
+    lines.append("Ratings: %d" % rc + (" (average %.1f of 5)" % ra if rc and ra is not None else ""))
+    er = c.get("errors") or {}
+    lines.append("Problems: " + (", ".join("%s %d" % (k.replace("_", " "), v) for k, v in sorted(er.items()) if v)
+                                 or "none"))
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- the module
 def register(app, G):
-    from flask import jsonify, request, session, redirect, render_template_string, make_response
-
-    import founder_alert as _fa
+    from flask import jsonify, request, session, redirect, make_response
 
     FILE_KEY = "_CONNECT_FILE"
     LOCK = G["_CONNECT_LOCK"]
-    PASSES = {}            # (rid, who) -> (link, exp)   memory only, never written
+    PASSES = {}            # (rid, who, uid) -> (link, exp)   memory only, never written
     PRESENCE_AT = {}       # rid -> last time the room was asked
     ROLE_LABEL = {r: l for _s, r, l in G["_PROVIDER_ROLES"]}
     ROLE_SIDE = {r: s for s, r, _l in G["_PROVIDER_ROLES"]}
+    STATS_LOCK = threading.Lock()
 
     def _file():
         return G[FILE_KEY]
+
+    def _stats_file():
+        return G.get("_CONNECT_STATS_FILE") or os.path.join(os.path.dirname(_file()) or ".",
+                                                            "innerlight_connect_stats.json")
+
+    def _now_iso():
+        return datetime.now(timezone.utc).isoformat()
 
     # ------------------------------------------------------------ sealing
     def seal_text(text, scope=SEAL_SCOPE):
@@ -212,6 +327,27 @@ def register(app, G):
             print("[connect-direct] a sealed record could not be opened:", str(e)[:100], flush=True)
             return None
 
+    def seal_db(text, scope):
+        """Text for a database column: sealed with AHP, or None when there is
+        no text. Raises ValueError when there is text but no AHP secret, so
+        plain text is never written."""
+        if text is None or str(text) == "":
+            return None
+        if not can_seal():
+            raise ValueError("no AHP secret")
+        return SEALED_PREFIX + json.dumps(seal_text(str(text), scope))
+
+    def open_db(value, scope):
+        if not value:
+            return ""
+        v = str(value)
+        if not v.startswith(SEALED_PREFIX):
+            return None                      # never treat plain text as sealed
+        return open_text(v[len(SEALED_PREFIX):], scope)
+
+    def is_sealed_db(value):
+        return (not value) or str(value).startswith(SEALED_PREFIX)
+
     def seal_entry_words(entry, summary):
         """Put the visitor's words into the entry sealed, or not at all."""
         entry.pop("summary", None)
@@ -223,22 +359,20 @@ def register(app, G):
         else:
             entry["summary_state"] = "withheld"
             print("[connect-direct] WARNING: AHP_DATA_SECRET is not set, so the person's words "
-                  "were NOT stored (kind of help, time and room only).", flush=True)
+                  "were NOT stored (kind of help and time only).", flush=True)
         return entry
 
     def entry_words(entry):
-        """(text, note) for the authorized person who is answering."""
+        """(text, note) for the provider who accepted this visit."""
         st = entry.get("summary_state")
         if entry.get("summary_sealed"):
             t = open_text(entry["summary_sealed"])
             if t is not None:
                 return t, ""
-            return "", "The words were sealed, but they cannot be opened right now (the encryption key on the server is missing or changed)."
+            return "", "The words were sealed, but they cannot be opened right now (the encryption key on the server is missing or changed). Ask them gently what they would like you to know."
         if st == "withheld":
             return "", "The person's words were not kept, because InnerLight's encryption key is not set on the server. Ask them gently what they would like you to know."
-        if entry.get("summary"):       # a record from before sealing (moved on start)
-            return str(entry["summary"]), ""
-        return "", "No summary was captured for this request."
+        return "", "No summary was captured for this request. Ask them gently what they would like you to know."
 
     # ------------------------------------------------------------ storage
     def _load():
@@ -258,6 +392,7 @@ def register(app, G):
             os.replace(tmp, _file())
         except Exception as e:
             print("[connect-direct] save failed:", str(e)[:120], flush=True)
+            note_event("save_failed")
 
     def _entry_ts(c):
         try:
@@ -308,12 +443,103 @@ def register(app, G):
                 return c
         return None
 
+    # ------------------------------------------------------------ counts (never words)
+    class _FileLock:
+        """One process at a time (the site may run more than one worker)."""
+        def __enter__(self):
+            STATS_LOCK.acquire()
+            try:
+                self.f = open(_stats_file() + ".lock", "a+")
+                fcntl.flock(self.f, fcntl.LOCK_EX)
+            except Exception:
+                self.f = None
+            return self
+
+        def __exit__(self, *a):
+            try:
+                if self.f:
+                    fcntl.flock(self.f, fcntl.LOCK_UN)
+                    self.f.close()
+            finally:
+                STATS_LOCK.release()
+
+    def _stats_load():
+        try:
+            with open(_stats_file()) as f:
+                d = json.load(f)
+        except Exception:
+            d = {}
+        if not isinstance(d, dict):
+            d = {}
+        d.setdefault("events", [])
+        d.setdefault("reports", {})
+        d.setdefault("settings", {})
+        if not d.get("started_at"):
+            d["started_at"] = time.time()      # counting starts now; no report for earlier days
+            _stats_save(d)
+        return d
+
+    def _stats_save(d):
+        cut = time.time() - STATS_KEEP_S
+        d["events"] = [e for e in d.get("events", []) if float(e.get("ts") or 0) >= cut][-20000:]
+        reps = d.get("reports", {})
+        for k in sorted(reps)[:-90]:
+            reps.pop(k, None)
+        tmp = _stats_file() + ".tmp"
+        try:
+            with open(tmp, "w") as f:
+                json.dump(d, f)
+            os.replace(tmp, _stats_file())
+        except Exception as e:
+            print("[connect-direct] counts save failed:", str(e)[:120], flush=True)
+
+    def note_event(kind, role="", n=1):
+        """Count one thing that happened. Only a kind, a role key and a time."""
+        try:
+            with _FileLock():
+                d = _stats_load()
+                d["events"].append({"ts": time.time(), "k": str(kind)[:24], "role": str(role or "")[:30],
+                                    "n": int(n)})
+                _stats_save(d)
+        except Exception as e:
+            print("[connect-direct] count failed:", str(e)[:100], flush=True)
+
+    # ------------------------------------------------------------ on-call hours
+    def _spans(conn):
+        conn.execute("CREATE TABLE IF NOT EXISTS provider_oncall_spans ("
+                     "id INTEGER PRIMARY KEY AUTOINCREMENT, provider_id INTEGER, role TEXT, "
+                     "start_ts REAL NOT NULL, end_ts REAL)")
+        return conn
+
+    def note_oncall(pid, role, online):
+        """A provider went on call (or off). Only the provider id, the role key
+        and the times are kept, so the report can add up hours by role."""
+        try:
+            with G["_ONCALL_LOCK"]:
+                conn = _spans(G["_portal_db"]())
+                try:
+                    open_row = conn.execute("SELECT id FROM provider_oncall_spans WHERE provider_id=? "
+                                            "AND end_ts IS NULL ORDER BY id DESC LIMIT 1", (int(pid),)).fetchone()
+                    now = time.time()
+                    if online and not open_row:
+                        conn.execute("INSERT INTO provider_oncall_spans (provider_id, role, start_ts) VALUES (?,?,?)",
+                                     (int(pid), str(role or ""), now))
+                    elif not online:
+                        conn.execute("UPDATE provider_oncall_spans SET end_ts=? WHERE provider_id=? AND end_ts IS NULL",
+                                     (now, int(pid)))
+                    conn.commit()
+                finally:
+                    conn.close()
+        except Exception as e:
+            print("[connect-direct] on-call hours:", str(e)[:100], flush=True)
+
     # ------------------------------------------------------------ 30-day deletion
     def prune():
-        """Delete every connect record, founder alert record and provider
-        session note older than 30 days. Also seal (or drop) any plain words
-        a record from before this change still holds."""
-        n = {"connect": 0, "alerts": 0, "notes": 0, "moved": 0}
+        """Delete every connect record and every provider session note older
+        than 30 days (and old founder alert records from before Dec 24 2026).
+        Seal any plain provider notes or rating comments left from before
+        sealing; with no AHP secret, plain ones are removed instead."""
+        n = {"connect": 0, "alerts": 0, "notes": 0, "moved": 0, "sealed": 0}
         with LOCK:
             log = _load()
             keep = _fresh(log)
@@ -322,7 +548,7 @@ def register(app, G):
                 if c.get("summary"):
                     seal_entry_words(c, str(c.get("summary")))
                     n["moved"] += 1
-                for k in ("guest_room", "responder_room"):
+                for k in ("guest_room", "responder_room", "responder_uid", "provider_name_full"):
                     c.pop(k, None)
             if n["connect"] or n["moved"] or keep != log:
                 _save(keep)
@@ -333,11 +559,35 @@ def register(app, G):
         try:
             cut = (datetime.now(timezone.utc) - timedelta(seconds=RETENTION_S)).isoformat()
             with G["_ONCALL_LOCK"]:
-                conn = G["_portal_db"]()
+                conn = _spans(G["_portal_db"]())
                 try:
                     cur = conn.execute("UPDATE provider_sessions SET session_note=NULL "
                                        "WHERE seen_at < ? AND session_note IS NOT NULL", (cut,))
                     n["notes"] = cur.rowcount or 0
+                    for r in conn.execute("SELECT id, provider_id, billing_notes, session_note FROM provider_sessions").fetchall():
+                        upd = {}
+                        for col, sc in (("session_note", NOTE_SCOPE), ("billing_notes", BILL_SCOPE)):
+                            v = r[col]
+                            if v and not is_sealed_db(v):
+                                try:
+                                    upd[col] = seal_db(v, sc + ":" + str(r["provider_id"]))
+                                except ValueError:
+                                    upd[col] = None
+                        if upd:
+                            conn.execute("UPDATE provider_sessions SET " + ", ".join(k + "=?" for k in upd)
+                                         + " WHERE id=?", tuple(upd.values()) + (r["id"],))
+                            n["sealed"] += 1
+                    for r in conn.execute("SELECT id, provider_id, comment FROM provider_feedback").fetchall():
+                        v = r["comment"]
+                        if v and not is_sealed_db(v):
+                            try:
+                                nv = seal_db(v, FEEDBACK_SCOPE + ":" + str(r["provider_id"]))
+                            except ValueError:
+                                nv = None
+                            conn.execute("UPDATE provider_feedback SET comment=? WHERE id=?", (nv, r["id"]))
+                            n["sealed"] += 1
+                    conn.execute("DELETE FROM provider_oncall_spans WHERE end_ts IS NOT NULL AND end_ts < ?",
+                                 (time.time() - STATS_KEEP_S,))
                     conn.commit()
                 finally:
                     conn.close()
@@ -358,12 +608,13 @@ def register(app, G):
         """Build (and for a real request, do not yet save) one visit record.
         Returns (entry, visit_pass, visitor_link)."""
         vpass = secrets.token_urlsafe(24)
-        entry = {"id": rid, "ts": time.time(), "when": time.strftime("%Y-%m-%d %H:%M:%S"),
+        now = time.time()
+        entry = {"id": rid, "ts": now, "ring_at": now, "when": time.strftime("%Y-%m-%d %H:%M:%S"),
                  "kind": kind, "pro": pro or "unspecified", "role": role or "",
+                 "roles_tried": [role] if role else [],
                  "side": "legal" if kind == "legal" else "clinical", "word": word,
                  "room": None, "room_name": room_name, "room_exp": 0,
                  "visitor_uid": "v-" + secrets.token_hex(8),
-                 "responder_uid": "r-" + secrets.token_hex(8),
                  "pass_hash": pass_hash(vpass)}
         if test:
             entry["test"] = True
@@ -374,6 +625,10 @@ def register(app, G):
             entry.update(room=rm["url"], room_name=rm["name"], room_exp=rm["exp"])
         else:
             entry["room_try_at"] = time.time()
+            if video_on() and not test:
+                note_event("room_service_down", role)
+            elif not test:
+                note_event("video_key_missing", role)
         link = None
         if entry["room"]:
             link = _mint(entry, "visitor")
@@ -401,10 +656,15 @@ def register(app, G):
                 if not x.get("room"):
                     x.update(room=rm["url"], room_name=rm["name"], room_exp=rm["exp"])
             update_entry(rid, put)
+        else:
+            note_event("room_service_down", e.get("role"))
         return find_entry(rid)
 
     def _mint(entry, who):
-        """The one link for one person. Kept in memory only."""
+        """The one link for one person (the visitor or the provider who
+        accepted). Kept in memory only. Nobody else ever gets a link."""
+        if who not in ("visitor", "provider"):
+            return None
         if not entry or not entry.get("room"):
             return None
         uid = entry.get(who + "_uid")
@@ -415,14 +675,11 @@ def register(app, G):
         if got and got[1] > time.time() + 60:
             return got[0]
         exp = int(entry.get("room_exp") or (time.time() + ROOM_LIFE_REAL_S))
-        if who == "visitor":
-            label, owner = LABEL_VISITOR, False
-        elif who == "responder":
-            label, owner = LABEL_RESPONDER, True
-        else:
-            label, owner = ROLE_LABEL.get(entry.get("role"), "Provider"), False
-        tok = make_pass(entry["room_name"], uid, label, owner, exp)
+        label = LABEL_VISITOR if who == "visitor" else ROLE_LABEL.get(entry.get("role"), "Provider")
+        tok = make_pass(entry["room_name"], uid, label, exp)
         if not tok:
+            if not entry.get("test"):
+                note_event("room_pass_failed", entry.get("role"))
             return None
         link = entry["room"] + "?t=" + urllib.parse.quote(tok)
         PASSES[key] = (link, exp)
@@ -432,7 +689,7 @@ def register(app, G):
         return link
 
     def link_for(rid, who):
-        e = ensure_room(rid) if who != "visitor" else find_entry(rid)
+        e = ensure_room(rid) if who == "provider" else find_entry(rid)
         return _mint(e, who)
 
     # ------------------------------------------------------------ presence (proof)
@@ -451,28 +708,18 @@ def register(app, G):
             return e
 
         def upd(x):
-            for who in ("visitor", "responder", "provider"):
+            for who in ("visitor", "provider"):
                 u = x.get(who + "_uid")
                 if u and u in ids and not x.get(who + "_seen_at"):
                     x[who + "_seen_at"] = now
-            x["answerer_here"] = any(x.get(w + "_uid") in ids for w in ("responder", "provider")
-                                     if x.get(w + "_uid"))
+            x["answerer_here"] = bool(x.get("provider_uid") and x["provider_uid"] in ids)
         if e.get("test"):
             return e
         _, e2 = update_entry(rid, upd)
         return e2 or e
 
     def answered_in_room(e):
-        return bool(e and (e.get("responder_seen_at") or e.get("provider_seen_at")))
-
-    def alert_extra(rid):
-        """For the founder alert's Answer Bridge: did a provider accept, and is
-        the person who answered really in the room (by their own user id)."""
-        e = check_presence(rid)
-        if not e:
-            return {}
-        return {"accepted": bool(e.get("accepted_by")), "accepted_role": e.get("role") if e.get("accepted_by") else "",
-                "in_room": answered_in_room(e)}
+        return bool(e and e.get("provider_seen_at"))
 
     # ------------------------------------------------------------ providers
     def _eligible(role):
@@ -491,9 +738,34 @@ def register(app, G):
                 conn.close()
         return [(int(r["pid"]), r["ps"]) for r in rows]
 
+    def roles_on_call(side=None):
+        """Role keys with at least one vetted provider on call right now."""
+        try:
+            with G["_ONCALL_LOCK"]:
+                conn = G["_portal_db"]()
+                try:
+                    rows = conn.execute(
+                        "SELECT DISTINCT v.role role FROM vetted_providers v "
+                        "JOIN provider_accounts a ON a.provider_id = v.id "
+                        "WHERE v.status='vetted' AND v.is_sample=0 AND a.online=1").fetchall()
+                finally:
+                    conn.close()
+        except Exception as e:
+            print("[connect-direct] on-call lookup failed:", str(e)[:120], flush=True)
+            return []
+        out = [r["role"] for r in rows if r["role"] in ROLE_SIDE]
+        if side:
+            sd = "legal" if side == "legal" else "clinical"
+            out = [r for r in out if ROLE_SIDE.get(r) == sd]
+        return out
+
+    def other_roles(e):
+        tried = set(e.get("roles_tried") or [e.get("role")])
+        return [r for r in roles_on_call(e.get("side")) if r not in tried]
+
     def ring_providers(entry):
         """Record who may accept, then ring each one who has a Pushover key.
-        No visitor words ever leave the site."""
+        No visitor words ever leave the site. Returns how many were told."""
         if entry.get("test"):
             return 0
         try:
@@ -505,11 +777,13 @@ def register(app, G):
             return 0
         pids = [p for p, _ in el]
         update_entry(entry["id"], lambda x: x.update(eligible=pids))
+        _ring_keyed(entry["id"], entry.get("role"), entry.get("kind"), entry.get("word"), el)
+        return len(pids)
+
+    def _ring_keyed(rid, role, kind, word, el):
         keyed = [(p, s) for p, s in el if s]
         if keyed and _env("PUSHOVER_APP_TOKEN"):
-            threading.Thread(target=_ring_now, args=(entry["id"], entry.get("role"), entry.get("kind"),
-                                                     entry.get("word"), keyed), daemon=True).start()
-        return len(pids)
+            threading.Thread(target=_ring_now, args=(rid, role, kind, word, keyed), daemon=True).start()
 
     def _ring_now(rid, role, kind, word, keyed):
         label = ROLE_LABEL.get(role, "professional")
@@ -528,12 +802,17 @@ def register(app, G):
                                 "Their word is " + str(word or "").upper() + ". Open the link to accept. "
                                 "The first person to accept meets them."),
                     "priority": "1", "url": link, "url_title": "Open to accept"}
-            code, body = _fa._http("POST", "https://api.pushover.net/1/messages.json", form=form)
-            if code == 200 and isinstance(body, dict) and body.get("status") == 1:
+            try:
+                ok = _push(form)
+            except Exception:
+                ok = False
+            if ok:
                 sent += 1
             else:
                 failed += 1
         update_entry(rid, lambda x: x.update(rang=sent, ring_failed=failed))
+        if failed:
+            note_event("provider_alert_failed", role, failed)
         print("[connect-direct] %s: %d on-call provider(s) alerted, %d could not be" % (rid[:6], sent, failed), flush=True)
 
     def accept(rid, prov):
@@ -568,6 +847,42 @@ def register(app, G):
         res, _ = update_entry(rid, fn)
         return res or "no"
 
+    def reroute(vpass, role):
+        """At the person's own choice, after no one answered: ring another role
+        on the same side that is on call, directly again. Their sealed words
+        stay with the visit and go only to whoever accepts."""
+        e = find_by_pass(vpass)
+        if not e:
+            return "no visit", None
+        if role not in ROLE_SIDE or ROLE_SIDE[role] != e.get("side"):
+            return "bad role", None
+        el = _eligible(role)
+        if not el:
+            return "none", None
+        pids = [p for p, _ in el]
+
+        def fn(x):
+            if x.get("accepted_by"):
+                return "taken"
+            if time.time() - float(x.get("ring_at") or x.get("ts") or 0) < NO_ANSWER_S:
+                return "wait"
+            if role in (x.get("roles_tried") or []):
+                return "tried"
+            x["role"] = role
+            x["pro"] = ROLE_LABEL.get(role, role)
+            x["ring_at"] = time.time()
+            x.setdefault("roles_tried", []).append(role)
+            x["eligible"] = pids
+            x["rerouted"] = int(x.get("rerouted") or 0) + 1
+            x.pop("rang", None)
+            x.pop("no_answer_at", None)
+            return "ok"
+        res, e2 = update_entry(e["id"], fn)
+        if res == "ok":
+            note_event("rerouted", role)
+            _ring_keyed(e["id"], role, e2.get("kind"), e2.get("word"), el)
+        return res or "no visit", e2
+
     def claim_rating(vpass, provider_id=None):
         """A rating is accepted only with the visitor's own pass, from a visit
         where both the visitor and the accepting provider were really in the
@@ -591,13 +906,134 @@ def register(app, G):
         res, _ = update_entry(e["id"], fn)
         return res if res else (None, "no visit")
 
+    # ------------------------------------------------------------ the daily report
+    def report_time():
+        d = _stats_load()
+        t = (d.get("settings") or {}).get("time") or _env("CONNECT_REPORT_TIME") or REPORT_TIME_DEFAULT
+        return t if parse_hhmm(t) else REPORT_TIME_DEFAULT
+
+    def _ts_of_iso(s):
+        try:
+            t = datetime.fromisoformat(str(s))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            return t.timestamp()
+        except Exception:
+            return 0.0
+
+    def build_report(start, end):
+        """Counts only, for the time from `start` to `end`. Never any words,
+        names, provider names, room links or visit ids."""
+        log = [c for c in _load() if not c.get("test")]
+        made = [c for c in log if start <= _entry_ts(c) < end]
+        by_role = {}
+        for c in made:
+            r0 = (c.get("roles_tried") or [c.get("role") or ""])[0] or ""
+            by_role[r0] = by_role.get(r0, 0) + 1
+        acc = [c for c in log if c.get("accepted_at") and start <= float(c["accepted_at"]) < end]
+        waits = [max(0.0, float(c["accepted_at"]) - _entry_ts(c)) / 60.0 for c in acc]
+        connected = [c for c in made if c.get("provider_seen_at") and c.get("visitor_seen_at")]
+        no_answer = [c for c in made if not c.get("accepted_by") and end - float(c.get("ring_at") or _entry_ts(c)) >= NO_ANSWER_S]
+        d = _stats_load()
+        ev = [e for e in d.get("events", []) if start <= float(e.get("ts") or 0) < end]
+        none_by_role, errors, rerouted = {}, {}, 0
+        for e in ev:
+            k, n = e.get("k"), int(e.get("n") or 1)
+            if k == "none_on_call":
+                none_by_role[e.get("role") or ""] = none_by_role.get(e.get("role") or "", 0) + n
+            elif k == "rerouted":
+                rerouted += n
+            else:
+                errors[k] = errors.get(k, 0) + n
+        hours, ratings = {}, []
+        try:
+            with G["_ONCALL_LOCK"]:
+                conn = _spans(G["_portal_db"]())
+                try:
+                    for s in conn.execute("SELECT role, start_ts, end_ts FROM provider_oncall_spans "
+                                          "WHERE start_ts < ? AND (end_ts IS NULL OR end_ts > ?)", (end, start)).fetchall():
+                        a = max(start, float(s["start_ts"]))
+                        b = min(end, float(s["end_ts"]) if s["end_ts"] is not None else min(end, time.time()))
+                        if b > a:
+                            hours[s["role"]] = hours.get(s["role"], 0.0) + (b - a) / 3600.0
+                    for r in conn.execute("SELECT rating, created_at FROM provider_feedback").fetchall():
+                        if r["rating"] and start <= _ts_of_iso(r["created_at"]) < end:
+                            ratings.append(int(r["rating"]))
+                finally:
+                    conn.close()
+        except Exception as e:
+            print("[connect-direct] report lookup:", str(e)[:100], flush=True)
+            errors["report_lookup_failed"] = errors.get("report_lookup_failed", 0) + 1
+        return {"requests": len(made), "requests_by_role": by_role, "accepted": len(acc),
+                "connected": len(connected), "no_answer": len(no_answer),
+                "none_on_call": sum(none_by_role.values()), "none_on_call_by_role": none_by_role,
+                "rerouted": rerouted,
+                "avg_minutes_to_accept": (round(sum(waits) / len(waits), 1) if waits else None),
+                "oncall_hours_by_role": {k: round(v, 2) for k, v in hours.items()},
+                "ratings": len(ratings),
+                "rating_average": (round(sum(ratings) / len(ratings), 2) if ratings else None),
+                "errors": errors}
+
+    def maybe_send_report(now=None):
+        """Send the day's report once, at or after the report time. The day is
+        marked as claimed before sending, under a lock every worker shares, so
+        a restart or a second worker never sends it again. Returns the day
+        sent, or None."""
+        now = time.time() if now is None else now
+        hhmm = report_time()
+        day, at = report_moment(now, hhmm)
+        with _FileLock():
+            d = _stats_load()
+            if day in d["reports"] or at < float(d.get("started_at") or 0):
+                return None
+            counts = build_report(at - 24 * 3600, at)
+            rep = {"day": day, "from": at - 24 * 3600, "to": at, "time": hhmm, "counts": counts,
+                   "claimed_at": now, "push": "sending"}
+            d["reports"][day] = rep
+            _stats_save(d)
+        text = report_text(rep, ROLE_LABEL)
+        app_tok, user = _env("PUSHOVER_APP_TOKEN"), _env("PUSHOVER_USER_KEY")
+        if not (app_tok and user):
+            state = "not_set_up"
+        else:
+            try:
+                ok = _push({"token": app_tok, "user": user, "priority": "0",
+                            "title": "InnerLight daily report, " + day,
+                            "message": text[:1000]})
+            except Exception:
+                ok = False
+            state = "sent" if ok else "failed"
+        with _FileLock():
+            d = _stats_load()
+            r = d["reports"].get(day) or rep
+            r["push"] = state
+            r["sent_at"] = time.time()
+            d["reports"][day] = r
+            if state == "failed":
+                d["events"].append({"ts": time.time(), "k": "report_push_failed", "role": "", "n": 1})
+            _stats_save(d)
+        print("[connect-direct] daily report for %s: %s" % (day, state), flush=True)
+        return day
+
+    def _report_loop():
+        while True:
+            try:
+                maybe_send_report()
+            except Exception as e:
+                print("[connect-direct] report loop:", str(e)[:100], flush=True)
+            time.sleep(REPORT_EVERY_S)
+
     # ------------------------------------------------------------ exports
     G.update({"_cd_new_visit": new_visit, "_cd_append": append_entry, "_cd_update": update_entry,
               "_cd_find": find_entry, "_cd_words": entry_words, "_cd_seal_words": seal_entry_words,
               "_cd_link": link_for, "_cd_ring": ring_providers, "_cd_prune": prune,
-              "_cd_presence": check_presence, "_connect_alert_extra": alert_extra,
+              "_cd_presence": check_presence, "_cd_roles_on_call": roles_on_call,
               "_cd_claim_rating": claim_rating, "_cd_accept": accept, "_cd_seal_text": seal_text,
-              "_cd_open_text": open_text, "_cd_passes": PASSES})
+              "_cd_open_text": open_text, "_cd_seal_db": seal_db, "_cd_open_db": open_db,
+              "_cd_note_event": note_event, "_cd_note_oncall": note_oncall,
+              "_cd_build_report": build_report, "_cd_send_report": maybe_send_report,
+              "_cd_report_time": report_time, "_cd_reroute": reroute, "_cd_passes": PASSES,
+              "_cd_words_list": WORDS})
 
     # ------------------------------------------------------------ visitor status
     @app.route("/api/connect/visit", methods=["POST"])
@@ -611,16 +1047,74 @@ def register(app, G):
         e = check_presence(e["id"]) or e
         link = _mint(e, "visitor") if e.get("room") else None
         acc = bool(e.get("accepted_by"))
+        now = time.time()
+        waited = now - float(e.get("ring_at") or e.get("ts") or now)
+        no_answer = (not acc) and waited >= NO_ANSWER_S
+        if no_answer and not e.get("no_answer_at"):
+            update_entry(e["id"], lambda x: x.setdefault("no_answer_at", now))
+        others = other_roles(e) if no_answer else []
         out = {"found": True, "accepted": acc, "role": e.get("role") if acc else "",
                "role_label": ROLE_LABEL.get(e.get("role"), "") if acc else "",
+               "asked_role": e.get("role") or "", "asked_label": ROLE_LABEL.get(e.get("role"), ""),
                "name": (e.get("provider_name") or "").split(" ")[0] if acc else "",
                "room_ready": bool(e.get("room")), "join": link,
                "in_room": answered_in_room(e),
                "connected": bool(acc and e.get("provider_seen_at") and e.get("visitor_seen_at")),
+               "waited": int(waited), "no_answer": no_answer,
+               "others": [{"role": r, "label": ROLE_LABEL.get(r, r)} for r in others],
                "rated": bool(e.get("rated")), "video_on": video_on()}
         resp = jsonify(out)
         resp.headers["Cache-Control"] = "no-store"
         return resp
+
+    @app.route("/api/connect/reroute", methods=["POST"])
+    def connect_reroute():
+        if not G["_rate_ok"]("connect-reroute", 6, 3600):
+            return jsonify({"ok": False, "reason": "rate"}), 429
+        data = request.get_json(silent=True) or {}
+        res, e2 = reroute(str(data.get("pass", ""))[:80], str(data.get("role", ""))[:40])
+        code = {"ok": 200, "no visit": 404, "bad role": 400}.get(res, 409)
+        out = {"ok": res == "ok", "reason": res}
+        if res == "ok":
+            out["role"] = e2.get("role")
+            out["role_label"] = ROLE_LABEL.get(e2.get("role"), "")
+        r = jsonify(out)
+        r.headers["Cache-Control"] = "no-store"
+        return r, code
+
+    # ------------------------------------------------------------ the report on The Watch
+    @app.route("/api/admin/connect-report", methods=["GET", "POST"])
+    def admin_connect_report():
+        if request.method == "POST":
+            if not session.get("founder_ok"):
+                return jsonify({"error": "auth"}), 403
+            data = request.get_json(silent=True) or {}
+            t = str(data.get("time", "")).strip()
+            if not parse_hhmm(t):
+                return jsonify({"ok": False, "message": "Please give a time like 21:00."}), 400
+            h, m = parse_hhmm(t)
+            with _FileLock():
+                d = _stats_load()
+                d["settings"]["time"] = "%02d:%02d" % (h, m)
+                _stats_save(d)
+            return jsonify({"ok": True, "time": "%02d:%02d" % (h, m)})
+        if not G["_has_admin_access"]():
+            return jsonify({"error": "auth"}), 403
+        d = _stats_load()
+        hhmm = report_time()
+        day, at = report_moment(time.time(), hhmm)
+        latest = []
+        for k in sorted(d.get("reports", {}), reverse=True)[:7]:
+            r = d["reports"][k]
+            latest.append({"day": k, "push": r.get("push", ""), "text": report_text(r, ROLE_LABEL),
+                           "counts": r.get("counts", {})})
+        since = {"counts": build_report(at, time.time())}
+        r = jsonify({"time": hhmm, "zone": _env("CONNECT_REPORT_TZ") or REPORT_TZ_DEFAULT,
+                     "push_ready": bool(_env("PUSHOVER_APP_TOKEN") and _env("PUSHOVER_USER_KEY")),
+                     "reports": latest, "since_last": report_text(since, ROLE_LABEL),
+                     "never_contains": "No words, no names, no provider names, no room links, no visit ids."})
+        r.headers["Cache-Control"] = "no-store"
+        return r
 
     # ------------------------------------------------------------ provider side
     def _page(title, body, status=200):
@@ -771,4 +1265,5 @@ def register(app, G):
 
     if not G.get("_CD_NO_THREAD"):
         threading.Thread(target=_prune_loop, daemon=True).start()
+        threading.Thread(target=_report_loop, daemon=True).start()
     return True

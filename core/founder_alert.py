@@ -25,9 +25,14 @@ What the waiting person sees (the Answer Bridge) comes from /api/alert/status,
 which only ever reports what really happened: sent, ringing, seen, in the room.
 
 Privacy: no words a visitor typed are ever sent to Pushover or the phone
-company. The alert says only what kind of help is wanted, a short matching
-word, and a link to the briefing page, which itself needs the founder's
-sign-in.
+company.
+
+Dec 24 2026 (the founder's rule: no one in between a person and their
+provider): the visitor connect path no longer calls this module at all. A
+request goes only to the on-call providers in the role the person chose
+(connect_direct.py), and the founder gets one counts-only report a day. What
+stays here is his own phone test for the Watch's readiness sign, and the
+30-day deletion of alert records made before the change.
 
 Nothing here is ever turned on by a setting alone. With no keys it says
 plainly "not set up" and every sign stays grey.
@@ -394,8 +399,6 @@ def register_founder_alert(app, G):
              "pushover": {"status": "off" if not st["pushover"] else "sending"},
              "call": {"status": "off" if not st["call"] else "starting", "attempts": 0},
              "log": []}
-        if rid and _base():
-            a["brief"] = _base() + "/responder/" + rid
         with LOCK:
             d = _load()
             d["alerts"][aid] = a
