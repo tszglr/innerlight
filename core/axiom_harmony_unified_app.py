@@ -16648,14 +16648,14 @@ def _page_needs_work(lg, key):
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
-_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v63", "contact-v3", "faq-v4", "terms-v2")
+_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v4", "resources-v3", "research-v5",
+               "safety-v3", "privacy", "updates-v64", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
                "updates": "/updates", "updates-v2": "/updates", "contact": "/contact", "contact-v2": "/contact",
                "faq": "/faq", "faq-v2": "/faq", "how-it-works-v2": "/how-it-works", "terms": "/terms",
-               "about-v3": "/about", "how-it-works-v3": "/how-it-works", "stories-v3": "/stories",
+               "about-v3": "/about", "how-it-works-v3": "/how-it-works", "stories-v3": "/stories", "stories-v4": "/stories",
                "resources-v3": "/resources", "safety-v3": "/safety", "privacy-promise-v3": "/privacy",
                "contact-v3": "/contact", "faq-v3": "/faq", "terms-v2": "/terms",
                "research-v2": "/research", "updates-v3": "/updates",
@@ -16663,7 +16663,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18122,44 +18122,25 @@ def page_resources():
 
 @app.route("/stories")
 def page_stories():
-    """How a visit goes — illustrative, clearly-labeled hypothetical
-    walkthroughs. We have no published user studies and we say so plainly;
-    these compositions show only what the program is actually built to do,
-    and every one ends in a handoff to humans (Immutable Principle 1)."""
-    inner = """
-    <h1>How a visit goes</h1>
-    <p class="lead">Four short walkthroughs of what happens in an InnerLight session, from the moment someone arrives to the moment we hand them to real people. If one of them sounds like your night, you are not alone in it.</p>
-
-    <div class="soft"><p style="margin:0;"><strong>Please read this first:</strong> the four visits below are <strong>illustrative compositions, not real user accounts</strong>. We wrote them to show how a session works; no real person&rsquo;s story appears on this page. InnerLight has no published user studies yet &mdash; we say that plainly rather than imply otherwise. What <em>is</em> real is the behavior described: this is what the program is built to do, every time.</p></div>
-
-    <h2>Three weeks until the first appointment</h2>
-    <p><strong>What he arrives carrying:</strong> a man finally called a therapist &mdash; the hardest call of his year &mdash; and was given an appointment three weeks out. Tonight the wait feels longer than he can hold, and it is 11 p.m., and there is no one he wants to wake.</p>
-    <p><strong>What InnerLight does:</strong> the page opens into a quiet evening scene. After 5 PM the site turns to its evening look on its own, soft instrumental music is already playing, and nothing asks him for anything. He starts typing, stops, starts again; nothing interrupts him. When he is ready, the companion reflects back what he actually said &mdash; it never tells him what he is feeling, and it never uses a canned line. The 988 path stays visible the whole time, quietly, whether or not he ever needs it.</p>
-    <p><strong>Where it hands him off:</strong> his own appointment is the destination, and InnerLight treats it that way &mdash; it helps him get through tonight, mentions that the SAMHSA helpline (1-800-662-4357) exists for the days in between, and offers to save his place with a short return code, so another sleepless night can pick up where this one left off. Then it lets him go. The therapist is the help. InnerLight is the wait made survivable.</p>
-
-    <h2>2 a.m., an eviction notice on the table</h2>
-    <p><strong>What she arrives carrying:</strong> a woman who cannot sleep. The notice came today. She types only, &ldquo;my landlord is ending my lease,&rdquo; because saying more feels like making it real.</p>
-    <p><strong>What InnerLight does:</strong> the arrival is dark and quiet like the hour, the music low. Her short sentence is not waved past and not treated as an alarm &mdash; it gets one caring, specific question that opens the door the rest of the way, because shorthand is how frightened people test whether it is safe to say more. She tells it in pieces. Because her words are about a lease, InnerLight treats this as the legal matter it is and asks about that, rather than assuming she needs mental-health care. The companion keeps pace with her without ever labeling her state, and never asks her to do anything for the technology&rsquo;s sake.</p>
-    <p><strong>Where it hands her off:</strong> to the people who can actually change her situation &mdash; 211 for local housing help, HUD&rsquo;s housing counselors at 800-569-4287, and the legal-aid finder at lsc.gov, because an eviction is a legal event and she may have more rights than the notice implies. She leaves with two calls to make at 9 a.m. Not fixed &mdash; steadier, and pointed at the right doors.</p>
-
-    <h2>A sister who did not come home</h2>
-    <p><strong>What she arrives carrying:</strong> a caregiver whose adult sister &mdash; the one she has looked after for years &mdash; has been missing since morning. She has already called everyone she knows. It is the panic, and under the panic, the guilt.</p>
-    <p><strong>What InnerLight does:</strong> it lets her pour it out without one interruption &mdash; her outpouring is treated as sacred, and no prompt or invitation ever appears while she is writing. It does not pretend it can find her sister, and it does not offer false comfort. It stays present, steady, and honest about what it is.</p>
-    <p><strong>Where it hands her off:</strong> quickly &mdash; to 911 and the local police, because a missing vulnerable adult is exactly what they exist for; and to 988 for <em>her</em>, because the person searching needs holding too. When the phone finally rings, InnerLight&rsquo;s job is already over. It was never the rescuer &mdash; only the company kept while the rescuers worked.</p>
-
-    <h2>Waiting for the VA to call back</h2>
-    <p><strong>What he arrives carrying:</strong> a veteran who did the right thing &mdash; he asked the VA for mental-health support &mdash; and is now in the in-between, waiting for the callback, which is its own kind of exposed.</p>
-    <p><strong>What InnerLight does:</strong> the calm arrival, the music that meets him where he is before easing toward quiet, a companion that listens for what he means and answers him &mdash; him, not a category. It never plays the veteran card back at him with scripted empathy; there are no scripted lines here at all.</p>
-    <p><strong>Where it hands him off:</strong> the Veterans Crisis Line &mdash; 988, press 1, or text 838255 &mdash; sits within reach the entire session, staffed by people who understand military life. When the VA calls back, that call is the point. InnerLight held the space between reaching out and being reached.</p>
-
-    <h2>What all four have in common</h2>
-    <p>No visit ends in InnerLight. Every one ends in a handoff &mdash; a therapist, a counselor, a housing office, a crisis line, a callback &mdash; because we measure success by connection to a human, never by time spent with us. InnerLight helps people survive the wait. The humans do the helping.</p>
-
-    <div class="soft">
-      <p style="margin:0;">InnerLight is a program, not a person, and these walkthroughs are illustrations, not evidence. If you are in immediate danger, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
-    </div>
-    """
-    return _info_page("How a visit goes", inner, "stories-v3")
+    """How a visit goes, rebuilt from the ground up (Dec 24, 2026): three
+    actions first, the illustrative-composition label, six privacy tiles, need
+    chips and story tiles that open in place. The page and its stories live in
+    core/stories_page.py (drop a story by taking its number out of SHOWN).
+    Every story ends with a professional joining the person directly, with
+    nobody in between (Immutable Principle 1)."""
+    import stories_page as _stories_page
+    # The page's own style and script go in the head and at the end of the
+    # page, outside the words a translation would ever touch.
+    html = _info_page("How a visit goes", _stories_page.page_inner(), "stories-v4")
+    html = html.replace("</head>", _stories_page.STYLE + "\n</head>", 1)
+    i = html.rfind("</body>")
+    if i >= 0:
+        html = html[:i] + _stories_page.SCRIPT + "\n" + html[i:]
+    from flask import make_response
+    resp = make_response(html)
+    # Always check for the newest version, so no phone keeps an old copy.
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 def _updates_public_html():
@@ -18442,7 +18423,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v63")
+    return _info_page("Building in the open", inner, "updates-v64")
 
 
 @app.route("/console")

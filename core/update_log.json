@@ -2625,6 +2625,13 @@
    "kind": "Rebuilt",
    "what": "Both Zenisys rooms on the founder's Watch have a new layout and the same night colors as the Security room, with the day switch every room shares. The Soundboard now opens with the sound light, Play a test chime, Restart sound, Undo and Redo, then Play, Next song, Stop and the volume, with What visitors hear always in view beside them. The kinds of music are tiles, and six tiles that can be pressed, each with a live number, open the song lesson, the feel and the blend, instruments left out, calm channels, saved songs and sound help in their own windows. The mixing board stays in view below. The Lab now opens with Record, the four fill styles, Enrich, Play it back and Save, then the piano with the instruments beside it, and chords, drums and shape as tiles side by side. Its title now says Zenisys Lab. The sound engine, the mixing board's controls, the lesson, the piano and the way a recording is filled into a song are unchanged, and nothing here changes what visitors hear unless the founder uses What visitors hear.",
    "why": "The founder asked for every room of The Watch to be rebuilt from the ground up with actions all the way at the top and tiles instead of long lists. Research on music software that teaches found that play and stop belong in one expected place at the top, that finer controls should be shown after the essentials but stay easy to find, and that every control should give a result you can hear at once, with undo."
+  },
+  {
+   "date": "2026-12-24",
+   "title": "How a visit goes, rebuilt from the ground up, and the old four stories removed",
+   "kind": "Design",
+   "what": "The How a visit goes page is new from top to bottom. Three big actions sit at the very top: talk to a person now, start a calm visit, or pick a story. Six tiles explain how a person is connected directly to a professional and how that connection stays private. Thirteen new illustrative stories, some of them funny, open in place as color-coded tiles, and each shows the person reaching a therapist, counselor, psychiatrist or attorney directly, with no one in between. The four old stories are gone from the site in every language, and the page now tells phones to fetch the newest version every time.",
+   "why": "The founder did not like the old stories and asked for the whole section to be rebuilt from the ground up, with a new look and feel, at least ten stories, and results in every story."
   }
  ]
 }
