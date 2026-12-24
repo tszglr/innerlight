@@ -15667,7 +15667,7 @@ CLINICAL_HANDOFF_PAGE = r"""
       <p><b>Your information is protected.</b> InnerLight treats what you share as confidential health information. We aim to follow the privacy standards set by HIPAA &mdash; the U.S. health-privacy law &mdash; which means your information is not shared with anyone unless you give clear permission, and is kept encrypted.</p>
       <p><b>You decide what is shared.</b> Nothing on this page is sent to any professional until you choose to send it. You can close this page and nothing goes out.</p>
       <p><b>What we are not.</b> InnerLight is a support and connection tool. It does not diagnose conditions or prescribe medication. Any diagnosis or treatment comes only from the licensed professional you connect with.</p>
-      <p><b>Encryption.</b> The words you choose to send from this page are sealed with InnerLight&rsquo;s own encryption before they are stored. They are opened only for the person who answers your request, and they are deleted after 30 days. The raw details are never shown on any public page. Only the summary you approve is prepared for the professional.</p>
+      <p><b>Encryption.</b> The words you choose to send from this page are sealed with InnerLight&rsquo;s own encryption before they are stored. They are opened only for the professional who accepts your request, and they are deleted after 30 days. The raw details are never shown on any public page. Only the summary you approve is prepared for the professional.</p>
       <p><b>Quality review.</b> De-identified notes about conversations, with emails, phone numbers and contact details removed, may be reviewed by InnerLight's founder to improve how people are routed to help. Names and places are removed before any automatic review. These notes are never sold, never advertised with, and never shown publicly.</p>
     </details>
 
@@ -16603,7 +16603,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v3", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v60", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v61", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -16617,7 +16617,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18395,7 +18395,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v60")
+    return _info_page("Building in the open", inner, "updates-v61")
 
 
 @app.route("/console")
@@ -18515,7 +18515,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'A {role} accepted your request and is joining you.',
       acceptedName: '{name}, a {role}, accepted your request and is joining you.',
       inRoom: 'They are in your private video room now.',
-      preparing: 'Your private video room is still being made. The person who answers will join you as soon as it is ready, and your own link will appear right here. If you cannot wait, you can call or text <a href="tel:988">988</a> at any hour.',
+      preparing: 'Your private video room is still being made. The professional who accepted your request will join you as soon as it is ready, and your own link will appear right here. If you cannot wait, you can call or text <a href="tel:988">988</a> at any hour.',
       ready: 'Your private video room is ready.',
       join: 'Join your private video room',
       onlyYou: 'This link is only for you. Please do not share it.',
@@ -18539,7 +18539,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Aceptó tu solicitud: {role}. Ya viene a reunirse contigo.',
       acceptedName: '{name} ({role}) aceptó tu solicitud y ya viene a reunirse contigo.',
       inRoom: 'Ya está en tu sala de video privada.',
-      preparing: 'Tu sala de video privada todavía se está preparando. La persona que responda se unirá contigo en cuanto esté lista, y tu propio enlace aparecerá aquí mismo. Si no puedes esperar, puedes llamar o enviar un mensaje de texto al <a href="tel:988">988</a> a cualquier hora.',
+      preparing: 'Tu sala de video privada todavía se está preparando. El profesional que aceptó tu solicitud se unirá contigo en cuanto esté lista, y tu propio enlace aparecerá aquí mismo. Si no puedes esperar, puedes llamar o enviar un mensaje de texto al <a href="tel:988">988</a> a cualquier hora.',
       ready: 'Tu sala de video privada está lista.',
       join: 'Entra a tu sala de video privada',
       onlyYou: 'Este enlace es solo para ti. Por favor, no lo compartas.',
@@ -18563,7 +18563,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: '一位{role}已接受你的请求，正在来与你会面。',
       acceptedName: '{name}（{role}）已接受你的请求，正在来与你会面。',
       inRoom: '对方现在已经在你的私人视频房间里。',
-      preparing: '你的私人视频房间仍在准备中。回应你的人会在房间准备好后立即加入，你自己的链接会出现在这里。如果你等不了，可以随时拨打或发短信到 <a href="tel:988">988</a>。',
+      preparing: '你的私人视频房间仍在准备中。接受你请求的专业人员会在房间准备好后立即加入，你自己的链接会出现在这里。如果你等不了，可以随时拨打或发短信到 <a href="tel:988">988</a>。',
       ready: '你的私人视频房间已准备好。',
       join: '进入你的私人视频房间',
       onlyYou: '这个链接只属于你，请不要分享。',
@@ -18587,7 +18587,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'एक {role} ने आपका अनुरोध स्वीकार कर लिया है और आपसे जुड़ रहे हैं।',
       acceptedName: '{name} ({role}) ने आपका अनुरोध स्वीकार कर लिया है और आपसे जुड़ रहे हैं।',
       inRoom: 'वे अब आपके निजी वीडियो रूम में हैं।',
-      preparing: 'आपका निजी वीडियो रूम अभी बनाया जा रहा है। जवाब देने वाला व्यक्ति रूम तैयार होते ही आपसे जुड़ेगा, और आपका अपना लिंक यहीं दिखाई देगा। अगर आप इंतज़ार नहीं कर सकते, तो किसी भी समय <a href="tel:988">988</a> पर कॉल या टेक्स्ट कर सकते हैं।',
+      preparing: 'आपका निजी वीडियो रूम अभी बनाया जा रहा है। आपका अनुरोध स्वीकार करने वाला पेशेवर रूम तैयार होते ही आपसे जुड़ेगा, और आपका अपना लिंक यहीं दिखाई देगा। अगर आप इंतज़ार नहीं कर सकते, तो किसी भी समय <a href="tel:988">988</a> पर कॉल या टेक्स्ट कर सकते हैं।',
       ready: 'आपका निजी वीडियो रूम तैयार है।',
       join: 'अपने निजी वीडियो रूम में जाएँ',
       onlyYou: 'यह लिंक केवल आपके लिए है। कृपया इसे किसी के साथ साझा न करें।',
@@ -18611,7 +18611,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'ਇੱਕ {role} ਨੇ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰ ਲਈ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜ ਰਹੇ ਹਨ।',
       acceptedName: '{name} ({role}) ਨੇ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰ ਲਈ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜ ਰਹੇ ਹਨ।',
       inRoom: 'ਉਹ ਹੁਣ ਤੁਹਾਡੇ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਵਿੱਚ ਹਨ।',
-      preparing: 'ਤੁਹਾਡਾ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਹਾਲੇ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ। ਜਵਾਬ ਦੇਣ ਵਾਲਾ ਵਿਅਕਤੀ ਰੂਮ ਤਿਆਰ ਹੁੰਦੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜੇਗਾ, ਅਤੇ ਤੁਹਾਡਾ ਆਪਣਾ ਲਿੰਕ ਇੱਥੇ ਹੀ ਦਿਖਾਈ ਦੇਵੇਗਾ। ਜੇ ਤੁਸੀਂ ਉਡੀਕ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ ਕਿਸੇ ਵੀ ਵੇਲੇ <a href="tel:988">988</a> ਤੇ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰ ਸਕਦੇ ਹੋ।',
+      preparing: 'ਤੁਹਾਡਾ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਹਾਲੇ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ। ਤੁਹਾਡੀ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰਨ ਵਾਲਾ ਪੇਸ਼ੇਵਰ ਰੂਮ ਤਿਆਰ ਹੁੰਦੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜੇਗਾ, ਅਤੇ ਤੁਹਾਡਾ ਆਪਣਾ ਲਿੰਕ ਇੱਥੇ ਹੀ ਦਿਖਾਈ ਦੇਵੇਗਾ। ਜੇ ਤੁਸੀਂ ਉਡੀਕ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ ਕਿਸੇ ਵੀ ਵੇਲੇ <a href="tel:988">988</a> ਤੇ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰ ਸਕਦੇ ਹੋ।',
       ready: 'ਤੁਹਾਡਾ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਤਿਆਰ ਹੈ।',
       join: 'ਆਪਣੇ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਵਿੱਚ ਜਾਓ',
       onlyYou: 'ਇਹ ਲਿੰਕ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਲਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਕਿਸੇ ਨਾਲ ਸਾਂਝਾ ਨਾ ਕਰੋ।',
@@ -18635,7 +18635,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'একজন {role} আপনার অনুরোধ গ্রহণ করেছেন এবং আপনার সঙ্গে যোগ দিচ্ছেন।',
       acceptedName: '{name} ({role}) আপনার অনুরোধ গ্রহণ করেছেন এবং আপনার সঙ্গে যোগ দিচ্ছেন।',
       inRoom: 'তাঁরা এখন আপনার ব্যক্তিগত ভিডিও রুমে আছেন।',
-      preparing: 'আপনার ব্যক্তিগত ভিডিও রুম এখনো তৈরি হচ্ছে। যিনি সাড়া দেবেন, রুম তৈরি হলেই তিনি আপনার সঙ্গে যোগ দেবেন, আর আপনার নিজের লিংক এখানেই দেখা যাবে। অপেক্ষা করতে না পারলে, যেকোনো সময় <a href="tel:988">988</a>-এ কল বা টেক্সট করতে পারেন।',
+      preparing: 'আপনার ব্যক্তিগত ভিডিও রুম এখনো তৈরি হচ্ছে। যে পেশাদার আপনার অনুরোধ গ্রহণ করেছেন, রুম তৈরি হলেই তিনি আপনার সঙ্গে যোগ দেবেন, আর আপনার নিজের লিংক এখানেই দেখা যাবে। অপেক্ষা করতে না পারলে, যেকোনো সময় <a href="tel:988">988</a>-এ কল বা টেক্সট করতে পারেন।',
       ready: 'আপনার ব্যক্তিগত ভিডিও রুম প্রস্তুত।',
       join: 'আপনার ব্যক্তিগত ভিডিও রুমে যোগ দিন',
       onlyYou: 'এই লিংক কেবল আপনার জন্য। দয়া করে এটি কারও সঙ্গে শেয়ার করবেন না।',
@@ -18659,7 +18659,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Tinanggap ng isang {role} ang iyong kahilingan at papunta na siya sa iyo.',
       acceptedName: 'Tinanggap ni {name} ({role}) ang iyong kahilingan at papunta na siya sa iyo.',
       inRoom: 'Nasa iyong pribadong video room na siya ngayon.',
-      preparing: 'Inihahanda pa ang iyong pribadong video room. Sasali sa iyo ang taong sasagot sa sandaling handa na ito, at lalabas dito mismo ang sarili mong link. Kung hindi ka na makapaghintay, maaari kang tumawag o mag-text sa <a href="tel:988">988</a> anumang oras.',
+      preparing: 'Inihahanda pa ang iyong pribadong video room. Sasali sa iyo ang propesyonal na tumanggap sa iyong kahilingan sa sandaling handa na ito, at lalabas dito mismo ang sarili mong link. Kung hindi ka na makapaghintay, maaari kang tumawag o mag-text sa <a href="tel:988">988</a> anumang oras.',
       ready: 'Handa na ang iyong pribadong video room.',
       join: 'Pumasok sa iyong pribadong video room',
       onlyYou: 'Para sa iyo lamang ang link na ito. Pakiusap, huwag itong ibahagi.',
@@ -18683,7 +18683,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Kuo tali ʻe ha {role} hoʻo kolé pea ʻoku lolotonga kau mai kiate koe.',
       acceptedName: 'Kuo tali ʻe {name} ({role}) hoʻo kolé pea ʻoku lolotonga kau mai kiate koe.',
       inRoom: 'ʻOku nau ʻi hoʻo loki vitiō fakafoʻituitui he taimí ni.',
-      preparing: 'ʻOku kei lolotonga faʻu hoʻo loki vitiō fakafoʻituitui. ʻE kau mai ʻa e tokotaha ʻe tali kiate koe ʻi he taimi pē ʻe mateuteu ai, pea ʻe hā heni pē hoʻo fehokotaki (link) ʻaʻau. Kapau ʻoku ʻikai te ke lava ʻo tatali, ʻe lava ke ke tā pe fekau tohi ki he <a href="tel:988">988</a> ʻi ha taimi pē.',
+      preparing: 'ʻOku kei lolotonga faʻu hoʻo loki vitiō fakafoʻituitui. ʻE kau mai kiate koe ʻa e tokotaha taukei kuo ne tali hoʻo kolé ʻi he taimi pē ʻe mateuteu ai, pea ʻe hā heni pē hoʻo fehokotaki (link) ʻaʻau. Kapau ʻoku ʻikai te ke lava ʻo tatali, ʻe lava ke ke tā pe fekau tohi ki he <a href="tel:988">988</a> ʻi ha taimi pē.',
       ready: 'Kuo mateuteu hoʻo loki vitiō fakafoʻituitui.',
       join: 'Hū ki hoʻo loki vitiō fakafoʻituitui',
       onlyYou: 'Ko e fehokotaki (link) ko ʻení ʻoku maʻau pē. Kātaki ʻoua ʻe vahevahe ia.',
@@ -18707,7 +18707,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Mtaalamu ({role}) amekubali ombi lako na anakuja kujiunga nawe.',
       acceptedName: '{name} ({role}) amekubali ombi lako na anakuja kujiunga nawe.',
       inRoom: 'Yuko kwenye chumba chako binafsi cha video sasa.',
-      preparing: 'Chumba chako binafsi cha video bado kinaandaliwa. Mtu atakayejibu atajiunga nawe mara tu kitakapokuwa tayari, na kiungo chako mwenyewe kitaonekana hapa hapa. Ikiwa huwezi kusubiri, unaweza kupiga simu au kutuma ujumbe mfupi kwa <a href="tel:988">988</a> saa yoyote.',
+      preparing: 'Chumba chako binafsi cha video bado kinaandaliwa. Mtaalamu aliyekubali ombi lako atajiunga nawe mara tu kitakapokuwa tayari, na kiungo chako mwenyewe kitaonekana hapa hapa. Ikiwa huwezi kusubiri, unaweza kupiga simu au kutuma ujumbe mfupi kwa <a href="tel:988">988</a> saa yoyote.',
       ready: 'Chumba chako binafsi cha video kiko tayari.',
       join: 'Ingia kwenye chumba chako binafsi cha video',
       onlyYou: 'Kiungo hiki ni chako peke yako. Tafadhali usikishiriki.',
@@ -18731,7 +18731,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'ባለሙያ ({role}) ጥያቄዎን ተቀብለዋል፣ እርስዎን ለመቀላቀልም እየመጡ ነው።',
       acceptedName: '{name} ({role}) ጥያቄዎን ተቀብለዋል፣ እርስዎን ለመቀላቀልም እየመጡ ነው።',
       inRoom: 'አሁን በግል ቪዲዮ ክፍልዎ ውስጥ ናቸው።',
-      preparing: 'የግል ቪዲዮ ክፍልዎ ገና እየተዘጋጀ ነው። መልስ የሚሰጠው ሰው ክፍሉ እንደተዘጋጀ ይቀላቀሉዎታል፣ የራስዎ ማስፈንጠሪያም እዚሁ ይታያል። መጠበቅ ካልቻሉ፣ በማንኛውም ሰዓት ወደ <a href="tel:988">988</a> መደወል ወይም የጽሑፍ መልእክት መላክ ይችላሉ።',
+      preparing: 'የግል ቪዲዮ ክፍልዎ ገና እየተዘጋጀ ነው። ጥያቄዎን የተቀበለው ባለሙያ ክፍሉ እንደተዘጋጀ ይቀላቀሉዎታል፣ የራስዎ ማስፈንጠሪያም እዚሁ ይታያል። መጠበቅ ካልቻሉ፣ በማንኛውም ሰዓት ወደ <a href="tel:988">988</a> መደወል ወይም የጽሑፍ መልእክት መላክ ይችላሉ።',
       ready: 'የግል ቪዲዮ ክፍልዎ ዝግጁ ነው።',
       join: 'ወደ የግል ቪዲዮ ክፍልዎ ይግቡ',
       onlyYou: 'ይህ ማስፈንጠሪያ ለእርስዎ ብቻ ነው። እባክዎ ለማንም አያጋሩት።',
@@ -18755,7 +18755,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Wani ƙwararre ({role}) ya karɓi buƙatarku kuma suna zuwa su haɗu da ku.',
       acceptedName: '{name} ({role}) ya karɓi buƙatarku kuma suna zuwa su haɗu da ku.',
       inRoom: 'Suna cikin ɗakin bidiyonku na sirri yanzu.',
-      preparing: 'Ana ci gaba da shirya ɗakin bidiyonku na sirri. Mutumin da ya amsa zai shigo gare ku da zarar ya shirya, kuma mahaɗinku na kanku zai bayyana a nan. Idan ba za ku iya jira ba, kuna iya kira ko tura saƙon tes zuwa <a href="tel:988">988</a> a kowane lokaci.',
+      preparing: 'Ana ci gaba da shirya ɗakin bidiyonku na sirri. Ƙwararren da ya karɓi buƙatarku zai shigo gare ku da zarar ya shirya, kuma mahaɗinku na kanku zai bayyana a nan. Idan ba za ku iya jira ba, kuna iya kira ko tura saƙon tes zuwa <a href="tel:988">988</a> a kowane lokaci.',
       ready: 'Ɗakin bidiyonku na sirri ya shirya.',
       join: 'Ku shiga ɗakin bidiyonku na sirri',
       onlyYou: 'Wannan mahaɗi naku ne kaɗai. Don Allah kada ku raba shi.',
@@ -18779,7 +18779,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Специалист ({role}) принял ваш запрос и сейчас подключится к вам.',
       acceptedName: '{name} ({role}) — ваш запрос принят, специалист сейчас подключится к вам.',
       inRoom: 'Специалист уже в вашей личной видеокомнате.',
-      preparing: 'Ваша личная видеокомната ещё создаётся. Человек, который ответит, подключится к вам, как только она будет готова, а ваша личная ссылка появится прямо здесь. Если вы не можете ждать, вы можете в любое время позвонить или написать на <a href="tel:988">988</a>.',
+      preparing: 'Ваша личная видеокомната ещё создаётся. Специалист, который принял ваш запрос, подключится к вам, как только она будет готова, а ваша личная ссылка появится прямо здесь. Если вы не можете ждать, вы можете в любое время позвонить или написать на <a href="tel:988">988</a>.',
       ready: 'Ваша личная видеокомната готова.',
       join: 'Войти в вашу личную видеокомнату',
       onlyYou: 'Эта ссылка — только для вас. Пожалуйста, никому её не передавайте.',
@@ -18803,7 +18803,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Фахівець ({role}) прийняв ваш запит і зараз приєднається до вас.',
       acceptedName: '{name} ({role}) — ваш запит прийнято, фахівець зараз приєднається до вас.',
       inRoom: 'Фахівець уже у вашій особистій відеокімнаті.',
-      preparing: 'Ваша особиста відеокімната ще створюється. Людина, яка відповість, приєднається до вас, щойно вона буде готова, а ваше особисте посилання зʼявиться просто тут. Якщо ви не можете чекати, ви можете будь-коли зателефонувати або написати на <a href="tel:988">988</a>.',
+      preparing: 'Ваша особиста відеокімната ще створюється. Фахівець, який прийняв ваш запит, приєднається до вас, щойно вона буде готова, а ваше особисте посилання зʼявиться просто тут. Якщо ви не можете чекати, ви можете будь-коли зателефонувати або написати на <a href="tel:988">988</a>.',
       ready: 'Ваша особиста відеокімната готова.',
       join: 'Увійти до вашої особистої відеокімнати',
       onlyYou: 'Це посилання — лише для вас. Будь ласка, нікому його не передавайте.',
@@ -18827,7 +18827,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       accepted: 'Stručnjak ({role}) je prihvatio vaš zahtjev i pridružuje vam se.',
       acceptedName: '{name} ({role}) — vaš zahtjev je prihvaćen i stručnjak vam se pridružuje.',
       inRoom: 'Stručnjak je sada u vašoj privatnoj video sobi.',
-      preparing: 'Vaša privatna video soba se još pravi. Osoba koja odgovori pridružit će vam se čim bude spremna, a vaš lični link pojavit će se upravo ovdje. Ako ne možete čekati, u bilo koje doba možete nazvati ili poslati poruku na <a href="tel:988">988</a>.',
+      preparing: 'Vaša privatna video soba se još pravi. Stručnjak koji je prihvatio vaš zahtjev pridružit će vam se čim bude spremna, a vaš lični link pojavit će se upravo ovdje. Ako ne možete čekati, u bilo koje doba možete nazvati ili poslati poruku na <a href="tel:988">988</a>.',
       ready: 'Vaša privatna video soba je spremna.',
       join: 'Uđite u svoju privatnu video sobu',
       onlyYou: 'Ovaj link je samo za vas. Molimo vas da ga ne dijelite.',

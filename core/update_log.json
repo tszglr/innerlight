@@ -2604,6 +2604,13 @@
    "kind": "Translation",
    "what": "The pages where a person asks for a counselor, therapist, psychiatrist or attorney, and the waiting screen while the professional is being reached, now read in Hindi, Punjabi, Bengali, Tagalog, Swahili, Amharic, Hausa, Russian, Ukrainian and Bosnian, as well as English, Spanish and Chinese. Tongan is written and ready, and comes back with the rest of Tongan on February 12, 2027. Every line was translated by hand at no cost, and each page now tells the browser which language it is in.",
    "why": "A person in crisis should be able to reach a real professional in their own language. Before this, these pages showed only English, Spanish or Chinese."
+  },
+  {
+   "date": "2026-12-24",
+   "title": "The care page names the professional plainly",
+   "kind": "Privacy",
+   "what": "The care page now says that the words a person sends open only for the professional who accepts their request, and the waiting screen says the professional who accepted the request will join the private video room. Before, both said \"the person who answers\". The change is made in all 13 site languages, and in Tongan for its return on February 12, 2027.",
+   "why": "InnerLight connects a person directly to the provider, with no one in between. The founder asked that every page say so plainly, so no one could read these lines as a go-between."
   }
  ]
 }
