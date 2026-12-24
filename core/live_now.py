@@ -1,8 +1,12 @@
 """Live now: one plain line that tells the founder what, if anything, needs him
 right now. Standalone (no Flask), so it can be tested on its own.
 
-The lines below are starting values, suggested for the founder's approval:
-- ASK_WINDOW_MIN: how recent a request for a person must be to count as "now".
+The founder's rule (Dec 24 2026): no notice for each request for a person,
+only a once-a-day report. So this line never changes colour, names a time, or
+says "someone asked" because of a single request; requests show here only as
+a count since the last daily report, the same window that report covers.
+
+The line below is a starting value, suggested for the founder's approval:
 - LONG_STAY_MIN: InnerLight's aim is the shortest time to a real person. The
   founder set 15 minutes as the point where Zenisys gently closes and points
   to human help, so the same mark is used here.
@@ -18,7 +22,6 @@ try:
 except Exception:  # pragma: no cover
     _PT = timezone(timedelta(hours=-8))
 
-ASK_WINDOW_MIN = 15
 LONG_STAY_MIN = 15
 
 
@@ -37,43 +40,58 @@ def _plural(n: int, one: str, many: str) -> str:
     return one if n == 1 else many
 
 
-def live_action(active: list, roles_on: int, reaches: list, now: float | None = None) -> dict:
-    """Return {colour, line, step, jump, people, longest_min, roles_on}.
+def _day_start(now: float) -> float:
+    """Midnight Pacific of the day `now` falls in."""
+    dt = datetime.fromtimestamp(now, _PT)
+    return dt.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+
+
+def asked_count(reaches: list, since_ts: float, now: float) -> int:
+    """How many taps toward a person fall between since_ts and now. A count only."""
+    n = 0
+    for r in reaches or []:
+        try:
+            t = float(r.get("ts") or 0)
+        except Exception:
+            continue
+        if since_ts <= t <= now:
+            n += 1
+    return n
+
+
+def day_line(n: int) -> str:
+    """The one sentence about requests: a total, never a time or a single request."""
+    if n <= 0:
+        return "Since your last daily report: no one has asked for a person."
+    return ("Since your last daily report: %d %s for a person. The details come in your "
+            "once-a-day report." % (n, _plural(n, "request", "requests")))
+
+
+def live_action(active: list, roles_on: int, reaches: list, now: float | None = None,
+                since_ts: float | None = None) -> dict:
+    """Return {colour, line, step, jump, people, longest_min, roles_on,
+    asked_since_report, day_line}.
 
     active: the live session rows (test sessions are left out of the count).
     roles_on: how many On Call roles are switched on right now.
-    reaches: [{ts, kind, via}] taps toward a person (any age; filtered here).
+    reaches: [{ts, kind, via}] taps toward a person (any age; only counted here).
+    since_ts: when the last daily report's window ended (defaults to midnight
+    Pacific). Requests are only ever counted from this moment; no request
+    changes the colour or the line by itself.
     """
     now = time.time() if now is None else now
     real = [p for p in (active or []) if not p.get("test")]
     n = len(real)
     longest = max([float(p.get("held_min") or 0) for p in real], default=0.0)
-    recent = [r for r in (reaches or []) if now - float(r.get("ts") or 0) <= ASK_WINDOW_MIN * 60]
-    last_ask_min = None
-    if recent:
-        last_ask_min = max(0, int(round((now - max(float(r.get("ts") or 0) for r in recent)) / 60.0)))
+    since = _day_start(now) if since_ts is None else float(since_ts)
+    asked = asked_count(reaches, since, now)
     out = {"people": n, "longest_min": round(longest, 1), "roles_on": int(roles_on or 0),
-           "asked_recently": len(recent), "last_ask_min": last_ask_min}
+           "asked_since_report": asked, "day_line": day_line(asked)}
 
     def done(colour, line, step, jump):
         out.update(colour=colour, line=line, step=step, jump=jump)
         return out
 
-    ago = ""
-    if last_ask_min is not None:
-        ago = "just now" if last_ask_min < 1 else "%d %s ago" % (last_ask_min, _plural(last_ask_min, "minute", "minutes"))
-
-    if recent and not roles_on:
-        return done("red",
-                    "Someone asked for a person %s, and no provider is on call." % ago,
-                    "Nothing was sent and no one was paged; they are being shown 988, 911 and 211. "
-                    "It will be counted in your end-of-day report.",
-                    "sec-oncall")
-    if recent:
-        return done("amber",
-                    "Someone asked for a person %s." % ago,
-                    "Open the requests to see whether they reached someone.",
-                    "sec-humanreq")
     if n and longest >= LONG_STAY_MIN:
         k = sum(1 for p in real if float(p.get("held_min") or 0) >= LONG_STAY_MIN)
         who = "Someone has" if k == 1 else "%d people have" % k

@@ -18518,6 +18518,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       ready: 'Your private video room is ready.',
       join: 'Join your private video room',
       onlyYou: 'This link is only for you. Please do not share it.',
+      e2e: 'Your video and sound go straight between your device and theirs, and they are encrypted end to end, so the video service cannot see or hear your visit. If a network blocks the direct path, a relay passes them along still locked.',
       rateQ: 'If you would like, tell us how your time with them went (optional and anonymous).',
       rateScale: '1 = not helpful, 5 = very helpful',
       rateThanks: 'Thank you. Your answer is anonymous.',
@@ -18541,6 +18542,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       ready: 'Tu sala de video privada está lista.',
       join: 'Entra a tu sala de video privada',
       onlyYou: 'Este enlace es solo para ti. Por favor, no lo compartas.',
+      e2e: 'Tu video y tu voz van directamente entre tu dispositivo y el de esa persona, y están cifrados de extremo a extremo, así que el servicio de video no puede ver ni oír tu visita. Si una red bloquea el camino directo, un relé los pasa sin poder abrirlos.',
       rateQ: 'Si quieres, cuéntanos cómo te fue con esta persona (opcional y anónimo).',
       rateScale: '1 = no me ayudó, 5 = me ayudó mucho',
       rateThanks: 'Gracias. Tu respuesta es anónima.',
@@ -18564,6 +18566,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       ready: '你的私人视频房间已准备好。',
       join: '进入你的私人视频房间',
       onlyYou: '这个链接只属于你，请不要分享。',
+      e2e: '你的视频和声音直接在你的设备和对方的设备之间传送，并且经过端到端加密，所以视频服务看不到也听不到你们的会面。如果网络挡住了直接连接，中继服务器只会转送仍然加密的内容，无法打开。',
       rateQ: '如果你愿意，可以告诉我们这次交流对你有没有帮助（可选，匿名）。',
       rateScale: '1 = 没有帮助，5 = 非常有帮助',
       rateThanks: '谢谢。你的回答是匿名的。',
@@ -18678,7 +18681,8 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       } else if (!d.room && s.join){
         h += '<p style="margin:10px 0 6px;">' + L.ready + '</p>'
           + '<a href="' + esc(s.join) + '" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;">' + L.join + '</a>'
-          + '<div style="font-size:12.5px;color:#64748b;margin-top:4px;">' + L.onlyYou + '</div>';
+          + '<div style="font-size:12.5px;color:#64748b;margin-top:4px;">' + L.onlyYou + '</div>'
+          + '<div style="font-size:12.5px;color:#475569;margin-top:6px;">&#128274; ' + L.e2e + '</div>';
       }
       if (s.connected && !s.rated && !rated){
         h += '<div style="margin:14px 0 4px;font-size:14px;">' + L.rateQ + '</div><div>';
@@ -18731,6 +18735,11 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       }
       try {
         if (d && !d.room && window.BRIDGE_T){ window.BRIDGE_T.roomNote = L.preparing; window.BRIDGE_T.fallback = L.preparing; }
+        // Every visit room stays peer-to-peer (see connect_direct.room_properties),
+        // so the video is end-to-end encrypted; say so beside the page's own join button.
+        if (d && d.room && window.BRIDGE_T && String(window.BRIDGE_T.roomNote || '').indexOf(L.e2e) < 0){
+          window.BRIDGE_T.roomNote = (window.BRIDGE_T.roomNote ? window.BRIDGE_T.roomNote + ' ' : '') + L.e2e;
+        }
         if (d && d.direct){
           var pb = document.querySelector('.pro-btn.picked b');
           var rn = lower((pb && pb.textContent) || d.role_label || '');
@@ -20635,7 +20644,11 @@ def admin_bio_live():
             })
     last_write = max([v.get("last", 0) for v in live.values()], default=0)
     try:
-        action = live_now.live_action(active, _oncall_roles_on(), _live_get("reaches") or [], now)
+        try:
+            _since = globals()["_cd_report_since"](now) if "_cd_report_since" in globals() else None
+        except Exception:
+            _since = None
+        action = live_now.live_action(active, _oncall_roles_on(), _live_get("reaches") or [], now, _since)
     except Exception as _e:
         print("[InnerLight] live action line failed:", _e)
         action = None
@@ -21537,6 +21550,8 @@ def _metrics_save(m):
 # the founder most needs to see: the "People who asked for a human" list used to
 # show only COMPLETED requests, so someone who reached and stopped was invisible.
 _REACHES_LOCK = threading.Lock()
+# Requests for a person: counted, never shown one by one in the live feed.
+_FEED_NOT_SHOWN = frozenset({"handoff_click", "help_requested"})
 
 def _reach_record(kind, via):
     try:
@@ -21605,11 +21620,15 @@ def metrics_event():
             tot = {"count": 0, "day": day}
         tot["count"] += 1
         _live_set("total", tot)
-        feed = _live_get("feed") or []
-        feed.append({"t": live_now.pacific_hms(), "type": etype,
-                     "val": (str(value)[:24] if value is not None else ""),
-                     "sid": sid[:4] + "\u2026"})
-        _live_set("feed", feed[-60:])
+        # The founder's rule (Dec 24 2026): no notice per request for a person.
+        # Those taps are still counted (today's totals and the daily report)
+        # but never put in the live event feed one by one with a time.
+        if etype not in _FEED_NOT_SHOWN:
+            feed = _live_get("feed") or []
+            feed.append({"t": live_now.pacific_hms(), "type": etype,
+                         "val": (str(value)[:24] if value is not None else ""),
+                         "sid": sid[:4] + "\u2026"})
+            _live_set("feed", feed[-60:])
     with _METRICS_LOCK:
         m = _metrics_load()
         d = m.setdefault(day, {"sessions": 0, "messages": 0, "lane_switches": 0,
@@ -22241,7 +22260,8 @@ def admin_live():
         blooms = d.get("blooms", 0)
         msgs = d.get("messages", 0)
     tot = _live_get("total") or {}
-    feed = _live_get("feed") or []
+    feed = [e for e in (_live_get("feed") or [])
+            if not (isinstance(e, dict) and e.get("type") in _FEED_NOT_SHOWN)]
     return jsonify({
         "events_today": tot.get("count", 0) if tot.get("day") == day else 0,
         "sessions_today": sessions_today,
@@ -26424,6 +26444,7 @@ def admin_dashboard():
         +'<div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:'+pal[1]+';">Right now &middot; '+pal[2]+'</div>'
         +'<div style="font-size:16px;font-weight:800;margin-top:2px;">'+esc(a.line)+'</div>'
         +(a.step?'<div style="font-size:13.5px;margin-top:4px;">'+esc(a.step)+'</div>':'')
+        +(a.day_line?'<div style="font-size:12.5px;margin-top:6px;color:rgba(27,37,89,.7);">'+esc(a.day_line)+'</div>':'')
         +(a.colour!=='green' && a.jump?'<a href="#open='+esc(a.jump)+'" style="display:inline-block;margin-top:8px;background:'+pal[1]+';color:'+(a.colour==='amber'?'#1B2559':'#ffffff')+';border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none;">Open it</a>':'')
         +'</div>';
     }
@@ -26486,8 +26507,8 @@ def admin_dashboard():
     hesitation:    function(){ return 'Someone typed a thought, then let it go unsent.'; },
     lane_switch:   function(v){ return v ? 'The music shifted to <em>'+esc(v)+'</em> to follow someone.' : 'The music shifted lanes to follow someone.'; },
     scene_change:  function(v){ return v ? 'Someone chose a new sky — <em>'+esc(v)+'</em>.' : 'Someone chose a new sky.'; },
-    handoff_click: function(v){ return 'Someone tapped toward human help'+(v?' — <em>'+esc(v)+'</em>':'')+'.'; },
-    help_requested:function(){ return 'Someone asked for a human. The request is in the ledger below.'; },
+    /* No line for a request for a person (handoff_click, help_requested):
+       the founder's rule is no notice per request, only the daily report. */
     first_sound_ms:function(v){ var s=Math.round(parseFloat(v)/1000); return isFinite(s)?('Sound arrived <em>'+s+' second'+(s===1?'':'s')+'</em> after the door opened.'):null; },
     bloom:         function(){ return 'A small bloom — someone&rsquo;s face eased.'; },
     track_skip:    function(){ return 'A song was gently let go of.'; },

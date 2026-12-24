@@ -165,23 +165,70 @@ def video_on():
     return bool(_env("DAILY_API_KEY"))
 
 
+# END-TO-END ENCRYPTED VISITS (Dec 24 2026), at no cost. The video service
+# defaults to its server (SFU) mode, where media is opened on its server; in
+# peer-to-peer (P2P) mode media goes device to device and stays end-to-end
+# encrypted. Each visit room is set to stay P2P for the whole call. The exact
+# documentation lines this relies on (read Dec 24 2026):
+#  - daily.co/security/secure-calls: "Daily defaults to the Selective
+#    Forwarding Unit (SFU) architecture for calls." ... on SFU calls "these
+#    calls are not end-to-end encrypted." For peer-to-peer: "All media is
+#    encrypted end-to-end." and "TURN servers do not and cannot decrypt the
+#    media that they relay."
+#  - Room config, sfu_switchover (default 0.5): "Dictates the participant
+#    count after which room topology automatically switches from Peer-to-Peer
+#    (P2P) to Selective Forwarding Unit (SFU) mode, or vice versa." ... "if
+#    `sfu_switchover` is set to `2` and the current network topology is P2P,
+#    the topology will switch to SFU mode when the _third_ participant joins
+#    the call." ... "While `enable_adaptive_simulcast` is `true` (the
+#    default), calls always use SFU mode and this threshold is ignored. To
+#    keep a call on P2P, also set `enable_adaptive_simulcast` to `false`."
+#  - Adaptive bitrate guide: "To disable it, set `enable_adaptive_simulcast`
+#    to `false` on the domain or room." "While it is on, calls always use SFU
+#    mode and `sfu_switchover` is ignored, so it must be off for a call to use
+#    P2P."
+#  - Intro to video architecture: "for a 1:1 call, set it to 2."
+# So: sfu_switchover 2 with max_participants 2 means a third person can never
+# join, so the switch to SFU can never happen; enable_adaptive_simulcast False
+# so the threshold is honoured. No recording, transcription or live stream
+# is ever turned on for these rooms, and nobody holds an owner pass, so no
+# one can start one. (The SDK's setNetworkTopology can force SFU, but the docs
+# call it "For testing only"; Daily Prebuilt, which these rooms use, does not
+# call it.)
+P2P_SWITCHOVER = 2
+
+# Said on the provider's visit page; true only because of room_properties().
+E2E_LINE_PROVIDER = ("The video and sound go straight between your device and theirs, and they are "
+                     "encrypted end to end, so the video service cannot see or hear the visit. If a "
+                     "network blocks the direct path, a relay passes them along still locked.")
+
+
+def room_properties(exp):
+    """The exact properties every visit room is made with."""
+    return {
+        "exp": int(exp),
+        "eject_at_room_exp": True,
+        "max_participants": MAX_PEOPLE,
+        "sfu_switchover": max(P2P_SWITCHOVER, MAX_PEOPLE),
+        "enable_adaptive_simulcast": False,
+        "enable_prejoin_ui": False,
+        "enable_knocking": False,
+        "start_video_off": False,
+        "start_audio_off": False,
+    }
+
+
 def make_room(name, life_s):
-    """A PRIVATE room for two: only someone holding a pass for it can enter."""
+    """A PRIVATE room for two: only someone holding a pass for it can enter.
+    It stays peer-to-peer for the whole call, so the video is end-to-end
+    encrypted (see the documentation lines above)."""
     if not video_on():
         return None
     exp = int(time.time()) + int(life_s)
     code, info = _daily("POST", "/rooms", {
         "name": name,
         "privacy": "private",
-        "properties": {
-            "exp": exp,
-            "eject_at_room_exp": True,
-            "max_participants": MAX_PEOPLE,
-            "enable_prejoin_ui": False,
-            "enable_knocking": False,
-            "start_video_off": False,
-            "start_audio_off": False,
-        }})
+        "properties": room_properties(exp)})
     if code == 200 and info.get("url"):
         return {"url": str(info["url"]), "name": str(info.get("name") or name), "exp": exp}
     print("[connect-direct] the video service did not make a room (http %s)" % code, flush=True)
@@ -1192,7 +1239,8 @@ def register(app, G):
         link = link_for(rid, "provider")
         label = ROLE_LABEL.get(e.get("role"), "professional")
         join = ("<a class='btn' href='" + _esc(link) + "' target='_blank' rel='noopener'>Join the video room now</a>"
-                "<p class='muted'>This link is yours alone. Please do not share it.</p>") if link else (
+                "<p class='muted'>This link is yours alone. Please do not share it.</p>"
+                "<p class='muted'>&#128274; " + E2E_LINE_PROVIDER + "</p>") if link else (
                 "<p><b>The video room is still being made.</b> Refresh this page in a moment and your own link will be here.</p>")
         return _page("Your visit", "<h1>You accepted. They are waiting.</h1>"
                      "<div class='card'><h2>Wants: " + _esc(label) + " &middot; " + _esc(e.get("when")) + "</h2>"
@@ -1262,6 +1310,10 @@ def register(app, G):
             finally:
                 conn.close()
         return jsonify({"ok": True, "message": msg})
+
+    # When the current daily-report window began, so The Watch counts
+    # requests over the same window as the report (counts only).
+    G["_cd_report_since"] = lambda now=None: report_moment(time.time() if now is None else now, report_time())[1]
 
     if not G.get("_CD_NO_THREAD"):
         threading.Thread(target=_prune_loop, daemon=True).start()
