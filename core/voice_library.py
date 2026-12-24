@@ -65,6 +65,9 @@ AUTOSTART = True        # tests switch this off
 # service, so it has no voices here and the site uses the device voice.
 LANGS = {"en": "en", "es": "es", "zh": "zh", "hi": "hi", "pa": "pa", "bn": "bn",
          "tl": "fil", "sw": "sw", "am": "am", "ha": "ha", "ru": "ru", "uk": "uk", "bs": "bs"}
+# Dec 24, 2026: the nine new languages are not in the shared-voice list yet.
+# Until they are added here (when they go live), a visitor in one of them is
+# offered the account's own voices, which speak many languages (human_voice).
 
 # English accents the founder named, plus the two most common: two women and
 # two men each. Every other accent: one woman and one man.
@@ -90,7 +93,9 @@ NEIGHBORS = {
 LANG_LABEL = {"en": "English", "es": "Spanish", "zh": "Chinese", "hi": "Hindi", "pa": "Punjabi",
               "bn": "Bengali", "fil": "Filipino", "tl": "Filipino", "sw": "Swahili",
               "am": "Amharic", "ha": "Hausa", "ru": "Russian", "uk": "Ukrainian",
-              "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian", "ur": "Urdu"}
+              "bs": "Bosnian", "hr": "Croatian", "sr": "Serbian", "ur": "Urdu",
+              "vi": "Vietnamese", "ar": "Arabic", "ko": "Korean", "fr": "French", "pt": "Portuguese",
+              "fa": "Farsi", "so": "Somali", "ht": "Haitian Creole", "yo": "Yoruba"}
 # Group names that say nothing about where a voice is from.
 EMPTY_GROUPS = {"", "voice", "voices", "other", "standard", "neutral", "general", "none"}
 # Titles are taken off names: "Dr" or "Nurse" on a crisis site could make a

@@ -15,6 +15,13 @@ In use since Dec 24, 2026 (the founder's pick, option 2), the same in both looks
   il-gurmukhi.woff2            Noto Sans Gurmukhi (Punjabi)
   il-ethiopic.woff2            Noto Sans Ethiopic (Amharic)
   Chinese uses the phone's own fonts.
+  For the nine languages added Dec 24, 2026 (sent only on a page in that language):
+  il-literata-vietnamese.woff2, il-literata-italic-vietnamese.woff2   Literata, Vietnamese letters (headings)
+  il-literata-yoruba.woff2, il-literata-italic-yoruba.woff2           Literata, Yoruba dotted letters and tone marks (headings)
+  il-noto-latin.woff2, il-noto-vietnamese.woff2, il-noto-yoruba.woff2  Noto Sans: all other words in Vietnamese and Yoruba
+  il-arabic.woff2              Noto Sans Arabic, The Noto Project Authors (Arabic and Farsi words)
+  il-naskh.woff2               Noto Naskh Arabic, The Noto Project Authors (Arabic and Farsi headings)
+  Korean uses the phone's own fonts. French, Portuguese, Haitian Creole and Somali need no new files.
   The license for each family is in licenses/<family>/OFL.txt.
 
 Earlier fonts, kept in place but no longer used by the pages:

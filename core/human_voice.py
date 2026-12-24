@@ -109,8 +109,12 @@ ELEVEN_DELETE_HISTORY = os.environ.get("ELEVENLABS_KEEP_HISTORY", "") != "1"
 _ELEVEN_LANG = {"en": "en", "es": "es", "zh": "zh", "hi": "hi", "pa": "pa", "bn": "bn",
                 "tl": "fil", "sw": "sw", "am": "am", "ha": "ha", "ru": "ru",
                 "uk": "uk", "bs": "bs"}
+# Dec 24, 2026: six of the nine new languages. Haitian Creole ("ht") and
+# Yoruba ("yo") are left out on purpose for now, the same way as Tongan: the
+# site then stays silent rather than risk speaking the wrong language.
+_ELEVEN_LANG.update({"vi": "vi", "ar": "ar", "ko": "ko", "fr": "fr", "pt": "pt", "fa": "fa", "so": "so"})
 # Languages the older fallback model (Flash v2.5) can speak.
-_FLASH_LANGS = {"en", "es", "zh", "hi", "fil", "ru", "uk"}
+_FLASH_LANGS = {"en", "es", "zh", "hi", "fil", "ru", "uk", "vi", "ar", "ko", "fr", "pt"}
 
 # Warm, calm voices from the standard ElevenLabs set, offered if the account's
 # own list cannot be read. Women and men, varied accents, never stereotyped.

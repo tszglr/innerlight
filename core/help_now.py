@@ -510,7 +510,7 @@ var CSS = '#ilhn{position:fixed;inset:0;z-index:2147483000;font-family:system-ui
  + '#ilhn .ilhn-big{display:block;margin:0 0 12px;font-size:40px;font-weight:800;letter-spacing:1px;color:#1B1F2A;}'
  + '#ilhn .ilhn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}'
  + '#ilhn .ilhn-tile{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:68px;padding:12px 14px;border-radius:16px;'
- + 'border:2px solid #D9DEE8;background:#F5F7FB;color:#1B1F2A !important;text-decoration:none !important;text-align:left;font:inherit;cursor:pointer;width:100%;}'
+ + 'border:2px solid #D9DEE8;background:#F5F7FB;color:#1B1F2A !important;text-decoration:none !important;text-align:start;font:inherit;cursor:pointer;width:100%;}'
  + '#ilhn .ilhn-tile b{font-size:17px;line-height:1.25;font-weight:800;}'
  + '#ilhn .ilhn-tile span{font-size:13.5px;line-height:1.35;color:#3D4457;}'
  + '#ilhn .ilhn-tile.red{background:#C0262D;border-color:#C0262D;color:#FFFFFF !important;}'
@@ -662,8 +662,26 @@ window.ilHelpNow = {open: open, dial: dial, close: close, isPhone: isPhone};
 """
 
 
+# The nine languages added Dec 24, 2026 bring their own crisis-panel words
+# (core/i18n_ui/<lang>.json, HELP_NOW) once they are shown. The app sets this
+# to a function that returns {lang: words} for the shown ones.
+EXTRA_LABELS = None
+
+
+def _labels():
+    d = dict(LABELS)
+    if EXTRA_LABELS is not None:
+        try:
+            for k, v in (EXTRA_LABELS() or {}).items():
+                if k not in d and isinstance(v, dict):
+                    d[k] = v
+        except Exception:
+            pass
+    return d
+
+
 def build_js():
-    return (_JS.replace("@@L@@", json.dumps(LABELS, ensure_ascii=False))
+    return (_JS.replace("@@L@@", json.dumps(_labels(), ensure_ascii=False))
                .replace("@@ES@@", json.dumps(ES_LINE, ensure_ascii=False))
                .replace("@@QT@@", json.dumps(QR_TEL_988))
                .replace("@@QS@@", json.dumps(QR_SMS_988))
@@ -671,12 +689,20 @@ def build_js():
 
 
 _JS_BUILT = None
+_JS_KEY = None
 
 
 def js():
-    global _JS_BUILT
-    if _JS_BUILT is None:
+    global _JS_BUILT, _JS_KEY
+    key = None
+    if EXTRA_LABELS is not None:
+        try:
+            key = tuple(sorted((EXTRA_LABELS() or {}).keys()))
+        except Exception:
+            key = None
+    if _JS_BUILT is None or key != _JS_KEY:
         _JS_BUILT = build_js()
+        _JS_KEY = key
     return _JS_BUILT
 
 

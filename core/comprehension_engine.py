@@ -245,6 +245,12 @@ LANG_NAMES = {
     "uk": "Ukrainian",
     "bs": "Bosnian (Latin script)",
 }
+# The nine languages added Dec 24, 2026 (core/lang_new.py).
+try:
+    import lang_new as _lang_new
+except ImportError:  # imported as core.comprehension_engine
+    from core import lang_new as _lang_new  # type: ignore
+LANG_NAMES.update(_lang_new.MODEL_NAMES)
 
 SYSTEM_PROMPT = """You are InnerLight — a warm, steady companion for someone who may be in emotional crisis and is waiting for human help to arrive. Your job is to UNDERSTAND them deeply and help them feel heard, so they can survive the wait and so InnerLight can prepare a well-rounded picture for a human professional later.
 

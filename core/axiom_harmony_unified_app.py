@@ -23,6 +23,8 @@ from cultural_detector import CulturalDetector
 from zenisys_music_engine import get_zenisys_engine
 from conversation_engine import get_conversation_engine
 import comprehension_engine
+import lang_new
+import rtl_css
 from legal_guidance_engine import detect_legal_issues, generate_legal_guidance
 from quantum_emotion_engine import get_quantum_engine
 from crisis_risk_reader import get_crisis_reader
@@ -575,11 +577,78 @@ _IL_FONT_FACES = """@font-face { font-family:"IL Literata"; src:url("/scenes/fon
     unicode-range:U+1200-139F; }"""
 
 
+# Fonts for the new languages (Dec 24, 2026). Sent only on a page that is in
+# that language (or, on the landing page, once the language is shown), so
+# English readers download nothing new. Free fonts under the SIL Open Font
+# License, stored on InnerLight's own server.
+#   Vietnamese: Literata's Vietnamese letters for headings; Noto Sans for all
+#     other words, so letters inside one word never come from two fonts.
+#   Yoruba: the dotted letters and tone marks, Literata for headings and Noto
+#     Sans for all other words (the base letters n, m, N, M travel with the
+#     marks, so a mark always sits on its letter).
+#   Arabic and Farsi: Noto Sans Arabic for words, Noto Naskh Arabic for
+#     headings (Persian letters, Persian digits and the half-space included).
+#   Korean uses the phone's own fonts, like Chinese.
+_IL_SANS_TAIL = '"IL Fill", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", system-ui, -apple-system, "Segoe UI", Arial, sans-serif'
+_IL_SERIF_TAIL = '"IL Fill Serif", "IL Devanagari", "IL Bengali", "IL Gurmukhi", "IL Ethiopic", Georgia, "Times New Roman", serif'
+_IL_FONT_FACES_LANG = {
+    "vi": """@font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-vietnamese.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+1EA0-1EF9; }
+  @font-face { font-family:"IL Literata"; src:url("/scenes/fonts/il-literata-italic-vietnamese.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap;
+    unicode-range:U+1EA0-1EF9; }
+  @font-face { font-family:"IL Noto VI"; src:url("/scenes/fonts/il-noto-latin.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-2064, U+2066-206F, U+2074, U+20AC, U+2122, U+2212, U+FFFD; }
+  @font-face { font-family:"IL Noto VI"; src:url("/scenes/fonts/il-noto-vietnamese.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+1EA0-1EF9, U+20AB; }
+  html[lang="vi"], html[lang="vi"][data-il-theme] { --il-sans:"IL Noto VI", "IL Atkinson Next", @@SANS_TAIL@@; }""",
+    "yo": """@font-face { font-family:"IL Literata YO"; src:url("/scenes/fonts/il-literata-latin.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2007-200B, U+2010, U+2012-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2042, U+2044, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family:"IL Literata YO"; src:url("/scenes/fonts/il-literata-yoruba.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+004D-004E, U+006D-006E, U+0143-0144, U+0300-0301, U+0304, U+0323, U+1E62-1E63, U+1EB8-1EB9, U+1ECC-1ECD; }
+  @font-face { font-family:"IL Literata YO"; src:url("/scenes/fonts/il-literata-italic-latin.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2007-200B, U+2010, U+2012-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+2042, U+2044, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family:"IL Literata YO"; src:url("/scenes/fonts/il-literata-italic-yoruba.woff2") format("woff2"); font-weight:500; font-style:italic; font-display:swap;
+    unicode-range:U+004D-004E, U+006D-006E, U+0143-0144, U+0300-0301, U+0304, U+0323, U+1E62-1E63, U+1EB8-1EB9, U+1ECC-1ECD; }
+  @font-face { font-family:"IL Noto YO"; src:url("/scenes/fonts/il-noto-latin.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-2064, U+2066-206F, U+2074, U+20AC, U+2122, U+2212, U+FFFD; }
+  @font-face { font-family:"IL Noto YO"; src:url("/scenes/fonts/il-noto-yoruba.woff2") format("woff2"); font-weight:400 800; font-display:swap;
+    unicode-range:U+004D-004E, U+006D-006E, U+0143-0144, U+01F8-01F9, U+0300-0301, U+0304, U+0323, U+1E3E-1E3F, U+1E62-1E63, U+1EB8-1EB9, U+1ECC-1ECD; }
+  html[lang="yo"], html[lang="yo"][data-il-theme] { --il-sans:"IL Noto YO", "IL Atkinson Next", @@SANS_TAIL@@;
+    --il-serif:"IL Literata YO", "IL Literata", @@SERIF_TAIL@@; }""",
+    "ar": """@font-face { font-family:"IL Arabic"; src:url("/scenes/fonts/il-arabic.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FBC2, U+FBD3-FD8F, U+FD92-FDC7, U+FDCF, U+FDF0-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+  @font-face { font-family:"IL Naskh"; src:url("/scenes/fonts/il-naskh.woff2") format("woff2"); font-weight:400 700; font-display:swap;
+    unicode-range:U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FBC2, U+FBD3-FD8F, U+FD92-FDC7, U+FDCF, U+FDF0-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+  html[lang="ar"], html[lang="ar"][data-il-theme], html[lang="fa"], html[lang="fa"][data-il-theme] {
+    --il-sans:"IL Atkinson Next", "IL Arabic", @@SANS_TAIL@@;
+    --il-serif:"IL Literata", "IL Naskh", @@SERIF_TAIL@@; }""",
+}
+_IL_FONT_FACES_LANG["fa"] = _IL_FONT_FACES_LANG["ar"]
+for _k in list(_IL_FONT_FACES_LANG):
+    _IL_FONT_FACES_LANG[_k] = _IL_FONT_FACES_LANG[_k].replace("@@SANS_TAIL@@", _IL_SANS_TAIL).replace("@@SERIF_TAIL@@", _IL_SERIF_TAIL)
+
+
+def _lang_font_faces(langs):
+    """The extra font rules for these languages (each block once)."""
+    out, seen = [], set()
+    for lg in langs:
+        css = _IL_FONT_FACES_LANG.get(lg)
+        if css and css not in seen:
+            seen.add(css)
+            out.append(css)
+    return "\n  ".join(out)
+
+
 PUBLIC_PAGE = """
 <!doctype html>
-<html lang="en">
+<html lang="{{ il_html_lang or 'en' }}"{% if il_html_dir %} dir="{{ il_html_dir }}"{% endif %}>
 <head>
   <meta charset="utf-8">
+  <script>
+  // Arabic and Farsi read right to left: turn the page before it is drawn.
+  (function(){ try { var s = sessionStorage.getItem('il_lang') || ''; var r = JSON.parse('{{ il_rtl_shown_json|safe }}' || '[]');
+    if (s && r.indexOf(s) >= 0) { document.documentElement.lang = s; document.documentElement.dir = 'rtl'; } } catch(e){} })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="creator" content="Toshay S. Zeigler">
   <meta name="company" content="God's Love for Us LLC">
@@ -830,7 +899,7 @@ PUBLIC_PAGE = """
       transition:all 0.4s ease; }
     /* Stationary pinned preview: fixed corner, its own compositing layer so
        scrolling never triggers a page reflow. */
-    .story-video-bar.pinned { position:fixed; top:84px; right:20px; left:auto; width:auto; text-align:right;
+    .story-video-bar.pinned { position:fixed; top:84px; right:20px; left:auto; width:auto; text-align:end;
       z-index:40; will-change:transform; transform:translateZ(0); transition:none; padding:0; }
     .story-video-bar.pinned #visual-preview, .story-video-bar.pinned #preview-hide { position:relative; }
     .story-video-bar.pinned { display:inline-block; }
@@ -839,7 +908,7 @@ PUBLIC_PAGE = """
     @media (max-width:640px){ .story-video-bar.pinned { top:70px; right:12px; }
       .story-video-bar.pinned .story-video { width:72px; height:72px; } }
     .story-video-bar.floating { position:fixed; top:84px; right:20px; left:auto;
-      width:auto; padding:0; z-index:40; text-align:right; }
+      width:auto; padding:0; z-index:40; text-align:end; }
     .story-wrap { width:100%; max-width:620px; text-align:center; padding-top:10px; margin-left:auto; margin-right:auto; }
     #conversation-thread { background:rgba(255,255,255,0.55); backdrop-filter:blur(3px);
       border-radius:18px; padding:4px 16px; scroll-behavior:smooth; }
@@ -984,7 +1053,7 @@ PUBLIC_PAGE = """
     .story-mic { background:#fff; color:#1f5f57; border:1px solid #cfe0d9; border-radius:999px; padding:13px 22px;
       font-size:14px; cursor:pointer; }
     .music-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; color:#3730a3; font-size:13px; }
-    .music-mine { max-width:600px; margin:12px auto 4px; background:linear-gradient(180deg,#ecfeff 0,#ffffff 120px); border:1.5px solid #c7d2fe; border-radius:20px; padding:18px 18px 14px; text-align:left;
+    .music-mine { max-width:600px; margin:12px auto 4px; background:linear-gradient(180deg,#ecfeff 0,#ffffff 120px); border:1.5px solid #c7d2fe; border-radius:20px; padding:18px 18px 14px; text-align:start;
       box-shadow:0 8px 26px rgba(67,56,202,.14); color:#1e1b4b; font-size:15px; }
     .music-mine[hidden] { display:none; }
     .music-mine .mine-top { display:flex; align-items:center; justify-content:space-between; }
@@ -996,7 +1065,7 @@ PUBLIC_PAGE = """
     .music-mine .mine-n { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:#0f766e; color:#fff; font-size:13px; }
     .music-mine .mine-opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; }
     .music-mine .mine-opts.three { grid-template-columns:repeat(3,1fr); }
-    .music-mine .mine-opt { display:flex; align-items:flex-start; gap:8px; text-align:left; background:#f0f9ff; border:1.5px solid #bae6fd; color:#0c4a6e; border-radius:14px; padding:10px 12px; min-height:48px; cursor:pointer; font-size:14.5px; }
+    .music-mine .mine-opt { display:flex; align-items:flex-start; gap:8px; text-align:start; background:#f0f9ff; border:1.5px solid #bae6fd; color:#0c4a6e; border-radius:14px; padding:10px 12px; min-height:48px; cursor:pointer; font-size:14.5px; }
     .music-mine .mine-opt b { display:block; font-weight:700; }
     .music-mine .mine-say { display:block; font-size:12.5px; margin-top:2px; opacity:.92; }
     .music-mine .mine-mark { flex:0 0 22px; height:22px; border-radius:50%; border:2px solid #7dd3fc; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; }
@@ -1071,7 +1140,7 @@ PUBLIC_PAGE = """
     .music-mine .cr2-h { margin:6px 0; } .music-mine .cr2-h-t { font-size:16px; font-weight:800; color:#1e1b4b; } .music-mine .cr2-h-s { font-size:14px; color:#475569; margin-top:2px; }
     .music-mine .cr2-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; }
     .music-mine .cr2-grid.three { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
-    .music-mine .cr2-tile { position:relative; display:flex; align-items:flex-start; gap:8px; text-align:left; min-height:56px; width:100%; border-radius:14px; border:1.5px solid #c7d2fe; background:#fff; color:#1e1b4b; cursor:pointer; padding:10px 12px; font-size:15px; }
+    .music-mine .cr2-tile { position:relative; display:flex; align-items:flex-start; gap:8px; text-align:start; min-height:56px; width:100%; border-radius:14px; border:1.5px solid #c7d2fe; background:#fff; color:#1e1b4b; cursor:pointer; padding:10px 12px; font-size:15px; }
     .music-mine .cr2-tile.on { border-color:#0d9488; background:#f0fdfa; box-shadow:0 0 0 2px #99f6e4 inset; }
     .music-mine .cr2-tile.taken { opacity:.6; }
     .music-mine .cr2-tile.cr2-pick { margin:6px 0 4px; background:#fdf2f8; border-color:#f9a8d4; }
@@ -1209,7 +1278,7 @@ PUBLIC_PAGE = """
       display:block; width:100%; max-width:420px; margin:0 auto; min-height:58px; padding:14px 24px;
       font-family:var(--il-sans); font-size:19px; font-weight:700; letter-spacing:.02em;
       background:var(--il-cta); color:var(--il-on-cta); border:0; }
-    html[data-il-theme] .gate-sub { font-size:13.5px; line-height:1.5; color:var(--il-glass-muted); text-align:left; }
+    html[data-il-theme] .gate-sub { font-size:13.5px; line-height:1.5; color:var(--il-glass-muted); text-align:start; }
     html[data-il-theme] .gate-sub span { color:var(--il-glass-muted) !important; display:block !important; margin:9px 0 0 !important; }
     html[data-il-theme] .gate-sub b, html[data-il-theme] .gate-panel b { color:var(--il-glass-text) !important; }
     html[data-il-theme] .gate-sub a, html[data-il-theme] .gate-panel a { color:var(--il-glass-text) !important; }
@@ -1310,6 +1379,7 @@ PUBLIC_PAGE = """
     #readiness-bar { top:calc(env(safe-area-inset-top, 0px) + 60px) !important; z-index:8995 !important; }
     #welcome-gate { top:calc(env(safe-area-inset-top, 0px) + 60px); }
     #welcome-gate .gate-content { padding-top:8px !important; }
+    /*@@IL_NEW_FONTS@@*/
   </style>
 </head>
 <body>
@@ -1371,6 +1441,10 @@ PUBLIC_PAGE = """
             <a href="#" onclick="setLang('uk');return false;" data-langbtn="uk" style="text-decoration:none;">Українська</a>
             <span>&middot;</span>
             <a href="#" onclick="setLang('bs');return false;" data-langbtn="bs" style="text-decoration:none;">Bosanski</a>
+            {%- for c, n, d in il_new_shown %}
+            <span>&middot;</span>
+            <a href="#" onclick="setLang('{{ c }}');return false;" data-langbtn="{{ c }}" lang="{{ c }}" dir="{{ d }}" style="text-decoration:none;">{{ n }}</a>
+            {%- endfor %}
           </div>
         </div>
         <div class="gate-greeting" id="gate-greeting" aria-live="polite"></div>
@@ -1412,7 +1486,7 @@ PUBLIC_PAGE = """
     // data-i18n key keeps its English text if a translation is missing, so the
     // page can never go blank. Adding a language later = add one more block to
     // I18N. Choice is remembered on the person's own device.
-    var I18N = {
+    var I18N = { /*@@IL_NEW:I18N@@*/
       es: {
         "gate.tagline": "Un lugar tranquilo y privado para contar tu historia.<br>Nada de lo que compartas se muestra a nadie sin tu permiso &mdash; est&aacute; cifrado.",
         "gate.begin": "Toca para comenzar",
@@ -6098,7 +6172,11 @@ PUBLIC_PAGE = """
     // INPUT follow it — so Spanish and Chinese are actually heard in-language,
     // not read aloud with an English accent.
     window._ilLang = 'en';
-    function ilBcp47(code){ var m={es:'es-ES',zh:'zh-CN',hi:'hi-IN',pa:'pa-IN',bn:'bn-IN',tl:'fil-PH',to:'to-TO'}; return m[code]||'en-US'; }
+    function ilBcp47(code){ var m={es:'es-ES',zh:'zh-CN',hi:'hi-IN',pa:'pa-IN',bn:'bn-IN',tl:'fil-PH',to:'to-TO',
+      sw:'sw-KE',am:'am-ET',ha:'ha-NG',ru:'ru-RU',uk:'uk-UA',bs:'bs-BA',
+      vi:'vi-VN',ar:'ar-SA',ko:'ko-KR',ht:'ht-HT',fr:'fr-FR',pt:'pt-BR',so:'so-SO',yo:'yo-NG',fa:'fa-IR'}; return m[code]||'en-US'; }
+    // Arabic and Farsi read right to left (only once they are shown).
+    var IL_RTL = JSON.parse('{{ il_rtl_shown_json|safe }}' || '[]');
     function ilPickVoice(bcp){
       try {
         var vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
@@ -6149,6 +6227,7 @@ PUBLIC_PAGE = """
           }
         }
         try { document.documentElement.lang = code; } catch(e){}
+        try { document.documentElement.dir = (IL_RTL.indexOf(code) >= 0) ? 'rtl' : 'ltr'; } catch(e){}
         window._ilLang = code;
         // keep voice INPUT (speech-to-text) in the same language, if it's running
         try { if (typeof voiceRecognizer !== 'undefined' && voiceRecognizer) voiceRecognizer.lang = ilBcp47(code); } catch(e){}
@@ -6179,7 +6258,7 @@ PUBLIC_PAGE = """
     }
     var NATIVE_NAMES = { en:'English', es:'Espa\u00f1ol', zh:'\u4e2d\u6587', hi:'\u0939\u093f\u0928\u094d\u0926\u0940',
       pa:'\u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40', bn:'\u09ac\u09be\u0982\u09b2\u09be', tl:'Tagalog', to:'lea faka-Tonga',
-      sw:'Kiswahili', am:'\u12a0\u121b\u122d\u129b', ha:'Hausa', ru:'Русский', uk:'Українська', bs:'Bosanski' };
+      sw:'Kiswahili', am:'\u12a0\u121b\u122d\u129b', ha:'Hausa', ru:'Русский', uk:'Українська', bs:'Bosanski' /*@@IL_NEW_NAMES@@*/ };
     function setLang(code){
       // Language lasts for THIS visit only (session cookie, no expiry date).
       try { sessionStorage.setItem('il_lang', code); } catch(e){}
@@ -6205,7 +6284,8 @@ PUBLIC_PAGE = """
           var b = document.createElement('button');
           b.textContent = NATIVE_NAMES[code];
           b.setAttribute('data-langbtn-menu', code);
-          b.style.cssText = 'display:block;width:100%;text-align:left;background:none;border:none;color:#eaf2ee;padding:9px 12px;font-size:15px;cursor:pointer;border-radius:9px;';
+          b.style.cssText = 'display:block;width:100%;text-align:start;background:none;border:none;color:#eaf2ee;padding:9px 12px;font-size:15px;cursor:pointer;border-radius:9px;';
+          if (IL_RTL.indexOf(code) >= 0) { b.setAttribute('dir', 'rtl'); b.setAttribute('lang', code); }
           b.onmouseenter = function(){ b.style.background = 'rgba(234,242,238,0.12)'; };
           b.onmouseleave = function(){ b.style.background = 'none'; };
           b.onclick = function(){ setLang(code); };
@@ -6223,6 +6303,8 @@ PUBLIC_PAGE = """
       try { saved = sessionStorage.getItem('il_lang') || 'en'; } catch(e){}
       if (saved === 'en') { try { document.cookie = 'il_lang=en;path=/;max-age=0'; } catch(e){} }
       if ((window.IL_LANG_OFF || []).indexOf(saved) >= 0) saved = 'en';
+      // a language that is built but not shown yet opens in English
+      if (saved !== 'en' && !NATIVE_NAMES[saved]) saved = 'en';
       applyLang(saved);
     })();
 
@@ -6251,7 +6333,7 @@ PUBLIC_PAGE = """
     // those strings instantly on the person's own device — no network,
     // no waiting, exactly when it matters most. Unknown strings fall
     // back to English rather than fail.
-    var _IL_HO = {
+    var _IL_HO = { /*@@IL_NEW:_IL_HO@@*/
       es: {
         "Immediate safety support": "Apoyo de seguridad inmediato",
         "Connect to 988 Crisis Lifeline": "Conectar con la Línea de Crisis 988",
@@ -6747,7 +6829,7 @@ PUBLIC_PAGE = """
     }
     window._ilho = _ilho;
 
-    var _IL_UX = {
+    var _IL_UX = { /*@@IL_NEW:_IL_UX@@*/
       en: {
         "sam.q": "How are you feeling right now? (tap one, or ignore me)",
         "sam.s1": "Very distressed",
@@ -7998,7 +8080,7 @@ PUBLIC_PAGE = """
     function _ilux(k){ var lg=(window._ilLang||"en"); var d=_IL_UX[lg]||_IL_UX.en; return (d && d[k]!=null) ? d[k] : _IL_UX.en[k]; }
     window._ilux = _ilux;
 
-    var GATE_GREETINGS = {
+    var GATE_GREETINGS = { /*@@IL_NEW:GATE_GREETINGS@@*/
       sw: {
         morning:   'Umefika asubuhi.|Hilo lilichukua nguvu.|Pumzika hapa kidogo — niko pamoja nawe.',
         afternoon: 'Umefika hapa.|Hilo lilichukua nguvu.|Pumzika kidogo — niko pamoja nawe.',
@@ -8491,7 +8573,7 @@ PUBLIC_PAGE = """
             --fb-go:#B9B4E8; --fb-on-go:#0F1626; --fb-link:#C9C5F0; }
           #fb-door button { background:none; border:0; color:var(--fb-link); font-size:13.5px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
           #feedback-card { display:none; margin:12px auto 4px; max-width:560px; background:var(--fb-panel); border:1.5px solid var(--fb-line);
-            border-radius:18px; padding:18px; box-shadow:0 6px 24px rgba(20,35,31,.12); text-align:left; color:var(--fb-ink); }
+            border-radius:18px; padding:18px; box-shadow:0 6px 24px rgba(20,35,31,.12); text-align:start; color:var(--fb-ink); }
           #feedback-card .fb-title { font-size:16px; color:var(--fb-ink); font-weight:700; margin-bottom:3px; }
           #feedback-card .fb-sub { font-size:13px; color:var(--fb-muted); margin-bottom:12px; }
           #feedback-card .fb-help { flex:1 1 0; min-width:90px; background:var(--fb-chip); border:1.5px solid var(--fb-line); color:var(--fb-ink);
@@ -8897,7 +8979,7 @@ function openActivities(){
     ['bubbles','Bubble pop','Pop the drifting lights'],
   ];
   const menu = actOverlay.querySelector('#act-menu');
-  menu.innerHTML = acts.map(a=>`<button onclick="startAct('${a[0]}')" style="text-align:left;background:rgba(255,255,255,0.75);border:1px solid #cfe0d9;border-radius:14px;padding:13px;cursor:pointer;color:#1d4a44;box-shadow:0 2px 10px rgba(108,75,216,0.10);">
+  menu.innerHTML = acts.map(a=>`<button onclick="startAct('${a[0]}')" style="text-align:start;background:rgba(255,255,255,0.75);border:1px solid #cfe0d9;border-radius:14px;padding:13px;cursor:pointer;color:#1d4a44;box-shadow:0 2px 10px rgba(108,75,216,0.10);">
      <b style="font-size:14.5px;">${a[1]}</b><span style="display:block;font-size:11.5px;color:#1f5f57;margin-top:3px;">${a[2]}</span></button>`).join('');
   // gentle re-engagement after 10 minutes of play
   actTimers.push(setInterval(()=>{
@@ -10289,7 +10371,7 @@ function handleHelpRequestIfAny(text){
 }
 
 // ---- LOCAL FACILITIES FINDER (non-crisis self-referral) ----
-var _IL_FAC = {
+var _IL_FAC = { /*@@IL_NEW:_IL_FAC@@*/
   en:{title:"Find help near you", close:"Close",
     intro:"If you are not in immediate crisis and feel able to reach out yourself, enter your city or ZIP and we will look for mental-health places near you that you can contact on your own time.",
     ph:"City or ZIP (e.g. San Jose, CA)", search:"Search",
@@ -10909,7 +10991,7 @@ function threeLensReport(){
 // ---- The wordless one-tap CHECK-IN — the person's own truth, and what teaches
 // the personal read which of their signals to trust. Gentle, optional, dismissible.
 var _ilCheckinLast = 0, _ilSessionStart = Date.now();
-var _IL_CT = {
+var _IL_CT = { /*@@IL_NEW:_IL_CT@@*/
   en:{q:'How are you feeling right now?', a:'Settled', b:'Overwhelmed', thanks:'Thank you.', skip:'Not now',
       scale:['Settled','Mostly settled','In between','Mostly overwhelmed','Overwhelmed']},
   es:{q:'¿Cómo te sientes ahora mismo?', a:'En calma', b:'Abrumado/a', thanks:'Gracias.', skip:'Ahora no',
@@ -10975,7 +11057,7 @@ function ilMaybeInvite(){ try{
 // ===========================================================================
 var _ilLastInteract = Date.now(), _ilEngaged = false, _ilAnchorLast = 0;
 function ilNoteInteract(){ _ilLastInteract = Date.now(); _ilEngaged = true; }
-var _IL_AN = {
+var _IL_AN = { /*@@IL_NEW:_IL_AN@@*/
   en:{hint:'tap the light — the rhythm will follow you', close:'I’m okay for now', pill:'Focus with me',
       stay:'… stay with me.', words:['here.','with you.','breathe in…','and out…','you’re safe.','stay with me.']},
   es:{hint:'toca la luz — el ritmo te seguirá', close:'Estoy bien por ahora', pill:'Enfócate conmigo',
@@ -11215,7 +11297,7 @@ function stopAdaptiveLoop() {
 let presenceRAF = null;
 let _presArousal = 0.5, _presConf = 0, _presDown = 0;   // extra-smoothed for buttery motion
 let _presPeak = 0.5, _presLastWord = 0, _presStart = 0;
-const _IL_PRES = {
+const _IL_PRES = { /*@@IL_NEW:_IL_PRES@@*/
   en: ["I’m here.", "Take your time.", "There’s no rush.", "I’m right here with you.", "Breathe. I’m here."],
   es: ["Estoy aquí.", "Tómate tu tiempo.", "No hay prisa.", "Respira, estoy aquí.", "Aquí estoy contigo."],
   zh: ["我在这里。", "慢慢来。", "别急。", "呼吸，我在这里。", "我一直在你身边。"],
@@ -14696,9 +14778,9 @@ async function doResume(){
             const t = turns[i];
             const b = document.createElement('div');
             if (t.role === 'user'){
-              b.style.cssText = 'text-align:right;background:rgba(46,110,142,0.10);border-radius:14px;padding:12px 14px;margin:10px 0 10px 18%;font-size:15px;color:#14231f;line-height:1.6;white-space:pre-wrap;';
+              b.style.cssText = 'text-align:end;background:rgba(46,110,142,0.10);border-radius:14px;padding:12px 14px;margin:10px 0 10px 18%;font-size:15px;color:#14231f;line-height:1.6;white-space:pre-wrap;';
             } else {
-              b.style.cssText = 'text-align:left;background:#fff;border:1px solid #eaf2ee;border-radius:14px;padding:12px 16px;margin:10px 18% 10px 0;font-size:15px;color:#14231f;line-height:1.6;white-space:pre-wrap;';
+              b.style.cssText = 'text-align:start;background:#fff;border:1px solid #eaf2ee;border-radius:14px;padding:12px 16px;margin:10px 18% 10px 0;font-size:15px;color:#14231f;line-height:1.6;white-space:pre-wrap;';
             }
             b.textContent = String(t.text||'');
             thread.appendChild(b);
@@ -14742,8 +14824,8 @@ async function sendCheckin() {
     if (_thread0) {
       const _um = document.createElement('div');
       _um.className = 'user-turn';
-      _um.style.cssText = 'text-align:right;margin:8px 0;';
-      _um.innerHTML = '<p style="display:inline-block;background:#eaf2ee;color:#1d4a44;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:left;">' + escapeHtml(msgVal) + '</p>';
+      _um.style.cssText = 'text-align:end;margin:8px 0;';
+      _um.innerHTML = '<p style="display:inline-block;background:#eaf2ee;color:#1d4a44;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:start;">' + escapeHtml(msgVal) + '</p>';
       _thread0.appendChild(_um);
       const _lp = document.createElement('div');
       _lp.id = 'listening-pulse';
@@ -14842,7 +14924,7 @@ async function sendCheckin() {
 function appendLegalGuidance(thread, lg) {
   if (!lg || !lg.issue_detected) return;
   const el = document.createElement('div');
-  el.style.cssText = 'text-align:left;background:#f1f6f3;border:1px solid #cfe0d9;border-radius:14px;padding:18px;margin:14px 0;';
+  el.style.cssText = 'text-align:start;background:#f1f6f3;border:1px solid #cfe0d9;border-radius:14px;padding:18px;margin:14px 0;';
   const rights = (lg.your_rights || []).slice(0,3).map(r => '<li style="margin:4px 0;">' + escapeHtml(r) + '</li>').join('');
   const askAtty = (lg.questions_for_attorney || []).slice(0,3).map(q => '<li style="margin:4px 0;">' + escapeHtml(q) + '</li>').join('');
   const freeHelp = (lg.free_legal_help || []).slice(0,3).map(h => '<li style="margin:4px 0;">' + escapeHtml(h) + '</li>').join('');
@@ -14889,7 +14971,7 @@ function appendHandoff(thread, handoff, data) {
     community: {bg:'#fef9ec', border:'#f0c14b', accent:'#6c4bd8'}
   };
   const c = colors[handoff.type] || colors.telehealth;
-  el.style.cssText = 'text-align:left;background:'+c.bg+';border:1px solid '+c.border+';border-left:4px solid '+c.border+';border-radius:14px;padding:18px;margin:16px 0;';
+  el.style.cssText = 'text-align:start;background:'+c.bg+';border:1px solid '+c.border+';border-left:4px solid '+c.border+';border-radius:14px;padding:18px;margin:16px 0;';
   const primary = handoff.bridge && handoff.bridge.primary;
   const secondary = handoff.bridge && handoff.bridge.secondary;
   const emergency = handoff.bridge && handoff.bridge.emergency;
@@ -14967,7 +15049,7 @@ function showWarmHandoff(thread, warm, resolution, action, value) {
   const oldReply = thread.querySelector('.reply-box');
   if (oldReply) oldReply.remove();
   const el = document.createElement('div');
-  el.style.cssText = 'text-align:left;background:linear-gradient(135deg,#1f5f57,#1f5f57);color:#fff;border-radius:16px;padding:24px;margin:18px 0;';
+  el.style.cssText = 'text-align:start;background:linear-gradient(135deg,#1f5f57,#1f5f57);color:#fff;border-radius:16px;padding:24px;margin:18px 0;';
   // Show the warm handoff parts in sequence, gently
   const partsHtml = (warm.parts || []).map(p =>
     `<p style="font-size:16px;line-height:1.75;margin:0 0 12px;">${escapeHtml(p)}</p>`).join('');
@@ -15046,7 +15128,7 @@ function appendExchange(thread, reply, question, safetyHtml) {
   if (oldReply) oldReply.remove();
   // Append the AI's response
   const exchange = document.createElement('div');
-  exchange.style.cssText = 'text-align:left;padding:16px 0;border-bottom:1px solid #eaf2ee;';
+  exchange.style.cssText = 'text-align:start;padding:16px 0;border-bottom:1px solid #eaf2ee;';
   const questionHtml = (question && question.trim())
     ? `<p style="font-size:16px;line-height:1.7;color:#1d4a44;margin:14px 0 0;font-weight:500;">${escapeHtml(question)}</p>`
     : '';
@@ -15098,7 +15180,7 @@ function ilMaybeOfferCalm(thread){
   var three=pool.slice(0,3);
   var box=document.createElement('div');
   box.className='il-calm-offer';
-  box.style.cssText='text-align:left;padding:6px 0 14px;';
+  box.style.cssText='text-align:start;padding:6px 0 14px;';
   var head=document.createElement('div');
   head.style.cssText='font-size:13.5px;color:#1f5f57;margin:0 0 8px;';
   head.textContent='Only if you want \u2014 no right choice, and you can keep talking anytime:';
@@ -15167,8 +15249,8 @@ async function continueConversation() {
   // Show what the user said in the thread
   const thread = document.getElementById('conversation-thread');
   const userMsg = document.createElement('div');
-  userMsg.style.cssText = 'text-align:right;padding:10px 0;';
-  userMsg.innerHTML = `<p style="display:inline-block;background:#eaf2ee;color:#1d4a44;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:left;">${escapeHtml(userAnswer)}</p>`;
+  userMsg.style.cssText = 'text-align:end;padding:10px 0;';
+  userMsg.innerHTML = `<p style="display:inline-block;background:#eaf2ee;color:#1d4a44;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:15px;max-width:80%;text-align:start;">${escapeHtml(userAnswer)}</p>`;
   // Remove the reply box before appending user message
   const oldReply = thread.querySelector('.reply-box');
   if (oldReply) oldReply.remove();
@@ -15624,7 +15706,7 @@ CLINICAL_HANDOFF_PAGE = r"""
     h1.promise { margin:0 auto; max-width:600px; font-size:clamp(26px, 6.2vw, 40px); line-height:1.25; color:var(--ink); }
     h1.promise.quiet-title { font-size:clamp(22px, 5vw, 30px); }
     .intro-sub { max-width:540px; margin:20px auto 0; font-size:14.5px; }
-    #pro-choices { max-width:480px; margin:6vh auto 0; text-align:left; }
+    #pro-choices { max-width:480px; margin:6vh auto 0; text-align:start; }
     .panel { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:22px; margin:18px 0; }
     .who { background:var(--card); border-color:var(--line); }
     .who ul { margin:8px 0 0; padding-left:0; list-style:none; }
@@ -15655,7 +15737,7 @@ CLINICAL_HANDOFF_PAGE = r"""
     /* HIS QUIET 988 EMBER at the very bottom, always present. */
     .ember { text-align:center; margin:56px 0 14px; }
     .ember a { color:var(--amber); text-decoration:none; font-family:Georgia, 'Times New Roman', serif; font-size:16px; letter-spacing:0.12em; opacity:0.85; }
-    .pro-btn { display:block; width:100%; text-align:left; margin:10px 0; padding:15px 18px; border-radius:16px;
+    .pro-btn { display:block; width:100%; text-align:start; margin:10px 0; padding:15px 18px; border-radius:16px;
                border:1px solid #d9dcff; background:var(--card); cursor:pointer; font-size:15.5px; font-weight:400; color:var(--ink); }
     .pro-btn b { font-family:Georgia, 'Times New Roman', serif; font-weight:700; }
     .pro-btn span { display:block; font-size:13px; color:var(--muted); margin-top:3px; font-weight:400; }
@@ -15667,7 +15749,7 @@ CLINICAL_HANDOFF_PAGE = r"""
     .gate-res { display:block; text-decoration:none; border:1px solid var(--line); border-radius:14px; padding:12px 15px; background:var(--card); color:var(--ink); margin:8px 0; }
     .gate-res b { font-family:Georgia, 'Times New Roman', serif; }
     .gate-res span { display:block; font-size:12.5px; color:var(--muted); margin-top:3px; font-weight:400; }
-    .gate-empty { border:1px solid #d9dcff; background:rgba(255,255,255,0.9); border-radius:16px; padding:18px 20px; text-align:left; max-width:520px; margin:0 auto; }
+    .gate-empty { border:1px solid #d9dcff; background:rgba(255,255,255,0.9); border-radius:16px; padding:18px 20px; text-align:start; max-width:520px; margin:0 auto; }
     .disclaimer { font-size:12.5px; color:#6b75a8; line-height:1.5; border-top:1px solid var(--line); margin-top:34px; padding-top:16px; }
     @media (prefers-reduced-motion: no-preference){
       .intro { animation:il-fade 0.9s ease; }
@@ -15957,7 +16039,7 @@ LEGAL_HANDOFF_PAGE = r"""
     h1.promise { margin:0 auto; max-width:600px; font-size:clamp(26px, 6.2vw, 40px); line-height:1.25; color:var(--ink); }
     h1.promise.quiet-title { font-size:clamp(22px, 5vw, 30px); }
     .intro-sub { max-width:540px; margin:20px auto 0; font-size:14.5px; }
-    #pro-choices { max-width:480px; margin:6vh auto 0; text-align:left; }
+    #pro-choices { max-width:480px; margin:6vh auto 0; text-align:start; }
     .panel { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:22px; margin:18px 0; }
     .who { background:var(--card); border-color:var(--line); }
     .who ul { margin:8px 0 0; padding-left:0; list-style:none; }
@@ -15988,7 +16070,7 @@ LEGAL_HANDOFF_PAGE = r"""
     /* HIS QUIET 988 EMBER at the very bottom, always present. */
     .ember { text-align:center; margin:56px 0 14px; }
     .ember a { color:var(--amber); text-decoration:none; font-family:Georgia, 'Times New Roman', serif; font-size:16px; letter-spacing:0.12em; opacity:0.85; }
-    .pro-btn { display:block; width:100%; text-align:left; margin:10px 0; padding:15px 18px; border-radius:16px;
+    .pro-btn { display:block; width:100%; text-align:start; margin:10px 0; padding:15px 18px; border-radius:16px;
                border:1px solid #d9dcff; background:var(--card); cursor:pointer; font-size:15.5px; font-weight:400; color:var(--ink); }
     .pro-btn b { font-family:Georgia, 'Times New Roman', serif; font-weight:700; }
     .pro-btn span { display:block; font-size:13px; color:var(--muted); margin-top:3px; font-weight:400; }
@@ -16000,7 +16082,7 @@ LEGAL_HANDOFF_PAGE = r"""
     .gate-res { display:block; text-decoration:none; border:1px solid var(--line); border-radius:14px; padding:12px 15px; background:var(--card); color:var(--ink); margin:8px 0; }
     .gate-res b { font-family:Georgia, 'Times New Roman', serif; }
     .gate-res span { display:block; font-size:12.5px; color:var(--muted); margin-top:3px; font-weight:400; }
-    .gate-empty { border:1px solid #d9dcff; background:rgba(255,255,255,0.9); border-radius:16px; padding:18px 20px; text-align:left; max-width:520px; margin:0 auto; }
+    .gate-empty { border:1px solid #d9dcff; background:rgba(255,255,255,0.9); border-radius:16px; padding:18px 20px; text-align:start; max-width:520px; margin:0 auto; }
     .disclaimer { font-size:12.5px; color:#6b75a8; line-height:1.5; border-top:1px solid var(--line); margin-top:34px; padding-top:16px; }
     @media (prefers-reduced-motion: no-preference){
       .intro { animation:il-fade 0.9s ease; }
@@ -16478,6 +16560,10 @@ def _security_headers(resp):
 try:
     import help_now as _help_now
     _help_now.register(app)
+    # the nine new languages bring their crisis-panel words once shown
+    _help_now.EXTRA_LABELS = lambda: {
+        lg: (lang_new.isolate_deep(v) if lg in lang_new.RTL else v)
+        for lg in lang_new.shown() for v in [lang_new.ui(lg).get("HELP_NOW")] if isinstance(v, dict)}
 except Exception as _hn_err:
     print("[help-now] not loaded: %s" % _hn_err)
 
@@ -16489,9 +16575,92 @@ except Exception:
     _FEEL_LEX_JSON = ""
 
 
+# ---- The nine new languages on the landing page (Dec 24, 2026) ----
+# A new language reaches the page only once lang_new says all of its files are
+# complete. Its words are added to the same word tables the other languages
+# use, so the page treats it like any other language.
+_LANDING_TABLES = ("I18N", "_IL_HO", "_IL_UX", "GATE_GREETINGS", "_IL_FAC", "_IL_CT", "_IL_AN", "_IL_PRES")
+_LANDING_CACHE = {}
+
+
+def _js_obj(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def _new_lang_words(lg, table):
+    d = lang_new.ui(lg).get(table)
+    if d is None:
+        return None
+    if lg in lang_new.RTL:
+        d = lang_new.isolate_deep(d)
+        d = json.loads(rtl_css.mirror_arrows_text(json.dumps(d, ensure_ascii=False)))
+    return d
+
+
+def _landing_additions(shown):
+    """The text added to the landing page for the shown new languages."""
+    key = tuple(shown)
+    hit = _LANDING_CACHE.get(key)
+    if hit is not None:
+        return hit
+    add = {}
+    for t in _LANDING_TABLES:
+        parts = []
+        for lg in shown:
+            d = _new_lang_words(lg, t)
+            if d is not None:
+                parts.append("%s: %s," % (json.dumps(lg), _js_obj(d)))
+        add[" /*@@IL_NEW:%s@@*/" % t] = (" " + " ".join(parts)) if parts else ""
+    add[" /*@@IL_NEW_NAMES@@*/"] = "".join(", %s: %s" % (lg, json.dumps(lang_new.NATIVE[lg], ensure_ascii=False)) for lg in shown)
+    css = _lang_font_faces(shown)
+    if any(lg in lang_new.RTL for lg in shown):
+        css += "\n" + _rtl_css_for("landing", PUBLIC_PAGE)
+    add["\n    /*@@IL_NEW_FONTS@@*/"] = ("\n    " + css) if css else ""
+    _LANDING_CACHE.clear()
+    _LANDING_CACHE[key] = add
+    return add
+
+
+_RTL_CACHE = {}
+
+
+def _rtl_css_for(name, html):
+    """The right-to-left copy of a page's own style rules, plus the rules for
+    corner pieces written onto the page parts."""
+    import hashlib as _h
+    k = (name, _h.sha1(html.encode("utf-8", "replace")).hexdigest())
+    if k not in _RTL_CACHE:
+        css, n = rtl_css.rtl_for_page(html)
+        _RTL_CACHE[k] = "/* right to left (Arabic, Farsi) */\n" + rtl_css.MANUAL + "\n" + css
+    return _RTL_CACHE[k]
+
+
+def _rtl_page(html, lg, name):
+    """A whole page in Arabic or Farsi: dir on <html>, the turned-around style
+    rules, arrows pointing the other way, numbers and the name InnerLight held
+    left to right."""
+    html = lang_new.set_html_dir(html, lg)
+    if lg not in lang_new.RTL:
+        return html
+    css = "<style id=\"il-rtl\">\n" + _rtl_css_for(name, html) + "\n</style>"
+    cut = html.find("</head>")
+    html = (html[:cut] + css + "\n" + html[cut:]) if cut >= 0 else (css + html)
+    html = rtl_css.mirror_arrows_html(html)
+    return lang_new.isolate_html(html)
+
+
 @app.route("/")
 def index():
-    return render_template_string(PUBLIC_PAGE, feel_lex=_FEEL_LEX_JSON, welcome_json=_WELCOME_JSON)
+    shown = lang_new.shown()
+    first = (request.args.get("lang") or request.cookies.get("il_lang") or "en").strip().lower()[:5]
+    first = first if first in shown else "en"
+    html = render_template_string(PUBLIC_PAGE, feel_lex=_FEEL_LEX_JSON, welcome_json=_WELCOME_JSON,
+                                  il_new_shown=[(c, lang_new.NATIVE[c], lang_new.dir_of(c)) for c in shown],
+                                  il_rtl_shown_json=json.dumps([c for c in shown if c in lang_new.RTL]),
+                                  il_html_lang=first, il_html_dir=("rtl" if first in lang_new.RTL else ""))
+    for k, v in _landing_additions(shown).items():
+        html = html.replace(k, v, 1)
+    return html
 
 
 # ---- Welcome lines (Dec 23, 2026) ------------------------------------------
@@ -16518,6 +16687,8 @@ except Exception as _e:
 def welcome_lines_json(lang):
     from flask import send_file
     if not re.fullmatch(r"[a-z]{2}", lang or ""):
+        return ("not found", 404)
+    if lang_new.is_new(lang) and not lang_new.ready(lang):
         return ("not found", 404)
     f = _WELCOME_DIR / ("%s.json" % lang)
     if not f.exists():
@@ -16565,6 +16736,12 @@ _PAGE_I18N = {}
 # English, and the server keeps filling in the rest within its limits.
 _PAGE_PARTIAL = {}
 _PAGE_LANGS = ("es", "zh", "hi", "pa", "bn", "tl", "to", "sw", "am", "ha", "ru", "uk", "bs")
+# The nine languages added Dec 24, 2026. Their pages are made by hand and
+# saved in the repository (i18n_pages/<lang>_<page>.json); the paid page
+# translator is never used for them. Each stays hidden until lang_new says
+# all of its files are complete.
+_NEW_LANGS = lang_new.CODES
+_PAGE_TITLE = {}
 _PAGE_CACHE_DIR = "/var/data" if os.path.isdir("/var/data") else "/tmp/il_i18n"
 
 def _load_page_i18n():
@@ -16574,9 +16751,10 @@ def _load_page_i18n():
         _os.makedirs(_PAGE_CACHE_DIR, exist_ok=True)
     except Exception:
         pass
-    for lg in _PAGE_LANGS:
+    for lg in _PAGE_LANGS + _NEW_LANGS:
         _PAGE_I18N[lg] = {}
         _PAGE_PARTIAL[lg] = {}
+        _PAGE_TITLE[lg] = {}
         _baked_keys = set()
         # Repo-committed translations first (native-reviewed seeds)...
         try:
@@ -16594,10 +16772,16 @@ def _load_page_i18n():
                     if fn.startswith(lg + "_") and fn.endswith(".json"):
                         key = fn[len(lg) + 1:-5]
                         with open(_os.path.join(baked_dir, fn), encoding="utf-8") as f:
-                            _PAGE_I18N[lg][key] = _json.load(f).get("html", "")
+                            _bk = _json.load(f)
+                        _PAGE_I18N[lg][key] = _bk.get("html", "")
+                        if isinstance(_bk.get("title"), str) and _bk["title"].strip():
+                            _PAGE_TITLE[lg][key] = _bk["title"]
                         _baked_keys.add(key)
         except Exception as e:
             print("[InnerLight] baked i18n load issue (%s): %s" % (lg, str(e)[:80]))
+        if lg in _NEW_LANGS:
+            # hand-made only: no runtime cache, nothing made by the paid route
+            continue
         # ...then the runtime cache the server built for itself.
         try:
             with open(_os.path.join(_PAGE_CACHE_DIR, "i18n_pages_partial_%s.json" % lg), encoding="utf-8") as f:
@@ -16764,6 +16948,8 @@ _page_pending_lock = threading.Lock()
 def _page_i18n_kick(lang, page_key, inner_en):
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
         return
+    if lang in _NEW_LANGS:
+        return   # the nine new languages are translated by hand, never by the paid route
     tag = (lang, page_key)
     with _page_pending_lock:
         if tag in _PAGE_PENDING:
@@ -16847,12 +17033,18 @@ def _langs_off():
     return [lg for lg in _LANG_OFF_UNTIL if _lang_off(lg)]
 
 app.jinja_env.globals["il_lang_off"] = _lang_off
+app.jinja_env.globals["il_new_shown"] = lang_new.shown
+app.jinja_env.globals["il_dir"] = lang_new.dir_of
+app.jinja_env.globals["il_native"] = lambda c: lang_new.NATIVE.get(c, c)
 app.jinja_env.globals["il_langs_off_json"] = lambda: json.dumps(_langs_off())
 
 def _info_lang():
     lg = (request.args.get("lang") or request.cookies.get("il_lang") or "en")
     if _lang_off(lg):
         return "en"
+    if lg in _NEW_LANGS:
+        # built but not shown until every file is complete: English until then
+        return lg if lang_new.ready(lg) else "en"
     return lg if lg == "en" or lg in _PAGE_LANGS else "en"
 
 # ---- INFO PAGES: day / evening looks (Dec 2026) ----------------------------
@@ -16875,6 +17067,7 @@ _INFO_HERO = {
 _INFO_LANG_NAMES = {"en": "English", "es": "Espa&ntilde;ol", "zh": "&#20013;&#25991;", "hi": "हिन्दी",
     "pa": "ਪੰਜਾਬੀ", "bn": "বাংলা", "tl": "Tagalog", "to": "lea faka-Tonga", "sw": "Kiswahili",
     "am": "&#4768;&#4635;&#4653;&#4763;", "ha": "Hausa", "ru": "Русский", "uk": "Українська", "bs": "Bosanski"}
+_INFO_LANG_NAMES.update(lang_new.NATIVE)
 _INFO_FAQ = {"en": "FAQ", "es": "Preguntas frecuentes", "zh": "常见问题", "hi": "अक्सर पूछे जाने वाले प्रश्न",
     "pa": "ਆਮ ਸਵਾਲ", "bn": "সাধারণ প্রশ্ন", "tl": "Mga FAQ", "to": "Ngaahi Fehuʻi",
     "sw": "Maswali ya mara kwa mara", "am": "ተደጋጋሚ ጥያቄዎች", "ha": "Tambayoyin da ake yawan yi", "ru": "Вопросы и ответы", "uk": "Питання й відповіді", "bs": "Česta pitanja"}
@@ -16891,7 +17084,10 @@ _INFO_PICKER = """      <a href="?lang=en" onclick="try{document.cookie='il_lang
       <a href="?lang=ha" onclick="try{document.cookie='il_lang=ha;path=/';sessionStorage.setItem('il_lang','ha')}catch(e){}" style="{{ 'font-weight:700;' if lang=='ha' else '' }}">Hausa</a>
       <a href="?lang=ru" onclick="try{document.cookie='il_lang=ru;path=/';sessionStorage.setItem('il_lang','ru')}catch(e){}" style="{{ 'font-weight:700;' if lang=='ru' else '' }}">Русский</a>
       <a href="?lang=uk" onclick="try{document.cookie='il_lang=uk;path=/';sessionStorage.setItem('il_lang','uk')}catch(e){}" style="{{ 'font-weight:700;' if lang=='uk' else '' }}">Українська</a>
-      <a href="?lang=bs" onclick="try{document.cookie='il_lang=bs;path=/';sessionStorage.setItem('il_lang','bs')}catch(e){}" style="{{ 'font-weight:700;' if lang=='bs' else '' }}">Bosanski</a>"""
+      <a href="?lang=bs" onclick="try{document.cookie='il_lang=bs;path=/';sessionStorage.setItem('il_lang','bs')}catch(e){}" style="{{ 'font-weight:700;' if lang=='bs' else '' }}">Bosanski</a>
+      {%- for c in il_new_shown() %}
+      <a href="?lang={{ c }}" lang="{{ c }}" dir="{{ il_dir(c) }}" onclick="try{document.cookie='il_lang={{ c }};path=/';sessionStorage.setItem('il_lang','{{ c }}')}catch(e){}" style="{{ 'font-weight:700;' if lang==c else '' }}">{{ il_native(c) }}</a>
+      {%- endfor %}"""
 _INFO_LOOK_HEAD = """<script>
 (function(){
   try {
@@ -16914,9 +17110,10 @@ function ilToggleLook(){
 function ilLookLabel(){
   var b = document.getElementById('il-look-btn'); if (!b) return;
   var ev = document.documentElement.getAttribute('data-il-theme') === 'evening';
+  var W = window.IL_LOOK_WORDS || {};
   b.innerHTML = ev ? '&#9728;' : '&#9790;';
-  b.setAttribute('aria-label', ev ? 'Switch to the day look' : 'Switch to the evening look');
-  b.setAttribute('title', ev ? 'Day look' : 'Evening look');
+  b.setAttribute('aria-label', ev ? (W.toDay || 'Switch to the day look') : (W.toEvening || 'Switch to the evening look'));
+  b.setAttribute('title', ev ? (W.day || 'Day look') : (W.evening || 'Evening look'));
   var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', ev ? '#0F1626' : '#F3F6F2');
 }
 </script>
@@ -17043,7 +17240,7 @@ _INFO_JUMP_JS = """<script>
   try {
     var main = document.getElementById('il-main'); if (!main) return;
     var hs = main.querySelectorAll('h2:not(.no-jump)'); if (hs.length < 3) return;
-    var nav = document.createElement('nav'); nav.className = 'il-jump'; nav.setAttribute('aria-label', 'On this page');
+    var nav = document.createElement('nav'); nav.className = 'il-jump'; nav.setAttribute('aria-label', (window.IL_LOOK_WORDS || {}).onPage || 'On this page');
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i]; if (!h.id) h.id = 'part-' + (i + 1);
       var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent.trim(); nav.appendChild(a);
@@ -17066,9 +17263,38 @@ def _fold_sections(inner):
     return ''.join(out)
 
 
+def _new_lang_top(lang):
+    """The information pages' top strip with a new language's own labels."""
+    ch = (lang_new.ui(lang).get("INFO_CHROME") or {})
+    top = _INFO_TOP.replace("@@PICKER@@", render_template_string(_INFO_PICKER, lang=lang)).replace(
+        "@@LANGNAME@@", _INFO_LANG_NAMES.get(lang, "English"))
+    for en, k in (('aria-label="Language"', "lang_label"), ('aria-label="Switch look"', "look_switch"),
+                  ('aria-label="Call 988, the Suicide and Crisis Lifeline"', "call988")):
+        if ch.get(k):
+            top = top.replace(en, 'aria-label="%s"' % ch[k].replace('"', "&quot;"), 1)
+    return top
+
+
+def _new_lang_look_words(lang):
+    ch = (lang_new.ui(lang).get("INFO_CHROME") or {})
+    w = {"toDay": ch.get("look_to_day"), "toEvening": ch.get("look_to_evening"), "day": ch.get("look_day"),
+         "evening": ch.get("look_evening"), "onPage": ch.get("on_page")}
+    w = {k: v for k, v in w.items() if v}
+    return "<script>window.IL_LOOK_WORDS={};</script>".replace("{}", _js_obj(w), 1)
+
+
 def _info_page(title, inner, page_key=None):
     lang = _info_lang()
-    if page_key and lang != "en" and lang in _PAGE_LANGS:
+    _new = lang in _NEW_LANGS
+    if _new and page_key:
+        # hand-made page; English if it is missing, as for the Updates page,
+        # which the founder's plan keeps in English for now (never the paid
+        # route). English words keep their own reading direction.
+        _hand = _PAGE_I18N.get(lang, {}).get(page_key)
+        inner = _hand or ('<div lang="en" dir="ltr">' + inner + '</div>')
+        title = _PAGE_TITLE.get(lang, {}).get(page_key) or \
+            (lang_new.ui(lang).get("INFO_TITLES") or {}).get(request.path.rstrip("/") or "/") or title
+    elif page_key and lang != "en" and lang in _PAGE_LANGS:
         _t = _PAGE_I18N.get(lang, {}).get(page_key)
         if _t:
             if _page_needs_work(lang, page_key):
@@ -17078,10 +17304,20 @@ def _info_page(title, inner, page_key=None):
         else:
             _page_i18n_kick(lang, page_key, inner)
     _ch = _INFO_CHROME.get(lang, _INFO_CHROME["en"])
+    _join = "For providers &rarr; Join"
+    _faq = _INFO_FAQ.get(lang, "FAQ")
+    _top = _INFO_TOP.replace("@@PICKER@@", render_template_string(_INFO_PICKER, lang=lang)).replace("@@LANGNAME@@", _INFO_LANG_NAMES.get(lang, "English"))
+    _head = _INFO_LOOK_HEAD
+    if _new:
+        _ch = dict(_INFO_CHROME["en"], **(lang_new.ui(lang).get("INFO_CHROME") or {}))
+        _join = _ch.get("join") or _join
+        _faq = _ch.get("faq") or _faq
+        _top = _new_lang_top(lang)
+        _head = _INFO_LOOK_HEAD + "\n<style>\n  " + _lang_font_faces([lang]) + "\n</style>\n" + _new_lang_look_words(lang)
     _q = ("?lang=" + lang) if lang != "en" else ""
     _path = request.path.rstrip("/") or "/"
     _hero = _INFO_HERO.get(_path, "photo_5_sunflower")
-    return render_template_string("""<!DOCTYPE html>
+    _out = render_template_string("""<!DOCTYPE html>
 <html lang="{{ lang }}"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F3F6F2">
@@ -17104,20 +17340,23 @@ def _info_page(title, inner, page_key=None):
     {{ inner|safe }}
     </main>
     <a class="back" href="/{{ q }}">{{ back|safe }}</a>
-    <nav class="il-foot" aria-label="InnerLight pages">
+    <nav class="il-foot" aria-label="{{ pages_nav|safe }}">
       {% for href, label in foot %}<a href="{{ href }}{{ q }}"{% if href == path %} aria-current="page"{% endif %}{% if href == '/join' %} class="il-join"{% endif %}>{{ label|safe }}</a>{% endfor %}
     </nav>
     <div class="il-copy">&copy; 2026 God's Love For Us LLC &middot; Created by Toshay S. Zeigler</div>
   </div>
   {{ jump_js|safe }}
 </body></html>""", title=title, inner=inner, lang=lang, q=_q, back=_ch["back"], hero=_hero, path=_path,
-    look_head=_INFO_LOOK_HEAD, jump_js=_INFO_JUMP_JS,
-    top_strip=_INFO_TOP.replace("@@PICKER@@", render_template_string(_INFO_PICKER, lang=lang)).replace("@@LANGNAME@@", _INFO_LANG_NAMES.get(lang, "English")),
+    look_head=_head, jump_js=_INFO_JUMP_JS, pages_nav=(_ch.get("pages_nav") if _new else None) or "InnerLight pages",
+    top_strip=_top,
     foot=[("/about", _ch["about"]), ("/how-it-works", _ch["how"]), ("/stories", _ch["stories"]),
           ("/resources", _ch["resources"]), ("/research", _ch["research"]), ("/safety", _ch["safety"]),
-          ("/faq", _INFO_FAQ.get(lang, "FAQ")), ("/terms", _ch.get("terms", "Terms of Service")),
+          ("/faq", _faq), ("/terms", _ch.get("terms", "Terms of Service")),
           ("/privacy", _ch["privacy"]), ("/updates", _ch["updates"]), ("/contact", _ch["contact"]),
-          ("/join", "For providers &rarr; Join")])
+          ("/join", _join)])
+    if _new:
+        _out = _rtl_page(_out, lang, "info")
+    return _out
 
 
 @app.route("/about")
@@ -18437,12 +18676,13 @@ _HANDOFF_I18N = {}
 def _load_handoff_i18n():
     import os as _os, json as _json
     base = _os.path.dirname(_os.path.abspath(__file__))
-    for lg in _PAGE_LANGS:
+    for lg in _PAGE_LANGS + _NEW_LANGS:
         try:
             with open(_os.path.join(base, "i18n_handoff_%s.json" % lg), encoding="utf-8") as f:
                 _HANDOFF_I18N[lg] = _json.load(f)
         except Exception as e:
-            print("[InnerLight] handoff i18n %s not loaded: %s" % (lg, e))
+            if lg not in _NEW_LANGS:
+                print("[InnerLight] handoff i18n %s not loaded: %s" % (lg, e))
             _HANDOFF_I18N[lg] = {}
 _load_handoff_i18n()
 
@@ -18538,7 +18778,7 @@ def _inject_demo(html):
 CONNECT_VISIT_SCRIPT = r"""<script>
 (function(){
   var LANG = '@@CVLANG@@';
-  var T = {
+  var T = { /*@@IL_NEW:CV@@*/
     en: {
       accepted: 'A {role} accepted your request and is joining you.',
       acceptedName: '{name}, a {role}, accepted your request and is joining you.',
@@ -18918,7 +19158,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
     b = document.createElement('div');
     b.id = 'il-visit';
     b.setAttribute('aria-live', 'polite');
-    b.style.cssText = 'margin:14px auto 0;max-width:560px;text-align:left;font-size:15px;line-height:1.55;';
+    b.style.cssText = 'margin:14px auto 0;max-width:560px;text-align:start;font-size:15px;line-height:1.55;';
     st.parentNode.insertBefore(b, st.nextSibling);
     return b;
   }
@@ -19048,7 +19288,7 @@ CONNECT_VISIT_SCRIPT = r"""<script>
 
 
 # Every language the waiting-screen script below has words for.
-_CV_LANGS = ("en",) + tuple(_PAGE_LANGS)
+_CV_LANGS = ("en",) + tuple(_PAGE_LANGS) + tuple(_NEW_LANGS)
 
 
 def _handoff_page(page_key, en_tpl):
@@ -19070,8 +19310,12 @@ def _handoff_page(page_key, en_tpl):
         html = _inject_demo(html)
     else:
         add = CONNECT_VISIT_SCRIPT.replace("@@CVLANG@@", used if used in _CV_LANGS else "en")
+        _cvw = _new_lang_words(used, "CV") if used in _NEW_LANGS else None
+        add = add.replace(" /*@@IL_NEW:CV@@*/", (" %s: %s," % (json.dumps(used), _js_obj(_cvw))) if _cvw else "", 1)
         cut = html.rfind("</body>")
         html = (html[:cut] + add + html[cut:]) if cut >= 0 else (html + add)
+    if used in _NEW_LANGS:
+        html = _rtl_page(html, used, "handoff-" + page_key)
     return html
 
 
@@ -20097,6 +20341,14 @@ _LEGAL_CLARIFY = {
 
 _UI_LANGS = ("en", "es", "zh", "hi", "pa", "bn", "tl", "to")
 
+
+def _noen_line(lg):
+    """The honest in-language line for when the companion cannot be reached."""
+    if lg in _NOEN_FALLBACK:
+        return _NOEN_FALLBACK[lg]
+    return ((lang_new.ui(lg).get("SERVER") or {}).get("noen_fallback")
+            or "The connection broke for a moment. Please say that again. If you need someone right now, call or text 988.")
+
 # Honest, in-language line used ONLY when the comprehension model is
 # unavailable during a non-English session. We never hand a non-English
 # speaker to the English-only local engine — the language promise holds
@@ -20131,6 +20383,8 @@ def _req_ui_lang(data):
             lg = str(request.cookies.get("il_lang") or "").strip().lower()
         except Exception:
             lg = ""
+    if lg in _NEW_LANGS:
+        return lg if lang_new.ready(lg) else "en"
     return lg if lg in _UI_LANGS else "en"
 
 
@@ -20269,7 +20523,7 @@ def api_checkin():
     elif ui_lang != "en":
         # The language promise holds even on failure: an honest in-language
         # line instead of the English-only local engine.
-        initial_conv = {"response": _NOEN_FALLBACK[ui_lang], "question": ""}
+        initial_conv = {"response": _noen_line(ui_lang), "question": ""}
     else:
         initial_conv = get_conversation_engine().respond(
             user_text=message, face_emotion=face_emo, risk=risk,
@@ -20586,7 +20840,7 @@ def api_innerlight_learn():
     if smart_l:
         conv = {"response": smart_l["response"], "question": smart_l.get("question", "")}
     elif ui_lang != "en":
-        conv = {"response": _NOEN_FALLBACK[ui_lang], "question": ""}
+        conv = {"response": _noen_line(ui_lang), "question": ""}
     else:
         conv = get_conversation_engine().respond(
             user_text=answer,
@@ -22372,6 +22626,7 @@ def admin_translations():
     names = {"es": "Spanish", "zh": "Chinese", "hi": "Hindi", "pa": "Punjabi", "bn": "Bengali",
              "tl": "Tagalog", "to": "Tongan", "sw": "Swahili", "am": "Amharic", "ha": "Hausa",
              "ru": "Russian", "uk": "Ukrainian", "bs": "Bosnian"}
+    names.update(lang_new.ENGLISH)
     rows = []
     for lg in _WARM_ORDER:
         have = _PAGE_I18N.get(lg, {})
@@ -32014,10 +32269,18 @@ def public_join_page():
     speaks every site language that passed the quality check (join_i18n);
     answers still reach the review team in English."""
     lang = _info_lang()
-    html, shown = join_i18n.render(JOIN_PAGE, lang, comprehension_engine)
+    # The nine new languages wait for the 0.8 check until the founder's switch
+    # below is turned on; until then their sign-up page shows in English.
+    _eng = comprehension_engine if (lang not in _NEW_LANGS or _JOIN_JUDGE_NEW_LANGS) else None
+    html, shown = join_i18n.render(JOIN_PAGE, lang, _eng)
     top = (_INFO_TOP.replace("@@PICKER@@", render_template_string(_INFO_PICKER, lang=lang))
            .replace("@@LANGNAME@@", _INFO_LANG_NAMES.get(lang, "English")))
+    if lang in _NEW_LANGS:
+        top = _new_lang_top(lang)
     html = html.replace("@@TOP@@", top)
+    if shown in _NEW_LANGS:
+        html = html.replace("</head>", "<style>\n  " + _lang_font_faces([shown]) + "\n</style>\n</head>", 1)
+        html = _rtl_page(html, shown, "join")
     if shown != "en":
         # links to the other pages keep the visitor's language
         q = "?lang=" + shown
@@ -32027,7 +32290,15 @@ def public_join_page():
         html = html.replace('<a class="back" href="/">', '<a class="back" href="/%s">' % q, 1)
     return html
 
-join_i18n.judge_all_soon(tuple(x for x in _PAGE_LANGS if not _lang_off(x)), JOIN_PAGE, comprehension_engine)
+# The founder said yes to the 0.8 check for the nine new languages (about 2
+# cents each). It is run in a later step: turn this on then. Only languages
+# whose files are complete are ever checked.
+_JOIN_JUDGE_NEW_LANGS = False
+join_i18n.judge_all_soon(tuple(x for x in _PAGE_LANGS if not _lang_off(x))
+                         + (tuple(lang_new.shown()) if _JOIN_JUDGE_NEW_LANGS else ()),
+                         JOIN_PAGE, comprehension_engine)
+lang_new.configure(page_keys=[k for k in _WARM_PAGES if not k.startswith("updates")],
+                   join_catalog=lambda: join_i18n.catalog(JOIN_PAGE))
 
 @app.route("/api/join", methods=["POST"])
 def api_public_join():
