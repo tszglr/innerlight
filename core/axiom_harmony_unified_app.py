@@ -18403,12 +18403,13 @@ def console():
     return render_template_string(PAGE)
 
 
-# Crisis handoff pages, localized (Spanish / Chinese) with English fallback.
+# Crisis handoff pages, localized in every site language (written by hand,
+# no translation service) with English fallback.
 _HANDOFF_I18N = {}
 def _load_handoff_i18n():
     import os as _os, json as _json
     base = _os.path.dirname(_os.path.abspath(__file__))
-    for lg in ("es", "zh", "hi", "pa", "bn", "tl", "to"):
+    for lg in _PAGE_LANGS:
         try:
             with open(_os.path.join(base, "i18n_handoff_%s.json" % lg), encoding="utf-8") as f:
                 _HANDOFF_I18N[lg] = _json.load(f)
@@ -18503,8 +18504,8 @@ def _inject_demo(html):
 # offers to ring another role on the same side that is on call, directly
 # again. If no one in the role was on call when they pressed send, nothing was
 # sent and no one was paged, and it says so. Nobody else is ever part of the
-# path. Words are written in here for English, Spanish and Chinese (the
-# languages the handoff pages are written in), so it never calls a
+# path. Words are written in here for every language the handoff pages are
+# written in (English and the 13 site languages), so it never calls a
 # translation service.
 CONNECT_VISIT_SCRIPT = r"""<script>
 (function(){
@@ -18581,6 +18582,270 @@ CONNECT_VISIT_SCRIPT = r"""<script>
       ringOther: '通知值班的{role}',
       rerouted: '我们正在通知每一位值班的{role}。你的文字只会发给接受请求的那个人。',
       notNow: '没有发送成功。请再试一次，或使用上面的号码。'
+    },
+    hi: {
+      accepted: 'एक {role} ने आपका अनुरोध स्वीकार कर लिया है और आपसे जुड़ रहे हैं।',
+      acceptedName: '{name} ({role}) ने आपका अनुरोध स्वीकार कर लिया है और आपसे जुड़ रहे हैं।',
+      inRoom: 'वे अब आपके निजी वीडियो रूम में हैं।',
+      preparing: 'आपका निजी वीडियो रूम अभी बनाया जा रहा है। जवाब देने वाला व्यक्ति रूम तैयार होते ही आपसे जुड़ेगा, और आपका अपना लिंक यहीं दिखाई देगा। अगर आप इंतज़ार नहीं कर सकते, तो किसी भी समय <a href="tel:988">988</a> पर कॉल या टेक्स्ट कर सकते हैं।',
+      ready: 'आपका निजी वीडियो रूम तैयार है।',
+      join: 'अपने निजी वीडियो रूम में जाएँ',
+      onlyYou: 'यह लिंक केवल आपके लिए है। कृपया इसे किसी के साथ साझा न करें।',
+      e2e: 'आपका वीडियो और आवाज़ सीधे आपके डिवाइस और उनके डिवाइस के बीच जाते हैं, और वे शुरू से अंत तक एन्क्रिप्टेड होते हैं, इसलिए वीडियो सेवा आपकी मुलाक़ात न देख सकती है न सुन सकती है। अगर कोई नेटवर्क सीधा रास्ता रोकता है, तो एक रिले उन्हें आगे पहुँचाता है, तब भी लॉक किए हुए।',
+      rateQ: 'अगर आप चाहें, तो हमें बताएँ कि उनके साथ आपका समय कैसा रहा (वैकल्पिक और गुमनाम)।',
+      rateScale: '1 = मदद नहीं मिली, 5 = बहुत मदद मिली',
+      rateThanks: 'धन्यवाद। आपका जवाब गुमनाम है।',
+      directIntro: 'आपका अनुरोध (<b>{role}</b>) पहुँच गया है। इस समय ड्यूटी पर मौजूद हर {role} को बताया गया, और केवल पहले स्वीकार करने वाले को ही आपके शब्द मिलते हैं। वे इसी एक मुलाक़ात के लिए बने निजी वीडियो रूम में आपसे जुड़ते हैं। कोई और आपके शब्द नहीं पढ़ता और न ही रूम में आता है।',
+      noAnswer: 'अभी कोई {role} खाली नहीं है। हमें इसका दुख है, और हम इसके उलट दिखावा नहीं करेंगे।',
+      noneNow: 'इस पल कोई {role} ड्यूटी पर नहीं है, इसलिए कुछ भी नहीं भेजा गया और किसी को नहीं बुलाया गया। आपके शब्द आपके ही पास रहे।',
+      helpNow: 'आपको अकेले इंतज़ार नहीं करना है:',
+      h988: '<a href="tel:988">988</a> पर कॉल या टेक्स्ट करें, किसी भी समय',
+      h911: 'अगर आप इसी समय खतरे में हैं: <a href="tel:911">911</a> पर कॉल करें',
+      h211: 'स्थानीय सेवाओं के लिए: <a href="tel:211">211</a> पर कॉल करें',
+      tryOther: 'अभी एक दूसरी भूमिका का कोई व्यक्ति ड्यूटी पर है। अगर आप चाहें, तो हम सीधे उन्हें बुला सकते हैं। आपके शब्द केवल उसी को जाते हैं जो स्वीकार करता है।',
+      ringOther: 'ड्यूटी पर मौजूद {role} को बुलाएँ',
+      rerouted: 'हम अभी ड्यूटी पर मौजूद हर {role} को बुला रहे हैं। आपके शब्द केवल उसी को जाते हैं जो स्वीकार करता है।',
+      notNow: 'यह नहीं जा सका। कृपया फिर से कोशिश करें, या ऊपर दिए नंबरों का उपयोग करें।'
+    },
+    pa: {
+      accepted: 'ਇੱਕ {role} ਨੇ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰ ਲਈ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜ ਰਹੇ ਹਨ।',
+      acceptedName: '{name} ({role}) ਨੇ ਤੁਹਾਡੀ ਬੇਨਤੀ ਸਵੀਕਾਰ ਕਰ ਲਈ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜ ਰਹੇ ਹਨ।',
+      inRoom: 'ਉਹ ਹੁਣ ਤੁਹਾਡੇ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਵਿੱਚ ਹਨ।',
+      preparing: 'ਤੁਹਾਡਾ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਹਾਲੇ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ। ਜਵਾਬ ਦੇਣ ਵਾਲਾ ਵਿਅਕਤੀ ਰੂਮ ਤਿਆਰ ਹੁੰਦੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜੇਗਾ, ਅਤੇ ਤੁਹਾਡਾ ਆਪਣਾ ਲਿੰਕ ਇੱਥੇ ਹੀ ਦਿਖਾਈ ਦੇਵੇਗਾ। ਜੇ ਤੁਸੀਂ ਉਡੀਕ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ ਕਿਸੇ ਵੀ ਵੇਲੇ <a href="tel:988">988</a> ਤੇ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰ ਸਕਦੇ ਹੋ।',
+      ready: 'ਤੁਹਾਡਾ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਤਿਆਰ ਹੈ।',
+      join: 'ਆਪਣੇ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਵਿੱਚ ਜਾਓ',
+      onlyYou: 'ਇਹ ਲਿੰਕ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਲਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਕਿਸੇ ਨਾਲ ਸਾਂਝਾ ਨਾ ਕਰੋ।',
+      e2e: 'ਤੁਹਾਡੀ ਵੀਡੀਓ ਅਤੇ ਆਵਾਜ਼ ਸਿੱਧੇ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਡਿਵਾਈਸ ਵਿਚਕਾਰ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ ਇਹ ਸ਼ੁਰੂ ਤੋਂ ਅੰਤ ਤੱਕ ਇਨਕ੍ਰਿਪਟ ਹੁੰਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਵੀਡੀਓ ਸੇਵਾ ਤੁਹਾਡੀ ਮੁਲਾਕਾਤ ਨਾ ਵੇਖ ਸਕਦੀ ਹੈ ਨਾ ਸੁਣ ਸਕਦੀ ਹੈ। ਜੇ ਕੋਈ ਨੈੱਟਵਰਕ ਸਿੱਧਾ ਰਸਤਾ ਰੋਕਦਾ ਹੈ, ਤਾਂ ਇੱਕ ਰਿਲੇ ਉਨ੍ਹਾਂ ਨੂੰ ਅੱਗੇ ਪਹੁੰਚਾਉਂਦਾ ਹੈ, ਤਦ ਵੀ ਤਾਲਾਬੰਦ।',
+      rateQ: 'ਜੇ ਤੁਸੀਂ ਚਾਹੋ, ਤਾਂ ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਉਨ੍ਹਾਂ ਨਾਲ ਤੁਹਾਡਾ ਸਮਾਂ ਕਿਵੇਂ ਰਿਹਾ (ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਅਤੇ ਗੁਮਨਾਮ)।',
+      rateScale: '1 = ਮਦਦ ਨਹੀਂ ਮਿਲੀ, 5 = ਬਹੁਤ ਮਦਦ ਮਿਲੀ',
+      rateThanks: 'ਧੰਨਵਾਦ। ਤੁਹਾਡਾ ਜਵਾਬ ਗੁਮਨਾਮ ਹੈ।',
+      directIntro: 'ਤੁਹਾਡੀ ਬੇਨਤੀ (<b>{role}</b>) ਪਹੁੰਚ ਗਈ ਹੈ। ਇਸ ਵੇਲੇ ਡਿਊਟੀ ਤੇ ਮੌਜੂਦ ਹਰ {role} ਨੂੰ ਦੱਸਿਆ ਗਿਆ, ਅਤੇ ਸਿਰਫ਼ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਸਵੀਕਾਰ ਕਰਨ ਵਾਲੇ ਨੂੰ ਹੀ ਤੁਹਾਡੇ ਸ਼ਬਦ ਮਿਲਦੇ ਹਨ। ਉਹ ਇਸੇ ਇੱਕ ਮੁਲਾਕਾਤ ਲਈ ਬਣੇ ਨਿੱਜੀ ਵੀਡੀਓ ਰੂਮ ਵਿੱਚ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਦੇ ਹਨ। ਹੋਰ ਕੋਈ ਤੁਹਾਡੇ ਸ਼ਬਦ ਨਹੀਂ ਪੜ੍ਹਦਾ ਅਤੇ ਨਾ ਹੀ ਰੂਮ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।',
+      noAnswer: 'ਇਸ ਵੇਲੇ ਕੋਈ {role} ਖ਼ਾਲੀ ਨਹੀਂ ਹੈ। ਸਾਨੂੰ ਇਸਦਾ ਅਫ਼ਸੋਸ ਹੈ, ਅਤੇ ਅਸੀਂ ਇਸਦੇ ਉਲਟ ਦਿਖਾਵਾ ਨਹੀਂ ਕਰਾਂਗੇ।',
+      noneNow: 'ਇਸ ਪਲ ਕੋਈ {role} ਡਿਊਟੀ ਤੇ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ ਅਤੇ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਬੁਲਾਇਆ ਗਿਆ। ਤੁਹਾਡੇ ਸ਼ਬਦ ਤੁਹਾਡੇ ਕੋਲ ਹੀ ਰਹੇ।',
+      helpNow: 'ਤੁਹਾਨੂੰ ਇਕੱਲਿਆਂ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਪਵੇਗੀ:',
+      h988: '<a href="tel:988">988</a> ਤੇ ਕਾਲ ਜਾਂ ਟੈਕਸਟ ਕਰੋ, ਕਿਸੇ ਵੀ ਵੇਲੇ',
+      h911: 'ਜੇ ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਖ਼ਤਰੇ ਵਿੱਚ ਹੋ: <a href="tel:911">911</a> ਤੇ ਕਾਲ ਕਰੋ',
+      h211: 'ਸਥਾਨਕ ਸੇਵਾਵਾਂ ਲਈ: <a href="tel:211">211</a> ਤੇ ਕਾਲ ਕਰੋ',
+      tryOther: 'ਇਸ ਵੇਲੇ ਕਿਸੇ ਹੋਰ ਭੂਮਿਕਾ ਦਾ ਕੋਈ ਵਿਅਕਤੀ ਡਿਊਟੀ ਤੇ ਹੈ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ, ਤਾਂ ਅਸੀਂ ਸਿੱਧੇ ਉਨ੍ਹਾਂ ਨੂੰ ਬੁਲਾ ਸਕਦੇ ਹਾਂ। ਤੁਹਾਡੇ ਸ਼ਬਦ ਸਿਰਫ਼ ਉਸੇ ਨੂੰ ਜਾਂਦੇ ਹਨ ਜੋ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ।',
+      ringOther: 'ਡਿਊਟੀ ਤੇ ਮੌਜੂਦ {role} ਨੂੰ ਬੁਲਾਓ',
+      rerouted: 'ਅਸੀਂ ਹੁਣ ਡਿਊਟੀ ਤੇ ਮੌਜੂਦ ਹਰ {role} ਨੂੰ ਬੁਲਾ ਰਹੇ ਹਾਂ। ਤੁਹਾਡੇ ਸ਼ਬਦ ਸਿਰਫ਼ ਉਸੇ ਨੂੰ ਜਾਂਦੇ ਹਨ ਜੋ ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ।',
+      notNow: 'ਇਹ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਉੱਪਰ ਦਿੱਤੇ ਨੰਬਰ ਵਰਤੋ।'
+    },
+    bn: {
+      accepted: 'একজন {role} আপনার অনুরোধ গ্রহণ করেছেন এবং আপনার সঙ্গে যোগ দিচ্ছেন।',
+      acceptedName: '{name} ({role}) আপনার অনুরোধ গ্রহণ করেছেন এবং আপনার সঙ্গে যোগ দিচ্ছেন।',
+      inRoom: 'তাঁরা এখন আপনার ব্যক্তিগত ভিডিও রুমে আছেন।',
+      preparing: 'আপনার ব্যক্তিগত ভিডিও রুম এখনো তৈরি হচ্ছে। যিনি সাড়া দেবেন, রুম তৈরি হলেই তিনি আপনার সঙ্গে যোগ দেবেন, আর আপনার নিজের লিংক এখানেই দেখা যাবে। অপেক্ষা করতে না পারলে, যেকোনো সময় <a href="tel:988">988</a>-এ কল বা টেক্সট করতে পারেন।',
+      ready: 'আপনার ব্যক্তিগত ভিডিও রুম প্রস্তুত।',
+      join: 'আপনার ব্যক্তিগত ভিডিও রুমে যোগ দিন',
+      onlyYou: 'এই লিংক কেবল আপনার জন্য। দয়া করে এটি কারও সঙ্গে শেয়ার করবেন না।',
+      e2e: 'আপনার ভিডিও ও শব্দ সরাসরি আপনার ডিভাইস আর তাঁদের ডিভাইসের মধ্যে যায়, এবং সেগুলো এন্ড-টু-এন্ড এনক্রিপ্টেড, তাই ভিডিও সেবা আপনার সাক্ষাৎ দেখতে বা শুনতে পারে না। কোনো নেটওয়ার্ক সরাসরি পথ আটকালে, একটি রিলে সেগুলো এগিয়ে দেয়, তখনও তালাবদ্ধ অবস্থায়।',
+      rateQ: 'চাইলে আমাদের জানান তাঁদের সঙ্গে আপনার সময় কেমন কাটল (ঐচ্ছিক ও নামহীন)।',
+      rateScale: '1 = সাহায্য হয়নি, 5 = খুব সাহায্য হয়েছে',
+      rateThanks: 'ধন্যবাদ। আপনার উত্তর নামহীন।',
+      directIntro: 'আপনার অনুরোধ (<b>{role}</b>) পৌঁছে গেছে। এই মুহূর্তে ডিউটিতে থাকা প্রত্যেক {role}-কে জানানো হয়েছে, এবং যিনি প্রথম গ্রহণ করবেন, কেবল তিনিই আপনার কথা পাবেন। তিনি কেবল এই সাক্ষাতের জন্য তৈরি একটি ব্যক্তিগত ভিডিও রুমে আপনার সঙ্গে যোগ দেন। আর কেউ আপনার কথা পড়ে না বা যোগ দেয় না।',
+      noAnswer: 'এই মুহূর্তে কোনো {role} খালি নেই। এর জন্য আমরা দুঃখিত, এবং এর উল্টো ভান করব না।',
+      noneNow: 'এই মুহূর্তে কোনো {role} ডিউটিতে নেই, তাই কিছুই পাঠানো হয়নি এবং কাউকে ডাকা হয়নি। আপনার কথা আপনার কাছেই রইল।',
+      helpNow: 'আপনাকে একা অপেক্ষা করতে হবে না:',
+      h988: '<a href="tel:988">988</a>-এ কল বা টেক্সট করুন, যেকোনো সময়',
+      h911: 'এই মুহূর্তে বিপদে থাকলে: <a href="tel:911">911</a>-এ কল করুন',
+      h211: 'স্থানীয় সেবার জন্য: <a href="tel:211">211</a>-এ কল করুন',
+      tryOther: 'এই মুহূর্তে অন্য একটি ভূমিকার একজন ডিউটিতে আছেন। চাইলে আমরা সরাসরি তাঁকে ডাকতে পারি। আপনার কথা যাবে কেবল তাঁর কাছে, যিনি গ্রহণ করবেন।',
+      ringOther: 'ডিউটিতে থাকা {role}-কে ডাকুন',
+      rerouted: 'আমরা এখন ডিউটিতে থাকা প্রত্যেক {role}-কে ডাকছি। আপনার কথা যাবে কেবল তাঁর কাছে, যিনি গ্রহণ করবেন।',
+      notNow: 'এটি পাঠানো যায়নি। দয়া করে আবার চেষ্টা করুন, অথবা উপরের নম্বরগুলো ব্যবহার করুন।'
+    },
+    tl: {
+      accepted: 'Tinanggap ng isang {role} ang iyong kahilingan at papunta na siya sa iyo.',
+      acceptedName: 'Tinanggap ni {name} ({role}) ang iyong kahilingan at papunta na siya sa iyo.',
+      inRoom: 'Nasa iyong pribadong video room na siya ngayon.',
+      preparing: 'Inihahanda pa ang iyong pribadong video room. Sasali sa iyo ang taong sasagot sa sandaling handa na ito, at lalabas dito mismo ang sarili mong link. Kung hindi ka na makapaghintay, maaari kang tumawag o mag-text sa <a href="tel:988">988</a> anumang oras.',
+      ready: 'Handa na ang iyong pribadong video room.',
+      join: 'Pumasok sa iyong pribadong video room',
+      onlyYou: 'Para sa iyo lamang ang link na ito. Pakiusap, huwag itong ibahagi.',
+      e2e: 'Ang iyong video at tunog ay direktang dumadaan sa pagitan ng iyong device at ng device niya, at naka-encrypt ang mga ito mula dulo hanggang dulo, kaya hindi makikita o maririnig ng serbisyo ng video ang inyong pagbisita. Kung harangan ng isang network ang direktang daan, isang relay ang magpapasa sa mga ito, nakakandado pa rin.',
+      rateQ: 'Kung gusto mo, sabihin sa amin kung kumusta ang oras mo kasama siya (opsyonal at hindi nagpapakilala).',
+      rateScale: '1 = hindi nakatulong, 5 = lubos na nakatulong',
+      rateThanks: 'Salamat. Hindi nagpapakilala ang iyong sagot.',
+      directIntro: 'Naipadala na ang iyong kahilingan para sa <b>{role}</b>. Sinabihan ang bawat {role} na naka-duty ngayon, at ang unang tatanggap lamang ang makakatanggap ng iyong mga salita. Sasali siya sa iyo sa isang pribadong video room na ginawa para sa pagbisitang ito lamang. Walang ibang makababasa ng iyong mga salita o makasasali.',
+      noAnswer: 'Walang {role} na bakante ngayon. Ikinalulungkot namin, at hindi kami magkukunwari na iba ito.',
+      noneNow: 'Walang {role} na naka-duty sa sandaling ito, kaya walang naipadala at walang tinawagan. Nanatili sa iyo ang iyong mga salita.',
+      helpNow: 'Hindi mo kailangang maghintay nang mag-isa:',
+      h988: 'Tumawag o mag-text sa <a href="tel:988">988</a>, anumang oras',
+      h911: 'Kung nasa panganib ka ngayon: tumawag sa <a href="tel:911">911</a>',
+      h211: 'Para sa mga lokal na serbisyo: tumawag sa <a href="tel:211">211</a>',
+      tryOther: 'May naka-duty ngayon na nasa ibang tungkulin. Kung gusto mo, maaari namin siyang tawagan nang direkta. Mapupunta lamang ang iyong mga salita sa tatanggap.',
+      ringOther: 'Tawagan ang naka-duty na {role}',
+      rerouted: 'Tinatawagan namin ngayon ang bawat {role} na naka-duty. Mapupunta lamang ang iyong mga salita sa tatanggap.',
+      notNow: 'Hindi ito naipadala. Pakisubukang muli, o gamitin ang mga numero sa itaas.'
+    },
+    to: {
+      accepted: 'Kuo tali ʻe ha {role} hoʻo kolé pea ʻoku lolotonga kau mai kiate koe.',
+      acceptedName: 'Kuo tali ʻe {name} ({role}) hoʻo kolé pea ʻoku lolotonga kau mai kiate koe.',
+      inRoom: 'ʻOku nau ʻi hoʻo loki vitiō fakafoʻituitui he taimí ni.',
+      preparing: 'ʻOku kei lolotonga faʻu hoʻo loki vitiō fakafoʻituitui. ʻE kau mai ʻa e tokotaha ʻe tali kiate koe ʻi he taimi pē ʻe mateuteu ai, pea ʻe hā heni pē hoʻo fehokotaki (link) ʻaʻau. Kapau ʻoku ʻikai te ke lava ʻo tatali, ʻe lava ke ke tā pe fekau tohi ki he <a href="tel:988">988</a> ʻi ha taimi pē.',
+      ready: 'Kuo mateuteu hoʻo loki vitiō fakafoʻituitui.',
+      join: 'Hū ki hoʻo loki vitiō fakafoʻituitui',
+      onlyYou: 'Ko e fehokotaki (link) ko ʻení ʻoku maʻau pē. Kātaki ʻoua ʻe vahevahe ia.',
+      e2e: 'ʻOku ʻalu hangatonu hoʻo vitiō mo e leʻo ʻi he vahaʻa ʻo hoʻo meʻangāué mo ʻenau meʻangāué, pea ʻoku fakapulipuli (encrypted) ia mei he ngataʻanga ki he ngataʻanga, ko ia ʻoku ʻikai lava ʻe he ngāue vitiō ʻo sio pe fanongo ki hoʻo ʻaʻahí. Kapau ʻe taʻofi ʻe ha netiueka ʻa e hala hangatonu, ʻe ʻave ia ʻe ha relay ʻi heʻene kei loka.',
+      rateQ: 'Kapau ʻokú ke loto ki ai, talamai pe naʻe fēfē hoʻo taimi mo kinautolu (ʻikai fakamaʻuʻau pea ʻikai ha hingoa).',
+      rateScale: '1 = naʻe ʻikai tokoni, 5 = naʻe tokoni lahi ʻaupito',
+      rateThanks: 'Mālō. ʻOku ʻikai ha hingoa ʻi hoʻo talí.',
+      directIntro: 'Kuo aʻu hoʻo kole ki ha <b>{role}</b>. Naʻe fakahā ki he {role} kotoa pē ʻoku ngāue he taimí ni, pea ko e ʻuluaki pē ʻe tali te ne maʻu hoʻo ngaahi leá. ʻOku ne kau mai kiate koe ʻi ha loki vitiō fakafoʻituitui naʻe faʻu pē ki he ʻaʻahi ko ʻení. ʻOku ʻikai ha taha kehe ʻe lau hoʻo ngaahi leá pe kau mai.',
+      noAnswer: 'ʻOku ʻikai ha {role} ʻoku ʻatā he taimí ni. ʻOku mau fakamolemole, pea ʻe ʻikai te mau fakangalingali ʻoku kehe.',
+      noneNow: 'ʻOku ʻikai ha {role} ʻoku ngāue he momeniti ko ʻení, ko ia naʻe ʻikai ʻave ha meʻa pea naʻe ʻikai ui ha taha. Naʻe nofo pē hoʻo ngaahi leá mo koe.',
+      helpNow: 'ʻOku ʻikai fiemaʻu ke ke tatali tokotaha:',
+      h988: 'Tā pe fekau tohi ki he <a href="tel:988">988</a>, ʻi ha taimi pē',
+      h911: 'Kapau ʻokú ke ʻi ha fakatuʻutāmaki he taimí ni: tā ki he <a href="tel:911">911</a>',
+      h211: 'Ki he ngaahi ngāue fakalotofonua: tā ki he <a href="tel:211">211</a>',
+      tryOther: 'ʻOku ʻi ai ha tokotaha ʻi ha ngāue kehe ʻoku ngāue he taimí ni. Kapau ʻokú ke loto ki ai, te mau lava ʻo ui hangatonu ia. ʻOku ʻalu pē hoʻo ngaahi leá ki he tokotaha ʻoku ne tali.',
+      ringOther: 'Ui ha {role} ʻoku ngāue',
+      rerouted: 'ʻOku mau lolotonga ui ʻa e {role} kotoa pē ʻoku ngāue he taimí ni. ʻOku ʻalu pē hoʻo ngaahi leá ki he tokotaha ʻoku ne tali.',
+      notNow: 'Naʻe ʻikai lava ʻo ʻave ia. Kātaki ʻo toe feinga, pe ngāueʻaki ʻa e ngaahi fika ʻi ʻolunga.'
+    },
+    sw: {
+      accepted: 'Mtaalamu ({role}) amekubali ombi lako na anakuja kujiunga nawe.',
+      acceptedName: '{name} ({role}) amekubali ombi lako na anakuja kujiunga nawe.',
+      inRoom: 'Yuko kwenye chumba chako binafsi cha video sasa.',
+      preparing: 'Chumba chako binafsi cha video bado kinaandaliwa. Mtu atakayejibu atajiunga nawe mara tu kitakapokuwa tayari, na kiungo chako mwenyewe kitaonekana hapa hapa. Ikiwa huwezi kusubiri, unaweza kupiga simu au kutuma ujumbe mfupi kwa <a href="tel:988">988</a> saa yoyote.',
+      ready: 'Chumba chako binafsi cha video kiko tayari.',
+      join: 'Ingia kwenye chumba chako binafsi cha video',
+      onlyYou: 'Kiungo hiki ni chako peke yako. Tafadhali usikishiriki.',
+      e2e: 'Video na sauti yako vinaenda moja kwa moja kati ya kifaa chako na kifaa chake, na vimesimbwa mwanzo hadi mwisho, kwa hiyo huduma ya video haiwezi kuona wala kusikia ziara yako. Ikiwa mtandao utazuia njia ya moja kwa moja, kipitishi (relay) huvipitisha vikiwa bado vimefungwa.',
+      rateQ: 'Ukipenda, tueleze muda wako naye ulikwendaje (si lazima, na bila jina).',
+      rateScale: '1 = haikusaidia, 5 = ilisaidia sana',
+      rateThanks: 'Asante. Jibu lako halina jina.',
+      directIntro: 'Ombi lako (<b>{role}</b>) limefika. Kila mtaalamu wa aina hii ({role}) aliye zamuni sasa hivi ameambiwa, na ni wa kwanza tu atakayekubali ndiye anayepokea maneno yako. Anajiunga nawe kwenye chumba binafsi cha video kilichoundwa kwa ziara hii moja. Hakuna mtu mwingine anayesoma maneno yako wala kujiunga.',
+      noAnswer: 'Hakuna mtaalamu wa aina hii ({role}) aliye huru sasa hivi. Tunasikitika, na hatutajifanya vinginevyo.',
+      noneNow: 'Hakuna mtaalamu wa aina hii ({role}) aliye zamuni kwa wakati huu, kwa hiyo hakuna kilichotumwa na hakuna aliyeitwa. Maneno yako yamebaki kwako.',
+      helpNow: 'Huhitaji kusubiri peke yako:',
+      h988: 'Piga simu au tuma ujumbe mfupi kwa <a href="tel:988">988</a>, saa yoyote',
+      h911: 'Ukiwa hatarini sasa hivi: piga simu <a href="tel:911">911</a>',
+      h211: 'Kwa huduma za karibu: piga simu <a href="tel:211">211</a>',
+      tryOther: 'Kuna mtu wa jukumu jingine aliye zamuni sasa. Ukipenda, tunaweza kumwita yeye moja kwa moja. Maneno yako yanaenda tu kwa atakayekubali.',
+      ringOther: 'Mwite aliye zamuni: {role}',
+      rerouted: 'Tunawaita sasa wote walio zamuni ({role}). Maneno yako yanaenda tu kwa atakayekubali.',
+      notNow: 'Haikuweza kupita. Tafadhali jaribu tena, au tumia namba zilizo hapo juu.'
+    },
+    am: {
+      accepted: 'ባለሙያ ({role}) ጥያቄዎን ተቀብለዋል፣ እርስዎን ለመቀላቀልም እየመጡ ነው።',
+      acceptedName: '{name} ({role}) ጥያቄዎን ተቀብለዋል፣ እርስዎን ለመቀላቀልም እየመጡ ነው።',
+      inRoom: 'አሁን በግል ቪዲዮ ክፍልዎ ውስጥ ናቸው።',
+      preparing: 'የግል ቪዲዮ ክፍልዎ ገና እየተዘጋጀ ነው። መልስ የሚሰጠው ሰው ክፍሉ እንደተዘጋጀ ይቀላቀሉዎታል፣ የራስዎ ማስፈንጠሪያም እዚሁ ይታያል። መጠበቅ ካልቻሉ፣ በማንኛውም ሰዓት ወደ <a href="tel:988">988</a> መደወል ወይም የጽሑፍ መልእክት መላክ ይችላሉ።',
+      ready: 'የግል ቪዲዮ ክፍልዎ ዝግጁ ነው።',
+      join: 'ወደ የግል ቪዲዮ ክፍልዎ ይግቡ',
+      onlyYou: 'ይህ ማስፈንጠሪያ ለእርስዎ ብቻ ነው። እባክዎ ለማንም አያጋሩት።',
+      e2e: 'ቪዲዮዎና ድምፅዎ በቀጥታ በእርስዎ መሣሪያ እና በእነሱ መሣሪያ መካከል ይሄዳሉ፣ ከጫፍ እስከ ጫፍም ተመስጥረዋል፤ ስለዚህ የቪዲዮ አገልግሎቱ ጉብኝትዎን ማየትም ሆነ መስማት አይችልም። አንድ አውታረ መረብ ቀጥተኛውን መንገድ ከዘጋ፣ አስተላላፊ (relay) አሁንም እንደተቆለፉ ያሳልፋቸዋል።',
+      rateQ: 'ከፈለጉ፣ ከእነሱ ጋር ያሳለፉት ጊዜ እንዴት እንደነበር ይንገሩን (አማራጭ እና ስም-አልባ)።',
+      rateScale: '1 = አልረዳኝም፣ 5 = በጣም ረድቶኛል',
+      rateThanks: 'እናመሰግናለን። መልስዎ ስም-አልባ ነው።',
+      directIntro: 'ጥያቄዎ (<b>{role}</b>) ደርሷል። አሁን ተረኛ ለሆኑ ለሁሉም ({role}) ተነግሯል፣ ቃላትዎን የሚቀበለው መጀመሪያ የሚቀበለው ብቻ ነው። ለዚህ አንድ ጉብኝት በተሠራ የግል ቪዲዮ ክፍል ውስጥ ይቀላቀሉዎታል። ሌላ ማንም ቃላትዎን አያነብም ወይም አይቀላቀልም።',
+      noAnswer: 'አሁን ነፃ የሆነ ባለሙያ ({role}) የለም። እናዝናለን፣ ሌላ መስሎም አናስመስልም።',
+      noneNow: 'በዚህ ቅጽበት ተረኛ የሆነ ባለሙያ ({role}) የለም፣ ስለዚህ ምንም አልተላከም ማንም አልተጠራም። ቃላትዎ ከእርስዎ ጋር ቀርተዋል።',
+      helpNow: 'ብቻዎን መጠበቅ የለብዎትም፦',
+      h988: 'ወደ <a href="tel:988">988</a> ይደውሉ ወይም የጽሑፍ መልእክት ይላኩ፣ በማንኛውም ሰዓት',
+      h911: 'አሁን አደጋ ላይ ከሆኑ፦ ወደ <a href="tel:911">911</a> ይደውሉ',
+      h211: 'ለአካባቢ አገልግሎቶች፦ ወደ <a href="tel:211">211</a> ይደውሉ',
+      tryOther: 'አሁን በሌላ ሚና ያለ ሰው ተረኛ ነው። ከፈለጉ፣ እነሱን በቀጥታ ልንጠራ እንችላለን። ቃላትዎ የሚሄዱት ለሚቀበለው ብቻ ነው።',
+      ringOther: 'ተረኛውን ይጥሩ፦ {role}',
+      rerouted: 'አሁን ተረኛ የሆኑትን ሁሉ ({role}) እየጠራን ነው። ቃላትዎ የሚሄዱት ለሚቀበለው ብቻ ነው።',
+      notNow: 'ሊላክ አልቻለም። እባክዎ እንደገና ይሞክሩ፣ ወይም ከላይ ያሉትን ቁጥሮች ይጠቀሙ።'
+    },
+    ha: {
+      accepted: 'Wani ƙwararre ({role}) ya karɓi buƙatarku kuma suna zuwa su haɗu da ku.',
+      acceptedName: '{name} ({role}) ya karɓi buƙatarku kuma suna zuwa su haɗu da ku.',
+      inRoom: 'Suna cikin ɗakin bidiyonku na sirri yanzu.',
+      preparing: 'Ana ci gaba da shirya ɗakin bidiyonku na sirri. Mutumin da ya amsa zai shigo gare ku da zarar ya shirya, kuma mahaɗinku na kanku zai bayyana a nan. Idan ba za ku iya jira ba, kuna iya kira ko tura saƙon tes zuwa <a href="tel:988">988</a> a kowane lokaci.',
+      ready: 'Ɗakin bidiyonku na sirri ya shirya.',
+      join: 'Ku shiga ɗakin bidiyonku na sirri',
+      onlyYou: 'Wannan mahaɗi naku ne kaɗai. Don Allah kada ku raba shi.',
+      e2e: 'Bidiyonku da muryarku suna tafiya kai tsaye tsakanin na\'urarku da tasu, kuma an ɓoye su daga farko zuwa ƙarshe, don haka hidimar bidiyo ba za ta iya gani ko jin ziyararku ba. Idan wata hanyar sadarwa ta toshe hanyar kai tsaye, mai isarwa (relay) yana wuce da su a kulle.',
+      rateQ: 'Idan kuna so, ku faɗa mana yadda lokacinku tare da su ya kasance (ba dole ba ne kuma ba tare da suna ba).',
+      rateScale: '1 = bai taimaka ba, 5 = ya taimaka sosai',
+      rateThanks: 'Mun gode. Amsarku ba ta da suna.',
+      directIntro: 'Buƙatarku (<b>{role}</b>) ta iso. An sanar da kowane ({role}) da yake bakin aiki a yanzu, kuma wanda ya fara karɓa ne kaɗai zai sami kalmominku. Za su shigo gare ku a cikin ɗakin bidiyo na sirri da aka yi domin wannan ziyara kaɗai. Babu wani da zai karanta kalmominku ko ya shigo.',
+      noAnswer: 'Babu ƙwararre ({role}) da yake da dama a yanzu. Muna baƙin ciki, kuma ba za mu yi kamar ba haka ba ne.',
+      noneNow: 'Babu ƙwararre ({role}) da yake bakin aiki a wannan lokaci, don haka ba a aika komai ba kuma ba a kira kowa ba. Kalmominku sun kasance tare da ku.',
+      helpNow: 'Ba sai kun jira ku kaɗai ba:',
+      h988: 'Ku kira ko ku tura saƙon tes zuwa <a href="tel:988">988</a>, a kowane lokaci',
+      h911: 'Idan kuna cikin haɗari yanzu: ku kira <a href="tel:911">911</a>',
+      h211: 'Domin hidimomin gida: ku kira <a href="tel:211">211</a>',
+      tryOther: 'Akwai wani mai wani aikin daban da yake bakin aiki yanzu. Idan kuna so, za mu iya kiran sa kai tsaye. Kalmominku za su tafi ne kawai ga wanda ya karɓa.',
+      ringOther: 'Ku kira mai bakin aiki: {role}',
+      rerouted: 'Muna kiran duk masu bakin aiki yanzu ({role}). Kalmominku za su tafi ne kawai ga wanda ya karɓa.',
+      notNow: 'Bai tafi ba. Don Allah ku sake gwadawa, ko ku yi amfani da lambobin da ke sama.'
+    },
+    ru: {
+      accepted: 'Специалист ({role}) принял ваш запрос и сейчас подключится к вам.',
+      acceptedName: '{name} ({role}) — ваш запрос принят, специалист сейчас подключится к вам.',
+      inRoom: 'Специалист уже в вашей личной видеокомнате.',
+      preparing: 'Ваша личная видеокомната ещё создаётся. Человек, который ответит, подключится к вам, как только она будет готова, а ваша личная ссылка появится прямо здесь. Если вы не можете ждать, вы можете в любое время позвонить или написать на <a href="tel:988">988</a>.',
+      ready: 'Ваша личная видеокомната готова.',
+      join: 'Войти в вашу личную видеокомнату',
+      onlyYou: 'Эта ссылка — только для вас. Пожалуйста, никому её не передавайте.',
+      e2e: 'Ваше видео и звук идут напрямую между вашим устройством и устройством специалиста и защищены сквозным шифрованием, поэтому видеосервис не может ни увидеть, ни услышать вашу встречу. Если сеть блокирует прямой путь, ретранслятор передаёт их дальше по-прежнему зашифрованными.',
+      rateQ: 'Если хотите, расскажите, как прошла встреча (по желанию и анонимно).',
+      rateScale: '1 = не помогло, 5 = очень помогло',
+      rateThanks: 'Спасибо. Ваш ответ анонимен.',
+      directIntro: 'Ваш запрос (<b>{role}</b>) отправлен. Об этом сообщено каждому дежурному специалисту этого профиля ({role}), и ваши слова получит только тот, кто примет запрос первым. Специалист подключится к вам в личной видеокомнате, созданной только для этой встречи. Больше никто не читает ваши слова и не подключается.',
+      noAnswer: 'Сейчас нет свободного специалиста ({role}). Нам жаль, и мы не будем делать вид, что это не так.',
+      noneNow: 'Сейчас не дежурит ни один специалист ({role}), поэтому ничего не отправлено и никого не вызывали. Ваши слова остались у вас.',
+      helpNow: 'Вам не нужно ждать в одиночестве:',
+      h988: 'Позвоните или напишите на <a href="tel:988">988</a>, в любое время',
+      h911: 'Если вы в опасности прямо сейчас: позвоните <a href="tel:911">911</a>',
+      h211: 'Местные службы: позвоните на <a href="tel:211">211</a>',
+      tryOther: 'Сейчас дежурит специалист другого профиля. Если хотите, мы можем вызвать его напрямую. Ваши слова получит только тот, кто примет запрос.',
+      ringOther: 'Вызвать дежурного специалиста: {role}',
+      rerouted: 'Мы вызываем всех дежурных специалистов этого профиля ({role}). Ваши слова получит только тот, кто примет запрос.',
+      notNow: 'Не удалось отправить. Пожалуйста, попробуйте ещё раз или воспользуйтесь номерами выше.'
+    },
+    uk: {
+      accepted: 'Фахівець ({role}) прийняв ваш запит і зараз приєднається до вас.',
+      acceptedName: '{name} ({role}) — ваш запит прийнято, фахівець зараз приєднається до вас.',
+      inRoom: 'Фахівець уже у вашій особистій відеокімнаті.',
+      preparing: 'Ваша особиста відеокімната ще створюється. Людина, яка відповість, приєднається до вас, щойно вона буде готова, а ваше особисте посилання зʼявиться просто тут. Якщо ви не можете чекати, ви можете будь-коли зателефонувати або написати на <a href="tel:988">988</a>.',
+      ready: 'Ваша особиста відеокімната готова.',
+      join: 'Увійти до вашої особистої відеокімнати',
+      onlyYou: 'Це посилання — лише для вас. Будь ласка, нікому його не передавайте.',
+      e2e: 'Ваше відео і звук ідуть напряму між вашим пристроєм і пристроєм фахівця та захищені наскрізним шифруванням, тому відеосервіс не може ні побачити, ні почути вашої зустрічі. Якщо мережа блокує прямий шлях, ретранслятор передає їх далі, і вони залишаються зашифрованими.',
+      rateQ: 'Якщо хочете, розкажіть, як минула зустріч (за бажанням і анонімно).',
+      rateScale: '1 = не допомогло, 5 = дуже допомогло',
+      rateThanks: 'Дякуємо. Ваша відповідь анонімна.',
+      directIntro: 'Ваш запит (<b>{role}</b>) надіслано. Про це повідомлено кожного чергового фахівця цього профілю ({role}), і ваші слова отримає лише той, хто прийме запит першим. Фахівець приєднається до вас в особистій відеокімнаті, створеній лише для цієї зустрічі. Більше ніхто не читає ваших слів і не приєднується.',
+      noAnswer: 'Зараз немає вільного фахівця ({role}). Нам шкода, і ми не вдаватимемо, що це не так.',
+      noneNow: 'Зараз не чергує жоден фахівець ({role}), тому нічого не надіслано і нікого не викликали. Ваші слова залишилися у вас.',
+      helpNow: 'Вам не потрібно чекати на самоті:',
+      h988: 'Зателефонуйте або напишіть на <a href="tel:988">988</a>, будь-коли',
+      h911: 'Якщо ви в небезпеці просто зараз: зателефонуйте <a href="tel:911">911</a>',
+      h211: 'Місцеві служби: зателефонуйте на <a href="tel:211">211</a>',
+      tryOther: 'Зараз чергує фахівець іншого профілю. Якщо хочете, ми можемо викликати його напряму. Ваші слова отримає лише той, хто прийме запит.',
+      ringOther: 'Викликати чергового фахівця: {role}',
+      rerouted: 'Ми викликаємо всіх чергових фахівців цього профілю ({role}). Ваші слова отримає лише той, хто прийме запит.',
+      notNow: 'Не вдалося надіслати. Будь ласка, спробуйте ще раз або скористайтеся номерами вище.'
+    },
+    bs: {
+      accepted: 'Stručnjak ({role}) je prihvatio vaš zahtjev i pridružuje vam se.',
+      acceptedName: '{name} ({role}) — vaš zahtjev je prihvaćen i stručnjak vam se pridružuje.',
+      inRoom: 'Stručnjak je sada u vašoj privatnoj video sobi.',
+      preparing: 'Vaša privatna video soba se još pravi. Osoba koja odgovori pridružit će vam se čim bude spremna, a vaš lični link pojavit će se upravo ovdje. Ako ne možete čekati, u bilo koje doba možete nazvati ili poslati poruku na <a href="tel:988">988</a>.',
+      ready: 'Vaša privatna video soba je spremna.',
+      join: 'Uđite u svoju privatnu video sobu',
+      onlyYou: 'Ovaj link je samo za vas. Molimo vas da ga ne dijelite.',
+      e2e: 'Vaš video i zvuk idu direktno između vašeg uređaja i uređaja stručnjaka i šifrovani su s kraja na kraj, pa video usluga ne može vidjeti ni čuti vašu posjetu. Ako mreža blokira direktan put, relej ih prosljeđuje i dalje zaključane.',
+      rateQ: 'Ako želite, recite nam kako je prošlo vrijeme provedeno sa stručnjakom (neobavezno i anonimno).',
+      rateScale: '1 = nije pomoglo, 5 = mnogo je pomoglo',
+      rateThanks: 'Hvala. Vaš odgovor je anoniman.',
+      directIntro: 'Vaš zahtjev (<b>{role}</b>) je stigao. Obaviješten je svaki stručnjak ove vrste ({role}) koji je sada dežuran, a vaše riječi dobija samo onaj ko prvi prihvati. Pridružuje vam se u privatnoj video sobi napravljenoj samo za ovu posjetu. Niko drugi ne čita vaše riječi niti se pridružuje.',
+      noAnswer: 'Trenutno nijedan stručnjak ove vrste ({role}) nije slobodan. Žao nam je i nećemo se pretvarati da nije tako.',
+      noneNow: 'U ovom trenutku nijedan stručnjak ove vrste ({role}) nije dežuran, pa ništa nije poslano i niko nije pozvan. Vaše riječi su ostale kod vas.',
+      helpNow: 'Ne morate čekati sami:',
+      h988: 'Nazovite ili pošaljite poruku na <a href="tel:988">988</a>, u bilo koje doba',
+      h911: 'Ako ste upravo sada u opasnosti: nazovite <a href="tel:911">911</a>',
+      h211: 'Za lokalne usluge: nazovite <a href="tel:211">211</a>',
+      tryOther: 'Sada je dežuran stručnjak druge vrste. Ako želite, možemo ga direktno pozvati. Vaše riječi idu samo onome ko prihvati.',
+      ringOther: 'Pozovite dežurnog stručnjaka: {role}',
+      rerouted: 'Sada pozivamo svakog dežurnog stručnjaka ove vrste ({role}). Vaše riječi idu samo onome ko prihvati.',
+      notNow: 'Nije prošlo. Molimo pokušajte ponovo ili koristite brojeve iznad.'
     }
   };
   var L = T[LANG] || T.en;
@@ -18754,6 +19019,10 @@ CONNECT_VISIT_SCRIPT = r"""<script>
 </script>"""
 
 
+# Every language the waiting-screen script below has words for.
+_CV_LANGS = ("en",) + tuple(_PAGE_LANGS)
+
+
 def _handoff_page(page_key, en_tpl):
     lang = _info_lang()
     tpl = en_tpl
@@ -18764,12 +19033,15 @@ def _handoff_page(page_key, en_tpl):
             tpl = t
             used = lang
     html = render_template_string(tpl)
+    # The page says which language it is in, so screen readers and the
+    # browser read it in that language.
+    html = html.replace('<html lang="en">', '<html lang="%s">' % used, 1)
     # DEMO ONLY: never for a real visitor. Sample data + banner appear solely
     # when this session was explicitly put in demo mode for this side.
     if page_key in _demo_sides():
         html = _inject_demo(html)
     else:
-        add = CONNECT_VISIT_SCRIPT.replace("@@CVLANG@@", used if used in ("en", "es", "zh") else "en")
+        add = CONNECT_VISIT_SCRIPT.replace("@@CVLANG@@", used if used in _CV_LANGS else "en")
         cut = html.rfind("</body>")
         html = (html[:cut] + add + html[cut:]) if cut >= 0 else (html + add)
     return html
