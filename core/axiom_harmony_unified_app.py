@@ -99,6 +99,11 @@ VISUAL_CANDIDATES = [
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("AHP_UNIFIED_SECRET", os.urandom(32).hex())
+# Dec 25 2026 security repair: the sign-in cookie never travels with a request
+# that another website starts (a forged form post), scripts cannot read it, and
+# on the live site it is sent only over a secure connection.
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
+                  SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")))
 
 # PRIVACY: when True, InnerLight keeps NOTHING. No conversation, session,
 # emotion, or case data is written to storage — every session is private and
@@ -30573,19 +30578,22 @@ def _ip_internal(ip):
     except Exception:
         return True
 
-@app.route("/watch/legal/package")
+def _pkg_arg(name):
+    """A package choice from the form (POST) or the address (GET)."""
+    v = request.form.get(name) if request.method == "POST" else None
+    if v is None:
+        v = request.args.get(name)
+    return (v or "").strip()
+
+
+@app.route("/watch/legal/package", methods=["GET", "POST"])
 def watch_legal_package():
     """The attorney package as an actual document: printable, court-styled,
-    exhibits and letters pre-filled. The founder reads a document, not JSON."""
+    exhibits and letters pre-filled. The founder reads a document, not JSON.
+    He chooses what goes in: every record, chosen cases (span=ip~first~last),
+    or chosen records (rec=seal prefixes). Making it changes no record."""
     if not _has_admin_access():
         return redirect("/admin")
-    with app.test_request_context():
-        pass
-    with app.test_client() as tc:
-        pass
-    # Build from the same engine the data API uses
-    from flask import g
-    evid = None
     try:
         with _SECURITY_LOG_LOCK:
             lines = []
@@ -30595,26 +30603,63 @@ def watch_legal_package():
     except Exception:
         lines = []
     intact, break_at = _sec_chain_verify(lines)
+    import ipaddress as _ipa
+    # What the founder chose. Every value is checked before it is used.
+    _pick_rec = set()
+    for _x in _pkg_arg("rec").split(",")[:5000]:
+        _x = _x.strip().lower()
+        if re.fullmatch(r"[0-9a-f]{16}", _x):
+            _pick_rec.add(_x)
+    _pick_span = []
+    for _x in _pkg_arg("span").split(",")[:300]:
+        _bits = _x.split("~")
+        if len(_bits) != 3:
+            continue
+        try:
+            _sip = str(_ipa.ip_address(_bits[0].strip()))
+        except Exception:
+            continue
+        _a, _b = _bits[1].strip(), _bits[2].strip()
+        if re.fullmatch(r"[0-9T:.+\-Z ]{10,40}", _a) and re.fullmatch(r"[0-9T:.+\-Z ]{10,40}", _b):
+            _pick_span.append((_sip, _a, _b))
+    _pick_cases = []
+    for _x in _pkg_arg("cases").split(",")[:300]:
+        if _x.strip().isdigit() and 0 < int(_x) < 1000000 and int(_x) not in _pick_cases:
+            _pick_cases.append(int(_x))
+    _picked = bool(_pick_rec or _pick_span)
+    _all_hostile = 0
     recs = []
-    for ln in lines[-10000:]:
+    for ln in lines[-20000:]:
         try:
             _r = json.loads(ln)
         except Exception:
             continue
-        # good sign-ins are kept as evidence but are not attackers
-        if not str(_r.get("reason", "")).startswith(_SEC_NOT_HOSTILE):
+        # good sign-ins are kept as evidence but are not attackers; one goes in
+        # only when the founder chose that exact record
+        _hostile = not str(_r.get("reason", "")).startswith(_SEC_NOT_HOSTILE)
+        if _hostile:
+            _all_hostile += 1
+        if _picked:
+            _h = str(_r.get("hash", ""))[:16].lower()
+            _ip = str(_r.get("ip", ""))
+            _ts = str(_r.get("ts", ""))
+            if (_h and _h in _pick_rec) or (_hostile and any(_ip == a and b <= _ts <= c for a, b, c in _pick_span)):
+                recs.append(_r)
+        elif _hostile and len(recs) < 10000:
             recs.append(_r)
-    # ?ip= makes the package for one case's address only (from the Security room)
+    if not _picked:
+        recs = recs[-10000:]
+    # ?ip= makes the package for one case's address only (older links)
     _scope_ip = ""
     try:
-        import ipaddress as _ipa
-        _q = (request.args.get("ip") or "").strip()
-        if _q:
+        _q = _pkg_arg("ip")
+        if _q and not _picked:
             _scope_ip = str(_ipa.ip_address(_q))
     except Exception:
         _scope_ip = ""
     if _scope_ip:
         recs = [r for r in recs if str(r.get("ip", "")) == _scope_ip]
+    _pick_ips = sorted({str(r.get("ip", "")) for r in recs}) if _picked else []
     by_ip = {}
     for r in recs:
         ip = r.get("ip", "?")
@@ -30643,6 +30688,8 @@ def watch_legal_package():
     prepared = utc_now()
     if _scope_ip:
         prepared += " &mdash; for one address only: %s" % _scope_ip
+    elif _picked:
+        prepared += " &mdash; for %d record%s the founder chose" % (len(recs), "" if len(recs) == 1 else "s")
 
     exhibits = []
     letters = 0
@@ -30688,17 +30735,22 @@ def watch_legal_package():
     import html as _hx
     # Which case this is (from the Security room) and where Back goes.
     try:
-        _case_no = int(request.args.get("case", "0"))
+        _case_no = int(_pkg_arg("case") or "0")
     except Exception:
         _case_no = 0
-    _back_id = re.sub(r"[^a-f0-9]", "", str(request.args.get("back", "")))[:12]
+    _back_id = re.sub(r"[^a-f0-9]", "", _pkg_arg("back"))[:12]
     _back = "/watch/security" + (("#case-" + _back_id) if _back_id else "")
     _case_label = ("Case %d" % _case_no) if (_scope_ip and _case_no > 0) else ""
+    if _picked and _pick_cases:
+        _cs = sorted(_pick_cases)
+        _case_label = ("Case %d" % _cs[0]) if len(_cs) == 1 else ("Cases " + ", ".join(str(n) for n in _cs[:40]) + (" and more" if len(_cs) > 40 else ""))
 
-    # The time log: for one address, only the time spent on that address.
+    # The time log: for chosen addresses, only the time spent on them.
     _sessions = ledger["sessions"]
     if _scope_ip:
         _sessions = [x for x in _sessions if x.get("ip") == _scope_ip]
+    elif _picked:
+        _sessions = [x for x in _sessions if x.get("ip") in _pick_ips]
     _sess_secs = sum(int(x.get("seconds") or 0) for x in _sessions)
     sessions_rows = "".join(
         "<tr><td>%s</td><td>%s</td><td>%s</td><td style='text-align:right'>%s</td></tr>"
@@ -30710,7 +30762,7 @@ def watch_legal_package():
     # Timeline: every record in time order with its own seal (FRE 902(14):
     # matching hash values show a copy is an exact duplicate).
     _tl_recs = [r for r in recs if not _ip_internal(str(r.get("ip", "")))]
-    _tl_cap = 2000 if _scope_ip else 500
+    _tl_cap = 2000 if (_scope_ip or _picked) else 500
     _tl_cut = max(0, len(_tl_recs) - _tl_cap)
     _tl_rows = "".join(
         "<tr><td class='mono'>%s</td><td>%s</td><td>%s %s</td><td>%s</td><td style='text-align:center'>%s</td><td class='mono'>%s</td></tr>"
@@ -30727,11 +30779,19 @@ def watch_legal_package():
                       "" if len(_tl_recs) == 1 else "s", span_first, span_last))
     elif _scope_ip:
         _plain = "No attack records match the address <b>%s</b>." % _scope_ip
+    elif _picked:
+        _plain = ("%sThis package holds <b>%d</b> record%s the founder chose, from <b>%d</b> address%s, between <b>%s</b> and <b>%s</b> UTC. "
+                  "The evidence file holds %d attack records in all; the %d not chosen are kept, unchanged, in that file. "
+                  "Every chosen record is listed in Section II with its own seal, so each one can be matched against the full file." % (
+                      (_case_label + ". ") if _case_label else "", len(recs), "" if len(recs) == 1 else "s",
+                      len(_pick_ips), "" if len(_pick_ips) == 1 else "es", span_first or "-", span_last or "-",
+                      _all_hostile, max(0, _all_hostile - sum(1 for r in recs if not str(r.get("reason", "")).startswith(_SEC_NOT_HOSTILE)))))
     else:
         _plain = ("This package covers every recorded case: <b>%d</b> records from <b>%d</b> outside addresses between "
                   "<b>%s</b> and <b>%s</b> UTC." % (len(_tl_recs), len(hostile), span_first, span_last))
 
-    _cover_for = ("<br>For %s: the address %s" % (_case_label or "one case", _scope_ip)) if _scope_ip else "<br>For all recorded cases"
+    _cover_for = (("<br>For %s: the address %s" % (_case_label or "one case", _scope_ip)) if _scope_ip else
+                  (("<br>For %s: %d chosen record%s" % (_case_label or "chosen records", len(recs), "" if len(recs) == 1 else "s")) if _picked else "<br>For all recorded cases"))
     body = """
 <div class="cover">
   <div class="priv">PRIVILEGED &amp; CONFIDENTIAL &mdash; ATTORNEY WORK PRODUCT<br>Prepared in anticipation of litigation</div>
@@ -30797,7 +30857,7 @@ Machine-side defense engagements: %d documented events. Rates to be applied by c
 from a hosting company or a privacy service. The account holder may not be the person who sent the requests.</li>
 <li>Some automated scanners are run by researchers or security companies that survey the whole internet. The pattern
 of requests (decoys, credential files, continued attempts while locked out) is recorded so counsel can weigh this.</li>
-<li>A wrong-password record can be the owner mistyping. Sign-ins the owner confirmed as their own are excluded from exhibits.</li>
+<li>A wrong-password record can be the owner mistyping. Successful sign-ins are left out of the package unless the founder chose that exact record.</li>
 </ul></section>
 
 <section><h2>VII. APPLICABLE STATUTES &amp; REFERRAL PATHS</h2>
@@ -30820,14 +30880,14 @@ actionable exhibits and included here only for completeness of the record.</p>
 <table class="conduct"><tr><th>Address</th><th>Events</th></tr>%s</table></section>
 """ % (prepared, _cover_for,
        _plain, span_first, span_last, len(recs), len(hostile), "" if len(hostile) == 1 else "s",
-       (" for this address" if _scope_ip else ""),
+       (" for this address" if _scope_ip else (" the founder chose" if _picked else "")),
        ((" The %d oldest records are not repeated here; they are in the evidence file." % _tl_cut) if _tl_cut else ""),
        _tl_rows or "<tr><td colspan=6>none</td></tr>",
        len(lines), _sec_chain_words(lines, intact, break_at),
        len(exhibits), "" if len(exhibits) == 1 else "s", "s" if len(exhibits) == 1 else "",
        "".join(exhibits),
-       (" on this address" if _scope_ip else ""), ledger["basis"], sessions_rows or "<tr><td colspan=4>No sessions recorded yet.</td></tr>",
-       (" on this address" if _scope_ip else ""), _sess_secs / 3600.0, _sess_secs, len(_sessions), "" if len(_sessions) == 1 else "s",
+       (" on this address" if _scope_ip else (" on the chosen addresses" if _picked else "")), ledger["basis"], sessions_rows or "<tr><td colspan=4>No sessions recorded yet.</td></tr>",
+       (" on this address" if _scope_ip else (" on the chosen addresses" if _picked else "")), _sess_secs / 3600.0, _sess_secs, len(_sessions), "" if len(_sessions) == 1 else "s",
        len(recs), _LEGAL_STATUTES, internal_rows or "<tr><td colspan=2>none</td></tr>")
 
     pkg_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
@@ -30845,6 +30905,12 @@ actionable exhibits and included here only for completeness of the record.</p>
         elif not recs:
             _for = ("No saved attack records match the address <b>%s</b>, so this package has no exhibit "
                     "for it. Its records may have been sign-ins, which are kept but are not attacks." % _scope_ip)
+    elif _picked:
+        _for = ("This package is for <b>%s</b>: %d record%s you chose, from %d address%s." % (
+            _case_label or "the records you chose", len(recs), "" if len(recs) == 1 else "s",
+            len(_pick_ips), "" if len(_pick_ips) == 1 else "es"))
+        if not recs:
+            _for = "None of the records you chose are still in the evidence file. Go back and choose again."
     else:
         _for = "This package is for <b>all cases</b> (%d record%s from %d address%s)." % (
             len(recs), "" if len(recs) == 1 else "s", len(hostile), "" if len(hostile) == 1 else "es")
@@ -30852,11 +30918,12 @@ actionable exhibits and included here only for completeness of the record.</p>
               '<div class="tb-btns"><button class="tb-btn tb-main" onclick="window.print()">Print or save as PDF</button>'
               '<a class="tb-btn" href="%s">&larr; Back to %s</a>%s</div>'
               '<div class="tb-note">Your lawyer reads everything below this bar. The bar itself does not print.</div></div></div>'
-              % (_for, _back, (_case_label or "Security"),
-                 ('<a class="tb-btn" href="/watch/legal/package?back=room">Package for all cases</a>' if _scope_ip else "")))
+              % (_for, _back, ("Security" if _picked else (_case_label or "Security")),
+                 '<a class="tb-btn" href="/watch/security#pick">Change what is in this package</a>'))
 
-    return """<!doctype html><html><head><meta charset="utf-8">
+    _pkg_resp = make_response("""<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Incident &amp; Evidence Package &mdash; InnerLight</title>
 <style>
  body { font-family: Georgia, 'Times New Roman', serif; color:#1a1a1a; background:#eef0f6; margin:0; }
@@ -30887,7 +30954,13 @@ actionable exhibits and included here only for completeness of the record.</p>
  .tl td, .tl th { font-size:11px; padding:4px 6px; vertical-align:top; }
  @media (max-width:600px) { .page { padding: 28px 18px; } .meta th { width:auto; } }
  @media print { body { background:#fff; } .topbar { display:none; } .page { box-shadow:none; padding:24px 8px; } }
-</style></head><body>""" + topbar + """<div class="page">""" + body + "</div></body></html>"
+</style></head><body>""" + topbar + """<div class="page">""" + body + "</div></body></html>")
+    # A privileged document: never kept by the browser or any cache in between.
+    _pkg_resp.headers["Cache-Control"] = "no-store, max-age=0"
+    _pkg_resp.headers["Pragma"] = "no-cache"
+    _pkg_resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    _pkg_resp.headers["Referrer-Policy"] = "no-referrer"
+    return _pkg_resp
 
 @app.route("/api/admin/legal/evidence")
 def api_admin_legal_evidence():

@@ -166,6 +166,27 @@ a{color:var(--accent)}
 @media (max-width:1100px){ .nums{grid-template-columns:repeat(3,1fr)} .r3{grid-template-columns:1fr} .grid{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:760px){ .r1{grid-template-columns:1fr} .qa{grid-template-columns:1fr} .qa .q.wide{grid-column:auto} .holds{columns:1} .search{flex:1 1 100%} }
 @media (max-width:540px){ .grid{grid-template-columns:1fr} .nums{grid-template-columns:repeat(2,1fr)} .tile{min-height:0} .win{border-left:0} }
+/* the attorney package chooser (Dec 25 2026) */
+.pickbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pickbar .main{flex:1 1 260px}
+.pickline{font-size:14px;color:var(--soft);margin:8px 0 2px}
+.pickgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ptile{cursor:default}
+.ptile.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg) inset}
+.ptile.some{border-color:var(--look)}
+.ptile .state{font-size:13px;font-weight:800;color:var(--soft)}
+.ptile.on .state{color:var(--accent)} .ptile.some .state{color:var(--look)}
+.ptile .acts{flex-direction:row;flex-wrap:wrap}
+.ptile .acts .b{width:auto;flex:1 1 auto}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.rtile{display:block;text-align:left;white-space:normal;min-width:0;border:1px solid var(--line);border-left:5px solid var(--faint);background:var(--panel2);color:var(--ink);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;font-size:13.5px;overflow-wrap:anywhere}
+.rtile .tm{font-weight:800;display:block}
+.rtile .rq{display:block;color:var(--soft);font-size:12.5px}
+.rtile[aria-pressed="true"]{border-color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg)}
+.rtile[aria-pressed="true"] .tm::before{content:"\2713  "}
+.recpanel{margin-top:14px}
+@media (max-width:1000px){ .pickgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:640px){ .pickgrid{grid-template-columns:1fr} .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 </style></head><body>
 
 <div id="main">
@@ -254,6 +275,19 @@ a{color:var(--accent)}
   <div class="wbody" id="tv"></div>
  </div>
 </div>
+<!-- the attorney package chooser: the action is at the top of the window -->
+<div class="view" id="pickView" role="dialog" aria-modal="true" aria-labelledby="pv-title" hidden>
+ <div class="win">
+  <div class="winhead"><div class="in">
+   <button class="b sm ghost" data-close>&#8249; Back to Security</button>
+   <div class="ttl" id="pv-title">Choose what goes in the attorney package</div>
+  </div></div>
+  <div class="wbody" id="pv"></div>
+ </div>
+</div>
+<form id="pkgForm" method="post" action="/watch/legal/package" hidden>
+ <input type="hidden" name="rec"><input type="hidden" name="span"><input type="hidden" name="cases"><input type="hidden" name="back">
+</form>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -285,9 +319,7 @@ a{color:var(--accent)}
   function status(c){ var r = rev(c); if(r && r.was_me) return 'You said this was you'; if(r) return 'Looked at'; return c.level >= 2 ? 'New' : 'Recorded'; }
   function name(c){ return c.seal ? 'Seal note' : 'Case ' + c.num; }
   function isLogin(c){ return c.main === 'admin-login-ok'; }
-  function packHref(c){ return c.seal ? '/watch/legal/package?back=room' : '/watch/legal/package?ip=' + encodeURIComponent(c.ip) + '&case=' + c.num + '&back=' + encodeURIComponent(c.id); }
-  function packLabel(c){ return c.seal ? 'Prepare attorney package (all records)' : 'Prepare attorney package for ' + name(c); }
-  function packBtn(c, cls, short){ return isLogin(c) ? '' : '<a class="b pack ' + (cls || '') + '" data-pack="' + esc(c.id) + '" href="' + esc(packHref(c)) + '">' + esc(short ? 'Prepare attorney package' : packLabel(c)) + '</a>'; }
+  function packBtn(c, cls){ return '<button class="b pack ' + (cls || '') + '" data-pick="' + esc(c.seal ? 'all' : c.id) + '">Prepare attorney package</button>'; }
   function gotShort(c){ var g = String(c.got_in || ''); var i = g.indexOf('. '); return i > 0 ? g.slice(0, i + 1) : g; }
   function hasReason(c, r){ return (c.events || []).some(function(e){ return e.reason === r; }); }
   function byId(id){ return LIST_ALL().filter(function(x){ return x.id === id; })[0] || null; }
@@ -357,8 +389,8 @@ a{color:var(--accent)}
       + '<div class="small">' + (run ? 'The clock is running on ' + esc(clockWhere()) + '.' : 'The clock is stopped. It counts only while this room is open.') + '</div>'
       + '<div class="acts">' + (run ? '<button class="b stop" data-clock="stop" data-ip="">Stop investigation clock</button>' : '<button class="b go" data-clock="start" data-ip="">Start investigation clock</button>')
       + '<button class="b" data-tool="clock">Time log</button></div>'
-      + '<div class="acts"><a class="b pack" href="/watch/legal/package?back=room">Prepare attorney package for all cases</a><button class="b" data-tool="records">Raw records</button></div>'
-      + '<p class="small para">To package one case alone, open that case. Its Prepare attorney package button is at the top of its window.</p>'
+      + '<div class="acts"><button class="b pack" data-pick="">Prepare attorney package</button><button class="b" data-tool="records">Raw records</button></div>'
+      + '<p class="small para">You choose what goes in: one record, several records or cases, or every record.</p>'
       + '<ul class="holds"><li>Every record in time order with its seal</li><li>The seal check</li><li>Who owns each address</li><li>Your time log</li><li>The laws that apply</li><li>A letter asking the network owner to keep its records</li></ul>';
   }
 
@@ -571,7 +603,7 @@ a{color:var(--accent)}
 
   // ---------- opening and closing (phone Back closes) ----------
   function showView(which){
-    $('caseView').hidden = which !== 'case'; $('toolView').hidden = which !== 'tool';
+    $('caseView').hidden = which !== 'case'; $('toolView').hidden = which !== 'tool'; $('pickView').hidden = which !== 'pick';
     document.body.classList.toggle('lock', !!which);
     $('main').setAttribute('aria-hidden', which ? 'true' : 'false');
   }
@@ -588,30 +620,120 @@ a{color:var(--accent)}
     if(push !== false && location.hash !== '#tool-' + k) history.pushState({t:k}, '', '#tool-' + k);
   }
   function closeAll(fromPop){
-    var was = OPEN; OPEN = null; TOOL = null; showView(null);
-    if(!fromPop && /^#(case|tool)-/.test(location.hash)) history.back();
+    var was = OPEN; OPEN = null; TOOL = null; PICKING = false; showView(null);
+    if(!fromPop && /^#(case-|tool-|pick)/.test(location.hash)) history.back();
     if(was){ var el = document.querySelector('[data-open="' + was.id + '"]'); if(el) el.focus(); }
   }
   function route(fromPop){
     var h = location.hash;
     if(h.indexOf('#case-') === 0){ if(!openCase(h.slice(6), false)) closeAll(true); }
     else if(h.indexOf('#tool-') === 0) openTool(h.slice(6), false);
+    else if(h === '#pick' || h.indexOf('#pick-') === 0) openPick(h.length > 6 ? h.slice(6) : '', false);
     else { if(OPEN || TOOL) closeAll(true);
       if(h === '#act' || h === '#look'){ history.replaceState(null, '', location.pathname); setFilter(h.slice(1), null, true); } }
   }
   window.addEventListener('popstate', function(){ route(true); });
   function stepCase(d){ var nav = navList(), i = nav.indexOf(OPEN) + d; if(nav[i]){ history.replaceState({c:nav[i].id}, '', '#case-' + nav[i].id); OPEN = nav[i]; JUST = null; renderCase(OPEN); $('cv').scrollTop = 0; } }
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && (OPEN || TOOL)){ closeAll(); return; }
+    if(e.key === 'Escape' && (OPEN || TOOL || PICKING)){ closeAll(); return; }
     var typing = /INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '');
     if(typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if(OPEN && e.key === 'ArrowRight'){ stepCase(1); return; }
     if(OPEN && e.key === 'ArrowLeft'){ stepCase(-1); return; }
-    if(OPEN || TOOL || !DATA) return;
+    if(OPEN || TOOL || PICKING || !DATA) return;
     if(e.key === 'a' || e.key === 'A'){ setFilter('act', null, true); }
     else if(e.key === 'l' || e.key === 'L'){ setFilter('look', null, true); }
     else if(e.key === '/'){ e.preventDefault(); $('search').focus(); }
   });
+
+  // ---------- the attorney package chooser ----------
+  // SEL holds what is chosen: a case id maps to 'all' or to a list of record seals (first 16 letters).
+  var SEL = {}, PICKING = false, PICKCASE = null, NOT_HOSTILE = ['admin-login-ok', 'partner-login-ok', 'team-sign-in'];
+  function sealKey(e){ return String(e.hash || '').slice(0, 16).toLowerCase(); }
+  function pickable(c){ return !c.seal && (c.events || []).some(function(e){ return sealKey(e).length === 16; }); }
+  function pickCases(){ return CASES.filter(pickable); }
+  function selOf(c){ var v = SEL[c.id]; return v === 'all' ? 'all' : (v && v.length ? v : null); }
+  function selCount(c){ var v = selOf(c); return !v ? 0 : (v === 'all' ? c.total : v.length); }
+  function selTotals(){ var n = 0, k = 0; pickCases().forEach(function(c){ var x = selCount(c); if(x){ n += x; k++; } }); return {records:n, cases:k}; }
+  function openPick(preset, push){
+    if(!DATA) return;
+    if(!preset || preset === 'all'){ SEL = {}; pickCases().forEach(function(c){ SEL[c.id] = 'all'; }); PICKCASE = null; }
+    else { var c = byId(preset); SEL = {}; if(c && pickable(c)){ SEL[c.id] = 'all'; PICKCASE = c.id; } }
+    OPEN = null; TOOL = null; PICKING = true; renderPick(); showView('pick'); $('pv').scrollTop = 0;
+    var tag = '#pick' + (preset && preset !== 'all' ? '-' + preset : '');
+    if(push !== false && location.hash !== tag) history.pushState({p:preset}, '', tag);
+    var cl = $('pickView').querySelector('[data-close]'); if(cl) cl.focus();
+  }
+  function rangeWords(){ return {'24h':'the last 24 hours','7d':'the last 7 days','30d':'the last 30 days','all':'all time'}[RANGE] || 'the last 7 days'; }
+  function renderPick(){
+    var list = pickCases(), t = selTotals(), sealed = sealCase();
+    var h = '<div class="panel"><div class="pickbar">'
+      + '<button class="b pack main" data-pkgo' + (t.records ? '' : ' disabled') + '>' + (t.records ? 'Prepare package with ' + plural(t.records, 'record') + ' from ' + plural(t.cases, 'case') : 'Choose at least one record') + '</button>'
+      + '<button class="b" data-pkall>Every record ever saved</button>'
+      + '<button class="b ghost" data-pkevery>Choose every case shown</button>'
+      + '<button class="b ghost" data-pkclear>Clear</button></div>'
+      + '<div class="pickline">Press a case to choose it whole, or press Pick records to choose single records inside it. The package lists the seal of every record you chose and says how many were left out, so each one can be checked against the full evidence file.</div>'
+      + (sealed ? '<div class="pickline"><b>' + esc(sealed.title) + '.</b> The seal check covers the whole file, so Every record ever saved keeps every record together for your lawyer.</div>' : '')
+      + '<div class="pickline">Cases shown: ' + esc(rangeWords()) + '. <span class="seg" style="display:inline-flex;margin-left:6px">'
+      + ['24h','7d','30d','all'].map(function(r){ return '<button class="' + (RANGE === r ? 'on' : '') + '" data-prange="' + r + '">' + {'24h':'24 hours','7d':'7 days','30d':'30 days','all':'Everything'}[r] + '</button>'; }).join('') + '</span></div></div>';
+    if(!list.length){ h += '<div class="panel"><p class="para">No cases in ' + esc(rangeWords()) + '. Choose a longer time above, or Every record ever saved.</p></div>'; $('pv').innerHTML = h; return; }
+    h += '<div class="grid pickgrid">' + list.map(function(c){
+      var v = selOf(c), n = selCount(c), st = !v ? 'Not chosen' : (v === 'all' ? 'Whole case chosen, ' + plural(c.total, 'record') : n + ' of ' + plural(c.total, 'record') + ' chosen');
+      return '<div class="tile ptile l' + c.level + (v === 'all' ? ' on' : (v ? ' some' : '')) + '"><span class="state">' + esc(st) + '</span>'
+        + '<div class="tt">' + esc(name(c)) + ': ' + esc(c.title || '') + '</div>'
+        + '<div class="mt">' + esc(c.ip) + ' &middot; ' + esc(when(c.first)) + (when(c.first) !== when(c.last) ? ' to ' + esc(when(c.last, dayOf(c.first) !== dayOf(c.last))) : '') + '</div>'
+        + '<div class="acts"><button class="b sm' + (v === 'all' ? '' : ' main') + '" data-pkcase="' + esc(c.id) + '">' + (v ? 'Remove ' + esc(name(c)) : 'Choose whole case') + '</button>'
+        + '<button class="b sm" data-pkrecs="' + esc(c.id) + '">' + (PICKCASE === c.id ? 'Hide records' : 'Pick records') + '</button></div></div>';
+    }).join('') + '</div>';
+    var pc = PICKCASE && byId(PICKCASE);
+    if(pc && pickable(pc)){
+      var v = selOf(pc), evs = (pc.events || []).filter(function(e){ return sealKey(e).length === 16; });
+      h += '<section class="panel recpanel" id="recpanel"><div class="ph"><h2>Records in ' + esc(name(pc)) + '</h2><span class="sub">press a record to choose it or leave it out</span></div>'
+        + '<div class="pickbar"><button class="b sm" data-pkrall="' + esc(pc.id) + '">Choose all ' + evs.length + '</button><button class="b sm ghost" data-pkrnone="' + esc(pc.id) + '">Leave all out</button></div>'
+        + '<div class="rgrid">' + evs.map(function(e){
+          var on = v === 'all' || (v && v.indexOf(sealKey(e)) >= 0), signin = NOT_HOSTILE.indexOf(e.reason) >= 0;
+          return '<button class="rtile" aria-pressed="' + (on ? 'true' : 'false') + '" data-pkrec="' + esc(pc.id) + '|' + esc(sealKey(e)) + '"><span class="tm">' + esc(when(e.ts)) + '</span>'
+            + '<span class="rq">' + esc(((e.method || '') + ' ' + (e.path || '')).slice(0, 70)) + '</span><span class="rq">' + esc(signin ? 'Sign-in' : (e.words || kbName(e.reason))) + '</span></button>';
+        }).join('') + '</div>'
+        + (pc.events_cut ? '<p class="small">' + plural(pc.events_cut, 'older record') + ' in this case can be included by choosing the whole case.</p>' : '') + '</section>';
+    }
+    $('pv').innerHTML = h;
+  }
+  function pickPress(t){
+    if(t.hasAttribute('data-pkcase')){ var id = t.getAttribute('data-pkcase'); if(selOf(byId(id))) delete SEL[id]; else SEL[id] = 'all'; renderPick(); return true; }
+    if(t.hasAttribute('data-pkrecs')){ var rid = t.getAttribute('data-pkrecs'); PICKCASE = PICKCASE === rid ? null : rid; renderPick();
+      var rp = $('recpanel'); if(rp && rp.scrollIntoView) rp.scrollIntoView({block:'start'}); return true; }
+    if(t.hasAttribute('data-pkrall')){ SEL[t.getAttribute('data-pkrall')] = 'all'; renderPick(); return true; }
+    if(t.hasAttribute('data-pkrnone')){ delete SEL[t.getAttribute('data-pkrnone')]; renderPick(); return true; }
+    if(t.hasAttribute('data-pkrec')){ var bits = t.getAttribute('data-pkrec').split('|'), c = byId(bits[0]); if(!c) return true;
+      var v = selOf(c), keys = (c.events || []).map(sealKey).filter(function(k){ return k.length === 16; });
+      var cur = v === 'all' ? keys.slice() : (v ? v.slice() : []), i = cur.indexOf(bits[1]);
+      if(i >= 0) cur.splice(i, 1); else cur.push(bits[1]);
+      if(cur.length === keys.length && !c.events_cut) SEL[c.id] = 'all'; else if(cur.length) SEL[c.id] = cur; else delete SEL[c.id];
+      var y = $('pv').scrollTop; renderPick(); $('pv').scrollTop = y; return true; }
+    if(t.hasAttribute('data-pkevery')){ pickCases().forEach(function(c){ SEL[c.id] = 'all'; }); renderPick(); return true; }
+    if(t.hasAttribute('data-pkclear')){ SEL = {}; renderPick(); return true; }
+    if(t.hasAttribute('data-prange')){ RANGE = t.getAttribute('data-prange'); [].forEach.call(document.querySelectorAll('#range button'), function(b){ b.classList.toggle('on', b.getAttribute('data-r') === RANGE); }); load(); return true; }
+    if(t.hasAttribute('data-pkall')){ sendPackage(null); return true; }
+    if(t.hasAttribute('data-pkgo')){ sendPackage(SEL); return true; }
+    return false;
+  }
+  function sendPackage(sel){
+    var f = $('pkgForm'), rec = [], span = [], nums = [], ips = [], only = null;
+    if(sel){
+      pickCases().forEach(function(c){ var v = selOf(c); if(!v) return; nums.push(c.num); if(ips.indexOf(c.ip) < 0) ips.push(c.ip); only = only === null ? c.id : '';
+        if(v === 'all'){ span.push(c.ip + '~' + c.first + '~' + c.last);
+          (c.events || []).forEach(function(e){ if(NOT_HOSTILE.indexOf(e.reason) >= 0 && sealKey(e).length === 16) rec.push(sealKey(e)); }); }
+        else rec = rec.concat(v); });
+      if(!rec.length && !span.length){ toast('Choose at least one record first.'); return; }
+    }
+    var fv = function(n, v){ f.elements.namedItem(n).value = v; };
+    fv('rec', rec.join(',')); fv('span', span.join(',')); fv('cases', nums.join(',')); fv('back', only || '');
+    var go = function(){ f.submit(); };
+    // making a package is investigation work: start the clock first if it is not running
+    if(LEDGER && LEDGER.in_progress){ go(); return; }
+    post('/api/admin/legal/investigation', {action:'start', ip:ips.length === 1 ? ips[0] : '', note:'Attorney package for ' + (sel ? plural(nums.length, 'case') : 'every record')}).then(go, go);
+  }
 
   // ---------- loading ----------
   function number(cases){
@@ -634,6 +756,7 @@ a{color:var(--accent)}
       DATA = d; CASES = number(d.cases || []); LOOKED = {}; NOTES = d.notes || {}; LOADED_AT = Date.now(); SEAL = undefined;
       renderAll();
       if(OPEN){ var still = byId(OPEN.id); if(still){ OPEN = still; renderCase(still); } }
+      else if(PICKING) renderPick();
       else if(!TOOL) route(true);
     }).catch(function(){ $('checkList').innerHTML = '<p class="para">The room could not load. Reload the page to try again.</p>'; });
   }
@@ -672,12 +795,8 @@ a{color:var(--accent)}
         if(OPEN) renderCase(OPEN); renderChecks();
       }).catch(function(){ toast('That did not save. Try again.'); });
       return; }
-    if(t.hasAttribute('data-pack')){ // making a package is investigation work: start the clock on this address first
-      var pc = byId(t.getAttribute('data-pack'));
-      if(pc && !pc.seal && !(LEDGER && LEDGER.in_progress)){ ev.preventDefault(); var href = t.getAttribute('href');
-        post('/api/admin/legal/investigation', {action:'start', ip:pc.ip, note:'Attorney package for ' + name(pc)}).then(loadLedger).then(function(){ location.href = href; }, function(){ location.href = href; }); }
-      return;
-    }
+    if(t.hasAttribute('data-pick')){ openPick(t.getAttribute('data-pick')); return; }
+    if(PICKING && pickPress(t)) return;
     if(t.hasAttribute('data-clock')){
       var act = t.getAttribute('data-clock'), ip = t.getAttribute('data-ip') || '';
       var body = {action:act}; if(act === 'start'){ body.ip = ip; body.note = ip ? ('Work on ' + (OPEN ? name(OPEN) : 'address') + ', ' + ip) : 'General security work'; }
