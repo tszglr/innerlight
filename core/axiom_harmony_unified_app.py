@@ -1379,6 +1379,95 @@ PUBLIC_PAGE = """
     #readiness-bar { top:calc(env(safe-area-inset-top, 0px) + 60px) !important; z-index:8995 !important; }
     #welcome-gate { top:calc(env(safe-area-inset-top, 0px) + 60px); }
     #welcome-gate .gate-content { padding-top:8px !important; }
+    /* ============ CHAT PAGE TIDY (Dec 25, 2026, founder's request) ============
+       "Everything should be on the interior of the box" and "can we see more of the
+       background photo". Fewer things in view at once (people under stress take in
+       less), every control kept inside its own panel at every width (320px phone to
+       wide desktop), smaller help buttons that still give a 44px tap, a lighter
+       see-through panel, and sliders whose knob reaches the very end of the line.
+       Colors: the site's own sea-green, violet and night blue; no brown. */
+    html[data-il-theme] .story-title { margin-bottom:2px; }
+    html[data-il-theme] .story-wrap > p { margin-bottom:6px !important; }
+    #il-anchor-pill.il-inpage { margin:0 auto 6px !important; }
+    /* The six help buttons: smaller, two rows of three, still 44px to tap. */
+    html[data-il-theme] #more-menu { gap:6px; margin:8px 0 4px; }
+    html[data-il-theme] #more-menu .rail-btn { min-height:44px; padding:4px 6px; border-radius:12px; font-size:13px;
+      background:rgba(255,255,255,.80); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+      overflow-wrap:anywhere; min-width:0; }
+    html[data-il-theme="evening"] #more-menu .rail-btn { background:rgba(24,34,58,.80); }
+    /* The music panel: a see-through box; everything inside wraps instead of spilling out. */
+    .music-bar, html[data-il-theme] .music-bar { display:flex; flex-direction:column; flex-wrap:wrap; align-items:stretch;
+      justify-content:flex-start; gap:6px; margin-top:8px; padding:8px 10px; box-sizing:border-box; width:100%;
+      max-width:100%; min-width:0; position:relative; }
+    html[data-il-theme] .music-bar { background:rgba(243,246,242,.78); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+    html[data-il-theme="evening"] .music-bar { background:rgba(15,22,38,.80); }
+    .music-bar * { box-sizing:border-box; max-width:100%; }
+    .music-bar .mb-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 14px; min-width:0; width:100%; }
+    .music-bar .mb-group { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; flex:1 1 190px; min-width:0; margin:0 !important; white-space:normal !important; }
+    .music-bar .mb-end { flex:0 0 auto; font-size:18px; line-height:1; }
+    html[data-il-theme] .music-bar #mute-btn, .music-bar #mute-btn { flex:0 0 auto; width:44px; height:44px; padding:0; margin:0;
+      border-radius:50%; font-size:17px; line-height:1; cursor:pointer; }
+    /* Sliders: the line runs the whole width, the knob goes all the way to each end,
+       and the filled part always matches the setting (set by ilRangeFill). */
+    .il-range { -webkit-appearance:none; appearance:none; flex:1 1 120px; width:100%; min-width:90px; height:32px; margin:0; padding:0;
+      cursor:pointer; background-color:transparent; border:0; --th:22px; --pf:.5; --fill:#1F5F57; --rest:rgba(20,35,31,.24);
+      --stop:calc(var(--th) / 2 + (100% - var(--th)) * var(--pf));
+      background-image:linear-gradient(var(--il-range-dir, to right), var(--fill) 0, var(--fill) var(--stop), var(--rest) var(--stop), var(--rest) 100%);
+      background-repeat:no-repeat; background-position:center; background-size:100% 8px; }
+    .il-range.il-range-calm { --fill:#0F766E; }
+    .music-bar #vol-slider.il-range, .music-bar #calm-slider.il-range { width:100% !important; }
+    html[data-il-theme="evening"] .il-range { --fill:#C9C5F0; --rest:rgba(234,242,238,.28); }
+    html[data-il-theme="evening"] .il-range.il-range-calm { --fill:#7DD3C0; }
+    html[dir="rtl"] .il-range { --il-range-dir:to left; }
+    .il-range::-webkit-slider-runnable-track { height:32px; background:transparent; border:0; }
+    .il-range::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; box-sizing:border-box; width:var(--th); height:var(--th);
+      margin-top:5px; border-radius:50%; background:#FFFFFF; border:3px solid var(--fill); box-shadow:0 1px 4px rgba(15,22,38,.30); }
+    .il-range::-moz-range-track { height:8px; background:transparent; border:0; }
+    .il-range::-moz-range-progress { background:transparent; }
+    .il-range::-moz-range-thumb { box-sizing:border-box; width:var(--th); height:var(--th); border-radius:50%; background:#FFFFFF;
+      border:3px solid var(--fill); box-shadow:0 1px 4px rgba(15,22,38,.30); }
+    .il-range:focus { outline:none; }
+    .il-range:focus-visible { outline:3px solid #4B2FB0; outline-offset:2px; border-radius:8px; }
+    html[data-il-theme="evening"] .il-range:focus-visible { outline-color:#C9C5F0; }
+    /* Two small link buttons open the rest only when tapped. */
+    .music-bar .il-linkbtn { background:none; border:0; min-height:44px; padding:0 10px; margin:0; border-radius:10px;
+      font-family:inherit; font-size:14px; font-weight:700; color:#4B2FB0; text-decoration:underline; text-underline-offset:3px;
+      cursor:pointer; white-space:normal; line-height:1.2; }
+    html[data-il-theme="evening"] .music-bar .il-linkbtn { color:#C9C5F0; }
+    .music-bar .il-linkbtn[aria-expanded="true"] { background:var(--il-soft, #E4ECE7); text-decoration:none; }
+    .music-bar .il-linkbtn:focus-visible, .music-bar #scene-picker button:focus-visible, .music-bar .sound-panel :focus-visible {
+      outline:3px solid #4B2FB0; outline-offset:2px; }
+    html[data-il-theme="evening"] .music-bar .il-linkbtn:focus-visible,
+    html[data-il-theme="evening"] .music-bar #scene-picker button:focus-visible,
+    html[data-il-theme="evening"] .music-bar .sound-panel :focus-visible { outline-color:#C9C5F0; }
+    /* "Sound & music": tidy tiles, two or more to a row, all inside the panel. */
+    .music-bar .sound-panel { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap:6px;
+      padding-top:6px; border-top:1px solid var(--il-line, #D3DED8); width:100%; min-width:0; }
+    .music-bar .sound-panel[hidden] { display:none !important; }
+    .music-bar #music-now { grid-column:1 / -1; text-align:center; font-size:13px; color:var(--il-ink, #14231F); overflow-wrap:anywhere; }
+    html[data-il-theme] .music-bar .sound-panel .music-change, .music-bar .sound-panel .music-change { position:static; width:100%; min-width:0;
+      min-height:44px; margin:0; padding:6px 10px; border-radius:12px; font-size:13.5px; line-height:1.2; text-align:center;
+      white-space:normal; overflow-wrap:anywhere; }
+    html[data-il-theme] .music-bar .sound-panel .mine-open { font-weight:700; }
+    /* "Pictures": the picture choices open inside the same panel, closed until tapped. */
+    .music-bar #scene-picker.scene-picker { position:static !important; inset:auto !important; bottom:auto !important; right:auto !important;
+      z-index:auto !important; max-width:none !important; width:100%; display:grid; grid-template-columns:repeat(auto-fill, minmax(44px, 1fr));
+      gap:4px; padding:6px; margin:0; overflow:visible !important; flex-wrap:wrap !important; border-radius:12px;
+      background:var(--il-panel, #FFFFFF); border:1px solid var(--il-line, #D3DED8); -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .music-bar #scene-picker[hidden] { display:none !important; }
+    .music-bar #scene-picker .scene-btn, .music-bar #scene-picker .scene-close { min-width:44px; min-height:44px; padding:0; margin:0;
+      border-radius:10px; font-size:20px; line-height:1; transform:none; cursor:pointer; }
+    .music-bar #scene-picker .scene-btn { opacity:.85; }
+    .music-bar #scene-picker .scene-btn.active { opacity:1; transform:none; background:var(--il-soft, #E4ECE7); box-shadow:inset 0 0 0 2px var(--il-primary, #1F5F57); }
+    .music-bar #scene-picker .scene-close { background:var(--il-soft, #E4ECE7); color:var(--il-ink, #14231F); border:0; font-size:24px; }
+    @media (max-width:760px) {
+      body:has(#il-checkin, #sam-card, #gentle-bridge, #fb-card, #save-offer) .music-bar #scene-picker.scene-picker:not([hidden]) {
+        opacity:1 !important; pointer-events:auto !important; }
+      .music-bar, html[data-il-theme] .music-bar { padding:8px; margin-top:8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-bar *, #more-menu .rail-btn { transition:none !important; animation:none !important; }
+    }
     /*@@IL_NEW_FONTS@@*/
   </style>
 </head>
@@ -1521,6 +1610,9 @@ PUBLIC_PAGE = """
         "music.tap": "toca en cualquier lugar para la música",
         "music.mine": "&#9835; Hazla tuya",
         "music.create": "&#127932; Haz una canción",
+        "music.more": "&#127925; Sonido y música",
+        "room.pictures": "&#128444; Fotos",
+        "room.close": "Cerrar",
         "cr.title": "Haz una canción",
         "cr.lead": "Crea una canción corta y tranquila, solo tuya. Elige, escucha y cámbiala cuanto quieras.",
         "cr.why": "Hacer canciones descansa después de unos 15 minutos. Es a propósito: la música puede calmarte, y una persona que se preocupa por ti puede ayudarte aún más.",
@@ -1881,6 +1973,9 @@ PUBLIC_PAGE = """
         "music.tap": "轻触任意处播放音乐",
         "music.mine": "&#9835; 按我的喜好",
         "music.create": "&#127932; 做一首歌",
+        "music.more": "&#127925; 声音和音乐",
+        "room.pictures": "&#128444; 图片",
+        "room.close": "关闭",
         "cr.title": "做一首歌",
         "cr.lead": "做一首属于你自己的简短、平静的歌。挑选、聆听，想怎么改都可以。",
         "cr.why": "做歌大约 15 分钟后会休息。这是特意安排的：音乐能让你平静，而一位关心你的人能给你更多帮助。",
@@ -2241,6 +2336,9 @@ PUBLIC_PAGE = """
         "music.tap": "संगीत के लिए कहीं भी छुएँ",
         "music.mine": "&#9835; इसे अपना बनाएँ",
         "music.create": "&#127932; गीत बनाएँ",
+        "music.more": "&#127925; आवाज़ और संगीत",
+        "room.pictures": "&#128444; तस्वीरें",
+        "room.close": "बंद करें",
         "cr.title": "गीत बनाएँ",
         "cr.lead": "अपना एक छोटा, शांत गीत बनाएँ। चुनें, सुनें, और जितना चाहें बदलें।",
         "cr.why": "लगभग 15 मिनट बाद गीत बनाना आराम करता है। ऐसा जान-बूझकर है: संगीत आपको शांत कर सकता है, और परवाह करने वाला कोई इंसान आपकी और भी ज़्यादा मदद कर सकता है।",
@@ -2601,6 +2699,9 @@ PUBLIC_PAGE = """
         "music.tap": "ਸੰਗੀਤ ਲਈ ਕਿਤੇ ਵੀ ਛੂਹੋ",
         "music.mine": "&#9835; ਇਸਨੂੰ ਆਪਣਾ ਬਣਾਓ",
         "music.create": "&#127932; ਗੀਤ ਬਣਾਓ",
+        "music.more": "&#127925; ਆਵਾਜ਼ ਅਤੇ ਸੰਗੀਤ",
+        "room.pictures": "&#128444; ਤਸਵੀਰਾਂ",
+        "room.close": "ਬੰਦ ਕਰੋ",
         "cr.title": "ਗੀਤ ਬਣਾਓ",
         "cr.lead": "ਆਪਣਾ ਇੱਕ ਛੋਟਾ, ਸ਼ਾਂਤ ਗੀਤ ਬਣਾਓ। ਚੁਣੋ, ਸੁਣੋ, ਅਤੇ ਜਿੰਨਾ ਚਾਹੋ ਬਦਲੋ।",
         "cr.why": "ਲਗਭਗ 15 ਮਿੰਟ ਬਾਅਦ ਗੀਤ ਬਣਾਉਣਾ ਆਰਾਮ ਕਰਦਾ ਹੈ। ਇਹ ਜਾਣ-ਬੁੱਝ ਕੇ ਹੈ: ਸੰਗੀਤ ਤੁਹਾਨੂੰ ਸ਼ਾਂਤ ਕਰ ਸਕਦਾ ਹੈ, ਅਤੇ ਪਰਵਾਹ ਕਰਨ ਵਾਲਾ ਕੋਈ ਇਨਸਾਨ ਤੁਹਾਡੀ ਹੋਰ ਵੀ ਵੱਧ ਮਦਦ ਕਰ ਸਕਦਾ ਹੈ।",
@@ -2961,6 +3062,9 @@ PUBLIC_PAGE = """
         "music.tap": "সংগীতের জন্য যেকোনো জায়গায় ছুঁয়ে দিন",
         "music.mine": "&#9835; নিজের মতো করুন",
         "music.create": "&#127932; একটি গান তৈরি করুন",
+        "music.more": "&#127925; শব্দ ও সংগীত",
+        "room.pictures": "&#128444; ছবি",
+        "room.close": "বন্ধ করুন",
         "cr.title": "একটি গান তৈরি করুন",
         "cr.lead": "নিজের একটি ছোট, শান্ত গান বানান। বেছে নিন, শুনুন, আর যত খুশি বদলান।",
         "cr.why": "প্রায় ১৫ মিনিট পরে গান তৈরি বিশ্রাম নেয়। এটা ইচ্ছে করেই: সংগীত আপনাকে শান্ত করতে পারে, আর একজন যত্নশীল মানুষ আপনাকে আরও বেশি সাহায্য করতে পারেন।",
@@ -3321,6 +3425,9 @@ PUBLIC_PAGE = """
         "music.tap": "pindutin kahit saan para sa musika",
         "music.mine": "&#9835; Gawin itong akin",
         "music.create": "&#127932; Gumawa ng kanta",
+        "music.more": "&#127925; Tunog at musika",
+        "room.pictures": "&#128444; Mga larawan",
+        "room.close": "Isara",
         "cr.title": "Gumawa ng kanta",
         "cr.lead": "Bumuo ng sarili mong maikli at kalmadong kanta. Pumili, makinig, at baguhin ito hangga't gusto mo.",
         "cr.why": "Nagpapahinga ang paggawa ng kanta pagkalipas ng mga 15 minuto. Sinadya iyon: kayang pakalmahin ka ng musika, at mas matutulungan ka pa ng isang taong nagmamalasakit.",
@@ -3681,6 +3788,9 @@ PUBLIC_PAGE = """
         "music.tap": "lave ki ha feituʻu pē ke ongo ʻa e mūsika",
         "music.mine": "&#9835; Fakaʻaku ia",
         "music.create": "&#127932; Faʻu ha hiva",
+        "music.more": "&#127925; Leʻo mo e hiva",
+        "room.pictures": "&#128444; Ngaahi tā",
+        "room.close": "Tāpuni",
         "cr.title": "Faʻu ha hiva",
         "cr.lead": "Faʻu haʻo hiva nounou mo nonga. Fili, fanongo, pea liliu ia ʻo fakatatau ki hoʻo saiʻia.",
         "cr.why": "ʻOku mālōlō ʻa e faʻu hiva hili ha miniti nai ʻe 15. ʻOku fakataumuʻa pehē: ʻe lava ʻe he mūsika ʻo fakanonga koe, pea ʻe lava ʻe ha tokotaha tokanga ʻo tokoniʻi lahi ange koe.",
@@ -4041,6 +4151,9 @@ PUBLIC_PAGE = """
         "music.tap": "gusa popote kupata muziki",
         "music.mine": "&#9835; Ifanye iwe yangu",
         "music.create": "&#127932; Tunga wimbo",
+        "music.more": "&#127925; Sauti na muziki",
+        "room.pictures": "&#128444; Picha",
+        "room.close": "Funga",
         "cr.title": "Tunga wimbo",
         "cr.lead": "Tunga wimbo wako mfupi na tulivu. Chagua, sikiliza, na ubadilishe kadiri unavyopenda.",
         "cr.why": "Utungaji wa nyimbo hupumzika baada ya takriban dakika 15. Hilo ni kwa makusudi: muziki unaweza kukutuliza, na mtu anayejali anaweza kukusaidia hata zaidi.",
@@ -4401,6 +4514,9 @@ PUBLIC_PAGE = """
         "music.tap": "ለሙዚቃ የትም ቦታ ይንኩ",
         "music.mine": "&#9835; የራሴ አድርገው",
         "music.create": "&#127932; ዘፈን ይሥሩ",
+        "music.more": "&#127925; ድምፅ እና ሙዚቃ",
+        "room.pictures": "&#128444; ፎቶዎች",
+        "room.close": "ዝጋ",
         "cr.title": "ዘፈን ይሥሩ",
         "cr.lead": "የራስዎን አጭርና የተረጋጋ ዘፈን ይገንቡ። ይምረጡ፣ ያዳምጡ፣ እና የፈለጉትን ያህል ይቀይሩት።",
         "cr.why": "ዘፈን መሥራት ከ15 ደቂቃ ገደማ በኋላ ያርፋል። ይህ ሆን ተብሎ ነው፦ ሙዚቃ ሊያረጋጋዎት ይችላል፣ የሚያስብልዎ ሰው ደግሞ ከዚያም በላይ ሊረዳዎት ይችላል።",
@@ -4761,6 +4877,9 @@ PUBLIC_PAGE = """
         "music.tap": "taɓa ko'ina don kiɗa",
         "music.mine": "&#9835; Mayar da shi nawa",
         "music.create": "&#127932; Yi waƙa",
+        "music.more": "&#127925; Sauti da kiɗa",
+        "room.pictures": "&#128444; Hotuna",
+        "room.close": "Rufe",
         "cr.title": "Yi waƙa",
         "cr.lead": "Gina gajeriyar waƙa mai natsuwa ta kanka. Zaɓi, saurara, kuma canza ta yadda kake so.",
         "cr.why": "Yin waƙa yana hutawa bayan kusan minti 15. Da gangan aka yi haka: kiɗa na iya kwantar maka da hankali, kuma mutum mai kulawa zai iya taimaka maka fiye da haka.",
@@ -5121,6 +5240,9 @@ PUBLIC_PAGE = """
         "music.tap": "коснитесь где угодно, чтобы включить музыку",
         "music.mine": "&#9835; Под себя",
         "music.create": "&#127932; Создать песню",
+        "music.more": "&#127925; Звук и музыка",
+        "room.pictures": "&#128444; Фото",
+        "room.close": "Закрыть",
         "cr.title": "Создайте песню",
         "cr.lead": "Создайте свою короткую спокойную песню. Выбирайте, слушайте и меняйте её сколько хотите.",
         "cr.why": "Примерно через 15 минут создание песен делает перерыв. Так задумано: музыка может успокоить, а заботливый человек может помочь вам ещё больше.",
@@ -5481,6 +5603,9 @@ PUBLIC_PAGE = """
         "music.tap": "торкніться будь-де, щоб увімкнути музику",
         "music.mine": "&#9835; Під себе",
         "music.create": "&#127932; Створити пісню",
+        "music.more": "&#127925; Звук і музика",
+        "room.pictures": "&#128444; Фото",
+        "room.close": "Закрити",
         "cr.title": "Створіть пісню",
         "cr.lead": "Створіть свою коротку спокійну пісню. Обирайте, слухайте і змінюйте її скільки забажаєте.",
         "cr.why": "Приблизно через 15 хвилин створення пісень робить перерву. Так задумано: музика може заспокоїти, а турботлива людина може допомогти вам ще більше.",
@@ -5841,6 +5966,9 @@ PUBLIC_PAGE = """
         "music.tap": "dodirnite bilo gdje za muziku",
         "music.mine": "&#9835; Po mom",
         "music.create": "&#127932; Napravi pjesmu",
+        "music.more": "&#127925; Zvuk i muzika",
+        "room.pictures": "&#128444; Slike",
+        "room.close": "Zatvori",
         "cr.title": "Napravite pjesmu",
         "cr.lead": "Napravite svoju kratku, mirnu pjesmu. Birajte, slušajte i mijenjajte koliko god želite.",
         "cr.why": "Nakon otprilike 15 minuta, pravljenje pjesama ide na pauzu. To je namjerno: muzika vas može smiriti, a brižna osoba vam može pomoći još više.",
@@ -8492,30 +8620,6 @@ PUBLIC_PAGE = """
       <div id="scene-veil" aria-hidden="true"></div>
       <div id="il-presence" aria-hidden="true"><div class="il-bloom"></div><div class="il-vignette"></div></div>
       <div id="il-presence-word" aria-hidden="true"></div>
-      <div class="scene-picker" id="scene-picker" role="group" aria-label="Background scene">
-        <button class="scene-btn active" data-scene="garden" onclick="setScene('garden')" title="Garden" aria-label="Garden scene">&#127807;</button>
-        <button class="scene-btn" data-scene="sunflower" onclick="setScene('sunflower')" title="Sunflower" aria-label="Sunflower scene">&#127803;</button>
-        <button class="scene-btn" data-scene="sunset" onclick="setScene('sunset')" title="Sunset trees" aria-label="Sunset trees scene">&#127749;</button>
-        <button class="scene-btn" data-scene="horizon" onclick="setScene('horizon')" title="Golden horizon" aria-label="Golden horizon scene">&#127748;</button>
-        <button class="scene-btn" data-scene="moon" onclick="setScene('moon')" title="Night moon" aria-label="Night moon scene">&#127765;</button>
-        <button class="scene-btn" data-scene="daymoon" onclick="setScene('daymoon')" title="Day moon" aria-label="Day moon scene">&#127761;</button>
-        <button class="scene-btn" data-scene="moonleaf" onclick="setScene('moonleaf')" title="Moon through leaves" aria-label="Moon through leaves scene">&#127769;</button>
-        <button class="scene-btn" data-scene="pinestars" onclick="setScene('pinestars')" title="Pine under the stars" aria-label="Pine under the stars scene">&#127794;</button>
-        <button class="scene-btn" data-scene="moonhaze" onclick="setScene('moonhaze')" title="Moon through haze" aria-label="Moon through haze scene">&#127772;</button>
-        <button class="scene-btn" data-scene="canopy" onclick="setScene('canopy')" title="Tree canopy and sky" aria-label="Tree canopy and sky scene">&#127795;</button>
-        <button class="scene-btn" data-scene="pumpkinbed" onclick="setScene('pumpkinbed')" title="Pumpkin in the garden" aria-label="Pumpkin in the garden scene">&#127793;</button>
-        <button class="scene-btn" data-scene="bougainvillea" onclick="setScene('bougainvillea')" title="Bougainvillea" aria-label="Bougainvillea scene">&#127802;</button>
-        <button class="scene-btn" data-scene="trunks" onclick="setScene('trunks')" title="Trees and palm fronds" aria-label="Trees and palm fronds scene">&#127796;</button>
-        <button class="scene-btn" data-scene="peaches" onclick="setScene('peaches')" title="Peach tree" aria-label="Peach tree scene">&#127825;</button>
-        <button class="scene-btn" data-scene="chilis" onclick="setScene('chilis')" title="Chili peppers" aria-label="Chili peppers scene">&#127798;</button>
-        <button class="scene-btn" data-scene="rosemarymist" onclick="setScene('rosemarymist')" title="Rosemary in the mist" aria-label="Rosemary in the mist scene">&#128167;</button>
-        <button class="scene-btn" data-scene="lavender" onclick="setScene('lavender')" title="Lavender through raindrops" aria-label="Lavender through raindrops scene">&#128144;</button>
-        <button class="scene-btn" data-scene="sunflowers" onclick="setScene('sunflowers')" title="Sunflowers" aria-label="Sunflowers scene">&#127804;</button>
-        <button class="scene-btn" data-scene="wave" onclick="setScene('wave')" title="Ocean wave" aria-label="Ocean wave scene">&#127754;</button>
-        <button class="scene-btn" data-scene="lettuce" onclick="setScene('lettuce')" title="Garden greens" aria-label="Garden greens scene">&#129382;</button>
-        <button class="scene-btn" data-scene="pepper" onclick="setScene('pepper')" title="Green pepper" aria-label="Green pepper scene">&#129681;</button>
-        <button class="scene-btn" data-scene="redpepper" onclick="setScene('redpepper')" title="Red pepper" aria-label="Red pepper scene">&#127798;</button>
-      </div>
       <div class="story-video-bar">
         <video id="visual-preview" class="story-video" autoplay muted playsinline aria-hidden="true"></video>
         <button type="button" id="preview-hide" onclick="togglePreview()" title="Hide my preview" aria-label="Hide my camera preview" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,22,38,.75);color:#fff;font-size:13px;line-height:1;cursor:pointer;z-index:2;">&times;</button>
@@ -8543,23 +8647,110 @@ PUBLIC_PAGE = """
           <button type="button" class="rail-btn" onclick="openSaveNow()" data-i18n="rail.save">&#128278; Save</button>
           <button type="button" class="rail-btn" onclick="testMic()" data-i18n="rail.testmic">Test mic</button>
         </div>
+        <!-- CHAT PAGE TIDY (Dec 25, 2026, founder's request): everything sits inside its own box.
+             Volume and the calm slider stay in view; the less-used music choices and the
+             picture picker open only when their link button is tapped. -->
         <div class="music-bar">
-          <button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false" style="background:none;border:1px solid #cfe0d9;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;margin-right:6px;">&#128266;</button><input type="range" id="vol-slider" min="0" max="100" value="60" oninput="setVol(this.value)" style="width:80px;vertical-align:middle;margin-right:8px;" title="Volume" aria-label="Music volume"><span class="zen-calm" style="white-space:nowrap;margin-right:8px;"><span aria-hidden="true" style="font-size:15px;">&#128524;</span><input type="range" id="calm-slider" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level" style="width:84px;vertical-align:middle;margin:0 4px;accent-color:#14b8a6;"><span aria-hidden="true" style="font-size:15px;">&#128547;</span></span><span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
-          <button class="music-change" type="button" onclick="changeMusic()" data-i18n="music.change">Change music</button>
-          <select id="music-style" class="music-change" onchange="setMusicStyle(this.value)" aria-label="Music style" data-i18n-aria="music.style" style="max-width:9.5em;">
-            <option value="auto" data-i18n="music.lane.auto">Music: follows me</option>
-            <option value="calm" data-i18n="music.lane.calm">Calm</option>
-            <option value="deepcalm" data-i18n="music.lane.deepcalm">Deep calm</option>
-            <option value="lifting" data-i18n="music.lane.lifting">Lifting</option>
-            <option value="all" data-i18n="music.lane.all">Every song</option>
-            <option value="made" data-i18n="music.lane.made">New music, made live</option>
-          </select>
-          <button class="music-change" type="button" id="entrain-toggle" onclick="toggleEntrainment()" data-i18n="music.pulseon">&#10041; Calm pulse: on</button>
-          <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
-          <select id="voice-picker" onchange="selectVoice(this.value)" aria-label="Spoken voice" style="display:none;"><option value="">Voice: default</option></select>
-          <button class="music-change mine-open" type="button" id="mine-btn" onclick="toggleMine()" aria-expanded="false" aria-controls="music-mine" data-i18n="music.mine">&#9835; Make it mine</button>
-          <button class="music-change mine-open" type="button" id="cr-btn" onclick="toggleCreate()" aria-expanded="false" aria-controls="music-create" data-i18n="music.create">&#127932; Make a song</button>
+          <div class="mb-row mb-main">
+            <span class="mb-group"><button type="button" id="mute-btn" onclick="toggleMute()" aria-label="Mute music" aria-pressed="false">&#128266;</button><input type="range" id="vol-slider" class="il-range" min="0" max="100" step="1" value="60" oninput="setVol(this.value)" title="Volume" aria-label="Music volume"></span>
+            <span class="mb-group zen-calm"><span class="mb-end" aria-hidden="true">&#128524;</span><input type="range" id="calm-slider" class="il-range il-range-calm" min="0" max="100" value="50" step="1" oninput="calmSlide(this.value)" data-i18n-aria="music.calm" aria-label="My calm level"><span class="mb-end" aria-hidden="true">&#128547;</span></span>
+          </div>
+          <div class="mb-row mb-links">
+            <button type="button" class="il-linkbtn" id="sound-more-btn" onclick="ilSoundPanel()" aria-expanded="false" aria-controls="sound-panel" data-i18n="music.more">&#127925; Sound &amp; music</button>
+            <button type="button" class="il-linkbtn" id="pictures-btn" onclick="ilPictures()" aria-expanded="false" aria-controls="scene-picker" data-i18n="room.pictures">&#128444; Pictures</button>
+          </div>
+          <div id="sound-panel" class="sound-panel" hidden>
+            <span id="music-now" data-i18n="music.now">&#9834; soft music playing</span>
+            <button class="music-change" type="button" onclick="changeMusic()" data-i18n="music.change">Change music</button>
+            <select id="music-style" class="music-change" onchange="setMusicStyle(this.value)" aria-label="Music style" data-i18n-aria="music.style">
+              <option value="auto" data-i18n="music.lane.auto">Music: follows me</option>
+              <option value="calm" data-i18n="music.lane.calm">Calm</option>
+              <option value="deepcalm" data-i18n="music.lane.deepcalm">Deep calm</option>
+              <option value="lifting" data-i18n="music.lane.lifting">Lifting</option>
+              <option value="all" data-i18n="music.lane.all">Every song</option>
+              <option value="made" data-i18n="music.lane.made">New music, made live</option>
+            </select>
+            <button class="music-change" type="button" id="entrain-toggle" onclick="toggleEntrainment()" data-i18n="music.pulseon">&#10041; Calm pulse: on</button>
+            <button class="music-change" type="button" id="voice-toggle" onclick="toggleVoiceCombined()" data-i18n="music.voiceoff">&#128263; Spoken voice: Off</button>
+            <select id="voice-picker" class="music-change" onchange="selectVoice(this.value)" aria-label="Spoken voice" style="display:none;"><option value="">Voice: default</option></select>
+            <button class="music-change mine-open" type="button" id="mine-btn" onclick="toggleMine()" aria-expanded="false" aria-controls="music-mine" data-i18n="music.mine">&#9835; Make it mine</button>
+            <button class="music-change mine-open" type="button" id="cr-btn" onclick="toggleCreate()" aria-expanded="false" aria-controls="music-create" data-i18n="music.create">&#127932; Make a song</button>
+          </div>
+          <div class="scene-picker" id="scene-picker" role="group" aria-label="Background scene" hidden>
+            <button class="scene-btn active" data-scene="garden" onclick="setScene('garden')" title="Garden" aria-label="Garden scene">&#127807;</button>
+            <button class="scene-btn" data-scene="sunflower" onclick="setScene('sunflower')" title="Sunflower" aria-label="Sunflower scene">&#127803;</button>
+            <button class="scene-btn" data-scene="sunset" onclick="setScene('sunset')" title="Sunset trees" aria-label="Sunset trees scene">&#127749;</button>
+            <button class="scene-btn" data-scene="horizon" onclick="setScene('horizon')" title="Golden horizon" aria-label="Golden horizon scene">&#127748;</button>
+            <button class="scene-btn" data-scene="moon" onclick="setScene('moon')" title="Night moon" aria-label="Night moon scene">&#127765;</button>
+            <button class="scene-btn" data-scene="daymoon" onclick="setScene('daymoon')" title="Day moon" aria-label="Day moon scene">&#127761;</button>
+            <button class="scene-btn" data-scene="moonleaf" onclick="setScene('moonleaf')" title="Moon through leaves" aria-label="Moon through leaves scene">&#127769;</button>
+            <button class="scene-btn" data-scene="pinestars" onclick="setScene('pinestars')" title="Pine under the stars" aria-label="Pine under the stars scene">&#127794;</button>
+            <button class="scene-btn" data-scene="moonhaze" onclick="setScene('moonhaze')" title="Moon through haze" aria-label="Moon through haze scene">&#127772;</button>
+            <button class="scene-btn" data-scene="canopy" onclick="setScene('canopy')" title="Tree canopy and sky" aria-label="Tree canopy and sky scene">&#127795;</button>
+            <button class="scene-btn" data-scene="pumpkinbed" onclick="setScene('pumpkinbed')" title="Pumpkin in the garden" aria-label="Pumpkin in the garden scene">&#127793;</button>
+            <button class="scene-btn" data-scene="bougainvillea" onclick="setScene('bougainvillea')" title="Bougainvillea" aria-label="Bougainvillea scene">&#127802;</button>
+            <button class="scene-btn" data-scene="trunks" onclick="setScene('trunks')" title="Trees and palm fronds" aria-label="Trees and palm fronds scene">&#127796;</button>
+            <button class="scene-btn" data-scene="peaches" onclick="setScene('peaches')" title="Peach tree" aria-label="Peach tree scene">&#127825;</button>
+            <button class="scene-btn" data-scene="chilis" onclick="setScene('chilis')" title="Chili peppers" aria-label="Chili peppers scene">&#127798;</button>
+            <button class="scene-btn" data-scene="lavender" onclick="setScene('lavender')" title="Lavender through raindrops" aria-label="Lavender through raindrops scene">&#128144;</button>
+            <button class="scene-btn" data-scene="sunflowers" onclick="setScene('sunflowers')" title="Sunflowers" aria-label="Sunflowers scene">&#127804;</button>
+            <button class="scene-btn" data-scene="wave" onclick="setScene('wave')" title="Ocean wave" aria-label="Ocean wave scene">&#127754;</button>
+            <button class="scene-btn" data-scene="lettuce" onclick="setScene('lettuce')" title="Garden greens" aria-label="Garden greens scene">&#129382;</button>
+            <button class="scene-btn" data-scene="pepper" onclick="setScene('pepper')" title="Green pepper" aria-label="Green pepper scene">&#129681;</button>
+            <button class="scene-btn" data-scene="redpepper" onclick="setScene('redpepper')" title="Red pepper" aria-label="Red pepper scene">&#127798;</button>
+            <button type="button" class="scene-close" onclick="ilPictures(false)" aria-label="Close" data-i18n-aria="room.close">&times;</button>
+          </div>
         </div>
+        <script>
+        // CHAT PAGE TIDY (Dec 25, 2026): the slider fill, and the two link buttons.
+        (function(){
+          function byId(i){ return document.getElementById(i); }
+          function fill(el){
+            try {
+              var mn = el.min === '' ? 0 : +el.min, mx = el.max === '' ? 100 : +el.max, v = +el.value;
+              var p = mx > mn ? (v - mn) / (mx - mn) : 0;
+              el.style.setProperty('--pf', Math.max(0, Math.min(1, p)).toFixed(4));
+            } catch(e){}
+          }
+          function all(){ try { document.querySelectorAll('.il-range').forEach(fill); } catch(e){} }
+          function onMove(ev){ var t = ev.target; if (t && t.classList && t.classList.contains('il-range')) fill(t); }
+          document.addEventListener('input', onMove, true);
+          document.addEventListener('change', onMove, true);
+          window.ilRangeFill = all;
+          all();
+          document.addEventListener('DOMContentLoaded', all);
+          window.addEventListener('load', all);
+          setTimeout(all, 1500);
+          window.ilSoundPanel = function(open){
+            var b = byId('sound-more-btn'), p = byId('sound-panel');
+            if (!b || !p) return;
+            if (open === undefined) open = p.hidden;
+            p.hidden = !open;
+            b.setAttribute('aria-expanded', open ? 'true' : 'false');
+          };
+          window.ilPictures = function(open){
+            var b = byId('pictures-btn'), p = byId('scene-picker');
+            if (!b || !p) return;
+            if (open === undefined) open = p.hidden;
+            var had = p.contains(document.activeElement);
+            p.hidden = !open;
+            b.setAttribute('aria-expanded', open ? 'true' : 'false');
+            try {
+              if (open) { var a = p.querySelector('.scene-btn.active') || p.querySelector('.scene-btn'); if (a) a.focus({preventScroll:true}); }
+              else if (had) b.focus({preventScroll:true});
+            } catch(e){}
+          };
+          document.addEventListener('keydown', function(ev){
+            if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
+            var p = byId('scene-picker');
+            if (p && !p.hidden) { window.ilPictures(false); return; }
+            var s = byId('sound-panel'), b = byId('sound-more-btn');
+            if (s && !s.hidden && (s.contains(document.activeElement) || document.activeElement === b)) {
+              window.ilSoundPanel(false); try { b.focus({preventScroll:true}); } catch(e){}
+            }
+          });
+        })();
+        </script>
         <div id="music-mine" class="music-mine" hidden></div>
         <div id="music-create" class="music-mine cr-panel" hidden></div>
         <!-- CLEAR, ALWAYS-VISIBLE FEEDBACK DOOR (opens only on tap; never a popup) -->
@@ -8773,7 +8964,10 @@ const SCENE_PHOTOS = {
   g_sunflowers_golden:'/scenes/gen_photo_12_sunflowers_golden.jpg',
   g_sunflowers_dusk:  '/scenes/gen_photo_12_sunflowers_dusk.jpg'
 };
-const SCENE_ORDER = ['garden','lettuce','pepper','redpepper','sunflower','sunflowers','sunset','horizon','wave','moon','daymoon','moonleaf','pinestars','moonhaze','canopy','pumpkinbed','bougainvillea','trunks','peaches','chilis','rosemarymist','lavender','grasses','birdparadise','orangetree','goldencypress','silvertree','hedgebloom','treetops','clouds','roses','orangefull','leafhedge','oakcanopy'];
+// Dec 25, 2026: 'rosemarymist' (photo 23) is out of the room's rotation and picker at the
+// founder's word: its moving loop only rained inside a square in the lower right and the
+// rest stood still. His photo file stays in /scenes, unedited, and could return later.
+const SCENE_ORDER = ['garden','lettuce','pepper','redpepper','sunflower','sunflowers','sunset','horizon','wave','moon','daymoon','moonleaf','pinestars','moonhaze','canopy','pumpkinbed','bougainvillea','trunks','peaches','chilis','lavender','grasses','birdparadise','orangetree','goldencypress','silvertree','hedgebloom','treetops','clouds','roses','orangefull','leafhedge','oakcanopy'];
 // Everything eligible for the random start + slow rotation: originals AND
 // the generated re-lit variants. The picker buttons stay the 12 originals.
 const SCENE_POOL = SCENE_ORDER.concat(Object.keys(SCENE_PHOTOS).filter(function(k){ return k.indexOf('g_') === 0; }));
@@ -11250,7 +11444,7 @@ function adaptiveTick() {
           armIsoEase(want);
           // The view answers too: agitated -> stillness (moons); low -> warmth (sun).
           if (!sceneUserChose){
-            const sceneFor = { deepcalm: ['moon','moonleaf','pinestars','moonhaze','horizon','g_moonleaf_night','g_daymoon_night','g_moonleaf_dream','g_wave_dream', 'rosemarymist', 'lavender'],
+            const sceneFor = { deepcalm: ['moon','moonleaf','pinestars','moonhaze','horizon','g_moonleaf_night','g_daymoon_night','g_moonleaf_dream','g_wave_dream', 'lavender'],
                                lifting: ['sunflower','sunset','garden','g_sunflower_golden','g_sunflowers_golden','g_rosemary_golden','g_horizon_dusk', 'canopy','pumpkinbed', 'bougainvillea', 'trunks', 'peaches', 'chilis'],
                                calm: ['garden','horizon','daymoon','g_rosemary_dawn','g_wave_dawn','g_horizon_dawn','g_daymoon_dawn'] };
             const opts = sceneFor[want] || SCENE_POOL;
