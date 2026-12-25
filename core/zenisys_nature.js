@@ -35,7 +35,9 @@
     photo_2_sunset_trees:'evening', photo_6_golden_horizon:'evening',
     photo_24_lavender_drops:'rain',
     photo_23_rosemary_mist:'mist',
-    photo_3_moon_night:'night', photo_7_moon_leaves:'night', photo_13_pine_stars:'night', photo_14_moon_haze:'night'
+    // Dec 25 2026, founder's word: crickets left off until the new nature
+    // sounds are ready, so the night photos carry the soft wind for now.
+    photo_3_moon_night:'canopy', photo_7_moon_leaves:'canopy', photo_13_pine_stars:'canopy', photo_14_moon_haze:'canopy'
   };
   function sceneFor(src){
     var b = String(src || '').split('?')[0].split('/').pop().replace(/\.(jpe?g|webp|png|avif)$/i, '');
@@ -43,7 +45,7 @@
     if (PHOTO[b]) return PHOTO[b];
     var m = b.match(/^gen_(photo_\d+_[a-z_]+?)_(dawn|dusk|golden|dream|moonlight)$/);
     if (m) {
-      if (m[2] === 'moonlight') return 'night';
+      if (m[2] === 'moonlight') return 'canopy';   // crickets off for now (Dec 25)
       if (m[2] === 'dusk') return 'evening';
       return PHOTO[m[1]] || 'garden';
     }

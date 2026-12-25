@@ -8441,15 +8441,63 @@ PUBLIC_PAGE = """
         if (!gate) return;
         var slot = gateSlot();
         window._gateSlot = slot;
-        // The founder's trees (photo_16_canopy_sky) are the permanent welcome
-        // photo at every hour (his choice, Dec 15 2026): the same framing and
-        // glow he saw and loved, and the story screen opens on the same trees.
+        // Random photos, each carrying its own sound (founder, Dec 23 2026: "the
+        // landing page should have random photos but every photo caarys the
+        // sounds"). His photos are dealt like a shuffled deck kept on this
+        // device (photo names only): every visit opens on the next one, none
+        // comes back until all have been seen, and a new deck never starts on
+        // the photo just shown. His trees stay in the deck. Photo 23 (rosemary
+        // in the mist) stays out, as in the room, since Dec 25.
         var sc = GATE_SCENES[slot];
-        sc = {key: 'canopy', src: '/scenes/photo_16_canopy_sky.jpg', pos: '50% 55%',
-              p: { x: '38%', y: '74%', s: '76vmin', a: .5 }};
+        var GD = window._gateDeck = window._gateDeck || (function(){
+          var P = [
+            ['lettuce','photo_8_lettuce','50% 38%'], ['pepper','photo_10_pepper','45% 42%'],
+            ['redpepper','photo_11_red_pepper','55% 45%'], ['pumpkinbed','photo_17_pumpkin_garden','30% 42%'],
+            ['chilis','photo_22_chilis','50% 30%'], ['garden','photo_1_rosemary','45% 40%'],
+            ['bougainvillea','photo_19_bougainvillea','50% 50%'], ['hedgebloom','photo_30_rosemary_hedge_blooms','55% 45%'],
+            ['roses','photo_33_pink_roses','35% 30%'], ['sunflower','photo_5_sunflower','40% 62%'],
+            ['sunflowers','photo_12_sunflowers','45% 30%'], ['birdparadise','photo_26_bird_of_paradise','45% 35%'],
+            ['leafhedge','photo_35_small_leaf_hedge','45% 50%'], ['peaches','photo_21_peaches','40% 50%'],
+            ['orangetree','photo_27_orange_tree','35% 45%'], ['orangefull','photo_34_orange_tree_full','50% 55%'],
+            ['canopy','photo_16_canopy_sky','50% 55%'], ['trunks','photo_20_trunks_fronds','45% 50%'],
+            ['treetops','photo_31_treetops_sky','100% 35%'], ['oakcanopy','photo_36_oak_canopy_sky','50% 45%'],
+            ['grasses','photo_25_meadow_grasses','50% 50%'], ['goldencypress','photo_28_golden_cypress','50% 40%'],
+            ['silvertree','photo_29_silver_tree_sky','50% 40%'], ['clouds','photo_32_clouds_blue_sky','50% 50%'],
+            ['daymoon','photo_4_moon_day','70% 45%'], ['sunset','photo_2_sunset_trees','50% 40%'],
+            ['horizon','photo_6_golden_horizon','50% 50%'], ['wave','photo_9_wave','50% 50%'],
+            ['lavender','photo_24_lavender_drops','45% 40%'],
+            ['moon','photo_3_moon_night','50% 32%'], ['moonleaf','photo_7_moon_leaves','50% 42%'],
+            ['pinestars','photo_13_pine_stars','50% 60%'], ['moonhaze','photo_14_moon_haze','15% 35%']
+          ];
+          var KEY = 'il_gate_deck', order = [], at = 0, last = '';
+          var names = P.map(function(e){ return e[0]; });
+          function save(){ try { localStorage.setItem(KEY, JSON.stringify({o: order, a: at, l: last})); } catch(e){} }
+          function shuffle(){
+            var a = names.slice(), i, j, t;
+            for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+            if (a[0] === last && a.length > 1) { t = a[0]; a[0] = a[1]; a[1] = t; }
+            order = a; at = 0;
+          }
+          try {
+            var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+            // keep a saved deck only if it is exactly today's set of photos
+            if (d && d.o && d.o.length === names.length && d.o.slice().sort().join() === names.slice().sort().join()) {
+              order = d.o; at = Math.max(0, Math.min(+d.a || 0, order.length)); last = String(d.l || '');
+            }
+          } catch(e){}
+          return { next: function(){
+            if (at >= order.length) shuffle();
+            last = order[at++]; save();
+            var e = P[names.indexOf(last)];
+            return { key: e[0], src: '/scenes/' + e[1] + '.jpg', pos: e[2] };
+          }, size: P.length };
+        })();
+        var pick = GD.next();
+        sc = { key: pick.key, src: pick.src, pos: pick.pos, p: sc.p };
         window._gateSceneKey = sc.key;
         gate.setAttribute('data-time', slot);
         gate.style.setProperty('--g-pos', sc.pos);
+        window._gatePos = sc.pos;
         gate.style.setProperty('--gp-x', sc.p.x);
         gate.style.setProperty('--gp-y', sc.p.y);
         gate.style.setProperty('--gp-size', sc.p.s);
@@ -8600,6 +8648,59 @@ PUBLIC_PAGE = """
       };
 
       window.ILLiving.gate();
+    })();
+    </script>
+    <script>
+    // ===================== RANDOM PHOTOS ON THE WELCOME PAGE (Dec 25, 2026) =====================
+    // While a person stays on the welcome page, the next photo of the deck
+    // fades in every 40 seconds over about 4 seconds, with its own moving
+    // loop, and its sound follows it once sound is on. Reduce Motion keeps the
+    // one photo still, with no changes at all. Nothing changes while the tab
+    // is hidden, and it stops for good once the person taps to begin.
+    (function(){
+      var RM = false;
+      try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+      if (RM || !window._gateDeck) return;
+      var GAP = 40000, FADE = 4;
+      var timer = setInterval(function(){
+        try {
+          var gate = document.getElementById('welcome-gate');
+          if (!gate || gate.style.display === 'none') { clearInterval(timer); return; }
+          if (document.hidden) return;
+          var cur = document.getElementById('gate-photo');
+          if (!cur || !cur.parentNode) return;
+          var nx = window._gateDeck.next();
+          var img = document.createElement('img');
+          img.className = 'gate-photo'; img.alt = '';
+          img.style.opacity = '0'; img.style.transition = 'opacity ' + FADE + 's ease';
+          img.onload = function(){
+            try {
+              if (gate.style.display === 'none') return;
+              var stage = cur.parentNode, old = [];
+              for (var n = stage.firstChild; n; n = n.nextSibling) {
+                if (n.nodeType === 1 && n.classList && n.classList.contains('gate-photo')) old.push(n);
+              }
+              // the old photos keep their own framing while the new one fades in
+              old.forEach(function(o){ o.style.objectPosition = window._gatePos || ''; });
+              var after = old[old.length - 1];
+              cur.removeAttribute('id'); img.id = 'gate-photo';
+              stage.insertBefore(img, after.nextSibling);
+              gate.style.setProperty('--g-pos', nx.pos); window._gatePos = nx.pos;
+              window._gateSceneKey = nx.key; window._gatePickedSrc = nx.src;
+              setTimeout(function(){ img.style.opacity = '1'; }, 30);
+              try { if (window.ZN) ZN.setPhoto(nx.src); } catch(e){}   // its sound follows it
+              try { if (window.ILLiving) window.ILLiving.gate(); } catch(e){}
+              setTimeout(function(){
+                old.forEach(function(o){
+                  try { if (o.tagName === 'VIDEO') { o.classList.remove('on'); o.pause(); o.removeAttribute('src'); o.load(); } } catch(e){}
+                  try { o.parentNode.removeChild(o); } catch(e){}
+                });
+              }, FADE * 1000 + 400);
+            } catch(e){}
+          };
+          img.src = nx.src;
+        } catch(e){}
+      }, GAP);
     })();
     </script>
 
@@ -17032,7 +17133,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v5", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v70", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v71", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -17046,7 +17147,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates", "updates-v65": "/updates", "updates-v66": "/updates", "updates-v68": "/updates", "updates-v69": "/updates", "updates-v70": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates", "updates-v65": "/updates", "updates-v66": "/updates", "updates-v68": "/updates", "updates-v69": "/updates", "updates-v70": "/updates", "updates-v71": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18861,7 +18962,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v70")
+    return _info_page("Building in the open", inner, "updates-v71")
 
 
 @app.route("/console")

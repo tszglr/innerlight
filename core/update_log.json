@@ -2695,6 +2695,13 @@
    "kind": "Improved",
    "what": "Each of the three sections now opens with one line that says where things stand, with its buttons on top. Proving Ground says whether simulation mode is on in your browser and has Turn off right there; the striped simulation bar now shows for a temporary admin too, so no one mistakes simulated numbers for real ones. Demonstration mode now makes demo links that end on their own after 1 to 30 days, can each be turned off sooner, and show how often they were opened; when a link ends, anyone using it goes back to the real product. Only a fingerprint of each link is kept. The first demo link, which never ended, now has its own switch. Only the founder makes or turns off links. The sample banner visitors see is no longer brown and orange; it is InnerLight purple and blue. Dispatch says plainly that nothing in InnerLight is connected to its switch yet, shows times in Pacific, asks on the page before switching instead of a pop-up, and keeps its never-list in view.",
    "why": "A demo link that never ended could be passed along with no way to stop it, and a temporary admin in simulation mode saw simulated numbers with no warning. The founder asked for each Watch section to say first what it is about, keep buttons on top, and use no brown."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Your photos now take turns on the welcome page",
+   "kind": "Design",
+   "what": "The welcome page no longer opens on the same trees photo every time. Each visit opens on the next of the founder's own photos, dealt like a shuffled deck on the visitor's own device, so none repeats until all have been seen. While a person stays on the welcome page, the next photo fades in every 40 seconds with its own motion, and its nature sound follows it once sound is on. At the founder's word, the cricket sound is left off for now: the night photos carry a soft wind until the new nature sounds are ready. Night crickets can still be picked by hand in the sound choices. The story screen still opens on the same photo the person saw. With Reduce Motion on, one photo stays still. Rosemary in the mist stays out of the rotation.",
+   "why": "The founder asked for random photos on the landing page, each carrying its own sound. That change had been held back with the new nature sounds, which are not ready yet, so the welcome page kept showing the trees photo."
   }
  ]
 }
