@@ -2653,6 +2653,13 @@
    "kind": "Translation",
    "what": "InnerLight now speaks 23 languages. Nine are new: Vietnamese, Arabic, Korean, Haitian Creole, French, Portuguese, Somali, Yoruba and Farsi. Every page a visitor sees is translated by hand at no cost: the landing page and welcome lines, the crisis panel, the pages for asking for a counselor, therapist, psychiatrist or attorney, the provider sign-up page, the information pages, the How a visit goes stories and the menus. Arabic and Farsi pages read right to left, and each new language gets fonts with all of its letters. The Speak button now listens in Swahili, Amharic, Hausa, Russian, Ukrainian and Bosnian, which it did not before, and in the new languages where the phone supports it.",
    "why": "The founder asked to add these nine languages, which many people in the United States speak, so more people in crisis can reach a live professional in their own language."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The Watch: Court records search rebuilt in the Security room's look",
+   "kind": "Rebuilt",
+   "what": "Court records search on the founder's Watch has a new layout and the same night colors as the Security room, with the day switch every room shares. The search box and its Search court records button are now the first thing on the page, with the kind of record, Search by meaning, the court, the dates and the order all in view beside them instead of folded away. Recent searches sit on the right as boxes that run again when pressed. After a search, four numbers can be pressed: records found, shown here, cited by 10 or more cases, and not published as precedent (for filings, papers with a free copy). Pressing one shows only those results. Every result is a tile, and each record opens in its own window with its actions at the top: for a case, Find words, Next match, Open on CourtListener and Study this case; for a filing, Open the docket and every matched paper. The old dark gold color is gone. The connection to CourtListener, the search limits and the rule that links open only on CourtListener's own site are unchanged, and nothing here is shown to visitors.",
+   "why": "The founder asked for every room of The Watch to be rebuilt from the ground up with actions all the way at the top and tiles instead of long lists. Research found that CourtListener added search by meaning for case law in May 2026 and does not yet rank results by how often a case is cited, so the citation count is shown on each result and can be pressed; a guide on legal research tools named visible filters, highlighted key words and saved searches as the core of a good results page."
   }
  ]
 }
