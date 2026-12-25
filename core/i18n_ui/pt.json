@@ -335,7 +335,8 @@
   "glink.updates": "Atualizações",
   "glink.contact": "Contato",
   "glink.faq": "Perguntas frequentes",
-  "glink.terms": "Termos"
+  "glink.terms": "Termos",
+  "cr.h.meet": "Encontrar um conselheiro agora"
  },
  "_IL_HO": {
   "Immediate safety support": "Apoio imediato para sua segurança",
@@ -372,7 +373,10 @@
   "@who:a disability rights attorney": "um advogado de direitos das pessoas com deficiência",
   "@who:a consumer protection attorney": "um advogado de defesa do consumidor",
   "@who:a civil rights attorney": "um advogado de direitos civis",
-  "@who:a qualified attorney": "um advogado qualificado"
+  "@who:a qualified attorney": "um advogado qualificado",
+  "Meet a crisis counselor now": "Encontrar um conselheiro de crise agora",
+  "Talk to an attorney now": "Falar com um advogado agora",
+  "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Quer que eu compartilhe o que você me contou com o advogado que vai atender você, para você não precisar começar do zero?"
  },
  "_IL_UX": {
   "sam.q": "Como você está se sentindo agora? (toque em uma opção, ou pode me ignorar)",
@@ -445,13 +449,13 @@
   "zn.rain": "Chuva nas folhas",
   "zn.mist": "Névoa da manhã",
   "zn.night": "Grilos da noite",
-  "s988": "Você não precisa passar por isso sem ninguém. Se precisar de apoio imediato, pode falar com o 988 Suicide and Crisis Lifeline a qualquer momento, ligando ou mandando mensagem para o 988. Vou continuar bem aqui com você.",
+  "s988": "Você não precisa passar por isso sem ninguém. Um conselheiro de crise pode entrar na conversa com você agora mesmo, aqui. O 988 também está lá a qualquer momento, por ligação ou mensagem. Vou continuar bem aqui com você.",
   "empty": "Ainda não recebi nada — vá no seu tempo e conte quando quiser.",
   "interrupted": "Algo interrompeu a conexão por um momento — por favor, diga de novo.",
   "lg.based": "Com base no que você contou, isto é o que vale a pena saber sobre {issue}:",
   "lg.rights": "Seus direitos",
-  "lg.ask": "Perguntas para fazer a um advogado",
-  "lg.free": "Onde conseguir ajuda jurídica gratuita",
+  "lg.ask": "O que o advogado que vai atender você vai querer saber",
+  "lg.free": "Se nenhum advogado estiver de plantão agora",
   "lg.steps": "Passos que você pode dar agora mesmo",
   "wh.connect": "Conectar agora",
   "wh.norush": "quando você quiser — sem pressa",
@@ -459,9 +463,12 @@
   "reply": "Responder",
   "listen.ph": "Estou ouvindo… (pressione Enter para enviar)",
   "take.ph": "Vá no seu tempo… ou toque em Falar (pressione Enter para enviar)",
-  "uh": "Vale a pena buscar ajuda agora. {988}, ou {911} se houver perigo imediato. Vou continuar bem aqui com você.",
+  "uh": "Um conselheiro de crise pode estar com você agora mesmo. {meet} Outra opção: {988}, ou {911} se houver perigo imediato. Vou continuar bem aqui com você.",
   "uh.988": "Ligue ou mande mensagem para o 988",
-  "uh.911n": "911"
+  "uh.911n": "911",
+  "s988.meet": "Encontrar um conselheiro de crise agora",
+  "lg.now": "Falar com um advogado agora",
+  "uh.meet": "Encontrar um agora"
  },
  "GATE_GREETINGS": {
   "morning": "Você chegou até a manhã.|Isso não foi pouco.|Descanse aqui um momento — estou com você.",

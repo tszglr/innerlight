@@ -65,9 +65,11 @@ def classify_handoff(
             "urgency": "immediate",
             "label": "Immediate safety support",
             "bridge": {
-                "primary": {"action": "call_988", "label": "Connect to 988 Crisis Lifeline", "value": "988"},
-                "secondary": {"action": "chat_988", "label": "Chat online with 988 (no call needed)", "value": "chat"},
-                "tertiary": {"action": "operator_monitor", "label": "Alert a live InnerLight monitor", "value": "operator"},
+                # Dec 25 2026 (founder's yes): a live crisis counselor first, directly,
+                # with no middle person; both 988 buttons stay right under it.
+                "primary": {"action": "meet_crisis", "label": "Meet a crisis counselor now", "value": "crisis_counselor"},
+                "secondary": {"action": "call_988", "label": "Connect to 988 Crisis Lifeline", "value": "988"},
+                "tertiary": {"action": "chat_988", "label": "Chat online with 988 (no call needed)", "value": "chat"},
                 "emergency": {"action": "call_911", "label": "Call 911 (immediate danger)", "value": "911"},
             },
             "context_prompt": "Want me to share what you've told me with the crisis counselor, so you don't have to start over?",
@@ -96,10 +98,9 @@ def classify_handoff(
             "urgency": "soon",
             "label": f"Connect with {attorney_map.get(legal_issue, 'a qualified attorney')}",
             "bridge": {
-                "primary": {"action": "match_attorney", "label": "Find free/low-cost legal help near me", "value": legal_issue},
-                "secondary": {"action": "save_questions", "label": "Save my questions for the attorney", "value": legal_issue},
+                "primary": {"action": "talk_attorney", "label": "Talk to an attorney now", "value": legal_issue},
             },
-            "context_prompt": "Want me to prepare a summary of your situation and the questions to ask, so you're ready when you talk to an attorney?",
+            "context_prompt": "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?",
         }
 
     # TELEHEALTH handoff — emotional support that needs a human
@@ -120,7 +121,6 @@ def classify_handoff(
             "label": "Talk with a licensed professional",
             "bridge": {
                 "primary": {"action": "request_video", "label": "Start a video session with a counselor", "value": "video"},
-                "secondary": {"action": "schedule", "label": "Schedule a session for later", "value": "schedule"},
             },
             "context_prompt": "Want me to share a short summary with the counselor so your time together starts with them already understanding you?",
         }

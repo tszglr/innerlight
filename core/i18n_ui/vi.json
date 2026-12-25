@@ -335,7 +335,8 @@
   "glink.updates": "Cập nhật",
   "glink.contact": "Liên hệ",
   "glink.faq": "Câu hỏi thường gặp",
-  "glink.terms": "Điều khoản"
+  "glink.terms": "Điều khoản",
+  "cr.h.meet": "Gặp một tư vấn viên ngay"
  },
  "_IL_HO": {
   "Immediate safety support": "Hỗ trợ an toàn ngay lập tức",
@@ -372,7 +373,10 @@
   "@who:a disability rights attorney": "một luật sư về quyền người khuyết tật",
   "@who:a consumer protection attorney": "một luật sư về bảo vệ người tiêu dùng",
   "@who:a civil rights attorney": "một luật sư về dân quyền",
-  "@who:a qualified attorney": "một luật sư có đủ tư cách"
+  "@who:a qualified attorney": "một luật sư có đủ tư cách",
+  "Meet a crisis counselor now": "Gặp một tư vấn viên khủng hoảng ngay",
+  "Talk to an attorney now": "Nói chuyện với luật sư ngay",
+  "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Bạn có muốn tôi chia sẻ những gì bạn đã kể với tôi cho luật sư tham gia cùng bạn, để bạn không phải bắt đầu lại không?"
  },
  "_IL_UX": {
   "sam.q": "Lúc này bạn cảm thấy thế nào? (chạm vào một lựa chọn, hoặc bỏ qua cũng được)",
@@ -445,13 +449,13 @@
   "zn.rain": "Mưa rơi trên lá",
   "zn.mist": "Sương sớm",
   "zn.night": "Dế kêu ban đêm",
-  "s988": "Bạn không đơn độc. Nếu bạn cần hỗ trợ ngay, bạn có thể liên hệ 988 Suicide and Crisis Lifeline (đường dây hỗ trợ về tự tử và khủng hoảng) bất cứ lúc nào bằng cách gọi hoặc nhắn tin đến 988. Tôi vẫn ở ngay đây với bạn.",
+  "s988": "Bạn không đơn độc. Một tư vấn viên khủng hoảng có thể đến với bạn ngay bây giờ, ngay tại đây. 988 cũng luôn có mặt bất cứ lúc nào, bằng cách gọi hoặc nhắn tin. Tôi vẫn ở ngay đây với bạn.",
   "empty": "Tôi chưa nghe được gì — cứ từ từ, và chia sẻ bất cứ khi nào bạn sẵn sàng.",
   "interrupted": "Có gì đó làm gián đoạn kết nối trong giây lát — xin hãy nói lại điều đó.",
   "lg.based": "Dựa trên những gì bạn đã chia sẻ, đây là những điều đáng biết về {issue}:",
   "lg.rights": "Quyền của bạn",
-  "lg.ask": "Những câu nên hỏi luật sư",
-  "lg.free": "Nơi nhận trợ giúp pháp lý miễn phí",
+  "lg.ask": "Những điều luật sư tham gia cùng bạn sẽ muốn biết",
+  "lg.free": "Nếu lúc này không có luật sư nào đang trực",
   "lg.steps": "Những bước bạn có thể làm ngay bây giờ",
   "wh.connect": "Kết nối ngay",
   "wh.norush": "khi nào bạn sẵn sàng — không cần vội",
@@ -459,9 +463,12 @@
   "reply": "Trả lời",
   "listen.ph": "Tôi đang lắng nghe... (nhấn Enter để gửi)",
   "take.ph": "Cứ từ từ... hoặc chạm Nói (nhấn Enter để gửi)",
-  "uh": "Tìm sự giúp đỡ ngay lúc này là điều đáng làm. {988}, hoặc {911} nếu có nguy hiểm ngay trước mắt. Tôi vẫn ở ngay đây với bạn.",
+  "uh": "Một tư vấn viên khủng hoảng có thể ở bên bạn ngay bây giờ. {meet} Bạn cũng có thể gọi hoặc nhắn tin đến {988}, hoặc gọi {911} nếu có nguy hiểm ngay trước mắt. Tôi vẫn ở ngay đây với bạn.",
   "uh.988": "Gọi hoặc nhắn tin đến 988",
-  "uh.911n": "911"
+  "uh.911n": "911",
+  "s988.meet": "Gặp một tư vấn viên khủng hoảng ngay",
+  "lg.now": "Nói chuyện với luật sư ngay",
+  "uh.meet": "Gặp một người ngay"
  },
  "GATE_GREETINGS": {
   "morning": "Bạn đã vượt qua được đến sáng.|Điều đó không hề dễ.|Hãy nghỉ ở đây một chút — tôi ở bên bạn.",

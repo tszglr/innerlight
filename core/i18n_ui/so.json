@@ -335,7 +335,8 @@
   "glink.updates": "Warbixinno cusub",
   "glink.contact": "Nala soo xiriir",
   "glink.faq": "Su'aalaha badanaa la is weydiiyo",
-  "glink.terms": "Shuruudaha"
+  "glink.terms": "Shuruudaha",
+  "cr.h.meet": "La kulan lataliye hadda"
  },
  "_IL_HO": {
   "Immediate safety support": "Taageero badbaado oo degdeg ah",
@@ -372,7 +373,10 @@
   "@who:a disability rights attorney": "qareen ku takhasusay xuquuqda dadka naafada ah",
   "@who:a consumer protection attorney": "qareen ku takhasusay ilaalinta macmiilka",
   "@who:a civil rights attorney": "qareen ku takhasusay xuquuqda madaniga ah",
-  "@who:a qualified attorney": "qareen u qalma"
+  "@who:a qualified attorney": "qareen u qalma",
+  "Meet a crisis counselor now": "La kulan lataliye xaaladaha adag hadda",
+  "Talk to an attorney now": "La hadal qareen hadda",
+  "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Ma rabtaa inaan la wadaago qareenka kuu soo biiraya waxa aad ii sheegtay, si aadan mar kale uga bilaabin bilowga?"
  },
  "_IL_UX": {
   "sam.q": "Sidee dareemaysaa hadda? (mid taabo, ama iska dhaaf)",
@@ -445,13 +449,13 @@
   "zn.rain": "Roob ku da'aya caleemaha",
   "zn.mist": "Ceeryaamo subaxeed",
   "zn.night": "Jiriqyada habeenkii",
-  "s988": "Kaligaa ma tihid. Haddii aad u baahan tahay taageero degdeg ah, waqti kasta waxaad la xiriiri kartaa 988 Suicide and Crisis Lifeline (khadka caawimada is-dilka iyo xaaladaha adag) adigoo wacaya ama fariin u diraya 988. Halkan ayaan kula joogayaa.",
+  "s988": "Kaligaa ma tihid. Lataliye xaaladaha adag ayaa hadda halkan kuugu soo biiri kara. 988 sidoo kale waqti kasta wuu jiraa, wac ama fariin u dir. Halkan ayaan kula joogayaa.",
   "empty": "Weli waxba ma qabsan — waqtigaaga qaado, markaad diyaar noqoto wadaag.",
   "interrupted": "Wax ayaa xiriirka in yar ka joojiyey — fadlan mar kale dheh.",
   "lg.based": "Iyadoo lagu salaynayo waxa aad wadaagtay, kuwan ayaa mudan in laga ogaado {issue}:",
   "lg.rights": "Xuquuqdaada",
-  "lg.ask": "Su'aalo aad weydiiso qareen",
-  "lg.free": "Halka laga helo caawimo sharci oo bilaash ah",
+  "lg.ask": "Waxa qareenka kuu soo biiraya uu rabi doono inuu ogaado",
+  "lg.free": "Haddii aan qareen hadda shaqada joogin",
   "lg.steps": "Tallaabooyin aad hadda qaadi karto",
   "wh.connect": "Hadda isku xir",
   "wh.norush": "markaad diyaar noqoto — degdeg ma jiro",
@@ -459,9 +463,12 @@
   "reply": "Jawaab",
   "listen.ph": "Waan dhegaysanayaa... (riix Enter si aad u dirto)",
   "take.ph": "Waqtigaaga qaado... ama taabo Hadal (riix Enter si aad u dirto)",
-  "uh": "Caawimada waa mudan tahay in la raadiyo hadda. {988}, ama {911} haddii ay jirto khatar degdeg ah. Halkan ayaan kula joogayaa.",
+  "uh": "Lataliye xaaladaha adag ayaa hadda kula joogi kara. {meet} Waxaad sidoo kale wici kartaa ama fariin u diri kartaa {988}, ama {911} haddii ay jirto khatar degdeg ah. Halkan ayaan kula joogayaa.",
   "uh.988": "Wac ama fariin u dir 988",
-  "uh.911n": "911"
+  "uh.911n": "911",
+  "s988.meet": "La kulan lataliye xaaladaha adag hadda",
+  "lg.now": "La hadal qareen hadda",
+  "uh.meet": "Hadda mid la kulan"
  },
  "GATE_GREETINGS": {
   "morning": "Waxaad gaartay subaxa.|Taasi wax bay ku qaadatay.|Halkan wax yar ku naso — waan kula joogaa.",

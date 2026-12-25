@@ -335,7 +335,8 @@
   "glink.updates": "업데이트",
   "glink.contact": "문의",
   "glink.faq": "자주 묻는 질문",
-  "glink.terms": "이용약관"
+  "glink.terms": "이용약관",
+  "cr.h.meet": "지금 상담사 만나기"
  },
  "_IL_HO": {
   "Immediate safety support": "즉각적인 안전 지원",
@@ -372,7 +373,10 @@
   "@who:a disability rights attorney": "장애인 권리 변호사",
   "@who:a consumer protection attorney": "소비자 보호 변호사",
   "@who:a civil rights attorney": "민권 변호사",
-  "@who:a qualified attorney": "자격을 갖춘 변호사"
+  "@who:a qualified attorney": "자격을 갖춘 변호사",
+  "Meet a crisis counselor now": "지금 위기 상담사 만나기",
+  "Talk to an attorney now": "지금 변호사와 이야기하기",
+  "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "처음부터 다시 말하지 않도록, 저에게 말한 내용을 함께할 변호사에게 전해 드릴까요?"
  },
  "_IL_UX": {
   "sam.q": "지금 기분이 어때요? (하나를 누르거나, 그냥 넘어가도 돼요)",
@@ -445,13 +449,13 @@
   "zn.rain": "나뭇잎 위의 비",
   "zn.mist": "아침 안개",
   "zn.night": "밤의 귀뚜라미",
-  "s988": "혼자가 아니에요. 지금 바로 도움이 필요하면 언제든 988에 전화하거나 문자를 보내 988 Suicide and Crisis Lifeline(자살·위기 상담 전화)에 연락할 수 있어요. 저는 바로 여기 곁에 있을게요.",
+  "s988": "혼자가 아니에요. 지금 바로, 여기에서 위기 상담사가 함께할 수 있어요. 988도 언제든 전화나 문자로 연락할 수 있어요. 저는 바로 여기 곁에 있을게요.",
   "empty": "아직 아무것도 듣지 못했어요 — 천천히 하세요. 준비되면 언제든 이야기해 주세요.",
   "interrupted": "잠시 연결이 끊겼어요 — 다시 한번 말해 주세요.",
   "lg.based": "나눠 준 이야기를 바탕으로, {issue}에 대해 알아 두면 좋은 내용이에요:",
   "lg.rights": "나의 권리",
-  "lg.ask": "변호사에게 물어볼 질문",
-  "lg.free": "무료 법률 도움을 받을 수 있는 곳",
+  "lg.ask": "함께할 변호사가 알고 싶어 할 내용",
+  "lg.free": "지금 대기 중인 변호사가 없다면",
   "lg.steps": "지금 바로 할 수 있는 일",
   "wh.connect": "지금 연결하기",
   "wh.norush": "준비되면 언제든 — 서두르지 않아도 돼요",
@@ -459,9 +463,12 @@
   "reply": "답장하기",
   "listen.ph": "듣고 있어요... (Enter를 눌러 보내세요)",
   "take.ph": "천천히 하세요... 아니면 말하기를 누르세요 (Enter를 눌러 보내세요)",
-  "uh": "지금 도움을 청하는 건 충분히 가치 있는 일이에요. {988}, 또는 바로 위험하다면 {911}. 저는 바로 여기 곁에 있을게요.",
+  "uh": "지금 바로 위기 상담사가 함께할 수 있어요. {meet} {988}에 전화하거나 문자를 보낼 수도 있고, 바로 위험하다면 {911}에 연락할 수도 있어요. 저는 바로 여기 곁에 있을게요.",
   "uh.988": "988에 전화하거나 문자 보내기",
-  "uh.911n": "911"
+  "uh.911n": "911",
+  "s988.meet": "지금 위기 상담사 만나기",
+  "lg.now": "지금 변호사와 이야기하기",
+  "uh.meet": "지금 만나기"
  },
  "GATE_GREETINGS": {
   "morning": "아침까지 잘 버텼어요.|쉽지 않은 일이었어요.|여기서 잠시 쉬어요 — 곁에 있을게요.",

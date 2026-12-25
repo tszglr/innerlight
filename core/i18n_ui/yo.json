@@ -335,7 +335,8 @@
   "glink.updates": "Ìròyìn tuntun",
   "glink.contact": "Ẹ kàn sí wa",
   "glink.faq": "Àwọn ìbéèrè tí a sábà máa ń béèrè",
-  "glink.terms": "Àwọn òfin"
+  "glink.terms": "Àwọn òfin",
+  "cr.h.meet": "Ẹ pàdé olùdámọ̀ràn báyìí"
  },
  "_IL_HO": {
   "Immediate safety support": "Ìrànlọ́wọ́ ààbò lẹ́sẹ̀kẹsẹ̀",
@@ -372,7 +373,10 @@
   "@who:a disability rights attorney": "agbẹjọ́rò ẹ̀tọ́ àwọn aláàbọ̀ ara",
   "@who:a consumer protection attorney": "agbẹjọ́rò ààbò oníbàárà",
   "@who:a civil rights attorney": "agbẹjọ́rò ẹ̀tọ́ ọmọ ìlú",
-  "@who:a qualified attorney": "agbẹjọ́rò tí ó tóótun"
+  "@who:a qualified attorney": "agbẹjọ́rò tí ó tóótun",
+  "Meet a crisis counselor now": "Ẹ pàdé olùdámọ̀ràn ìṣòro pàjáwìrì báyìí",
+  "Talk to an attorney now": "Bá agbẹjọ́rò sọ̀rọ̀ báyìí",
+  "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Ṣé ẹ fẹ́ kí n sọ ohun tí ẹ ti sọ fún mi fún agbẹjọ́rò tí yóò darapọ̀ mọ́ yín, kí ẹ má baà bẹ̀rẹ̀ láti ìbẹ̀rẹ̀?"
  },
  "_IL_UX": {
   "sam.q": "Báwo ni ọkàn yín ṣe rí báyìí? (ẹ tẹ ọ̀kan, tàbí kí ẹ fi mí sílẹ̀)",
@@ -445,13 +449,13 @@
   "zn.rain": "Òjò lórí ewé",
   "zn.mist": "Ìkùukùu òwúrọ̀",
   "zn.night": "Àwọn ìrẹ̀ alẹ́",
-  "s988": "Ẹ kò dá wà. Tí ẹ bá nílò àtìlẹ́yìn lẹ́sẹ̀kẹsẹ̀, ẹ lè kàn sí 988 Suicide and Crisis Lifeline nígbàkígbà nípa pípè tàbí fífi ọ̀rọ̀ ránṣẹ́ sí 988. Mo wà níbí pẹ̀lú yín.",
+  "s988": "Ẹ kò dá wà. Olùdámọ̀ràn ìṣòro pàjáwìrì lè darapọ̀ mọ́ yín báyìí, níbí. 988 náà wà nígbàkígbà, nípa pípè tàbí fífi ọ̀rọ̀ ránṣẹ́. Mo wà níbí pẹ̀lú yín.",
   "empty": "Mi ò tíì gbọ́ nǹkankan — ẹ fara balẹ̀, kí ẹ sì sọ ọ́ nígbàkígbà tí ẹ bá ṣetán.",
   "interrupted": "Nǹkan kan dá ìsopọ̀ náà dúró fún ìṣẹ́jú kan — ẹ jọ̀wọ́ ẹ tún un sọ.",
   "lg.based": "Gẹ́gẹ́ bí ohun tí ẹ sọ, èyí ni ohun tí ó yẹ kí ẹ mọ̀ nípa {issue}:",
   "lg.rights": "Ẹ̀tọ́ yín",
-  "lg.ask": "Àwọn ìbéèrè láti béèrè lọ́wọ́ agbẹjọ́rò",
-  "lg.free": "Ibi tí ẹ ti lè rí ìrànlọ́wọ́ òfin ọ̀fẹ́",
+  "lg.ask": "Ohun tí agbẹjọ́rò tí yóò darapọ̀ mọ́ yín yóò fẹ́ mọ̀",
+  "lg.free": "Tí kò bá sí agbẹjọ́rò tí ó wà lẹ́nu iṣẹ́ báyìí",
   "lg.steps": "Àwọn ìgbésẹ̀ tí ẹ lè gbé báyìí",
   "wh.connect": "Ẹ so pọ̀ báyìí",
   "wh.norush": "nígbàkígbà tí ẹ bá ṣetán — kò sí ìkánjú",
@@ -459,9 +463,12 @@
   "reply": "Ẹ fèsì",
   "listen.ph": "Mo ń gbọ́... (ẹ tẹ Enter láti fi ránṣẹ́)",
   "take.ph": "Ẹ fara balẹ̀... tàbí kí ẹ tẹ “Ẹ sọ̀rọ̀” (ẹ tẹ Enter láti fi ránṣẹ́)",
-  "uh": "Ó yẹ kí ẹ wá ìrànlọ́wọ́ báyìí. {988}, tàbí {911} tí ewu bá wà lẹ́sẹ̀kẹsẹ̀. Mo wà níbí pẹ̀lú yín.",
+  "uh": "Olùdámọ̀ràn ìṣòro pàjáwìrì lè wà pẹ̀lú yín báyìí. {meet} Ẹ tún lè pe {988} tàbí kí ẹ fi ọ̀rọ̀ ránṣẹ́ sí i, tàbí kí ẹ pe {911} tí ewu bá wà lẹ́sẹ̀kẹsẹ̀. Mo wà níbí pẹ̀lú yín.",
   "uh.988": "Ẹ pe 988 tàbí kí ẹ fi ọ̀rọ̀ ránṣẹ́ sí i",
-  "uh.911n": "911"
+  "uh.911n": "911",
+  "s988.meet": "Ẹ pàdé olùdámọ̀ràn ìṣòro pàjáwìrì báyìí",
+  "lg.now": "Bá agbẹjọ́rò sọ̀rọ̀ báyìí",
+  "uh.meet": "Ẹ pàdé ọ̀kan báyìí"
  },
  "GATE_GREETINGS": {
   "morning": "Ẹ ti dé òwúrọ̀.|Ìyẹn kò rọrùn.|Ẹ sinmi níbí fún ìṣẹ́jú kan — mo wà pẹ̀lú yín.",

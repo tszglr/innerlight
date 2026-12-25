@@ -1822,7 +1822,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Hicimos música juntos un rato. Ahora dejemos descansar el creador de canciones.",
         "cr.rest.ask": "Me encantaría que hablaras con alguien que pueda estar contigo ahora mismo.",
         "cr.rest.saved": "Tus canciones están guardadas en este dispositivo. Hacer canciones volverá a estar listo después de un descanso.",
-        "cr.h.call": "Llama al 988 ahora",
+        "cr.h.meet": "Hablar ahora con un consejero", "cr.h.call": "Llama al 988 ahora",
         "cr.h.text": "Envía un mensaje al 988",
         "cr.h.chat": "Chatea en línea con 988",
         "cr.h.trust": "Escribir a alguien en quien confío",
@@ -2185,7 +2185,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "我们一起做了一会儿音乐。现在让做歌工具休息一下吧。",
         "cr.rest.ask": "我很希望你能和一个此刻可以陪着你的人聊聊。",
         "cr.rest.saved": "你的歌已保存在这台设备上。休息一会儿后，就可以再做歌了。",
-        "cr.h.call": "现在拨打 988",
+        "cr.h.meet": "现在就和辅导员见面", "cr.h.call": "现在拨打 988",
         "cr.h.text": "发短信给 988",
         "cr.h.chat": "在线与 988 聊天",
         "cr.h.trust": "发短信给我信任的人",
@@ -2548,7 +2548,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "हमने कुछ देर साथ मिलकर संगीत बनाया। अब गीत बनाने वाले को आराम करने देते हैं।",
         "cr.rest.ask": "मेरी बहुत इच्छा है कि आप किसी ऐसे इंसान से बात करें जो अभी आपके साथ रह सके।",
         "cr.rest.saved": "आपके गीत इस डिवाइस पर सहेजे गए हैं। थोड़े आराम के बाद गीत बनाना फिर से तैयार होगा।",
-        "cr.h.call": "अभी 988 पर कॉल करें",
+        "cr.h.meet": "अभी काउंसलर से मिलें", "cr.h.call": "अभी 988 पर कॉल करें",
         "cr.h.text": "988 पर संदेश भेजें",
         "cr.h.chat": "988 से ऑनलाइन चैट करें",
         "cr.h.trust": "अपने किसी भरोसेमंद को संदेश भेजें",
@@ -2911,7 +2911,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "ਅਸੀਂ ਕੁਝ ਦੇਰ ਇਕੱਠੇ ਸੰਗੀਤ ਬਣਾਇਆ। ਹੁਣ ਗੀਤ ਬਣਾਉਣ ਵਾਲੇ ਨੂੰ ਆਰਾਮ ਕਰਨ ਦਿੰਦੇ ਹਾਂ।",
         "cr.rest.ask": "ਮੇਰੀ ਦਿਲੋਂ ਇੱਛਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿਸੇ ਅਜਿਹੇ ਇਨਸਾਨ ਨਾਲ ਗੱਲ ਕਰੋ ਜੋ ਇਸ ਵੇਲੇ ਤੁਹਾਡੇ ਨਾਲ ਰਹਿ ਸਕੇ।",
         "cr.rest.saved": "ਤੁਹਾਡੇ ਗੀਤ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੇ ਗਏ ਹਨ। ਥੋੜ੍ਹੇ ਆਰਾਮ ਤੋਂ ਬਾਅਦ ਗੀਤ ਬਣਾਉਣਾ ਫਿਰ ਤਿਆਰ ਹੋਵੇਗਾ।",
-        "cr.h.call": "ਹੁਣੇ 988 ਉੱਤੇ ਕਾਲ ਕਰੋ",
+        "cr.h.meet": "ਹੁਣੇ ਕਾਊਂਸਲਰ ਨੂੰ ਮਿਲੋ", "cr.h.call": "ਹੁਣੇ 988 ਉੱਤੇ ਕਾਲ ਕਰੋ",
         "cr.h.text": "988 ਉੱਤੇ ਸੁਨੇਹਾ ਭੇਜੋ",
         "cr.h.chat": "988 ਨਾਲ ਆਨਲਾਈਨ ਚੈਟ ਕਰੋ",
         "cr.h.trust": "ਆਪਣੇ ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
@@ -3274,7 +3274,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "আমরা কিছুক্ষণ একসঙ্গে সংগীত তৈরি করলাম। চলুন, এখন গান তৈরিকে বিশ্রাম দিই।",
         "cr.rest.ask": "আমার খুব ভালো লাগবে, যদি আপনি এমন কারও সঙ্গে কথা বলেন যিনি এই মুহূর্তে আপনার পাশে থাকতে পারেন।",
         "cr.rest.saved": "আপনার গান এই ডিভাইসে সংরক্ষিত আছে। একটু বিশ্রামের পরে গান তৈরি আবার প্রস্তুত হবে।",
-        "cr.h.call": "এখনই 988 নম্বরে কল করুন",
+        "cr.h.meet": "এখনই একজন কাউন্সেলরের সঙ্গে দেখা করুন", "cr.h.call": "এখনই 988 নম্বরে কল করুন",
         "cr.h.text": "988 নম্বরে টেক্সট করুন",
         "cr.h.chat": "অনলাইনে 988-এর সঙ্গে চ্যাট করুন",
         "cr.h.trust": "বিশ্বস্ত কাউকে টেক্সট করি",
@@ -3637,7 +3637,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Gumawa tayo ng musika nang magkasama nang ilang sandali. Ipahinga na natin ang paggawa ng kanta ngayon.",
         "cr.rest.ask": "Gustong-gusto ko na makausap mo ang isang taong makakasama mo ngayon din.",
         "cr.rest.saved": "Naka-save sa device na ito ang mga kanta mo. Magiging handa ulit ang paggawa ng kanta pagkatapos ng pahinga.",
-        "cr.h.call": "Tumawag sa 988 ngayon",
+        "cr.h.meet": "Kausapin ang isang counselor ngayon", "cr.h.call": "Tumawag sa 988 ngayon",
         "cr.h.text": "Mag-text sa 988",
         "cr.h.chat": "Makipag-chat sa 988 online",
         "cr.h.trust": "I-text ang taong pinagkakatiwalaan ko",
@@ -4363,7 +4363,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Tumetunga muziki pamoja kwa muda. Tupumzishe utungaji wa nyimbo sasa.",
         "cr.rest.ask": "Ningependa sana uzungumze na mtu anayeweza kuwa pamoja nawe sasa hivi.",
         "cr.rest.saved": "Nyimbo zako zimehifadhiwa kwenye kifaa hiki. Utungaji wa nyimbo utakuwa tayari tena baada ya kupumzika.",
-        "cr.h.call": "Piga simu 988 sasa",
+        "cr.h.meet": "Kutana na mshauri sasa", "cr.h.call": "Piga simu 988 sasa",
         "cr.h.text": "Tuma ujumbe 988",
         "cr.h.chat": "Piga gumzo na 988 mtandaoni",
         "cr.h.trust": "Mtumie ujumbe mtu ninayemwamini",
@@ -4726,7 +4726,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "ለተወሰነ ጊዜ አብረን ሙዚቃ ሠራን። አሁን ዘፈን መሥሪያውን እናሳርፈው።",
         "cr.rest.ask": "አሁን ከእርስዎ ጋር ሊሆን ከሚችል ሰው ጋር ቢነጋገሩ በጣም ደስ ይለኛል።",
         "cr.rest.saved": "ዘፈኖችዎ በዚህ መሣሪያ ላይ ተቀምጠዋል። ከዕረፍት በኋላ ዘፈን መሥራት እንደገና ዝግጁ ይሆናል።",
-        "cr.h.call": "አሁን ወደ 988 ይደውሉ",
+        "cr.h.meet": "አሁን ከአማካሪ ጋር ይገናኙ", "cr.h.call": "አሁን ወደ 988 ይደውሉ",
         "cr.h.text": "ወደ 988 መልእክት ይላኩ",
         "cr.h.chat": "ከ988 ጋር በመስመር ላይ ይወያዩ",
         "cr.h.trust": "ለማምነው ሰው መልእክት ላክ",
@@ -5089,7 +5089,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Mun yi kiɗa tare na ɗan lokaci. Bari mu hutar da mai yin waƙa yanzu.",
         "cr.rest.ask": "Zan so ƙwarai ka yi magana da wanda zai iya kasancewa tare da kai yanzu.",
         "cr.rest.saved": "An adana waƙoƙinka a wannan na'urar. Yin waƙa zai sake shiryawa bayan hutu.",
-        "cr.h.call": "Kira 988 yanzu",
+        "cr.h.meet": "Ku haɗu da mai ba da shawara yanzu", "cr.h.call": "Kira 988 yanzu",
         "cr.h.text": "Aika saƙo zuwa 988",
         "cr.h.chat": "Yi hira da 988 ta intanet",
         "cr.h.trust": "Aika saƙo ga wanda na amince da shi",
@@ -5452,7 +5452,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Мы какое-то время создавали музыку вместе. Давайте теперь сделаем перерыв в создании песен.",
         "cr.rest.ask": "Мне бы очень хотелось, чтобы вы поговорили с тем, кто может быть рядом с вами прямо сейчас.",
         "cr.rest.saved": "Ваши песни сохранены на этом устройстве. После перерыва создание песен снова будет доступно.",
-        "cr.h.call": "Позвонить на 988 сейчас",
+        "cr.h.meet": "Встретиться с консультантом сейчас", "cr.h.call": "Позвонить на 988 сейчас",
         "cr.h.text": "Написать на 988",
         "cr.h.chat": "Чат с 988 онлайн",
         "cr.h.trust": "Написать тому, кому я доверяю",
@@ -5815,7 +5815,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Ми якийсь час творили музику разом. Давайте тепер зробимо перерву у створенні пісень.",
         "cr.rest.ask": "Мені б дуже хотілося, щоб ви поговорили з кимось, хто може бути поруч із вами просто зараз.",
         "cr.rest.saved": "Ваші пісні збережено на цьому пристрої. Після перерви створення пісень знову буде доступне.",
-        "cr.h.call": "Зателефонувати на 988 зараз",
+        "cr.h.meet": "Зустрітися з консультантом зараз", "cr.h.call": "Зателефонувати на 988 зараз",
         "cr.h.text": "Написати на 988",
         "cr.h.chat": "Чат з 988 онлайн",
         "cr.h.trust": "Написати тому, кому я довіряю",
@@ -6178,7 +6178,7 @@ PUBLIC_PAGE = """
         "cr.rest.a": "Neko vrijeme smo zajedno pravili muziku. Hajde sada da napravimo pauzu u pravljenju pjesama.",
         "cr.rest.ask": "Bilo bi mi drago da razgovarate s nekim ko može biti uz vas upravo sada.",
         "cr.rest.saved": "Vaše pjesme su sačuvane na ovom uređaju. Pravljenje pjesama će opet biti spremno nakon pauze.",
-        "cr.h.call": "Nazovi 988 sada",
+        "cr.h.meet": "Poveži me sa savjetnikom sada", "cr.h.call": "Nazovi 988 sada",
         "cr.h.text": "Pošalji poruku na 988",
         "cr.h.chat": "Razgovor s 988 putem chata",
         "cr.h.trust": "Pošalji poruku nekome kome vjerujem",
@@ -6469,7 +6469,7 @@ PUBLIC_PAGE = """
     var _IL_HO = { /*@@IL_NEW:_IL_HO@@*/
       es: {
         "Immediate safety support": "Apoyo de seguridad inmediato",
-        "Connect to 988 Crisis Lifeline": "Conectar con la Línea de Crisis 988",
+        "Connect to 988 Crisis Lifeline": "Conectar con la Línea de Crisis 988", "Meet a crisis counselor now": "Hablar ahora con un consejero de crisis", "Talk to an attorney now": "Hablar ahora con un abogado", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "¿Quieres que comparta lo que me has contado con el abogado que se una contigo, para que no tengas que empezar de nuevo?",
         "Alert a live InnerLight monitor": "Avisar a un monitor de InnerLight en vivo",
         "Chat online with 988 (no call needed)": "Chatea en línea con 988 (sin llamar)",
         "Call 911 (immediate danger)": "Llamar al 911 (peligro inmediato)",
@@ -6506,7 +6506,7 @@ PUBLIC_PAGE = """
       },
       zh: {
         "Immediate safety support": "即时安全支持",
-        "Connect to 988 Crisis Lifeline": "连接 988 危机生命线",
+        "Connect to 988 Crisis Lifeline": "连接 988 危机生命线", "Meet a crisis counselor now": "现在就和危机辅导员见面", "Talk to an attorney now": "现在就和律师交谈", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "要我把你告诉我的内容分享给来与你会面的律师，让你不用从头再说一遍吗？",
         "Alert a live InnerLight monitor": "通知 InnerLight 在线监护员",
         "Chat online with 988 (no call needed)": "与 988 在线聊天（无需拨打电话）",
         "Call 911 (immediate danger)": "拨打 911（紧急危险）",
@@ -6543,7 +6543,7 @@ PUBLIC_PAGE = """
       },
       hi: {
         "Immediate safety support": "तत्काल सुरक्षा सहारा",
-        "Connect to 988 Crisis Lifeline": "988 क्राइसिस लाइफ़लाइन से जुड़ें",
+        "Connect to 988 Crisis Lifeline": "988 क्राइसिस लाइफ़लाइन से जुड़ें", "Meet a crisis counselor now": "अभी क्राइसिस काउंसलर से मिलें", "Talk to an attorney now": "अभी वकील से बात करें", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "क्या मैं आपकी बताई बातें आपसे जुड़ने वाले वकील से साझा कर दूँ, ताकि आपको फिर से शुरू न करना पड़े?",
         "Alert a live InnerLight monitor": "InnerLight के लाइव मॉनिटर को सूचित करें",
         "Chat online with 988 (no call needed)": "988 से ऑनलाइन चैट करें (कॉल की ज़रूरत नहीं)",
         "Call 911 (immediate danger)": "911 पर कॉल करें (तत्काल खतरा)",
@@ -6580,7 +6580,7 @@ PUBLIC_PAGE = """
       },
       pa: {
         "Immediate safety support": "ਤੁਰੰਤ ਸੁਰੱਖਿਆ ਸਹਾਰਾ",
-        "Connect to 988 Crisis Lifeline": "988 ਕ੍ਰਾਈਸਿਸ ਲਾਈਫ਼ਲਾਈਨ ਨਾਲ ਜੁੜੋ",
+        "Connect to 988 Crisis Lifeline": "988 ਕ੍ਰਾਈਸਿਸ ਲਾਈਫ਼ਲਾਈਨ ਨਾਲ ਜੁੜੋ", "Meet a crisis counselor now": "ਹੁਣੇ ਕ੍ਰਾਈਸਿਸ ਕਾਊਂਸਲਰ ਨੂੰ ਮਿਲੋ", "Talk to an attorney now": "ਹੁਣੇ ਵਕੀਲ ਨਾਲ ਗੱਲ ਕਰੋ", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "ਕੀ ਮੈਂ ਤੁਹਾਡੀਆਂ ਦੱਸੀਆਂ ਗੱਲਾਂ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਨ ਵਾਲੇ ਵਕੀਲ ਨਾਲ ਸਾਂਝੀਆਂ ਕਰ ਦਿਆਂ, ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਮੁੜ ਤੋਂ ਸ਼ੁਰੂ ਨਾ ਕਰਨਾ ਪਵੇ?",
         "Alert a live InnerLight monitor": "InnerLight ਦੇ ਲਾਈਵ ਮਾਨੀਟਰ ਨੂੰ ਸੂਚਿਤ ਕਰੋ",
         "Chat online with 988 (no call needed)": "988 ਨਾਲ ਆਨਲਾਈਨ ਚੈਟ ਕਰੋ (ਕਾਲ ਦੀ ਲੋੜ ਨਹੀਂ)",
         "Call 911 (immediate danger)": "911 ਉੱਤੇ ਕਾਲ ਕਰੋ (ਤੁਰੰਤ ਖ਼ਤਰਾ)",
@@ -6617,7 +6617,7 @@ PUBLIC_PAGE = """
       },
       bn: {
         "Immediate safety support": "তাৎক্ষণিক নিরাপত্তা সহায়তা",
-        "Connect to 988 Crisis Lifeline": "988 ক্রাইসিস লাইফলাইনে যুক্ত হন",
+        "Connect to 988 Crisis Lifeline": "988 ক্রাইসিস লাইফলাইনে যুক্ত হন", "Meet a crisis counselor now": "এখনই সংকট মোকাবিলায় প্রশিক্ষিত কাউন্সেলরের সঙ্গে দেখা করুন", "Talk to an attorney now": "এখনই একজন আইনজীবীর সঙ্গে কথা বলুন", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "আপনি আমাকে যা বলেছেন, তা কি যে আইনজীবী আপনার সঙ্গে যোগ দেবেন তাঁকে জানিয়ে দেব, যাতে আপনাকে আবার গোড়া থেকে শুরু করতে না হয়?",
         "Alert a live InnerLight monitor": "InnerLight-এর লাইভ মনিটরকে জানান",
         "Chat online with 988 (no call needed)": "988-এর সাথে অনলাইনে চ্যাট করুন (কল লাগবে না)",
         "Call 911 (immediate danger)": "911 নম্বরে কল করুন (তাৎক্ষণিক বিপদ)",
@@ -6654,7 +6654,7 @@ PUBLIC_PAGE = """
       },
       tl: {
         "Immediate safety support": "Agarang suporta sa kaligtasan",
-        "Connect to 988 Crisis Lifeline": "Kumonekta sa 988 Crisis Lifeline",
+        "Connect to 988 Crisis Lifeline": "Kumonekta sa 988 Crisis Lifeline", "Meet a crisis counselor now": "Kausapin ang isang crisis counselor ngayon", "Talk to an attorney now": "Makipag-usap sa isang abogado ngayon", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Gusto mo bang ibahagi ko ang sinabi mo sa abogadong sasama sa iyo, para hindi ka na mag-uumpisa muli?",
         "Alert a live InnerLight monitor": "Abisuhan ang live na InnerLight monitor",
         "Chat online with 988 (no call needed)": "Makipag-chat online sa 988 (hindi na kailangang tumawag)",
         "Call 911 (immediate danger)": "Tumawag sa 911 (agarang panganib)",
@@ -6728,7 +6728,7 @@ PUBLIC_PAGE = """
       },
       sw: {
         "Immediate safety support": "Msaada wa usalama wa haraka",
-        "Connect to 988 Crisis Lifeline": "Unganishwa na 988 Crisis Lifeline",
+        "Connect to 988 Crisis Lifeline": "Unganishwa na 988 Crisis Lifeline", "Meet a crisis counselor now": "Kutana na mshauri wa dharura sasa", "Talk to an attorney now": "Zungumza na wakili sasa", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Unataka nishiriki uliyoniambia na wakili atakayejiunga nawe, ili usianze upya?",
         "Chat online with 988 (no call needed)": "Piga gumzo mtandaoni na 988 (bila kupiga simu)",
         "Alert a live InnerLight monitor": "Arifu mwangalizi wa InnerLight aliye mtandaoni",
         "Call 911 (immediate danger)": "Piga 911 (hatari ya papo hapo)",
@@ -6765,7 +6765,7 @@ PUBLIC_PAGE = """
       },
       am: {
         "Immediate safety support": "አፋጣኝ የደህንነት ድጋፍ",
-        "Connect to 988 Crisis Lifeline": "ከ988 Crisis Lifeline ጋር ይገናኙ",
+        "Connect to 988 Crisis Lifeline": "ከ988 Crisis Lifeline ጋር ይገናኙ", "Meet a crisis counselor now": "አሁን ከችግር አማካሪ ጋር ይገናኙ", "Talk to an attorney now": "አሁን ከጠበቃ ጋር ይነጋገሩ", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "የነገሩኝን እርስዎን ከሚቀላቀለው ጠበቃ ጋር እንዳካፍል ይፈልጋሉ፣ እንደገና እንዳይጀምሩ?",
         "Chat online with 988 (no call needed)": "ከ988 ጋር በመስመር ላይ ይወያዩ (መደወል አያስፈልግም)",
         "Alert a live InnerLight monitor": "የInnerLight ቀጥታ ተቆጣጣሪን ያሳውቁ",
         "Call 911 (immediate danger)": "911 ይደውሉ (አፋጣኝ አደጋ)",
@@ -6802,7 +6802,7 @@ PUBLIC_PAGE = """
       },
       ha: {
         "Immediate safety support": "Tallafin tsaro na gaggawa",
-        "Connect to 988 Crisis Lifeline": "Haɗa da 988 Crisis Lifeline",
+        "Connect to 988 Crisis Lifeline": "Haɗa da 988 Crisis Lifeline", "Meet a crisis counselor now": "Ku haɗu da mai ba da shawara kan rikici yanzu", "Talk to an attorney now": "Ku yi magana da lauya yanzu", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Kuna so in raba abin da kuka gaya mini da lauyan da zai kasance tare da ku, don kada ku sake farawa daga farko?",
         "Chat online with 988 (no call needed)": "Yi hira ta yanar gizo da 988 (ba sai ka kira ba)",
         "Alert a live InnerLight monitor": "Sanar da mai sa ido na InnerLight kai tsaye",
         "Call 911 (immediate danger)": "Kira 911 (haɗari na gaggawa)",
@@ -6839,7 +6839,7 @@ PUBLIC_PAGE = """
       },
       ru: {
         "Immediate safety support": "Немедленная поддержка и безопасность",
-        "Connect to 988 Crisis Lifeline": "Связаться с кризисной линией 988",
+        "Connect to 988 Crisis Lifeline": "Связаться с кризисной линией 988", "Meet a crisis counselor now": "Встретиться с кризисным консультантом сейчас", "Talk to an attorney now": "Поговорить с юристом сейчас", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Хотите, я передам юристу, который присоединится к вам, то, что вы мне рассказали, чтобы вам не начинать заново?",
         "Alert a live InnerLight monitor": "Оповестить дежурного InnerLight",
         "Chat online with 988 (no call needed)": "Чат с 988 онлайн (звонить не нужно)",
         "Call 911 (immediate danger)": "Позвонить 911 (непосредственная опасность)",
@@ -6876,7 +6876,7 @@ PUBLIC_PAGE = """
       },
       uk: {
         "Immediate safety support": "Негайна підтримка і безпека",
-        "Connect to 988 Crisis Lifeline": "Зв'язатися з кризовою лінією 988",
+        "Connect to 988 Crisis Lifeline": "Зв'язатися з кризовою лінією 988", "Meet a crisis counselor now": "Зустрітися з кризовим консультантом зараз", "Talk to an attorney now": "Поговорити з юристом зараз", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Хочете, я поділюся тим, що ви мені розповіли, з юристом, який до вас приєднається, щоб вам не довелося починати спочатку?",
         "Alert a live InnerLight monitor": "Сповістити чергового InnerLight",
         "Chat online with 988 (no call needed)": "Чат з 988 онлайн (дзвонити не потрібно)",
         "Call 911 (immediate danger)": "Зателефонувати 911 (безпосередня небезпека)",
@@ -6913,7 +6913,7 @@ PUBLIC_PAGE = """
       },
       bs: {
         "Immediate safety support": "Hitna podrška i sigurnost",
-        "Connect to 988 Crisis Lifeline": "Poveži me s kriznom linijom 988",
+        "Connect to 988 Crisis Lifeline": "Poveži me s kriznom linijom 988", "Meet a crisis counselor now": "Poveži me s kriznim savjetnikom sada", "Talk to an attorney now": "Razgovaraj s advokatom sada", "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Želite li da advokatu koji vam se pridruži prenesem ono što ste mi rekli, da ne morate počinjati ispočetka?",
         "Alert a live InnerLight monitor": "Obavijesti dežurnu osobu InnerLighta",
         "Chat online with 988 (no call needed)": "Razgovor s 988 putem chata (bez poziva)",
         "Call 911 (immediate danger)": "Nazovi 911 (neposredna opasnost)",
@@ -7034,13 +7034,15 @@ PUBLIC_PAGE = """
         "zn.rain": "Rain on leaves",
         "zn.mist": "Morning mist",
         "zn.night": "Night crickets",
-        "s988": "You are not alone. If you need immediate support, you can reach the 988 Suicide and Crisis Lifeline anytime by calling or texting 988. I am staying right here with you.",
+        "s988": "You are not alone. A crisis counselor can join you right now, here. 988 is also there any time, by call or text. I am staying right here with you.",
+        "s988.meet": "Meet a crisis counselor now",
         "empty": "I didn't catch anything yet — take your time, and share whenever you're ready.",
         "interrupted": "Something interrupted the connection for a moment — please say that again.",
         "lg.based": "Based on what you shared, here is what is worth knowing about {issue}:",
         "lg.rights": "Your rights",
-        "lg.ask": "Questions to ask an attorney",
-        "lg.free": "Where to get free legal help",
+        "lg.ask": "What the attorney who joins you will want to know",
+        "lg.free": "If no attorney is on call right now",
+        "lg.now": "Talk to an attorney now",
         "lg.steps": "Steps you can take right now",
         "wh.connect": "Connect now",
         "wh.norush": "whenever you're ready — no rush",
@@ -7048,7 +7050,8 @@ PUBLIC_PAGE = """
         "reply": "Reply",
         "listen.ph": "I'm listening... (press Enter to send)",
         "take.ph": "Take your time... or tap Speak (press Enter to send)",
-        "uh": "Help is worth reaching for right now. {988}, or {911} if there is immediate danger. I am staying right here with you.",
+        "uh": "A crisis counselor can be with you right now. {meet} Another way: {988}, or {911} if there is immediate danger. I am staying right here with you.",
+        "uh.meet": "Meet one now",
         "uh.988": "Call or text 988",
         "uh.911n": "911"
       },
@@ -7123,13 +7126,13 @@ PUBLIC_PAGE = """
         "zn.rain": "Lluvia sobre las hojas",
         "zn.mist": "Neblina de la mañana",
         "zn.night": "Grillos de noche",
-        "s988": "No estás solo/a. Si necesitas apoyo inmediato, puedes comunicarte con la Línea 988 de Suicidio y Crisis en cualquier momento, llamando o enviando un mensaje al 988. Me quedo aquí contigo.",
+        "s988": "No estás en soledad. Un consejero de crisis puede acompañarte ahora mismo, aquí. El 988 también está disponible en cualquier momento, por llamada o mensaje de texto. Me quedo aquí contigo.", "s988.meet": "Hablar ahora con un consejero de crisis",
         "empty": "Aún no escuché nada — tómate tu tiempo, y comparte cuando quieras.",
         "interrupted": "Algo interrumpió la conexión un momento — por favor, dilo otra vez.",
         "lg.based": "Según lo que compartiste, esto es lo que vale la pena saber sobre {issue}:",
         "lg.rights": "Tus derechos",
-        "lg.ask": "Preguntas para un abogado",
-        "lg.free": "Dónde obtener ayuda legal gratuita",
+        "lg.ask": "Lo que el abogado que se una contigo querrá saber",
+        "lg.free": "Si no hay ningún abogado de guardia ahora mismo", "lg.now": "Hablar ahora con un abogado",
         "lg.steps": "Pasos que puedes dar ahora mismo",
         "wh.connect": "Conectar ahora",
         "wh.norush": "cuando tú quieras — sin prisa",
@@ -7137,7 +7140,7 @@ PUBLIC_PAGE = """
         "reply": "Responder",
         "listen.ph": "Te escucho... (presiona Enter para enviar)",
         "take.ph": "Tómate tu tiempo... o toca Hablar (presiona Enter para enviar)",
-        "uh": "Vale la pena buscar ayuda ahora mismo. {988}, o {911} si hay peligro inmediato. Me quedo aquí contigo.",
+        "uh": "Un consejero de crisis puede estar contigo ahora mismo. {meet} También puedes llamar o enviar un mensaje de texto al {988}, o llamar al {911} si hay peligro inmediato. Me quedo aquí contigo.", "uh.meet": "Hablar con uno ahora",
         "uh.988": "Llama o envía un mensaje al 988",
         "uh.911n": "911"
       },
@@ -7212,13 +7215,13 @@ PUBLIC_PAGE = """
         "zn.rain": "雨打树叶",
         "zn.mist": "清晨薄雾",
         "zn.night": "夜晚蟋蟀",
-        "s988": "你并不孤单。如果你需要即时支持，随时可以拨打或发短信至 988，联系 988 自杀与危机生命线。我就在这里陪着你。",
+        "s988": "你并不孤单。一位危机辅导员现在就可以来这里陪你。988 也随时都在，可以打电话或发短信。我就在这里陪着你。", "s988.meet": "现在就和危机辅导员见面",
         "empty": "我还没有听到什么——慢慢来，准备好了再分享。",
         "interrupted": "连接被打断了一下——请再说一遍。",
         "lg.based": "根据你分享的内容，关于{issue}，这些值得了解：",
         "lg.rights": "你的权利",
-        "lg.ask": "可以问律师的问题",
-        "lg.free": "哪里可以获得免费法律帮助",
+        "lg.ask": "来与你会面的律师会想了解的情况",
+        "lg.free": "如果此刻没有律师在值班", "lg.now": "现在就和律师交谈",
         "lg.steps": "你现在就能做的事",
         "wh.connect": "现在连接",
         "wh.norush": "等你准备好——不着急",
@@ -7226,7 +7229,7 @@ PUBLIC_PAGE = """
         "reply": "回复",
         "listen.ph": "我在听……（按回车发送）",
         "take.ph": "慢慢来……或点“说话”（按回车发送）",
-        "uh": "现在就值得去寻求帮助。{988}，如有紧急危险请{911}。我就在这里陪着你。",
+        "uh": "一位危机辅导员现在就可以陪着你。{meet} 你也可以{988}，如有紧急危险请{911}。我就在这里陪着你。", "uh.meet": "现在就见一位",
         "uh.988": "拨打或发短信至 988",
         "uh.911n": "拨打 911"
       },
@@ -7301,13 +7304,13 @@ PUBLIC_PAGE = """
         "zn.rain": "पत्तों पर बारिश",
         "zn.mist": "सुबह की धुंध",
         "zn.night": "रात के झींगुर",
-        "s988": "आप अकेले नहीं हैं। अगर आपको तुरंत सहारे की ज़रूरत है, तो आप कभी भी 988 पर कॉल या संदेश करके 988 सुसाइड एंड क्राइसिस लाइफ़लाइन से जुड़ सकते हैं। मैं यहीं आपके साथ हूँ।",
+        "s988": "आप अकेले नहीं हैं। एक क्राइसिस काउंसलर अभी, यहीं आपके साथ जुड़ सकते हैं। 988 भी कभी भी, कॉल या संदेश से, उपलब्ध है। मैं यहीं आपके साथ हूँ।", "s988.meet": "अभी क्राइसिस काउंसलर से मिलें",
         "empty": "मुझे अभी कुछ नहीं मिला — अपना समय लीजिए, जब तैयार हों तब साझा करें।",
         "interrupted": "कनेक्शन एक पल के लिए बाधित हुआ — कृपया वह दोबारा कहें।",
         "lg.based": "आपने जो साझा किया, उसके आधार पर {issue} के बारे में ये बातें जानने योग्य हैं:",
         "lg.rights": "आपके अधिकार",
-        "lg.ask": "वकील से पूछने योग्य सवाल",
-        "lg.free": "मुफ़्त कानूनी मदद कहाँ मिलेगी",
+        "lg.ask": "आपसे जुड़ने वाले वकील क्या जानना चाहेंगे",
+        "lg.free": "अगर अभी कोई वकील ऑन-कॉल नहीं है", "lg.now": "अभी वकील से बात करें",
         "lg.steps": "अभी उठाए जा सकने वाले कदम",
         "wh.connect": "अभी जोड़ें",
         "wh.norush": "जब आप तैयार हों — कोई जल्दी नहीं",
@@ -7315,7 +7318,7 @@ PUBLIC_PAGE = """
         "reply": "जवाब दें",
         "listen.ph": "मैं सुन रहा हूँ… (भेजने के लिए Enter दबाएँ)",
         "take.ph": "अपना समय लीजिए… या बोलें दबाएँ (भेजने के लिए Enter दबाएँ)",
-        "uh": "अभी मदद माँगना बिल्कुल सही है। {988}, या तत्काल खतरा होने पर {911}। मैं यहीं आपके साथ हूँ।",
+        "uh": "एक क्राइसिस काउंसलर अभी आपके साथ हो सकते हैं। {meet} आप {988} पर कॉल या संदेश भी कर सकते हैं, या तत्काल खतरा होने पर {911}। मैं यहीं आपके साथ हूँ।", "uh.meet": "अभी किसी से मिलें",
         "uh.988": "988 पर कॉल या संदेश करें",
         "uh.911n": "911 पर कॉल करें"
       },
@@ -7390,13 +7393,13 @@ PUBLIC_PAGE = """
         "zn.rain": "ਪੱਤਿਆਂ ਉੱਤੇ ਮੀਂਹ",
         "zn.mist": "ਸਵੇਰ ਦੀ ਧੁੰਦ",
         "zn.night": "ਰਾਤ ਦੇ ਬਿੰਡੇ",
-        "s988": "ਤੁਸੀਂ ਇਕੱਲੇ ਨਹੀਂ ਹੋ। ਜੇ ਤੁਹਾਨੂੰ ਤੁਰੰਤ ਸਹਾਰੇ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਤੁਸੀਂ ਕਦੇ ਵੀ 988 ਉੱਤੇ ਕਾਲ ਜਾਂ ਸੁਨੇਹਾ ਭੇਜ ਕੇ 988 ਸੁਸਾਈਡ ਐਂਡ ਕ੍ਰਾਈਸਿਸ ਲਾਈਫ਼ਲਾਈਨ ਨਾਲ ਜੁੜ ਸਕਦੇ ਹੋ। ਮੈਂ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।",
+        "s988": "ਤੁਸੀਂ ਇਕੱਲੇ ਨਹੀਂ ਹੋ। ਇੱਕ ਕ੍ਰਾਈਸਿਸ ਕਾਊਂਸਲਰ ਹੁਣੇ, ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜ ਸਕਦਾ ਹੈ। 988 ਵੀ ਕਦੇ ਵੀ ਮੌਜੂਦ ਹੈ, ਕਾਲ ਜਾਂ ਸੁਨੇਹੇ ਰਾਹੀਂ। ਮੈਂ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।", "s988.meet": "ਹੁਣੇ ਕ੍ਰਾਈਸਿਸ ਕਾਊਂਸਲਰ ਨੂੰ ਮਿਲੋ",
         "empty": "ਮੈਨੂੰ ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ — ਆਪਣਾ ਸਮਾਂ ਲਵੋ, ਜਦੋਂ ਤਿਆਰ ਹੋਵੋ ਤਾਂ ਸਾਂਝਾ ਕਰੋ।",
         "interrupted": "ਕੁਨੈਕਸ਼ਨ ਇੱਕ ਪਲ ਲਈ ਰੁਕ ਗਿਆ — ਕਿਰਪਾ ਕਰਕੇ ਉਹ ਦੁਬਾਰਾ ਕਹੋ।",
         "lg.based": "ਤੁਸੀਂ ਜੋ ਸਾਂਝਾ ਕੀਤਾ, ਉਸ ਦੇ ਆਧਾਰ ਉੱਤੇ {issue} ਬਾਰੇ ਇਹ ਗੱਲਾਂ ਜਾਣਨ ਯੋਗ ਹਨ:",
         "lg.rights": "ਤੁਹਾਡੇ ਹੱਕ",
-        "lg.ask": "ਵਕੀਲ ਤੋਂ ਪੁੱਛਣ ਵਾਲੇ ਸਵਾਲ",
-        "lg.free": "ਮੁਫ਼ਤ ਕਾਨੂੰਨੀ ਮਦਦ ਕਿੱਥੋਂ ਮਿਲੇਗੀ",
+        "lg.ask": "ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਨ ਵਾਲਾ ਵਕੀਲ ਕੀ ਜਾਣਨਾ ਚਾਹੇਗਾ",
+        "lg.free": "ਜੇ ਇਸ ਵੇਲੇ ਕੋਈ ਵਕੀਲ ਡਿਊਟੀ ਉੱਤੇ ਨਹੀਂ ਹੈ", "lg.now": "ਹੁਣੇ ਵਕੀਲ ਨਾਲ ਗੱਲ ਕਰੋ",
         "lg.steps": "ਹੁਣੇ ਚੁੱਕੇ ਜਾ ਸਕਣ ਵਾਲੇ ਕਦਮ",
         "wh.connect": "ਹੁਣੇ ਜੋੜੋ",
         "wh.norush": "ਜਦੋਂ ਤੁਸੀਂ ਤਿਆਰ ਹੋਵੋ — ਕੋਈ ਕਾਹਲੀ ਨਹੀਂ",
@@ -7404,7 +7407,7 @@ PUBLIC_PAGE = """
         "reply": "ਜਵਾਬ ਦਿਓ",
         "listen.ph": "ਮੈਂ ਸੁਣ ਰਿਹਾ ਹਾਂ… (ਭੇਜਣ ਲਈ Enter ਦਬਾਓ)",
         "take.ph": "ਆਪਣਾ ਸਮਾਂ ਲਵੋ… ਜਾਂ ਬੋਲੋ ਦਬਾਓ (ਭੇਜਣ ਲਈ Enter ਦਬਾਓ)",
-        "uh": "ਹੁਣੇ ਮਦਦ ਮੰਗਣਾ ਬਿਲਕੁਲ ਸਹੀ ਹੈ। {988}, ਜਾਂ ਤੁਰੰਤ ਖ਼ਤਰਾ ਹੋਵੇ ਤਾਂ {911}। ਮੈਂ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।",
+        "uh": "ਇੱਕ ਕ੍ਰਾਈਸਿਸ ਕਾਊਂਸਲਰ ਹੁਣੇ ਤੁਹਾਡੇ ਨਾਲ ਹੋ ਸਕਦਾ ਹੈ। {meet} ਤੁਸੀਂ ਇਹ ਵੀ ਕਰ ਸਕਦੇ ਹੋ: {988}, ਜਾਂ ਤੁਰੰਤ ਖ਼ਤਰਾ ਹੋਵੇ ਤਾਂ {911}। ਮੈਂ ਇੱਥੇ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।", "uh.meet": "ਹੁਣੇ ਇੱਕ ਨੂੰ ਮਿਲੋ",
         "uh.988": "988 ਉੱਤੇ ਕਾਲ ਜਾਂ ਸੁਨੇਹਾ ਭੇਜੋ",
         "uh.911n": "911 ਉੱਤੇ ਕਾਲ ਕਰੋ"
       },
@@ -7479,13 +7482,13 @@ PUBLIC_PAGE = """
         "zn.rain": "পাতায় বৃষ্টি",
         "zn.mist": "ভোরের কুয়াশা",
         "zn.night": "রাতের ঝিঁঝিঁ পোকা",
-        "s988": "আপনি একা নন। তাৎক্ষণিক সহায়তা দরকার হলে, যেকোনো সময় 988 নম্বরে কল বা টেক্সট করে 988 সুইসাইড অ্যান্ড ক্রাইসিস লাইফলাইনে পৌঁছাতে পারেন। আমি এখানেই আপনার সাথে আছি।",
+        "s988": "আপনি একা নন। সংকট মোকাবিলায় প্রশিক্ষিত একজন কাউন্সেলর এখনই, এখানেই আপনার সঙ্গে যোগ দিতে পারেন। যেকোনো সময় কল বা টেক্সট করে 988-ও পাওয়া যায়। আমি এখানেই আপনার সাথে আছি।", "s988.meet": "এখনই সংকট মোকাবিলায় প্রশিক্ষিত কাউন্সেলরের সঙ্গে দেখা করুন",
         "empty": "আমি এখনও কিছু পাইনি — সময় নিন, প্রস্তুত হলে ভাগ করুন।",
         "interrupted": "সংযোগ এক মুহূর্তের জন্য বাধা পেয়েছে — দয়া করে আবার বলুন।",
         "lg.based": "আপনি যা ভাগ করেছেন তার ভিত্তিতে, {issue} সম্পর্কে এগুলো জানা দরকারি:",
         "lg.rights": "আপনার অধিকার",
-        "lg.ask": "আইনজীবীকে জিজ্ঞাসার প্রশ্ন",
-        "lg.free": "বিনামূল্যে আইনি সাহায্য কোথায় পাবেন",
+        "lg.ask": "যে আইনজীবী আপনার সঙ্গে যোগ দেবেন, তিনি যা জানতে চাইবেন",
+        "lg.free": "যদি এই মুহূর্তে কোনো আইনজীবী অন-কল না থাকেন", "lg.now": "এখনই একজন আইনজীবীর সঙ্গে কথা বলুন",
         "lg.steps": "এখনই যা করতে পারেন",
         "wh.connect": "এখনই যুক্ত করুন",
         "wh.norush": "আপনি প্রস্তুত হলে — কোনো তাড়া নেই",
@@ -7493,7 +7496,7 @@ PUBLIC_PAGE = """
         "reply": "উত্তর দিন",
         "listen.ph": "আমি শুনছি… (পাঠাতে Enter চাপুন)",
         "take.ph": "সময় নিন… বা বলুন চাপুন (পাঠাতে Enter চাপুন)",
-        "uh": "এখনই সাহায্য চাওয়া একদম ঠিক। {988}, বা তাৎক্ষণিক বিপদ হলে {911}। আমি এখানেই আপনার সাথে আছি।",
+        "uh": "সংকট মোকাবিলায় প্রশিক্ষিত একজন কাউন্সেলর এখনই আপনার সঙ্গে থাকতে পারেন। {meet} আপনি {988}-এ কল বা টেক্সটও করতে পারেন, অথবা তাৎক্ষণিক বিপদ হলে {911}। আমি এখানেই আপনার সাথে আছি।", "uh.meet": "এখনই একজনের সঙ্গে দেখা করুন",
         "uh.988": "988 নম্বরে কল বা টেক্সট করুন",
         "uh.911n": "911 নম্বরে কল করুন"
       },
@@ -7568,13 +7571,13 @@ PUBLIC_PAGE = """
         "zn.rain": "Ulan sa mga dahon",
         "zn.mist": "Hamog sa umaga",
         "zn.night": "Mga kuliglig sa gabi",
-        "s988": "Hindi ka nag-iisa. Kung kailangan mo ng agarang suporta, maaari mong maabot ang 988 Suicide and Crisis Lifeline anumang oras sa pagtawag o pag-text sa 988. Nandito lang ako kasama mo.",
+        "s988": "Hindi ka nag-iisa. Maaaring samahan ka ng isang crisis counselor ngayon din, dito mismo. Nariyan din ang 988 anumang oras, sa pagtawag o pag-text. Nandito lang ako kasama mo.", "s988.meet": "Kausapin ang isang crisis counselor ngayon",
         "empty": "Wala pa akong nakuha — huwag magmadali, magbahagi kapag handa ka na.",
         "interrupted": "May sandaling gumambala sa koneksyon — pakisabi muli.",
         "lg.based": "Batay sa ibinahagi mo, ito ang mahalagang malaman tungkol sa {issue}:",
         "lg.rights": "Ang iyong mga karapatan",
-        "lg.ask": "Mga tanong sa abogado",
-        "lg.free": "Saan makakakuha ng libreng tulong legal",
+        "lg.ask": "Ang gustong malaman ng abogadong sasama sa iyo",
+        "lg.free": "Kung walang abogadong naka-duty ngayon", "lg.now": "Makipag-usap sa isang abogado ngayon",
         "lg.steps": "Mga hakbang na magagawa mo ngayon",
         "wh.connect": "Ikonekta na",
         "wh.norush": "kapag handa ka na — walang pagmamadali",
@@ -7582,7 +7585,7 @@ PUBLIC_PAGE = """
         "reply": "Sumagot",
         "listen.ph": "Nakikinig ako... (pindutin ang Enter para ipadala)",
         "take.ph": "Huwag magmadali... o i-tap ang Magsalita (pindutin ang Enter para ipadala)",
-        "uh": "Sulit abutin ang tulong ngayon din. {988}, o {911} kung may agarang panganib. Nandito lang ako kasama mo.",
+        "uh": "Maaaring makasama mo ang isang crisis counselor ngayon din. {meet} Maaari ka ring tumawag o mag-text sa {988}, o sa {911} kung may agarang panganib. Nandito lang ako kasama mo.", "uh.meet": "Kausapin ang isa ngayon",
         "uh.988": "Tumawag o mag-text sa 988",
         "uh.911n": "Tumawag sa 911"
       },
@@ -7748,13 +7751,13 @@ PUBLIC_PAGE = """
         "empty": "Sijapata chochote bado — chukua muda wako, na shiriki utakapokuwa tayari.",
         "lg.based": "Kwa kuzingatia ulichoshiriki, haya ndiyo yanayofaa kujua kuhusu {issue}:",
         "lg.rights": "Haki zako",
-        "lg.ask": "Maswali ya kumuuliza wakili",
-        "lg.free": "Pa kupata msaada wa kisheria bila malipo",
+        "lg.ask": "Mambo ambayo wakili atakayejiunga nawe atataka kujua",
+        "lg.free": "Ikiwa hakuna wakili aliye zamu sasa hivi", "lg.now": "Zungumza na wakili sasa",
         "lg.steps": "Hatua unazoweza kuchukua sasa hivi",
         "wh.connect": "Unganisha sasa",
         "wh.norush": "utakapokuwa tayari — hakuna haraka",
-        "s988": "Hauko peke yako. Ukihitaji msaada wa haraka, unaweza kupiga simu au kutuma ujumbe 988 wakati wowote kufikia 988 Suicide and Crisis Lifeline. Niko hapa pamoja nawe.",
-        "uh": "Inafaa kutafuta msaada sasa hivi. {988}, au {911} ikiwa kuna hatari ya papo hapo. Ninabaki hapa pamoja nawe.",
+        "s988": "Hauko peke yako. Mshauri wa dharura anaweza kujiunga nawe sasa hivi, hapa hapa. 988 pia ipo wakati wowote, kwa simu au kwa ujumbe. Ninabaki hapa hapa pamoja nawe.", "s988.meet": "Kutana na mshauri wa dharura sasa",
+        "uh": "Mshauri wa dharura anaweza kuwa nawe sasa hivi. {meet} Pia unaweza: {988}, au {911} ikiwa kuna hatari ya papo hapo. Ninabaki hapa hapa pamoja nawe.", "uh.meet": "Kutana na mmoja sasa",
         "uh.988": "Piga simu au tuma ujumbe 988",
         "uh.911n": "Piga 911",
         "reply": "Jibu",
@@ -7837,13 +7840,13 @@ PUBLIC_PAGE = """
         "empty": "እስካሁን ምንም አልሰማሁም — ጊዜዎን ይውሰዱ፣ ዝግጁ ሲሆኑ ያካፍሉ።",
         "lg.based": "ካካፈሉት በመነሳት፣ ስለ {issue} ማወቅ የሚገባው ይህ ነው:",
         "lg.rights": "መብቶችዎ",
-        "lg.ask": "ጠበቃን የሚጠይቁ ጥያቄዎች",
-        "lg.free": "ነፃ የሕግ እርዳታ የሚያገኙበት",
+        "lg.ask": "እርስዎን የሚቀላቀለው ጠበቃ ማወቅ የሚፈልገው",
+        "lg.free": "አሁን ተረኛ ጠበቃ ከሌለ", "lg.now": "አሁን ከጠበቃ ጋር ይነጋገሩ",
         "lg.steps": "አሁን ሊወስዷቸው የሚችሉ እርምጃዎች",
         "wh.connect": "አሁን አገናኝ",
         "wh.norush": "ዝግጁ ሲሆኑ — ችኮላ የለም",
-        "s988": "ብቻዎን አይደሉም። አስቸኳይ ድጋፍ ከፈለጉ በማንኛውም ጊዜ 988 ደውለው ወይም መልእክት ልከው 988 Suicide and Crisis Lifeline መድረስ ይችላሉ። እኔ እዚሁ ከእርስዎ ጋር ነኝ።",
-        "uh": "አሁን እርዳታ መፈለግ ተገቢ ነው። {988}፣ ወይም አፋጣኝ አደጋ ካለ {911}። እዚሁ ከእርስዎ ጋር እቆያለሁ።",
+        "s988": "ብቻዎን አይደሉም። የቀውስ ጊዜ አማካሪ አሁኑኑ፣ እዚሁ ሊቀላቀልዎት ይችላል። 988ም በማንኛውም ጊዜ በስልክ ወይም በጽሑፍ መልእክት ይገኛል። እኔ እዚሁ ከእርስዎ ጋር እቆያለሁ።", "s988.meet": "አሁን ከችግር አማካሪ ጋር ይገናኙ",
+        "uh": "የቀውስ ጊዜ አማካሪ አሁኑኑ ከእርስዎ ጋር ሊሆን ይችላል። {meet} እንዲሁም {988}፣ ወይም አፋጣኝ አደጋ ካለ {911}። እዚሁ ከእርስዎ ጋር እቆያለሁ።", "uh.meet": "አሁን ከአንዱ ጋር ይገናኙ",
         "uh.988": "988 ይደውሉ ወይም መልእክት ይላኩ",
         "uh.911n": "911 ይደውሉ",
         "reply": "መልስ",
@@ -7926,13 +7929,13 @@ PUBLIC_PAGE = """
         "empty": "Ban ji kome ba tukuna — ɗauki lokacinka, ka raba duk lokacin da ka shirya.",
         "lg.based": "Bisa abin da ka raba, ga abin da ya kamata a sani game da {issue}:",
         "lg.rights": "Haƙƙoƙinka",
-        "lg.ask": "Tambayoyin da za ka yi wa lauya",
-        "lg.free": "Inda za a sami taimakon shari&#39;a kyauta",
+        "lg.ask": "Abin da lauyan da zai kasance tare da ku zai so ya sani",
+        "lg.free": "Idan babu lauya da ke bakin aiki a yanzu", "lg.now": "Ku yi magana da lauya yanzu",
         "lg.steps": "Matakan da za ka iya ɗauka yanzu",
         "wh.connect": "Haɗa yanzu",
         "wh.norush": "duk lokacin da ka shirya — babu gaggawa",
-        "s988": "Ba kai kaɗai ba ne. Idan kana buƙatar tallafi cikin gaggawa, kana iya kira ko aika saƙo zuwa 988 a kowane lokaci don isa ga 988 Suicide and Crisis Lifeline. Ina nan tare da kai.",
-        "uh": "Ya dace a nemi taimako yanzu. {988}, ko {911} idan akwai haɗari na gaggawa. Ina nan tare da kai.",
+        "s988": "Ba ku kaɗai ba ne. Mai ba da shawara kan rikici zai iya kasancewa tare da ku a yanzu, a nan. 988 ma yana nan a kowane lokaci, ta kira ko saƙon tes. Ina nan tare da ku.", "s988.meet": "Ku haɗu da mai ba da shawara kan rikici yanzu",
+        "uh": "Mai ba da shawara kan rikici zai iya kasancewa tare da ku a yanzu. {meet} Kuna iya kuma kira ko tura saƙon tes zuwa {988}, ko {911} idan akwai haɗari nan take. Ina nan tare da ku.", "uh.meet": "Ku haɗu da ɗaya yanzu",
         "uh.988": "Kira ko aika saƙo zuwa 988",
         "uh.911n": "Kira 911",
         "reply": "Amsa",
@@ -8013,13 +8016,13 @@ PUBLIC_PAGE = """
         "zn.rain": "Дождь по листьям",
         "zn.mist": "Утренний туман",
         "zn.night": "Ночные сверчки",
-        "s988": "Вы не одни. Если нужна немедленная поддержка, вы в любой момент можете связаться с Линией 988 — позвоните или напишите 988. Я остаюсь здесь, с вами.",
+        "s988": "Вы не одни. Кризисный консультант может присоединиться к вам прямо сейчас, здесь. Линия 988 тоже доступна в любое время — можно позвонить или написать. Я остаюсь здесь, с вами.", "s988.meet": "Встретиться с кризисным консультантом сейчас",
         "empty": "Я пока ничего не расслышал — не торопитесь и поделитесь, когда будете готовы.",
         "interrupted": "Связь на мгновение прервалась — пожалуйста, скажите это ещё раз.",
         "lg.based": "Исходя из того, чем вы поделились, вот что стоит знать о {issue}:",
         "lg.rights": "Ваши права",
-        "lg.ask": "Вопросы юристу",
-        "lg.free": "Где получить бесплатную юридическую помощь",
+        "lg.ask": "Что захочет узнать юрист, который присоединится к вам",
+        "lg.free": "Если сейчас нет дежурного юриста", "lg.now": "Поговорить с юристом сейчас",
         "lg.steps": "Шаги, которые можно сделать прямо сейчас",
         "wh.connect": "Соединить сейчас",
         "wh.norush": "когда будете готовы — без спешки",
@@ -8027,7 +8030,7 @@ PUBLIC_PAGE = """
         "reply": "Ответить",
         "listen.ph": "Я слушаю... (Enter — отправить)",
         "take.ph": "Не торопитесь... или нажмите «Говорить» (Enter — отправить)",
-        "uh": "Помощь стоит того, чтобы к ней потянуться прямо сейчас. {988}, или {911}, если есть непосредственная опасность. Я остаюсь здесь, с вами.",
+        "uh": "Кризисный консультант может быть с вами прямо сейчас. {meet} Ещё один путь: {988} или {911}, если есть непосредственная опасность. Я остаюсь здесь, с вами.", "uh.meet": "Встретиться сейчас",
         "uh.988": "Позвонить или написать 988",
         "uh.911n": "911"
       },
@@ -8102,13 +8105,13 @@ PUBLIC_PAGE = """
         "zn.rain": "Дощ по листю",
         "zn.mist": "Ранковий туман",
         "zn.night": "Нічні цвіркуни",
-        "s988": "Ви не самі. Якщо потрібна негайна підтримка, ви будь-коли можете звернутися до Лінії 988 — зателефонуйте або напишіть 988. Я залишаюся тут, з вами.",
+        "s988": "Ви не самі. Консультант, навчений кризової допомоги, може приєднатися до вас просто зараз, тут. 988 теж є будь-коли — дзвінком або повідомленням. Я залишаюся тут, поруч із вами.", "s988.meet": "Зустрітися з кризовим консультантом зараз",
         "empty": "Я поки нічого не розчув — не поспішайте і поділіться, коли будете готові.",
         "interrupted": "Зв'язок на мить перервався — будь ласка, скажіть це ще раз.",
         "lg.based": "З огляду на те, чим ви поділилися, ось що варто знати про {issue}:",
         "lg.rights": "Ваші права",
-        "lg.ask": "Запитання юристу",
-        "lg.free": "Де отримати безкоштовну юридичну допомогу",
+        "lg.ask": "Що захоче знати юрист, який до вас приєднається",
+        "lg.free": "Якщо зараз жоден юрист не на звʼязку", "lg.now": "Поговорити з юристом зараз",
         "lg.steps": "Кроки, які можна зробити просто зараз",
         "wh.connect": "З'єднати зараз",
         "wh.norush": "коли будете готові — без поспіху",
@@ -8116,7 +8119,7 @@ PUBLIC_PAGE = """
         "reply": "Відповісти",
         "listen.ph": "Я слухаю... (Enter — надіслати)",
         "take.ph": "Не поспішайте... або натисніть «Говорити» (Enter — надіслати)",
-        "uh": "Допомога варта того, щоб потягнутися до неї просто зараз. {988}, або {911}, якщо є безпосередня небезпека. Я залишаюся тут, з вами.",
+        "uh": "Консультант, навчений кризової допомоги, може бути з вами просто зараз. {meet} Ви також можете зателефонувати або написати на {988} чи зателефонувати {911}, якщо є безпосередня небезпека. Я залишаюся тут, поруч із вами.", "uh.meet": "Зустрітися зараз",
         "uh.988": "Зателефонувати або написати 988",
         "uh.911n": "911"
       },
@@ -8191,13 +8194,13 @@ PUBLIC_PAGE = """
         "zn.rain": "Kiša po lišću",
         "zn.mist": "Jutarnja magla",
         "zn.night": "Noćni cvrčci",
-        "s988": "Niste sami. Ako vam treba hitna podrška, u bilo kojem trenutku možete se obratiti Liniji 988 — nazovite ili pošaljite poruku na 988. Ostajem ovdje, s vama.",
+        "s988": "Niste sami. Krizni savjetnik vam se može pridružiti upravo sada, ovdje. 988 je također tu u bilo kojem trenutku, pozivom ili porukom. Ostajem ovdje, s vama.", "s988.meet": "Poveži me s kriznim savjetnikom sada",
         "empty": "Još ništa nisam čuo — ne žurite i podijelite kad budete spremni.",
         "interrupted": "Veza se na trenutak prekinula — molim vas, recite to ponovo.",
         "lg.based": "Na osnovu onoga što ste podijelili, evo šta je korisno znati o temi {issue}:",
         "lg.rights": "Vaša prava",
-        "lg.ask": "Pitanja za advokata",
-        "lg.free": "Gdje dobiti besplatnu pravnu pomoć",
+        "lg.ask": "Šta će advokat koji vam se pridruži željeti znati",
+        "lg.free": "Ako trenutno nijedan advokat nije dežuran", "lg.now": "Razgovaraj s advokatom sada",
         "lg.steps": "Koraci koje možete preduzeti odmah",
         "wh.connect": "Poveži sada",
         "wh.norush": "kad budete spremni — bez žurbe",
@@ -8205,7 +8208,7 @@ PUBLIC_PAGE = """
         "reply": "Odgovori",
         "listen.ph": "Slušam... (Enter za slanje)",
         "take.ph": "Ne žurite... ili pritisnite „Govori“ (Enter za slanje)",
-        "uh": "Pomoć vrijedi potražiti upravo sada. {988}, ili {911} ako postoji neposredna opasnost. Ostajem ovdje, s vama.",
+        "uh": "Krizni savjetnik može biti uz vas upravo sada. {meet} Možete i nazvati ili poslati poruku na {988}, ili nazvati {911} ako postoji neposredna opasnost. Ostajem ovdje, s vama.", "uh.meet": "Poveži me sada",
         "uh.988": "Nazovi ili pošalji poruku na 988",
         "uh.911n": "911"
       }
@@ -10596,10 +10599,11 @@ function ilShowInstant988(){
     d.id = 'instant-988';
     d.style.cssText = 'background:#fff4ef;border:1px solid #cfe0d9;border-radius:14px;padding:15px;color:#1d4a44;font-size:15px;margin:12px 0;line-height:1.55;';
     d.innerHTML = '<b>You matter, and help is here right now.</b><br>'
-      + (_ilux('s988') || 'If you need immediate support, you can reach the 988 Suicide and Crisis Lifeline anytime by calling or texting 988. I am staying right here with you.')
+      + (_ilux('s988') || 'You are not alone. A crisis counselor can join you right now, here. 988 is also there any time, by call or text. I am staying right here with you.')
       + '<div style="margin-top:11px;">'
-      + '<a href="tel:988" style="display:inline-block;background:#6c4bd8;color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px 6px 3px 0;">Call 988 now</a>'
-      + '<a href="sms:988" style="display:inline-block;background:#fff;color:#6c4bd8;border:1px solid #cfe0d9;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px;">Text 988</a>'
+      + '<a href="/handoff/clinical?pick=crisis_counselor" target="_blank" rel="noopener" style="display:inline-block;background:#1f5f57;color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px 6px 3px 0;">' + escapeHtml(_ilux('s988.meet') || 'Meet a crisis counselor now') + '</a>'
+      + '<a href="tel:988" style="display:inline-block;background:#6c4bd8;color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px 6px 3px 0;">' + escapeHtml(_ilux('cr.h.call') || 'Call 988 now') + '</a>'
+      + '<a href="sms:988" style="display:inline-block;background:#fff;color:#6c4bd8;border:1px solid #cfe0d9;border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:3px;">' + escapeHtml(_ilux('cr.h.text') || 'Text 988') + '</a>'
       + '</div>';
     thread.appendChild(d);
     try { if (nearBottom(document.body)) window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'}); } catch(e){}
@@ -13596,7 +13600,7 @@ var ilCreate = (function(){
     "cr.rest.a": "We made music together for a while. Let's rest the song maker now.",
     "cr.rest.ask": "I would love for you to talk with someone who can be with you right now.",
     "cr.rest.saved": "Your songs are saved on this device. Song making will be ready again after a rest.",
-    "cr.h.call": "Call 988 now", "cr.h.text": "Text 988", "cr.h.chat": "Chat with 988 online", "cr.h.trust": "Text someone I trust",
+    "cr.h.meet": "Meet a counselor now", "cr.h.call": "Call 988 now", "cr.h.text": "Text 988", "cr.h.chat": "Chat with 988 online", "cr.h.trust": "Text someone I trust",
     "cr.h.trust.body": "Can you talk for a few minutes? I could use someone right now.",
     "cr.h.talk": "Keep talking with InnerLight", "cr.h.keep": "Keep making music",
     "cr.h.what": "What happens when I reach out to 988?",
@@ -13821,6 +13825,7 @@ var ilCreate = (function(){
     c.appendChild(el('p', 'cr-card-ask', t(isRest ? 'cr.rest.ask' : (isAsk ? 'cr.c1.ask' : 'cr.c' + card.level + '.ask'))));
     if (card.level === 3 || isRest) c.appendChild(el('p', 'cr-card-words', t('cr.c3.words')));
     var row = el('div', 'cr-help');
+    var meet = el('a', 'cr-hbtn cr-call', '🤝  ' + t('cr.h.meet')); meet.href = '/handoff/clinical?pick=crisis_counselor'; meet.target = '_blank'; meet.rel = 'noopener'; meet.onclick = function(){ choose('meet'); }; row.appendChild(meet);
     var call = el('a', 'cr-hbtn cr-call', '📞  ' + t('cr.h.call')); call.href = 'tel:988'; call.onclick = function(){ choose('call'); }; row.appendChild(call);
     var txt = el('a', 'cr-hbtn', '💬  ' + t('cr.h.text')); txt.href = 'sms:988'; txt.onclick = function(){ choose('text'); }; row.appendChild(txt);
     row.appendChild(btn('cr-hbtn', '🌐  ' + t('cr.h.chat'), function(){ choose('chat'); }));
@@ -14953,6 +14958,7 @@ function revealUrgentHelp(data){
   if(risk === 'critical' || risk === 'high'){
     box.style.display = 'block';
     var _t = _ilux('uh');
+    _t = _t.replace('{meet}', '<a href="/handoff/clinical?pick=crisis_counselor" target="_blank" rel="noopener" style="color:#1f5f57;font-weight:700;text-decoration:underline;">'+_ilux('uh.meet')+'</a>');
     _t = _t.replace('{988}', '<a href="tel:988" style="color:#b3322e;text-decoration:underline;">'+_ilux('uh.988')+'</a>')
            .replace('{911}', '<a href="tel:911" style="color:#b3322e;text-decoration:underline;">'+_ilux('uh.911n')+'</a>');
     box.innerHTML = _t;
@@ -15231,6 +15237,7 @@ function appendLegalGuidance(thread, lg) {
   const steps = (lg.steps_you_can_take_now || []).slice(0,3).map(s => '<li style="margin:4px 0;">' + escapeHtml(s) + '</li>').join('');
   el.innerHTML = `
     <p style="font-size:15px;color:#1d4a44;font-weight:600;margin:0 0 8px;">${_ilux('lg.based').replace('{issue}', escapeHtml(lg.issue_detected))}</p>
+    <p style="margin:6px 0 10px;"><a href="/handoff/legal" target="_blank" rel="noopener" style="display:inline-block;background:#1f5f57;color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;text-decoration:none;">${escapeHtml(_ilux('lg.now'))}</a></p>
     <details style="margin:8px 0;" open>
       <summary style="font-size:13px;font-weight:600;color:#1f5f57;cursor:pointer;">${_ilux('lg.rights')}</summary>
       <ul style="font-size:14px;color:#1d4a44;padding-left:20px;margin:6px 0;">${rights}</ul>
@@ -15299,7 +15306,7 @@ function appendHandoff(thread, handoff, data) {
   }
   addBtn(primary, primaryStyle);
   addBtn(secondary, secondaryStyle);
-  addBtn(handoff.actions && handoff.actions.tertiary, secondaryStyle);
+  addBtn((handoff.bridge && handoff.bridge.tertiary) || (handoff.actions && handoff.actions.tertiary), secondaryStyle);
   // Tier-2 seam: appears only when the exigent engine is active AND a
   // provider is configured (window._exigentReady from /api/exigent/status).
   if (window._exigentReady && handoff.type === 'crisis') {
@@ -15398,8 +15405,10 @@ function performBridgeAction(action, value) {
       break;
     case 'request_video': window.open('/telehealth/intake', '_blank'); break;
     case 'schedule': window.open('/telehealth/intake', '_blank'); break;
+    /* Dec 25 2026: straight to a live professional, with no middle person */
+    case 'meet_crisis': window.open('/handoff/clinical?pick=crisis_counselor', '_blank'); break;
+    case 'talk_attorney': window.open('/handoff/legal', '_blank'); break;
     case 'match_attorney': ilOpenDest('legal_aid', 'https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help'); break;
-    case 'operator_monitor': /* operator already alerted via backend */ break;
     default: break;
   }
 }
@@ -16067,7 +16076,7 @@ CLINICAL_HANDOFF_PAGE = r"""
     <div id="pro-choices">
         <div id="pro-suggestion" style="display:none;background:#f5f6ff;border:1px solid #dcdcff;border-radius:12px;padding:12px 15px;font-size:13.5px;color:#3b2a8a;margin-bottom:12px;"></div>
         <button type="button" class="pro-btn" data-role="crisis_counselor" data-pro="Crisis-trained counselor" onclick="pickPro(this)"><b>Crisis-trained counselor</b><span>Immediate emotional support for this moment. Not a prescriber.</span></button>
-        <button type="button" class="pro-btn" data-role="therapist" data-pro="Therapist / licensed counselor" onclick="pickPro(this)"><b>Therapist / licensed counselor</b><span>Talk-based support and ongoing coping work.</span></button>
+        <button type="button" class="pro-btn" data-role="therapist" data-pro="Therapist / licensed counselor" onclick="pickPro(this)"><b>Therapist / licensed counselor</b><span>Talk-based support, right now, for what you&rsquo;re carrying.</span></button>
         <button type="button" class="pro-btn" data-role="psychiatrist" data-pro="Psychiatrist" onclick="pickPro(this)"><b>Psychiatrist</b><span>A medical doctor who can evaluate symptoms and, where appropriate, manage medication.</span></button>
         <button type="button" class="pro-btn" data-role="nurse_practitioner" data-pro="Nurse practitioner" onclick="pickPro(this)"><b>Nurse practitioner</b><span>Can assess symptoms and, in many states, manage medication.</span></button>
       </div>
@@ -16410,7 +16419,7 @@ LEGAL_HANDOFF_PAGE = r"""
   <main>
     <section class="panel who" id="state-panel">
       <h2>First &mdash; what state are you in? Legal help is different in every state</h2>
-      <p>The law in New York is not the law in California. So we don't want to hand you another state's rules. Tell us your state and we'll point you to help for where you actually are.</p>
+      <p>The law in New York is not the law in California. So we don't want to hand you another state's rules. Tell us your state, so the attorney who joins you knows which state&rsquo;s law applies.</p>
       <label for="state-select">Your state</label>
       <select id="state-select" style="width:100%;max-width:360px;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;">
         <option value="">Select your state&hellip;</option>
@@ -16418,8 +16427,13 @@ LEGAL_HANDOFF_PAGE = r"""
       <div id="state-help" style="margin-top:14px;"></div>
     </section>
 
+    <section class="panel who" id="choose-section">
+      <h2>Choose who you want to reach</h2>
+      <p>When you're ready for a person, you pick. Your summary goes only where you choose, only when you press send.</p>
+    </section>
+
     <section class="panel who">
-      <h2>Self-help &amp; civic resources &mdash; free, trusted, available right now</h2>
+      <h2>If no attorney is on call right now: free legal information</h2>
       <p>These are established, free legal-information sources. They explain your rights and the process in plain language. They are information, <b>not</b> legal advice &mdash; only a lawyer can advise on your specific case &mdash; but they are a strong, fast place to start understanding where you stand.</p>
       <div class="reslib">
         <a class="res" href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" target="_blank" rel="noopener"><b>Get Legal Help &mdash; LSC.gov</b><span>The federal Legal Services Corporation&rsquo;s door to free legal aid by state and topic.</span></a>
@@ -16432,7 +16446,7 @@ LEGAL_HANDOFF_PAGE = r"""
     </section>
 
     <section class="panel who">
-      <h2>Law-school legal knowledge &amp; clinics &mdash; authoritative and free</h2>
+      <h2>If no attorney is on call right now: law-school clinics</h2>
       <p>Law schools publish some of the clearest legal explanations available, and many run <b>free legal clinics</b> that represent low-income people directly. These broaden and cross-check the understanding of your rights &mdash; different schools sometimes explain or expand the same issue in ways that help.</p>
       <p id="clinic-note" style="font-size:13px;color:var(--legal);font-weight:700;margin:6px 0 0;">Pick your state at the top of this page and your state's law-school clinic appears here.</p>
       <div id="state-clinic" style="margin:10px 0;"></div>
@@ -16440,11 +16454,6 @@ LEGAL_HANDOFF_PAGE = r"""
         <a class="res" href="https://www.law.cornell.edu/wex" target="_blank" rel="noopener"><b>Cornell Law &mdash; Wex</b><span>Free, plain-language legal encyclopedia from Cornell Law School &mdash; explains the law for any state.</span></a>
       </div>
       <p style="font-size:12.5px;color:#6b75a8;">Clinics accept clients by their own eligibility rules (often income-based and by region). Even when a clinic can't take your case, its public guides and Know-Your-Rights materials are free to read. Every state's flagship law-school clinic is listed &mdash; choose your state above.</p>
-    </section>
-
-    <section class="panel who" id="choose-section">
-      <h2>Choose who you want to reach</h2>
-      <p>When you're ready for a person, you pick. Your summary goes only where you choose, only when you press send.</p>
     </section>
 
     <section class="panel">
@@ -17132,8 +17141,8 @@ def _page_needs_work(lg, key):
 # to respect rate limits; every result flows through the same QE judge and
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
-_WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v5", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v71", "contact-v3", "faq-v4", "terms-v2")
+_WARM_PAGES = ("about-v7", "how-it-works-v5", "stories-v5", "resources-v4", "research-v6",
+               "safety-v4", "privacy", "updates-v72", "contact-v3", "faq-v5", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -17146,8 +17155,8 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "about-v4": "/about", "about-v5": "/about", "about-v6": "/about", "how-it-works-v4": "/how-it-works", "faq-v4": "/faq",
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
-               "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates", "updates-v65": "/updates", "updates-v66": "/updates", "updates-v68": "/updates", "updates-v69": "/updates", "updates-v70": "/updates", "updates-v71": "/updates"}
+               "research-v5": "/research", "research-v6": "/research", "about-v7": "/about", "how-it-works-v5": "/how-it-works", "faq-v5": "/faq", "safety-v4": "/safety", "resources-v4": "/resources", "updates-v6": "/updates",
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates", "updates-v65": "/updates", "updates-v66": "/updates", "updates-v68": "/updates", "updates-v69": "/updates", "updates-v70": "/updates", "updates-v71": "/updates", "updates-v72": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -17669,7 +17678,7 @@ def page_about():
 
     <p style="font-size:14px;color:#74624d;">Credit where credit is due: those words began as the mantra of professional wrestler Bret &ldquo;The Hitman&rdquo; Hart, <em>the best there is, the best there was, the best there ever will be</em>. In our founder&rsquo;s family they became a call-and-response, and the ending changed from &ldquo;will be&rdquo; to &ldquo;could be&rdquo;: from a champion&rsquo;s declaration to a door held open. We honor the man who said it first.</p>
 
-    <p>Across the country, that stretch of time is measured in waitlists, transfers, and hold music. When someone is in crisis, help usually does exist: a clinician, a counselor, a legal-aid office, a crisis line. But reaching it means finding your way through hospitals, insurance, county agencies, schools, and courts, often during the hardest hours of a person&rsquo;s life. Between &ldquo;I need help&rdquo; and &ldquo;help has arrived,&rdquo; people wait, and too often they wait alone. National crisis systems themselves report answer and dispatch times measured in many minutes to hours, and mobile crisis and appointment waits run far longer. InnerLight was built for exactly that interval: to keep you company and steady while a bridge to the right human help is built.</p>
+    <p>Across the country, that stretch of time is measured in waitlists, transfers, and hold music. When someone is in crisis, help usually does exist: a clinician, a counselor, a legal-aid office, a crisis line. But reaching it means finding your way through hospitals, insurance, county agencies, schools, and courts, often during the hardest hours of a person&rsquo;s life. Between &ldquo;I need help&rdquo; and &ldquo;help has arrived,&rdquo; people wait, and too often they wait alone. National crisis systems themselves report answer and dispatch times measured in many minutes to hours, and mobile crisis and appointment waits run far longer. InnerLight was built for exactly that interval: to keep you company and steady, and to connect you, right then, with a live professional.</p>
 
     <h2>The gap we target, precisely</h2>
     <p>We are deliberately focused. InnerLight is not therapy, not a diagnosis, and not a replacement for a clinician, a lawyer, or a crisis counselor. It is a <strong>survive-the-wait companion</strong> for the acute interval, the minutes to hours when a person has decided to seek help but has not yet reached a human. It has two jobs: to <strong>help you settle</strong>, and to <strong>shorten the distance to the right human help</strong>, with your consent at every step. We measure success by your connection to a human, not by time spent in the app.</p>
@@ -17680,7 +17689,7 @@ def page_about():
       <li><strong>Adaptive calming sound</strong> built on the music-therapy <em>Iso-Principle</em>: meet a person&rsquo;s current state, then gently guide the music toward calm.</li>
       <li><strong>A contactless heart-rate reading</strong> from an ordinary webcam (remote photoplethysmography, which reads the pulse from tiny color changes in the skin). It is worked out entirely on the person&rsquo;s own device, so the sound and support can respond to how the body is actually doing.</li>
       <li><strong>A warm, plain-language conversation</strong> that listens for what a person means, reflects it back, and asks one gentle question at a time, never a wall of forms. Every reply is checked on its way out, and one that names a condition or gives medical or legal instructions is rewritten or replaced.</li>
-      <li><strong>A consented bridge to human help</strong>: crisis lines, mobile crisis teams, telehealth, legal aid, and, in emergencies, 988/911. Any shared summary is reviewed and controlled by the person first, and nothing you share is shown to a provider without your permission.</li>
+      <li><strong>A direct, consented connection to a live professional</strong>: a counselor, therapist, psychiatric care or an attorney, in a private room, right then. 988, 911 and 211 only when no one is free. Any shared summary is reviewed and controlled by the person first, and nothing you share is shown to a provider without your permission.</li>
     </ul>
     <details class="tech"><summary><b>A little more technical detail</b></summary>
     <ul>
@@ -17729,7 +17738,7 @@ def page_about():
       <p style="margin:0;">InnerLight does not diagnose, prescribe, or practice medicine or law. It is a place to be heard and steadied, and a bridge to the right human help, never a replacement for it. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("About", inner, "about-v6")
+    return _info_page("About", inner, "about-v7")
 
 
 
@@ -18061,7 +18070,7 @@ def page_faq():
     <h1>Frequently asked questions</h1>
 
     <h2>What is InnerLight?</h2>
-    <p>InnerLight is a companion for the hardest wait there is: the time between reaching out for help and human help actually arriving. It talks with you, helps you steady yourself, and walks you to the right human: a crisis counselor, a professional, legal aid, or the people who love you. It was built by a founder who spent years watching that gap swallow people, and it exists to close it.</p>
+    <p>InnerLight is a companion for the hardest wait there is: the time between reaching out for help and human help actually arriving. It talks with you, helps you steady yourself, and connects you directly, right then, to a live professional: a crisis-trained counselor, a therapist, a psychiatrist or psychiatric nurse practitioner, or an attorney. It was built by a founder who spent years watching that gap swallow people, and it exists to close it.</p>
 
     <h2>Is InnerLight a therapist, doctor, or lawyer?</h2>
     <p>No, and it will never pretend to be. InnerLight never diagnoses, never prescribes, and never gives legal advice. It gives you honest information, real company through the wait, and a direct path to licensed humans. That line is written into its founding principles and enforced in its code: every reply is checked before you see it, and one that names a condition or gives a medical or legal instruction is rewritten or replaced.</p>
@@ -18077,7 +18086,7 @@ def page_faq():
 
     <h2>Will InnerLight call the police or 911 on me?</h2>
     <p>Here is the honest, complete answer. InnerLight does not silently report ordinary conversations to anyone, and sharing a summary with a counselor happens only with your consent. And because honesty matters more than comfort, there are real limits, and we will not pretend otherwise:</p>
-    <p><b>If you tell us you have harmed someone, or that you intend to harm yourself or someone else, we will not act as if we didn&rsquo;t hear it.</b> InnerLight will immediately and actively work to connect you with human help (988, 911, chat, a live monitor), and we follow the law. Licensed professionals you are connected to (counselors, clinicians, and our human monitors where they are licensed) carry their own legal duties in most states to act on credible threats of serious harm to an identifiable person; these are the duty-to-warn laws that bind clinicians nationwide, varying by state. Federal law separately requires any online service to report child sexual abuse material. That duty is absolute, and we honor it completely. And like every company, we comply with valid court orders. Saved conversations are stored only in locked form, InnerLight has no tool for opening them, and we work to keep what could ever be produced to a minimum.</p>
+    <p><b>If you tell us you have harmed someone, or that you intend to harm yourself or someone else, we will not act as if we didn&rsquo;t hear it.</b> InnerLight will immediately offer to connect you, right then, with a live crisis-trained counselor in a private room, keeps 988 and 911 on the screen, and follows the law. Licensed professionals you are connected to (counselors and clinicians) carry their own legal duties in most states to act on credible threats of serious harm to an identifiable person; these are the duty-to-warn laws that bind clinicians nationwide, varying by state. Federal law separately requires any online service to report child sexual abuse material. That duty is absolute, and we honor it completely. And like every company, we comply with valid court orders. Saved conversations are stored only in locked form, InnerLight has no tool for opening them, and we work to keep what could ever be produced to a minimum.</p>
     <p>What we will never do: sell your words, report you for being in pain, or punish you for asking for help. Being in crisis is not a crime, and coming here will never be treated like one. The full step-by-step protocol is public on the <a href="/safety">Safety page</a>.</p>
 
     <h2>Do I have to use my camera or microphone?</h2>
@@ -18098,11 +18107,11 @@ def page_faq():
     <h2>What if a service it sends me to is down?</h2>
     <p>Every critical handoff has a chain of ways in. Before you are sent anywhere, the system checks that the door actually opens right now; a telehealth card, for example, appears only when a provider is on call at that moment. If a website is having an outage, the next verified door takes over automatically. You will never be handed a dead link on purpose, and if you ever find one, it gets repaired and the chain gets deeper.</p>
 
-    <h2>What if the provider I&rsquo;m connected to can&rsquo;t see me for weeks?</h2>
-    <p>Then the wait has not ended; it has just moved, and InnerLight does not consider that a resolution. Every provider in the network declares an honest access tier (within 24 hours, within 72 hours, within a week, or longer), the fastest real door is shown first, and 72 hours is the standard we hold the network to. If your next human appointment is more than 72 hours away, InnerLight stays your companion in the meantime, with check-ins, holding, activities, and every crisis door, until the human is actually in the room. It will also offer to help you find a faster door while you keep the appointment you have. Research is clear that long waits deepen symptoms and cause people to fall through; we refuse to let a date on a calendar be your only support.</p>
+    <h2>Will I have to wait for an appointment?</h2>
+    <p>No. InnerLight rings every checked professional of that kind who is on call right now, and the first to accept meets you in a private room right then. If no one answers in 2 minutes, you are offered another kind of professional who is on call. If no one is on call, you are shown 988, 911 and 211.</p>
 
     <h2>How does &ldquo;Nearby help&rdquo; work?</h2>
-    <p>Type a city or ZIP and InnerLight lists licensed mental-health facilities near you from the federal FindTreatment.gov directory. Tap any facility to call it in one touch, open its own website, get directions to its exact location, and see what it offers, including whether it accepts Medicaid or a sliding scale, which languages it serves, and whether it has emergency mental-health services. Hours are not in the federal record, so we always suggest confirming by phone; providers who see themselves listed are welcome to send us their hours and details.</p>
+    <p>Nearby help is a backup for when no professional is on call or you want a place near you. Type a city or ZIP and InnerLight lists licensed mental-health facilities near you from the federal FindTreatment.gov directory. Tap any facility to call it in one touch, open its own website, get directions to its exact location, and see what it offers, including whether it accepts Medicaid or a sliding scale, which languages it serves, and whether it has emergency mental-health services. Hours are not in the federal record, so we always suggest confirming by phone; providers who see themselves listed are welcome to send us their hours and details.</p>
 
     <h2>Do I need to install an app?</h2>
     <p>Never, and there is no account to create either. InnerLight runs in the browser you already have, and it will never require you to install or choose an app to reach help: 211 opens as a website, 988 can be reached by chat as well as by phone, and every door works from a plain tap.</p>
@@ -18122,7 +18131,7 @@ def page_faq():
     <h2>Something is broken or wrong. What do I do?</h2>
     <p>Please tell us, and it gets fixed. This project runs on a standing law: when a problem is found, it is repaired and the surrounding system is improved, right away. Every page footer has the contact path, and every report makes InnerLight safer for the next person.</p>
     """
-    return _info_page("Frequently Asked Questions", _fold_sections(inner), page_key="faq-v4")
+    return _info_page("Frequently Asked Questions", _fold_sections(inner), page_key="faq-v5")
 
 @app.route("/research")
 def page_research():
@@ -18255,7 +18264,7 @@ def page_research():
     <p class="cite">Grounding technique guidance in trauma and crisis intervention practice: proprioceptive discharge (isometric push), and the state-matching principle that cognitive tasks (categories, serial subtraction) suit rumination while somatic tools suit hyperarousal (Porges 2011, Polyvagal Theory, for the vagal mechanism).</p>
 
     <h2>15. Continuity of care &mdash; the wait does not end at the handoff</h2>
-    <p>Reaching a provider whose next opening is weeks away moves a person&rsquo;s wait rather than ending it. The evidence is unambiguous that this matters: longer waitlist lags sharply reduce the chance the first appointment ever happens, prolonged waits are associated with worsening symptoms and higher mortality, and symptoms do not usually dissipate on their own. Maintained contact during the wait is the recognized hallmark of mature programs. InnerLight therefore requires every provider to declare an honest access tier, routes to the fastest real door first, holds itself to a 72-hour network standard, and remains a person&rsquo;s companion during any interim longer than that &mdash; check-ins, activities, and every crisis door &mdash; until the human is actually in the room.</p>
+    <p>Reaching a provider whose next opening is weeks away moves a person&rsquo;s wait rather than ending it. The evidence is unambiguous that this matters: longer waitlist lags sharply reduce the chance the first appointment ever happens, prolonged waits are associated with worsening symptoms and higher mortality, and symptoms do not usually dissipate on their own. Maintained contact during the wait is the recognized hallmark of mature programs. InnerLight ends the wait instead of moving it: a request rings only professionals who are on call right now, and the first to accept meets the person in a private room right then.</p>
     <p class="cite">Gallucci G., Swartz W., Hackerman F. (2005). Impact of the wait for an initial appointment on the rate of kept appointments at a mental health center. <em>Psychiatric Services</em>, 56(3), 344&ndash;346 &mdash; longer waits sharply increased first-appointment no-shows.</p>
     <p class="cite">Systematic review, <em>JMIR</em> (2024): digital interventions during psychotherapy waiting lists &mdash; documents wait-associated symptom worsening, quality-of-life decline, and increased mortality; symptoms do not dissipate with time.</p>
     <p class="cite">Carter O., et al. (2012). Increased wait-list time predicts dropout from outpatient CBT. <em>Behaviour Research and Therapy</em>, 50(7&ndash;8), 487&ndash;492.</p>
@@ -18282,7 +18291,7 @@ def page_research():
 
     <p style="margin-top:20px;font-size:13px;color:#8aa;">Citations above reference published, peer-reviewed literature supporting the <em>principles</em> InnerLight applies. They do not constitute evidence that InnerLight itself is effective; that evaluation is ongoing. Full reference details are available on request.</p>
     """
-    return _info_page("Research &amp; Methods", inner, "research-v5")
+    return _info_page("Research &amp; Methods", inner, "research-v6")
 
 
 @app.route("/how-it-works")
@@ -18305,7 +18314,7 @@ def page_how():
     <h3>3. You are met where you are</h3>
     <p>Using what you tell us, and the breathing guide if you like, the sound shifts to meet the moment and then eases toward calm. We do <strong>not</strong> use your heart rate to judge how you feel; beats per minute is an ambiguous signal, and we would rather listen to you. The aim is to help you feel heard and steadier while you wait.</p>
     <h3>4. A bridge to real help, only with your consent</h3>
-    <p>When it would help, InnerLight can connect you to real people: a crisis line, a mobile crisis team, a telehealth provider, legal aid, and in urgent moments the right emergency help. Nothing you share is shown to a provider without your permission. If you choose to share a summary, <strong>you</strong> review and control it first; the sharing box starts unticked, and left that way, no summary goes.</p>
+    <p>When you want a person, InnerLight connects you directly, right then, to the live professional you choose: a crisis-trained counselor, a therapist, a psychiatrist or psychiatric nurse practitioner, or an attorney. They have already read what you chose to share. If no one is free, you are shown 988, 911 and 211. Nothing you share is shown to a provider without your permission. If you choose to share a summary, <strong>you</strong> review and control it first; the sharing box starts unticked, and left that way, no summary goes.</p>
 
     <h2>System one: the sound</h2>
     <p><strong>In plain terms:</strong> InnerLight&rsquo;s sound is built on a music-therapy method called the <em>Iso-Principle</em>. Instead of jumping to the calmest music, which can feel like being told to &ldquo;just relax,&rdquo; it starts with sound that <em>matches</em> where you are, so you feel met, then gradually eases toward calm and carries you with it. The music moves between prepared &ldquo;lanes&rdquo; that differ in energy, tempo, and fullness.</p>
@@ -18361,10 +18370,10 @@ def page_how():
     <p>More on data handling is on the <a href="/privacy">Your privacy</a> page, and our crisis protocol is on the <a href="/safety">Safety</a> page.</p>
 
     <div class="soft">
-      <p style="margin:0;">InnerLight is a companion for the wait and a bridge to care. It does not diagnose or treat, and it is not a substitute for professional or emergency help. If you are in immediate danger, call or text 988, or call 911.</p>
+      <p style="margin:0;">InnerLight is a companion for the wait and a direct connection to a live professional. It does not diagnose or treat, and it is not a substitute for professional or emergency help. If you are in immediate danger, call or text 988, or call 911.</p>
     </div>
     """
-    return _info_page("How it works", inner, "how-it-works-v4")
+    return _info_page("How it works", inner, "how-it-works-v5")
 
 
 @app.route("/privacy")
@@ -18488,9 +18497,8 @@ def page_safety():
     be in immediate danger. When it recognizes those signs, it follows one protocol, every time:</p>
     <p><strong>1. It stops its questions.</strong> The moment danger signs appear, InnerLight sets aside whatever else
     was happening in the conversation.</p>
-    <p><strong>2. It puts real human help first.</strong> It tells you, clearly and right away, about the
-    <strong>988 Suicide &amp; Crisis Lifeline</strong> (call or text 988, free, 24/7), and it stays with
-    you while you reach out. The 988 button is also always on the screen, in every session, for every person.</p>
+    <p><strong>2. It puts real human help first.</strong> It offers, right away, to connect you with a live crisis-trained counselor in a private room, and shows the
+    <strong>988 Suicide &amp; Crisis Lifeline</strong> (call or text 988, free, 24/7) on the same screen. The 988 button is also always on the screen, in every session, for every person.</p>
     <p><strong>3. It never blocks, argues, or dead-ends.</strong> InnerLight never says &ldquo;no&rdquo; to a person in pain, never
     lectures, and never ends the conversation on someone in distress. If you decline the crisis line, it stays with
     you and gently offers again.</p>
@@ -18533,7 +18541,7 @@ def page_safety():
       you and human help.</p>
     </div>
     """
-    return _info_page("Safety & crisis protocol", inner, "safety-v3")
+    return _info_page("Safety & crisis protocol", inner, "safety-v4")
 
 
 @app.route("/resources")
@@ -18545,12 +18553,12 @@ def page_resources():
     human help is the whole point of InnerLight (Immutable Principle 1)."""
     inner = """
     <h1>Real help, by need</h1>
-    <p class="lead">InnerLight exists to get you to real people. Here is a plain list of established services: who they are, what they actually do, and how to reach them. All are free or low-cost unless noted. Take whatever is useful, at whatever pace feels right.</p>
+    <p class="lead">InnerLight exists to get you to real people. The fastest way to a real person is right here: tap <a href="/handoff/clinical">Talk to a person now</a>, and a live professional meets you in a private room. The services below are a backup, for when no one is on call. All are free or low-cost unless noted.</p>
 
     <div class="soft"><p style="margin:0;">We list these because getting people to real human help is the whole point of InnerLight. None of these organizations pays to be here, and we are not affiliated with any of them. InnerLight&rsquo;s founding rules forbid it to invent a phone number or a service, so every number here belongs to an established national service. Numbers can change, though, and each organization&rsquo;s own website is always the surest path.</p></div>
 
     <h2>If you are in danger right now</h2>
-    <p>If this is a hard moment, you are welcome to reach out to any of these right now.</p>
+    <p>If this is a hard moment, tap <a href="/handoff/clinical?pick=crisis_counselor">Talk to a person now</a> first. If no one is free, these lines answer 24/7.</p>
     <div class="card">
       <h3 style="margin-top:0;">988 Suicide &amp; Crisis Lifeline</h3>
       <p style="margin-bottom:0;">Trained crisis counselors who will talk with anyone in suicidal crisis or overwhelming distress &mdash; free, confidential, 24/7. <strong>Call or text 988</strong>, or chat at <a href="https://988lifeline.org" rel="noopener">988lifeline.org</a>. If a life is in immediate danger, call <strong>911</strong>.</p>
@@ -18583,6 +18591,7 @@ def page_resources():
     </div>
 
     <h2>Housing &amp; eviction</h2>
+    <p class="lead" style="font-size:15px;"><b>Want an attorney now?</b> Tap <a href="/handoff/legal">Talk to an attorney</a>, and a checked attorney on call meets you right then. These offices are a backup.</p>
     <div class="card">
       <h3 style="margin-top:0;">211</h3>
       <p style="margin-bottom:0;">A nationwide line, run through United Way, that connects you with local help of nearly every kind &mdash; emergency shelter, rent and utility assistance, food, and more. <strong>Dial 211</strong>, or search at <a href="https://www.211.org" rel="noopener">211.org</a>.</p>
@@ -18597,6 +18606,7 @@ def page_resources():
     </div>
 
     <h2>Legal help</h2>
+    <p class="lead" style="font-size:15px;"><b>Want an attorney now?</b> Tap <a href="/handoff/legal">Talk to an attorney</a>, and a checked attorney on call meets you right then. These offices are a backup.</p>
     <div class="card">
       <h3 style="margin-top:0;">Legal aid &mdash; the LSC finder</h3>
       <p style="margin-bottom:0;">The Legal Services Corporation funds free civil legal aid offices across the country &mdash; help with eviction, benefits, family law, debt, and more for people with low incomes. Find your local office at <a href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" rel="noopener">lsc.gov</a>.</p>
@@ -18656,7 +18666,7 @@ def page_resources():
       <p style="margin:0;">If your need is not listed here, <strong>211</strong> is the best first call for almost anything local. A session with InnerLight can also help you find licensed mental-health care near you: type a city or ZIP, and it searches the federal FindTreatment.gov directory, the same source listed above. And always: if you are in immediate danger, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
     </div>
     """
-    return _info_page("Real help, by need", inner, "resources-v3")
+    return _info_page("Real help, by need", inner, "resources-v4")
 
 
 @app.route("/stories")
@@ -18962,7 +18972,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v71")
+    return _info_page("Building in the open", inner, "updates-v72")
 
 
 @app.route("/console")
@@ -19606,6 +19616,13 @@ CONNECT_VISIT_SCRIPT = r"""<script>
     };
   }
 })();
+// Dec 25 2026: a "Meet a crisis counselor now" button opens this page with that
+// professional already chosen (?pick=crisis_counselor). The person still sends.
+(function(){ try {
+  var m = /[?&]pick=([a-z_]+)/.exec(location.search || ''); if (!m) return;
+  var b = document.querySelector('.pro-btn[data-role="' + m[1] + '"]');
+  if (b && typeof pickPro === 'function') { pickPro(b); try { b.scrollIntoView({block:'center'}); } catch(e){} }
+} catch(e){} })();
 </script>"""
 
 

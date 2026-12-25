@@ -2702,6 +2702,13 @@
    "kind": "Design",
    "what": "The welcome page no longer opens on the same trees photo every time. Each visit opens on the next of the founder's own photos, dealt like a shuffled deck on the visitor's own device, so none repeats until all have been seen. While a person stays on the welcome page, the next photo fades in every 40 seconds with its own motion, and its nature sound follows it once sound is on. At the founder's word, the cricket sound is left off for now: the night photos carry a soft wind until the new nature sounds are ready. Night crickets can still be picked by hand in the sound choices. The story screen still opens on the same photo the person saw. With Reduce Motion on, one photo stays still. Rosemary in the mist stays out of the rotation.",
    "why": "The founder asked for random photos on the landing page, each carrying its own sound. That change had been held back with the new nature sounds, which are not ready yet, so the welcome page kept showing the trees photo."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Every way out of a hard moment now ends with a live person",
+   "kind": "Content",
+   "what": "Twenty-four places on the site that sent a person to a list, a later session or a call the next day were rewritten so each one ends with a live professional, right then. In the chat, the crisis card now opens with \"Meet a crisis counselor now\", which opens the care page with a crisis-trained counselor already chosen, and the legal card with \"Talk to an attorney now\". The \"Schedule a session for later\" and \"Save my questions for the attorney\" buttons are gone, and so is an unused button that named a live monitor. The About, How it works, FAQ, Safety, Real help and Research pages, the care page and the attorney page say plainly that InnerLight rings only professionals who are on call, the first to accept meets the person in a private room right then, and 988, 911 and 211 are shown when no one is free. The FAQ's two mentions of monitors are gone. The 988 box in the chat now shows its buttons in the person's own language. Every changed word was translated by hand into all 21 other languages shown on the site.",
+   "why": "InnerLight is a survive-the-wait program that connects people to real people right then, with no one in between and no homework for the person. 988, 911 and 211 stay in view as the fallback, as California's companion-chatbot law requires."
   }
  ]
 }

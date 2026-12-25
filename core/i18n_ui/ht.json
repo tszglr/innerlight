@@ -335,7 +335,8 @@
   "glink.updates": "Nouvèl",
   "glink.contact": "Kontak",
   "glink.faq": "Kesyon yo poze souvan",
-  "glink.terms": "Kondisyon"
+  "glink.terms": "Kondisyon",
+  "cr.h.meet": "Rankontre yon konseye kounye a"
  },
  "_IL_HO": {
   "Immediate safety support": "Sipò imedya pou sekirite ou",
@@ -372,7 +373,10 @@
   "@who:a disability rights attorney": "yon avoka pou dwa moun ki gen andikap",
   "@who:a consumer protection attorney": "yon avoka pou pwoteksyon konsomatè",
   "@who:a civil rights attorney": "yon avoka pou dwa sivil",
-  "@who:a qualified attorney": "yon avoka ki kalifye"
+  "@who:a qualified attorney": "yon avoka ki kalifye",
+  "Meet a crisis counselor now": "Rankontre yon konseye kriz kounye a",
+  "Talk to an attorney now": "Pale ak yon avoka kounye a",
+  "Want me to share what you've told me with the attorney who joins you, so you don't have to start over?": "Èske ou vle m pataje sa ou te di m ak avoka ki vin jwenn ou a, pou ou pa oblije rekòmanse?"
  },
  "_IL_UX": {
   "sam.q": "Kijan ou santi ou kounye a? (peze youn, oswa pa okipe m)",
@@ -445,13 +449,13 @@
   "zn.rain": "Lapli sou fèy yo",
   "zn.mist": "Bwouya maten",
   "zn.night": "Krikèt lannwit",
-  "s988": "Ou pa poukont ou. Si ou bezwen sipò kounye a menm, ou ka jwenn 988 Suicide and Crisis Lifeline nenpòt lè lè ou rele oswa voye tèks bay 988. M ap rete la a avè ou.",
+  "s988": "Ou pa poukont ou. Yon konseye kriz ka vin jwenn ou kounye a menm, isit la. 988 la tou nenpòt lè, pa apèl oswa pa tèks. M ap rete la a avè ou.",
   "empty": "Mwen poko resevwa anyen — pran tan ou, e pataje lè ou pare.",
   "interrupted": "Yon bagay koupe koneksyon an pou yon ti moman — tanpri di sa ankò.",
   "lg.based": "Dapre sa ou pataje, men sa li bon pou ou konnen sou {issue}:",
   "lg.rights": "Dwa ou",
-  "lg.ask": "Kesyon pou poze yon avoka",
-  "lg.free": "Ki kote pou jwenn èd legal gratis",
+  "lg.ask": "Sa avoka ki vin jwenn ou a ap vle konnen",
+  "lg.free": "Si pa gen okenn avoka ki disponib kounye a",
   "lg.steps": "Sa ou ka fè kounye a menm",
   "wh.connect": "Konekte kounye a",
   "wh.norush": "nenpòt lè ou pare — pa gen prese",
@@ -459,9 +463,12 @@
   "reply": "Reponn",
   "listen.ph": "M ap koute ou… (peze Antre pou voye)",
   "take.ph": "Pran tan ou… oswa peze Pale (peze Antre pou voye)",
-  "uh": "Li vo lapenn chèche èd kounye a. {988}, oswa {911} si gen danje kounye a menm. M ap rete la a avè ou.",
+  "uh": "Yon konseye kriz ka la avè ou kounye a menm. {meet} Ou ka fè sa tou: {988}, oswa {911} si gen danje kounye a menm. M ap rete la a avè ou.",
   "uh.988": "Rele oswa voye tèks bay 988",
-  "uh.911n": "911"
+  "uh.911n": "911",
+  "s988.meet": "Rankontre yon konseye kriz kounye a",
+  "lg.now": "Pale ak yon avoka kounye a",
+  "uh.meet": "Rankontre youn kounye a"
  },
  "GATE_GREETINGS": {
   "morning": "Ou rive jouk maten.|Sa pa t piti.|Repoze ou la a yon ti moman — mwen avè ou.",
