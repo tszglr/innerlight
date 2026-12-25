@@ -39,6 +39,11 @@ import vetting_checks
 import crisis_referrals
 import study_board
 import live_now
+import team_board
+import partner_board
+import music_board
+import demo_links
+import feedback_board
 from resolution_framework import (
     classify_handoff, build_context_card, generate_exit_message,
     get_resolution_tracker
@@ -17027,7 +17032,7 @@ def _page_needs_work(lg, key):
 # cache; repo-committed native-reviewed files still always win.
 _WARM_ORDER = ("sw", "am", "ha", "ru", "uk", "bs", "hi", "pa", "bn", "tl", "to", "es", "zh")
 _WARM_PAGES = ("about-v6", "how-it-works-v4", "stories-v5", "resources-v3", "research-v5",
-               "safety-v3", "privacy", "updates-v69", "contact-v3", "faq-v4", "terms-v2")
+               "safety-v3", "privacy", "updates-v70", "contact-v3", "faq-v4", "terms-v2")
 _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/stories",
                "resources": "/resources", "research": "/research", "safety": "/safety",
                "privacy": "/privacy", "privacy-promise": "/privacy",
@@ -17041,7 +17046,7 @@ _WARM_PATHS = {"about": "/about", "how-it-works": "/how-it-works", "stories": "/
                "research-v3": "/research", "updates-v4": "/updates",
                "research-v4": "/research", "updates-v5": "/updates",
                "research-v5": "/research", "updates-v6": "/updates",
-               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates", "updates-v65": "/updates", "updates-v66": "/updates", "updates-v68": "/updates", "updates-v69": "/updates"}
+               "updates-v8": "/updates", "updates-v9": "/updates", "updates-v10": "/updates", "updates-v11": "/updates", "updates-v12": "/updates", "updates-v13": "/updates", "updates-v14": "/updates", "updates-v15": "/updates", "updates-v16": "/updates", "updates-v17": "/updates", "updates-v18": "/updates", "updates-v19": "/updates", "updates-v20": "/updates", "updates-v21": "/updates", "updates-v22": "/updates", "updates-v23": "/updates", "updates-v24": "/updates", "updates-v25": "/updates", "updates-v26": "/updates", "updates-v27": "/updates", "updates-v28": "/updates", "updates-v29": "/updates", "updates-v30": "/updates", "updates-v31": "/updates", "updates-v32": "/updates", "updates-v33": "/updates", "updates-v34": "/updates", "updates-v35": "/updates", "updates-v36": "/updates", "updates-v37": "/updates", "updates-v38": "/updates", "updates-v39": "/updates", "updates-v40": "/updates", "updates-v41": "/updates", "updates-v42": "/updates", "updates-v43": "/updates", "updates-v44": "/updates", "updates-v45": "/updates", "updates-v46": "/updates", "updates-v47": "/updates", "updates-v48": "/updates", "updates-v49": "/updates", "updates-v51": "/updates", "updates-v53": "/updates", "updates-v54": "/updates", "updates-v55": "/updates", "updates-v56": "/updates", "updates-v57": "/updates", "updates-v58": "/updates", "updates-v59": "/updates", "updates-v60": "/updates", "updates-v61": "/updates", "updates-v63": "/updates", "updates-v64": "/updates", "updates-v65": "/updates", "updates-v66": "/updates", "updates-v68": "/updates", "updates-v69": "/updates", "updates-v70": "/updates"}
 
 def _warm_boot_translations():
     if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
@@ -18856,7 +18861,7 @@ def page_updates():
     """
     _n, _list = _updates_public_html()
     inner = inner.replace("@@UPCOUNT@@", str(_n)).replace("@@UPLIST@@", _list)
-    return _info_page("Building in the open", inner, "updates-v69")
+    return _info_page("Building in the open", inner, "updates-v70")
 
 
 @app.route("/console")
@@ -18904,11 +18909,33 @@ def _demo_token():
         return ""
     return hmac.new(key, b"innerlight-demo-link::v1", hashlib.sha256).hexdigest()[:40]
 
+_DEMO_LINKS_FILE = os.environ.get("DEMO_LINKS_FILE", ("/var/data" if os.path.isdir("/var/data") else "/tmp") + "/innerlight_demo_links.json")
+_DEMO_LIVE_CACHE = {}
+
+def _demo_link_live(link_id):
+    now = time.time()
+    hit = _DEMO_LIVE_CACHE.get(link_id)
+    if hit and hit[0] > now:
+        return hit[1]
+    ok = demo_links.is_live(_DEMO_LINKS_FILE, link_id, now)
+    _DEMO_LIVE_CACHE[link_id] = (now + 30, ok)
+    return ok
+
 def _demo_sides():
     """Return the set of sides ('clinical'/'legal') live for demo in THIS
     session, or an empty set. Empty for every real visitor, always."""
     raw = session.get("demo_mode")
     if not raw:
+        return set()
+    # A visit opened from a demo link ends when that link ends or is turned
+    # off. A visit with no link marked (opened before links had end dates,
+    # and not the founder's own switch) follows the old link's switch.
+    link_id = session.get("demo_link")
+    if link_id is None and not _has_admin_access():
+        link_id = "legacy"
+    if link_id not in (None, "self") and not _demo_link_live(link_id):
+        session.pop("demo_mode", None)
+        session.pop("demo_link", None)
         return set()
     if raw is True:
         return {"clinical", "legal"}
@@ -18922,8 +18949,8 @@ def _demo_sides():
 # warning styling, fixed to the top, always visible, cannot be scrolled away.
 _DEMO_BANNER_HTML = (
     '<div id="il-demo-banner" role="alert" style="position:fixed;top:0;left:0;right:0;'
-    'z-index:2147483647;background:#7a3c00;background:linear-gradient(90deg,#8a4300,#c56a2c);'
-    'color:#fff;border-bottom:3px solid #ffd28a;box-shadow:0 3px 14px rgba(0,0,0,.35);'
+    'z-index:2147483647;background:#5B3DF0;background:linear-gradient(90deg,#5B3DF0,#2F6BFF);'
+    'color:#fff;border-bottom:3px solid #FFD60A;box-shadow:0 3px 14px rgba(0,0,0,.35);'
     'padding:9px 14px 10px;text-align:center;font-family:Arial,Helvetica,sans-serif;'
     'font-size:13px;line-height:1.35;letter-spacing:.01em;">'
     '<span style="font-size:15px;">&#9888;</span> '
@@ -18931,7 +18958,7 @@ _DEMO_BANNER_HTML = (
     '&mdash; these are not real providers. '
     '<span style="opacity:.92;">Muestra &mdash; modo de demostraci&oacute;n: estos no son proveedores reales. '
     '&#26679;&#26412; &mdash; &#28436;&#31034;&#27169;&#24335;&#65306;&#36825;&#20123;&#19981;&#26159;&#30495;&#23454;&#30340;&#25552;&#20379;&#32773;&#12290;</span> '
-    '&mdash; <a href="/demo/exit" style="color:#ffd28a;font-weight:700;text-decoration:underline;">Exit demonstration</a>'
+    '&mdash; <a href="/demo/exit" style="color:#FFE27A;font-weight:700;text-decoration:underline;">Exit demonstration</a>'
     '</div>'
     '<div style="height:52px;"></div>'
 )
@@ -22590,6 +22617,13 @@ def _grants_db():
         "label TEXT, scope TEXT NOT NULL DEFAULT 'watch', "
         "created_at TEXT NOT NULL, expires_at TEXT NOT NULL, "
         "revoked INTEGER NOT NULL DEFAULT 0)")
+    try:
+        cols = [r[1] for r in conn.execute("PRAGMA table_info(access_grants)").fetchall()]
+        if "last_used_at" not in cols:
+            conn.execute("ALTER TABLE access_grants ADD COLUMN last_used_at TEXT")
+            conn.commit()
+    except Exception:
+        pass
     return conn
 
 def _grant_hash(code):
@@ -22640,16 +22674,81 @@ def _grant_label(code):
     except Exception:
         return None
 
+# Revoking or ending a link must also end a visit already under way. A session
+# remembers which grant it came from; that grant is checked again (at most once
+# every 30 seconds per grant), and the session loses its access the moment the
+# grant is revoked or ends. Sessions from before this check carry no grant and
+# are asked to open their link again.
+_GRANT_LIVE_CACHE = {}
+
+def _grant_hash_live(h):
+    if not h:
+        return False
+    now = time.time()
+    hit = _GRANT_LIVE_CACHE.get(h)
+    if hit and now - hit[0] < 30:
+        return hit[1]
+    ok = False
+    try:
+        with _ONCALL_LOCK:
+            conn = _grants_db()
+            try:
+                row = conn.execute("SELECT expires_at, revoked FROM access_grants WHERE code_hash=?",
+                                   (h,)).fetchone()
+            finally:
+                conn.close()
+        ok = bool(row) and not row["revoked"] and row["expires_at"] >= utc_now()
+    except Exception:
+        ok = False
+    _GRANT_LIVE_CACHE[h] = (now, ok)
+    return ok
+
+# A team visit also ends after an hour with no activity, and after 24 hours in
+# all, even while the link is still live; opening the same link starts a fresh
+# visit. (Server-side idle and absolute limits, per the OWASP Session
+# Management guidance.)
+TEAM_IDLE_SECONDS = 60 * 60
+TEAM_MAX_SECONDS = 24 * 60 * 60
+
+def _team_session_ok():
+    """True if this session's team grant is still live. Clears it if not."""
+    if not session.get("team_scope"):
+        return False
+    now = time.time()
+    since = session.get("team_since") or now
+    seen = session.get("team_seen") or now
+    fresh = (now - seen) <= TEAM_IDLE_SECONDS and (now - since) <= TEAM_MAX_SECONDS
+    if fresh and _grant_hash_live(session.get("grant_hash")):
+        session["team_since"] = since
+        if now - seen > 60:
+            session["team_seen"] = now
+        elif not session.get("team_seen"):
+            session["team_seen"] = now
+        return True
+    for k in ("team_scope", "team_readonly", "admin_label", "grant_hash",
+              "team_since", "team_seen"):
+        session.pop(k, None)
+    return False
+
+@app.before_request
+def _team_grant_recheck():
+    try:
+        if session.get("team_scope") and not session.get("founder_ok"):
+            _team_session_ok()
+    except Exception:
+        pass
+    return None
+
 def _has_watch_access():
     """Founder OR a live team/admin grant may view the Watch."""
     if session.get("founder_ok"):
         return True
-    return session.get("team_scope") in ("watch", "watch+study", "admin")
+    return _team_session_ok() and session.get("team_scope") in ("watch", "watch+study", "admin")
 
 def _has_study_access():
     if session.get("founder_ok"):
         return True
-    return session.get("team_scope") in ("watch+study", "admin")
+    return _team_session_ok() and session.get("team_scope") in ("watch+study", "admin")
 
 def _has_admin_access():
     """Founder OR a live temporary-admin grant. An admin can fix and adjust the
@@ -22658,7 +22757,7 @@ def _has_admin_access():
     engine, or this rollback. Those always check founder_ok directly."""
     if session.get("founder_ok"):
         return True
-    return session.get("team_scope") == "admin"
+    return _team_session_ok() and session.get("team_scope") == "admin"
 
 # --------------------------------------------------------------------------
 # ADMIN CHANGE JOURNAL + MASTER-KEY UNDO
@@ -22676,12 +22775,35 @@ def _journal_load():
     except Exception:
         return []
 
+# A copy of the newest seal is kept in a second file, so removing the newest
+# records shows too (see team_board.py).
+_ADMIN_JOURNAL_HEAD_FILE = os.environ.get("ADMIN_JOURNAL_HEAD_FILE", _DATA_DIR + "/innerlight_admin_journal_seal.txt")
+
+def _journal_head_load():
+    try:
+        with open(_ADMIN_JOURNAL_HEAD_FILE) as f:
+            return f.read().strip() or None
+    except Exception:
+        return None
+
 def _journal_save(items):
     try:
+        items = items[-500:]
         with open(_ADMIN_JOURNAL_FILE, "w") as f:
-            json.dump(items[-500:], f)
+            json.dump(items, f)
+        head = next((e.get("hash") for e in reversed(items) if e.get("hash")), None)
+        if head:
+            with open(_ADMIN_JOURNAL_HEAD_FILE, "w") as f:
+                f.write(head)
     except Exception:
         pass
+
+def _journal_append_sealed(entry):
+    """Seal and append one record. Caller holds _ADMIN_JOURNAL_LOCK."""
+    items = _journal_load()
+    items.append(team_board.seal(items, entry))
+    _journal_save(items)
+    return items
 
 def _journal_record(label, undo=None):
     """Record one operations change by a non-founder admin. `undo`, when given,
@@ -22697,8 +22819,7 @@ def _journal_record(label, undo=None):
         return
     try:
         with _ADMIN_JOURNAL_LOCK:
-            items = _journal_load()
-            items.append({
+            _journal_append_sealed({
                 "id": secrets.token_urlsafe(6),
                 "when": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "who": session.get("admin_label") or "temporary admin",
@@ -22707,7 +22828,6 @@ def _journal_record(label, undo=None):
                 "undoable": bool(undo),
                 "undone": False,
             })
-            _journal_save(items)
     except Exception:
         pass
 
@@ -22731,6 +22851,16 @@ def _journal_apply_undo(undo):
         if kind == "pool":
             _live_set("pool_mode", undo.get("value") or "both")
             return True
+        if kind == "partner_status":
+            with _PARTNER_LOCK:
+                conn = _partner_db()
+                try:
+                    conn.execute("UPDATE partners SET status=? WHERE id=?",
+                                 ("paused" if undo.get("value") == "paused" else "active", int(undo.get("id", 0))))
+                    conn.commit()
+                finally:
+                    conn.close()
+            return True
         if kind == "track":
             with _TRACKS_OFF_LOCK:
                 off = _tracks_off_load()
@@ -22747,10 +22877,10 @@ def _journal_apply_undo(undo):
 # Settings with their own rich, one-click-undoable journal entries (added inside
 # the handlers) — the catch-all hook below skips these so they are not doubled.
 _JOURNAL_SKIP_PATHS = {"/api/admin/oncall", "/api/admin/pool/mode",
-                       "/api/admin/tracks/toggle", "/api/admin/journal/undo"}
+                       "/api/admin/tracks/toggle", "/api/admin/journal/undo",
+                       "/api/admin/partners/status"}
 _JOURNAL_PATH_LABELS = {
     "/api/admin/partners/create": "Added a partner (provider/attorney)",
-    "/api/admin/partners/status": "Changed a partner's status",
     "/api/admin/partners/suggestions/read": "Marked a partner note read",
     "/api/admin/vetting/create": "Started vetting a provider",
     "/api/admin/vetting/decide": "Made a vetting decision",
@@ -22794,10 +22924,24 @@ def team_access(code):
     scope = _grant_check(code)
     if not scope:
         return ("<div style='font-family:Georgia,serif;max-width:520px;margin:80px auto;"
-                "text-align:center;color:#1d4a44;'><h2>This access link is not valid.</h2>"
+                "text-align:center;color:#1B2559;'><h2>This access link is not valid.</h2>"
                 "<p>It may have expired or been revoked. Please ask the InnerLight team "
-                "for a new one.</p><p><a href='/' style='color:#6c4bd8;'>Back to InnerLight</a></p></div>"), 403
+                "for a new one.</p><p><a href='/' style='color:#2F6BFF;'>Back to InnerLight</a></p></div>"), 403
     session["team_scope"] = scope
+    session["grant_hash"] = _grant_hash(code)
+    session["team_since"] = time.time()
+    session["team_seen"] = time.time()
+    try:
+        with _ONCALL_LOCK:
+            conn = _grants_db()
+            try:
+                conn.execute("UPDATE access_grants SET last_used_at=? WHERE code_hash=?",
+                             (utc_now(), session["grant_hash"]))
+                conn.commit()
+            finally:
+                conn.close()
+    except Exception:
+        pass
     try:
         _security_log("team-sign-in:" + str(scope)[:20], extra=(_grant_label(code) or "")[:60])
     except Exception:
@@ -22864,7 +23008,36 @@ def admin_grants():
                     conn.commit()
                 finally:
                     conn.close()
+            _GRANT_LIVE_CACHE.clear()
             return jsonify({"ok": True})
+        if action == "extend":
+            # Add days to a live link, never past 90 days from today (the
+            # founder's rule: no permanent grants).
+            import datetime as _dt
+            gid = int(data.get("id", 0))
+            try:
+                add = max(1, min(30, int(data.get("days", 7))))
+            except Exception:
+                add = 7
+            now_dt = _dt.datetime.utcnow()
+            with _ONCALL_LOCK:
+                conn = _grants_db()
+                try:
+                    row = conn.execute("SELECT expires_at, revoked FROM access_grants WHERE id=?", (gid,)).fetchone()
+                    if not row or row["revoked"] or row["expires_at"] < utc_now():
+                        return jsonify({"ok": False, "error": "This link is not live, so it cannot be extended. Make a new one."}), 400
+                    try:
+                        cur = _dt.datetime.strptime(row["expires_at"][:19], "%Y-%m-%dT%H:%M:%S")
+                    except Exception:
+                        cur = now_dt
+                    new = min(cur + _dt.timedelta(days=add), now_dt + _dt.timedelta(days=90))
+                    exp = new.strftime("%Y-%m-%dT%H:%M:%S+00:00")
+                    conn.execute("UPDATE access_grants SET expires_at=? WHERE id=?", (exp, gid))
+                    conn.commit()
+                finally:
+                    conn.close()
+            _GRANT_LIVE_CACHE.clear()
+            return jsonify({"ok": True, "expires_at": exp})
         # create
         label = _partner_scrub(data.get("label", ""), 80).strip() or "team member"
         scope = data.get("scope", "watch")
@@ -22900,7 +23073,7 @@ def admin_grants():
         conn = _grants_db()
         try:
             rows = conn.execute(
-                "SELECT id, label, scope, created_at, expires_at, revoked FROM access_grants "
+                "SELECT id, label, scope, created_at, expires_at, revoked, last_used_at FROM access_grants "
                 "ORDER BY id DESC LIMIT 100").fetchall()
         finally:
             conn.close()
@@ -22908,20 +23081,33 @@ def admin_grants():
     for r in rows:
         out.append({"id": r["id"], "label": r["label"], "scope": r["scope"],
                     "created_at": r["created_at"], "expires_at": r["expires_at"],
-                    "revoked": bool(r["revoked"]),
+                    "revoked": bool(r["revoked"]), "last_used_at": r["last_used_at"],
                     "live": (not r["revoked"] and r["expires_at"] > now)})
-    return jsonify({"grants": out})
+    board = team_board.team_action(out)
+    return jsonify({"grants": out, "top": board["top"], "live": board["live"], "past": board["past"]})
 
 @app.route("/api/admin/journal")
 def admin_journal():
     """The founder's master-key view of everything temporary admins have done."""
     if not session.get("founder_ok"):
         return jsonify({"error": "auth"}), 403
-    items = _journal_load()
+    with _ADMIN_JOURNAL_LOCK:
+        items = _journal_load()
+        head = _journal_head_load()
     # newest first; count how many reversible changes are still live
     live_undoable = sum(1 for e in items if e.get("undoable") and not e.get("undone"))
-    return jsonify({"status": "ok", "entries": list(reversed(items))[:200],
-                    "live_undoable": live_undoable})
+    seal = team_board.check(items, head)
+    last = next((e for e in reversed(items) if e.get("who") != "you (master key)"), None)
+    entries = []
+    for e in list(reversed(items))[:200]:
+        v = {k: e.get(k) for k in ("id", "when", "who", "what", "undoable", "undone")}
+        v["when_pt"] = live_now.server_when_to_pacific(e.get("when", ""))
+        v["sealed"] = bool(e.get("hash"))
+        entries.append(v)
+    return jsonify({"status": "ok", "entries": entries, "live_undoable": live_undoable,
+                    "seal": seal,
+                    "action": team_board.log_action(seal, live_undoable,
+                                                    live_now.server_when_to_pacific(last["when"]) if last else None)})
 
 @app.route("/api/admin/journal/undo", methods=["POST"])
 def admin_journal_undo():
@@ -22937,10 +23123,13 @@ def admin_journal_undo():
         return jsonify({"error": "nothing selected"}), 400
     done = 0
     skipped = 0
+    undone_labels = []
     with _ADMIN_JOURNAL_LOCK:
         items = _journal_load()
-        # apply oldest-first so a run of changes reverses in a sane order
-        for e in items:
+        # Undo newest-first, so a run of changes to the same setting ends at
+        # the value it had before the first change (oldest-first would stop
+        # one step short).
+        for e in reversed(items):
             if e.get("undone"):
                 continue
             if not allflag:
@@ -22951,9 +23140,17 @@ def admin_journal_undo():
             if e.get("undo") and _journal_apply_undo(e["undo"]):
                 e["undone"] = True
                 done += 1
+                undone_labels.append(str(e.get("what", ""))[:120])
             elif not e.get("undoable"):
                 skipped += 1
         _journal_save(items)
+        undone_labels.reverse()
+        # Each undo is itself written down and sealed, so the record shows it.
+        for lab in undone_labels:
+            _journal_append_sealed({"id": secrets.token_urlsafe(6),
+                                    "when": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                    "who": "you (master key)", "what": ("Undid: " + lab)[:160],
+                                    "undo": None, "undoable": False, "undone": False})
     return jsonify({"status": "ok", "undone": done, "not_auto_reversible": skipped})
 
 @app.route("/admin/login", methods=["GET", "POST"])
@@ -25162,8 +25359,10 @@ def admin_dashboard():
     # from any granted viewer or admin — the server also blocks their endpoints.
     if not session.get("founder_ok"):
         _sim_banner += '<style>[data-founder-only]{display:none!important;}</style>'
-    if session.get("sim_mode") and session.get("founder_ok"):
-        _sim_banner = (
+    if session.get("sim_mode"):
+        # Shown to anyone whose view is lit by simulated data, a temporary
+        # admin included, so no one mistakes it for real (Dec 17, 2026).
+        _sim_banner = _sim_banner + (
             '<div style="position:sticky;top:0;z-index:9999;background:repeating-linear-gradient(45deg,#0d3b2a,#0d3b2a 14px,#0a2e21 14px,#0a2e21 28px);'
             'color:#7ce8b0;text-align:center;font-weight:800;letter-spacing:.18em;padding:9px;font-size:12px;border-bottom:1px solid #1d5c42;">'
             'SIMULATION MODE &mdash; EVERY PANEL BELOW IS LIT BY SYNTHETIC DATA &mdash; NO REAL PEOPLE, NO REAL EVIDENCE '
@@ -25701,21 +25900,37 @@ def admin_dashboard():
   <section class="ledgers" id="ledgers">
 
     {{ wh["sec-proving"]|safe }}
-    <h2 class="ledger" id="provingground" data-sec="sec-proving">The Proving Ground</h2>
-    <div class="card" style="background:linear-gradient(135deg,#00a99d,#12b76a 60%,#00b8d9);border:1px solid #1d5c42;">
-      <p style="margin-top:0;color:#ffffff;font-size:13.5px;">The full simulated site of InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button id="sim-mode-on" style="background:linear-gradient(90deg,#1d9e63,#2fc98c);color:#04150c;border:0;border-radius:12px;padding:12px 26px;font-weight:800;cursor:pointer;">Light THIS dashboard (Simulation Mode)</button>
-        <a href="/watch/sim" style="display:inline-block;background:transparent;border:1px solid #1d5c42;color:#ffffff;border-radius:12px;padding:12px 26px;font-weight:800;text-decoration:none;">Research console &rarr;</a>
-      </div>
+    <style id="watch4-night">/* Dec 25 2026: status words in the rebuilt sections stay readable in night colors */[data-theme="night"] .t-body [style*="color:#C81E4A" i]{color:var(--act) !important;}[data-theme="night"] .t-body [style*="color:#F59E0B" i]{color:#fbbf24 !important;}[data-theme="night"] .t-body [style*="color:#138A52" i]{color:var(--ok) !important;}[data-theme="night"] .t-body [style*="border:1px solid rgba(200,30,74" i]{border-color:var(--act) !important;}</style>
+    <h2 class="ledger" id="provingground" data-sec="sec-proving">Proving Ground — the full simulated site of InnerLight, never real people</h2>
+    <div class="panel">
+    <div id="pg-top"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px;">
+      <button id="sim-mode-on" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;">Show The Watch with simulated visitors</button>
+      <button id="sim-mode-off" style="display:none;background:#fff;color:#C81E4A;border:1px solid rgba(200,30,74,.5);border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;">Turn off simulation</button>
+      <a href="/watch/sim" style="display:inline-block;background:#EEF3FF;color:#2F6BFF;border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:9px 18px;font-weight:700;text-decoration:none;">Open the research console</a>
+    </div>
+    <details style="margin-top:10px;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">How the Proving Ground works</summary>
+    <div class="hint" style="margin-top:8px;">The full simulated site of InnerLight at full burn &mdash; for investors, for research students, for testing policies on synthetic souls before they ever touch real ones. Quarantined: nothing simulated can touch real evidence or real metrics.<br><br>Simulation mode changes only the browser that turns it on. While it is on, a striped bar across the top of The Watch says every panel is simulated, for you and for a temporary admin alike, with a button to leave. The research console steers the simulated visitors and can download a report and a data file, both marked as simulation.</div></details>
     </div>
     <script>
       (function(){
-        var b = document.getElementById('sim-mode-on');
-        if (b) b.addEventListener('click', function(){
-          fetch('/api/sim/mode', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{"on":1}'})
+        var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
+        function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+        function set(on){
+          fetch('/api/sim/mode', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on: on ? 1 : 0})})
             .then(function(){ location.reload(); });
-        });
+        }
+        var a = document.getElementById('sim-mode-on'), b = document.getElementById('sim-mode-off');
+        if (a) a.addEventListener('click', function(){ set(true); });
+        if (b) b.addEventListener('click', function(){ set(false); });
+        fetch('/api/sim/mode').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+          if (!d) return;
+          var t = d.top || {colour:'green', line:''}, c = COL[t.colour] || COL.green;
+          var el = document.getElementById('pg-top');
+          if (el) el.innerHTML = '<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+esc(t.step)+'</div>':'')+'</div>';
+          if (a) a.style.display = d.on ? 'none' : '';
+          if (b) b.style.display = d.on ? '' : 'none';
+        }).catch(function(){});
       })();
     </script>
     {{ wc.close|safe }}
@@ -25782,43 +25997,62 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-dispatch"]|safe }}
-    <h2 class="ledger" id="dispatch" data-sec="sec-dispatch">Dispatch — the monetary engine (Principle 7)</h2>
-    <div class="card" id="dispatch-card">
-      <p style="margin-top:0;"><b>Status:</b> <span id="dispatch-status" style="font-weight:700;">loading&hellip;</span>
-        <button id="dispatch-toggle" onclick="dispatchToggle()" style="margin-left:14px;padding:6px 16px;border-radius:8px;border:1px solid #b89; background:#fff; cursor:pointer; font-weight:700;">&hellip;</button></p>
-      <p id="dispatch-identity" style="font-size:14px;font-weight:600;color:#1b2559;"></p>
-      <p style="font-size:13px;color:#4a5578;">Built, dormant, ready — activation arms the revenue engine that partner
+    <h2 class="ledger" id="dispatch" data-sec="sec-dispatch">Dispatch — the monetary engine (Principle 7): on or off, and what it will never do</h2>
+    <div class="panel" id="dispatch-card">
+      <div id="dispatch-top"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;">
+        <button id="dispatch-toggle" onclick="dispatchAsk()" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;">&hellip;</button>
+        <span id="dispatch-confirm" style="display:none;color:#1B2559;font-weight:700;"><span id="dispatch-q"></span>
+          <button onclick="dispatchToggle()" style="margin-left:8px;background:#5B3DF0;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;">Yes</button>
+          <button onclick="dispatchCancel()" style="margin-left:4px;background:#fff;color:#1B2559;border:1px solid rgba(27,37,89,.3);border-radius:999px;padding:6px 14px;cursor:pointer;">Cancel</button></span>
+      </div>
+      <p id="dispatch-identity" style="font-size:14px;font-weight:600;color:#1B2559;"></p>
+      <div id="dispatch-never" style="font-size:13px;margin-top:10px;padding:10px 12px;background:#F5F8FF;color:#1B2559;border-left:5px solid #5B3DF0;border-radius:8px;"></div>
+      <details style="margin-top:10px;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;" id="dispatch-streams-sum">What Dispatch is built to do</summary>
+        <div id="dispatch-streams" style="font-size:13.5px;line-height:1.55;color:#1B2559;"></div></details>
+      <details style="margin-top:8px;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">When it was turned on or off</summary>
+        <div id="dispatch-log" style="font-size:13px;color:#1B2559;margin-top:6px;"></div></details>
+      <details style="margin-top:8px;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">How Dispatch works</summary>
+      <p class="hint" style="margin-top:8px;">Built, dormant, ready &mdash; activation arms the revenue engine that partner
       and billing surfaces consult. By construction it has <b>zero hooks into care</b>: flipping this switch cannot
       change what any person in crisis experiences, and money can never buy routing (Principle 3, enforced in code
-      and by a repository test).</p>
-      <div id="dispatch-streams" style="font-size:13.5px;line-height:1.55;"></div>
-      <div id="dispatch-never" style="font-size:13px;margin-top:10px;padding:10px 12px;background:#fff0f6;color:#8a1243;border-radius:8px;"></div>
-      <div id="dispatch-log" style="font-size:12px;color:#5a6488;margin-top:10px;"></div>
+      and by a repository test). Today no partner or billing screen is connected to the switch yet, so turning it on changes nothing until one is. Only you can see or flip it. Times are Pacific.</p></details>
     </div>
     <script>
+      function _dEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
       async function dispatchLoad(){
+        var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
         try {
-          var r = await fetch('/api/admin/dispatch'); if(!r.ok) return;
+          var r = await fetch('/api/admin/dispatch');
+          if(!r.ok){ document.getElementById('dispatch-top').innerHTML = '<i style="color:rgba(27,37,89,.6);">Only the founder can see Dispatch.</i>'; document.getElementById('dispatch-toggle').style.display='none'; return; }
           var d = await r.json();
-          var st = document.getElementById('dispatch-status');
-          st.textContent = d.active ? ('ACTIVE since ' + (d.activated_at||'')) : 'DORMANT (ready)';
-          st.style.color = d.active ? '#1c7a3d' : '#5b3df0';
+          var t = d.top || {colour:'green', line:''}, c = COL[t.colour] || COL.green;
+          document.getElementById('dispatch-top').innerHTML = '<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+_dEsc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+_dEsc(t.step)+'</div>':'')+'</div>';
           var btn = document.getElementById('dispatch-toggle');
-          btn.textContent = d.active ? 'Deactivate' : 'Activate';
+          btn.textContent = d.active ? 'Turn Dispatch off' : 'Turn Dispatch on';
+          btn.style.background = d.active ? '#fff' : '#2F6BFF';
+          btn.style.color = d.active ? '#C81E4A' : '#fff';
+          btn.style.border = d.active ? '1px solid rgba(200,30,74,.5)' : '0';
           window._dispatchActive = !!d.active;
           if (d.identity) document.getElementById('dispatch-identity').textContent = d.identity;
+          document.getElementById('dispatch-streams-sum').textContent = 'What Dispatch is built to do (' + d.streams.length + ' ways)';
           document.getElementById('dispatch-streams').innerHTML =
-            d.streams.map(function(s){ return '<p style="margin:8px 0;"><b>' + s.name + '.</b> ' + s.how + '</p>'; }).join('');
+            d.streams.map(function(s){ return '<p style="margin:8px 0;"><b>' + _dEsc(s.name) + '.</b> ' + _dEsc(s.how) + '</p>'; }).join('');
           document.getElementById('dispatch-never').innerHTML =
-            '<b>Never, regardless of switch state:</b><br>' + d.never.map(function(x){ return '&bull; ' + x; }).join('<br>');
+            '<b>Never, whether Dispatch is on or off:</b><br>' + d.never.map(function(x){ return '&bull; ' + _dEsc(x); }).join('<br>');
           document.getElementById('dispatch-log').innerHTML = (d.log||[]).slice().reverse()
-            .map(function(e){ return e.at + ' — ' + e.action + ' by ' + e.by; }).join('<br>') || 'No activations yet.';
+            .map(function(e){ return _dEsc(e.when_pt || e.at) + ': turned ' + (e.action === 'activated' ? 'on' : 'off') + ' by ' + _dEsc(e.by === 'founder' ? 'you' : e.by); }).join('<br>') || 'It has never been turned on.';
         } catch(e){}
       }
+      function dispatchAsk(){
+        var next = !window._dispatchActive;
+        document.getElementById('dispatch-q').textContent = next ? 'Turn Dispatch on? Care is the same either way.' : 'Turn Dispatch off? Care is the same either way.';
+        document.getElementById('dispatch-confirm').style.display = '';
+      }
+      function dispatchCancel(){ document.getElementById('dispatch-confirm').style.display = 'none'; }
       async function dispatchToggle(){
         var next = !window._dispatchActive;
-        var word = next ? 'ACTIVATE' : 'DEACTIVATE';
-        if (!confirm('Really ' + word + ' Dispatch? Care paths are unaffected either way.')) return;
+        dispatchCancel();
         await fetch('/api/admin/dispatch', {method:'POST', headers:{'Content-Type':'application/json'},
           body: JSON.stringify({active: next})});
         dispatchLoad();
@@ -26347,54 +26581,64 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-team"]|safe }}
-    <h2 class="ledger" id="teamaccess" data-sec="sec-team">Team access &mdash; add people to the Watch &amp; Study</h2>
+    <h2 class="ledger" id="teamaccess" data-sec="sec-team">Team access — who can get into The Watch, and for how long</h2>
     <div class="card" data-founder-only="1">
-      <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Give a researcher or trusted person time-limited access without sharing your password. Two kinds: a <b>view</b> link (they can see everything, change nothing) or a <b>temporary admin</b> link (they can fix and adjust the operations room &mdash; but never create or revoke links, arm the emergency engine, touch the money engine, or undo). Admin links default to 10 days. Every change an admin makes is recorded below in <b>Admin activity</b>, where your master key can undo it. You can revoke any link any second. No permanent access (90-day maximum).</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;align-items:end;margin:12px 0;">
-        <div><label style="font-size:11px;color:rgba(106,61,240,.7);">Who is this for?</label><input id="grant-label" placeholder="e.g. Dr. Rivera, McNair reviewer" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:9px;color:#1b2559;"></div>
-        <div><label style="font-size:11px;color:rgba(106,61,240,.7);">Access to</label><select id="grant-scope" style="width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:9px;color:#1b2559;"><option value="watch">The Watch only (view)</option><option value="watch+study">The Watch + the Study (view)</option><option value="admin">Temporary admin &mdash; can fix &amp; adjust</option></select></div>
-        <div><label style="font-size:11px;color:rgba(106,61,240,.7);">Days</label><select id="grant-days" style="background:rgba(0,0,0,.3);border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:9px;color:#1b2559;"><option>1</option><option>3</option><option selected>7</option><option>10</option><option>14</option><option>30</option><option>90</option></select></div>
-        <button id="grant-create" style="background:#1c7a3d;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;">Create link</button>
+      <div id="grant-top"></div>
+      <details id="grant-form" style="margin:10px 0;"><summary style="cursor:pointer;display:inline-block;background:#2F6BFF;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;">Give someone access</summary>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0;">
+        <div><label style="font-size:12px;color:#1B2559;">Who is this for?</label><input id="grant-label" placeholder="e.g. Dr. Rivera, McNair reviewer" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"></div>
+        <div><label style="font-size:12px;color:#1B2559;">What they can do</label><select id="grant-scope" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"><option value="watch">See The Watch (view only)</option><option value="watch+study">See The Watch and Study (view only)</option><option value="admin">Temporary admin (can change settings)</option></select></div>
+        <div><label style="font-size:12px;color:#1B2559;">For how many days</label><select id="grant-days" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"><option>1</option><option>3</option><option selected>7</option><option>10</option><option>14</option><option>30</option><option>60</option><option>90</option></select></div>
+        <button id="grant-create" style="background:#138A52;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;">Create link</button>
       </div>
-      <div id="grant-new" style="display:none;background:rgba(28,122,61,.12);border:1px solid rgba(90,200,140,.35);border-radius:10px;padding:12px;margin-bottom:12px;"></div>
-      <div id="grant-list" style="font-size:13px;"></div>
+      <div style="font-size:12px;color:rgba(27,37,89,.65);">They get a private link, with no password shared. A view link can see everything and change nothing. A temporary admin can fix and adjust settings, never your own powers (access links, dispatch, the emergency engine), and every change they make shows in Admin activity, where you can undo it. Every link ends by itself, within 90 days at most. Revoking a link ends a visit already under way within about 30 seconds, and a visit also closes after an hour with no activity or 24 hours in all; opening the same link starts a fresh one.</div>
+      </details>
+      <div id="grant-new" style="display:none;background:#E3F7EC;border:1px solid #138A52;border-radius:10px;padding:12px;margin-bottom:12px;color:#1B2559;"></div>
+      <div id="grant-list" style="font-size:13.5px;"></div>
+      <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">Past links</summary><div id="grant-past" style="font-size:13px;margin-top:6px;"></div></details>
     </div>
     <script>
       (function(){
         var lbl=document.getElementById('grant-label'), sc=document.getElementById('grant-scope'), dy=document.getElementById('grant-days');
-        var cb=document.getElementById('grant-create'), nw=document.getElementById('grant-new'), ls=document.getElementById('grant-list');
+        var cb=document.getElementById('grant-create'), nw=document.getElementById('grant-new'), ls=document.getElementById('grant-list'), ps=document.getElementById('grant-past'), tp=document.getElementById('grant-top');
         if(!cb) return;
+        var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
         sc.addEventListener('change', function(){ if(sc.value==='admin'){ dy.value='10'; } });
-        function esc(s){ return String(s||'').replace(/</g,'&lt;'); }
-        function scopeName(s){ return s==='admin'?'Admin (temporary)':(s==='watch+study'?'Watch + Study':'Watch'); }
+        function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+        function btn(attr, id, label, red){ return '<button '+attr+'="'+id+'" style="background:'+(red?'#fff':'#2F6BFF')+';color:'+(red?'#C81E4A':'#fff')+';border:1px solid '+(red?'#C81E4A':'#2F6BFF')+';border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;margin-right:6px;">'+label+'</button>'; }
+        function post(body){ return fetch('/api/admin/grants',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();}); }
         function load(){
           fetch('/api/admin/grants').then(function(r){return r.json();}).then(function(d){
-            var g=d.grants||[];
-            if(!g.length){ ls.innerHTML='<i style="color:rgba(27,37,89,.45);">No access links yet.</i>'; return; }
-            ls.innerHTML=g.map(function(x){
-              var status = x.revoked?'<span style="color:#e8534e;">revoked</span>':(x.live?'<span style="color:#7ee8a0;">live</span>':'<span style="color:rgba(27,37,89,.4);">expired</span>');
-              return '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(47,107,255,.12);padding:8px 0;">'
-                +'<span><b>'+esc(x.label)+'</b> &middot; '+esc(scopeName(x.scope))+' &middot; '+status+'<br><span style="font-size:11px;color:rgba(27,37,89,.45);">expires '+esc(x.expires_at.slice(0,10))+'</span></span>'
-                +(x.live?'<button data-revoke="'+x.id+'" style="background:transparent;border:1px solid rgba(232,83,78,.5);color:#ff4d6d;border-radius:8px;padding:6px 12px;cursor:pointer;">Revoke</button>':'')
-                +'</div>';
+            var t=d.top||{colour:'green',line:''}, c=COL[t.colour]||COL.green;
+            tp.innerHTML='<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+esc(t.step)+'</div>':'')+'</div>';
+            var live=d.live||[], past=d.past||[];
+            if(!live.length){ ls.innerHTML='<i style="color:rgba(27,37,89,.55);">No one else has a live link.</i>'; }
+            else ls.innerHTML=live.map(function(x){
+              var admin=x.scope==='admin';
+              return '<div style="border:1px solid '+(admin?'#F59E0B':'rgba(47,107,255,.25)')+';border-radius:12px;padding:10px 12px;margin:8px 0;">'
+                +'<div style="font-weight:800;color:#1B2559;font-size:15px;">'+esc(x.label)+'</div>'
+                +'<div style="margin:6px 0;">'+btn('data-extend',x.id,'Add 7 days',false)+btn('data-revoke',x.id,'Revoke now',true)+'</div>'
+                +'<div style="color:#1B2559;">'+esc(x.scope_name)+'</div>'
+                +'<div style="font-size:12.5px;color:rgba(27,37,89,.7);">'+esc(x.ends_line)+' &middot; '+esc(x.used_line)+'</div></div>';
             }).join('');
-            ls.querySelectorAll('[data-revoke]').forEach(function(b){
-              b.addEventListener('click', function(){
-                fetch('/api/admin/grants',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'revoke',id:parseInt(b.getAttribute('data-revoke'),10)})}).then(load);
-              });
-            });
+            ps.innerHTML = past.length ? past.map(function(x){ return '<div style="padding:5px 0;border-bottom:1px solid rgba(47,107,255,.12);color:#1B2559;"><b>'+esc(x.label)+'</b> &middot; '+esc(x.scope_name)+' &middot; '+esc(x.ends_line)+' &middot; '+esc(x.used_line)+'</div>'; }).join('') : '<i style="color:rgba(27,37,89,.55);">None.</i>';
+            ls.querySelectorAll('[data-revoke]').forEach(function(b){ b.onclick=function(){ b.disabled=true; post({action:'revoke',id:parseInt(b.getAttribute('data-revoke'),10)}).then(load); }; });
+            ls.querySelectorAll('[data-extend]').forEach(function(b){ b.onclick=function(){ b.disabled=true; post({action:'extend',id:parseInt(b.getAttribute('data-extend'),10),days:7}).then(function(r){ if(r&&r.ok===false){ alert(r.error||'Could not extend.'); } load(); }); }; });
           }).catch(function(){});
         }
         cb.addEventListener('click', function(){
-          cb.disabled=true; cb.textContent='Creating\u2026';
-          fetch('/api/admin/grants',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',label:lbl.value,scope:sc.value,days:parseInt(dy.value,10)})})
-            .then(function(r){return r.json();}).then(function(d){
+          cb.disabled=true; cb.textContent='Creating...';
+          post({action:'create',label:lbl.value,scope:sc.value,days:parseInt(dy.value,10)}).then(function(d){
               cb.disabled=false; cb.textContent='Create link';
               if(d&&d.ok){
                 var full=location.origin+d.url;
                 nw.style.display='block';
-                nw.innerHTML='<b style="color:#7ee8a0;">Access link created for '+esc(d.label)+'</b><br><span style="font-size:12px;color:rgba(27,37,89,.7);">Send them this private link. It works for '+d.days+' days and you can revoke it anytime.</span><br><input readonly value="'+full+'" onclick="this.select()" style="width:100%;margin-top:8px;background:rgba(0,0,0,.35);border:1px solid rgba(90,200,140,.4);border-radius:8px;padding:9px;color:#dff5e8;font-size:12px;">';
+                nw.innerHTML='<b>Access link made for '+esc(d.label)+'</b><div style="margin:8px 0;"><button type="button" id="grant-copy" style="background:#138A52;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;">Copy the link</button></div><input id="grant-url" readonly style="width:100%;background:#fff;border:1px solid #138A52;border-radius:8px;padding:8px;color:#1B2559;font-size:13px;"><div style="font-size:12px;margin-top:6px;">Send it to them privately. It works for '+esc(d.days)+' days, and you can revoke it any time. This is the only time the full link is shown.</div>';
+                document.getElementById('grant-url').value=full;
+                document.getElementById('grant-copy').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(full).then(function(){ b.textContent='Copied'; }, function(){ document.getElementById('grant-url').select(); }); }catch(e){ document.getElementById('grant-url').select(); } };
+                document.getElementById('grant-form').open=false;
                 lbl.value=''; load();
+                try{ nw.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
               } else { alert('Could not create the link.'); }
             }).catch(function(){ cb.disabled=false; cb.textContent='Create link'; });
         });
@@ -26412,44 +26656,50 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-adminlog"]|safe }}
-    <h2 class="ledger" id="adminactivity" data-sec="sec-adminlog">Admin activity &amp; undo &mdash; your master key</h2>
+    <h2 class="ledger" id="adminactivity" data-sec="sec-adminlog">Admin activity — what temporary admins changed, sealed, with undo</h2>
     <div class="card" data-founder-only="1">
-      <p style="margin-top:0;font-size:13.5px;color:rgba(27,37,89,.72);">Every change a temporary admin makes shows here. Settings changes &mdash; the on-call board, how people reach the pool, songs on/off &mdash; can be erased in one click. Other changes are listed so you can see them and reverse them in their own panel. Your own changes are never listed; the master key is above the log.</p>
-      <div style="margin:10px 0;"><button id="undo-all-btn" style="background:transparent;border:1px solid rgba(232,83,78,.55);color:#ff4d6d;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;">Erase ALL settings changes still in effect</button></div>
-      <div id="admin-log" style="font-size:13px;">Loading&hellip;</div>
+      <div id="admin-log-top"></div>
+      <div style="margin:10px 0;"><button id="undo-all-btn" style="display:none;background:#fff;border:1px solid #C81E4A;color:#C81E4A;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;">Erase all changes still in effect</button></div>
+      <div id="admin-log" style="font-size:13.5px;">Loading&hellip;</div>
+      <details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">How the record is sealed</summary>
+      <div class="hint">Every change a temporary admin makes is written here; your own changes are not, because your key is above the record. Each record carries a fingerprint of itself and of the record before it, so changing or removing one breaks every fingerprint after it, and the top line turns red. A copy of the newest fingerprint is kept in a second place, so removing the newest records shows too. Each undo is written down and sealed as its own record. Settings changes (on-call board, how people reach the pool, songs on or off) can be undone here in one tap; other changes are reversed in their own section. Times are Pacific.</div>
+      </details>
     </div>
     <script>
       (function(){
-        var box=document.getElementById('admin-log'); if(!box) return;
+        var box=document.getElementById('admin-log'), top=document.getElementById('admin-log-top'); if(!box) return;
         var allBtn=document.getElementById('undo-all-btn');
-        function esc(s){ return String(s||'').replace(/</g,'&lt;'); }
+        var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
+        function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
         function load(){
           fetch('/api/admin/journal').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+            var a=d.action||{colour:'green',line:''}, c=COL[a.colour]||COL.green, sl=(d.seal||{});
+            top.innerHTML='<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(a.line)+'</div>'+(a.step?'<div style="margin-top:4px;">'+esc(a.step)+'</div>':'')+'<div style="font-size:12.5px;margin-top:6px;">'+(sl.ok?'Seal check: ':'Seal check failed: ')+esc(sl.line)+(sl.unsealed?' '+esc(sl.unsealed)+' older '+(sl.unsealed===1?'record was':'records were')+' written before sealing began.':'')+'</div></div>';
             var e=d.entries||[];
             if(allBtn) allBtn.style.display = (d.live_undoable>0)?'inline-block':'none';
-            if(!e.length){ box.innerHTML='<i style="color:rgba(27,37,89,.45);">No temporary-admin changes yet.</i>'; return; }
+            if(!e.length){ box.innerHTML='<i style="color:rgba(27,37,89,.55);">No changes by temporary admins yet.</i>'; return; }
             box.innerHTML=e.map(function(x){
-              var right = x.undone
-                ? '<span style="color:rgba(27,37,89,.4);font-size:12px;">undone</span>'
+              var act = x.undone
+                ? '<span style="color:rgba(27,37,89,.55);font-size:12px;">Undone</span>'
                 : (x.undoable
-                    ? '<button data-undo="'+esc(x.id)+'" style="background:transparent;border:1px solid rgba(232,83,78,.5);color:#ff4d6d;border-radius:8px;padding:6px 12px;cursor:pointer;">Undo</button>'
-                    : '<span style="color:rgba(27,37,89,.4);font-size:11px;">reverse in its panel</span>');
-              return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(47,107,255,.12);padding:9px 0;'+(x.undone?'opacity:.55;':'')+'">'
-                +'<span><b style="color:#6a3df0;">'+esc(x.what)+'</b><br><span style="font-size:11px;color:rgba(27,37,89,.5);">'+esc(x.when)+' &middot; by '+esc(x.who)+'</span></span>'
-                +right+'</div>';
+                    ? '<button data-undo="'+esc(x.id)+'" style="background:#fff;border:1px solid #C81E4A;color:#C81E4A;border-radius:999px;padding:5px 14px;cursor:pointer;font-weight:700;">Undo</button>'
+                    : '<span style="color:rgba(27,37,89,.55);font-size:12px;">Reverse it in its own section</span>');
+              return '<div style="border-bottom:1px solid rgba(47,107,255,.12);padding:9px 0;'+(x.undone?'opacity:.6;':'')+'">'
+                +'<div style="margin-bottom:4px;">'+act+'</div>'
+                +'<b style="color:#1B2559;">'+esc(x.what)+'</b><br><span style="font-size:12px;color:rgba(27,37,89,.6);">'+esc(x.when_pt||x.when)+' &middot; by '+esc(x.who)+(x.sealed?'':' &middot; before sealing')+'</span></div>';
             }).join('');
             box.querySelectorAll('[data-undo]').forEach(function(b){
               b.addEventListener('click', function(){
-                b.disabled=true; b.textContent='Undoing…';
+                b.disabled=true; b.textContent='Undoing...';
                 fetch('/api/admin/journal/undo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.getAttribute('data-undo')})}).then(function(r){return r.json();}).then(function(){ load(); });
               });
             });
-          }).catch(function(){ box.innerHTML='<i style="color:rgba(27,37,89,.45);">(Master-key view &mdash; founder only.)</i>'; if(allBtn) allBtn.style.display='none'; });
+          }).catch(function(){ box.innerHTML='<i style="color:rgba(27,37,89,.55);">Only you can see this record.</i>'; if(allBtn) allBtn.style.display='none'; });
         }
         if(allBtn){ allBtn.addEventListener('click', function(){
-          if(!confirm('Erase every settings change temporary admins have made that is still in effect? This puts the on-call board, pool mode and songs back to how they were before those changes.')) return;
-          allBtn.disabled=true; allBtn.textContent='Erasing…';
-          fetch('/api/admin/journal/undo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({all:true})}).then(function(r){return r.json();}).then(function(){ allBtn.disabled=false; allBtn.textContent='Erase ALL settings changes still in effect'; load(); });
+          if(!confirm('Erase every settings change temporary admins made that is still in effect? This puts the on-call board, pool mode and songs back to how they were before those changes.')) return;
+          allBtn.disabled=true; allBtn.textContent='Erasing...';
+          fetch('/api/admin/journal/undo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({all:true})}).then(function(r){return r.json();}).then(function(){ allBtn.disabled=false; allBtn.textContent='Erase all changes still in effect'; load(); });
         }); }
         load(); setInterval(load, 15000);
       })();
@@ -26457,57 +26707,102 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-demo"]|safe }}
-    <h2 class="ledger" id="demo" data-sec="sec-demo">Demonstration mode — show the whole flow, safely</h2>
+    <h2 class="ledger" id="demo" data-sec="sec-demo">Demonstration mode — show the whole flow with sample providers, safely</h2>
     <div class="panel">
-    <div class="hint">Turn on a <b style="color:#6a3df0;">sample</b> network so you can show how InnerLight works start to finish &mdash; even when nobody real is on call. <b>This only affects your own session (or a visitor who opens your demo link).</b> Real people are never touched: while demo is on for you, anyone else opening a handoff page still sees the honest empty state. Every demo page carries a fixed <b style="color:#2f6bff;">SAMPLE &mdash; DEMONSTRATION MODE</b> banner, and a demo send opens no room and pages no one. Turn it off and your session returns to the real, honest product.</div>
-    <div id="demo-state" style="font-size:14px;color:rgba(27,37,89,.8);margin:12px 0;">Loading&hellip;</div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px;">
-      <button data-demo-side="clinical" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn on clinical sample network</button>
-      <button data-demo-side="legal" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn on legal sample network</button>
-      <button data-demo-side="both" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Turn on both</button>
-      <button data-demo-off="1" style="background:rgba(150,150,150,.14);color:rgba(27,37,89,.75);border:1px solid rgba(150,150,150,.35);border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer;">Turn demo OFF</button>
+    <div id="dm-top"></div>
+    <div id="dm-off" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px;">
+      <button data-demo-side="both" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Turn on both sample networks</button>
+      <button data-demo-side="clinical" style="background:#EEF3FF;color:#2F6BFF;border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Care only</button>
+      <button data-demo-side="legal" style="background:#EEF3FF;color:#2F6BFF;border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Legal only</button>
+      <button data-demo-off="1" style="background:#fff;color:#C81E4A;border:1px solid rgba(200,30,74,.5);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;">Turn demo off</button>
     </div>
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(47,107,255,.14);">
-      <div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Shareable demo link (for a class or investors, from their own device)</div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <input id="demo-link" readonly style="flex:1;min-width:280px;background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:13px;">
-        <button id="demo-copy" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:8px 18px;font-size:12px;cursor:pointer;">Copy demo link</button>
+    <div id="demo-state" style="font-size:14px;color:#1B2559;margin:10px 0;"></div>
+    <div id="dm-links" data-founder-only="1" style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(47,107,255,.14);">
+      <div style="font-weight:800;color:#1B2559;margin-bottom:8px;">Demo links — for a class or investors, from their own device</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input id="dm-label" placeholder="Who it is for, e.g. McNair presentation" style="flex:1;min-width:220px;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;">
+        <select id="dm-days" style="background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;">
+          <option value="1">Ends in 1 day</option><option value="3">Ends in 3 days</option><option value="7" selected>Ends in 7 days</option><option value="14">Ends in 14 days</option><option value="30">Ends in 30 days</option>
+        </select>
+        <button id="dm-make" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;">Make a demo link</button>
       </div>
-      <div style="font-size:12px;color:rgba(27,37,89,.5);margin-top:8px;">This link carries a one-way code derived from your admin key &mdash; it is not the key itself, and it turns on demo mode only in the browser that opens it.</div>
+      <div id="dm-new" style="display:none;margin-top:10px;background:#E3F7EC;border-left:5px solid #138A52;border-radius:10px;padding:10px 12px;color:#1B2559;"></div>
+      <div id="dm-list" style="margin-top:10px;"></div>
+      <div id="dm-legacy" style="margin-top:10px;"></div>
+      <details id="dm-past" style="margin-top:8px;display:none;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">Links that have ended</summary><div id="dm-past-list"></div></details>
     </div>
+    <details style="margin-top:12px;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">How demonstration mode works</summary>
+    <div class="hint" style="margin-top:8px;">Turn on a sample network so you can show how InnerLight works start to finish &mdash; even when nobody real is on call. <b>This only affects your own session (or a visitor who opens your demo link).</b> Real people are never touched: while demo is on for you, anyone else opening a handoff page still sees the honest empty state. Every demo page carries a fixed SAMPLE &mdash; DEMONSTRATION MODE banner, and a demo send opens no room and pages no one. Turn it off and your session returns to the real, honest product.<br><br>Each demo link you make ends on its own on the day you pick, and you can turn it off sooner. When a link ends or is turned off, anyone using it goes back to the real product within about 30 seconds. Only a fingerprint of each link is kept, so a new link is shown once; make another if you lose it. Your first demo link never ended on its own, so it now has its own switch. Only you can make or turn off links. Times are Pacific.</div></details>
     </div>
     <script>
     (function(){
-      var LINKPATH = '';
+      var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
+      function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      function el(id){ return document.getElementById(id); }
+      function linkRow(v, live){
+        return '<div style="padding:8px 0;border-top:1px solid rgba(47,107,255,.1);color:#1B2559;">'
+          + (live ? '<button data-dm-revoke="'+v.id+'" style="background:#fff;color:#C81E4A;border:1px solid rgba(200,30,74,.5);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;margin-right:8px;">Turn off</button>' : '')
+          + '<b>'+esc(v.label)+'</b><div style="font-size:12px;color:rgba(27,37,89,.7);margin-top:3px;">'+esc(v.state)+' &middot; '+esc(v.opens_line)+' &middot; made '+esc(v.made_pt)+'</div></div>';
+      }
       function render(d){
-        var el = document.getElementById('demo-state'); if(!el) return;
-        if(d.on){
-          el.innerHTML = '<b style="color:#2f6bff;">Demonstration mode is ON</b> for your session &mdash; sample network(s): <b style="color:#6a3df0;">' + (d.sides||[]).join(', ') + '</b>. Open <a href="/handoff/clinical" target="_blank" style="color:#2f6bff;">/handoff/clinical</a> or <a href="/handoff/legal" target="_blank" style="color:#2f6bff;">/handoff/legal</a> to walk the flow. Real visitors are unaffected.';
+        var t = d.top || {colour:'green', line:''}, c = COL[t.colour] || COL.green;
+        el('dm-top').innerHTML = '<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+esc(t.step)+'</div>':'')+(t.jump?'<button data-dm-jump="'+esc(t.jump)+'" style="margin-top:8px;background:#6a3df0;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;">Open it</button>':'')+'</div>';
+        el('demo-state').innerHTML = d.on
+          ? 'Sample networks on in your browser: <b>' + esc((d.sides||[]).join(' and ')) + '</b>. Open <a href="/handoff/clinical" target="_blank" style="color:#2F6BFF;">the care handoff page</a> or <a href="/handoff/legal" target="_blank" style="color:#2F6BFF;">the legal handoff page</a> to walk the flow.'
+          : '';
+        el('dm-list').innerHTML = (d.links||[]).length ? (d.links||[]).map(function(v){ return linkRow(v, true); }).join('') : '<i style="color:rgba(27,37,89,.55);">No demo links are open.</i>';
+        var lg = d.legacy || {on:false};
+        if (!d.founder){ el('dm-legacy').innerHTML = ''; }
+        else if (lg.on){
+          el('dm-legacy').innerHTML = '<div style="background:#FEF3C7;border-left:5px solid #F59E0B;border-radius:10px;padding:10px 12px;color:#1B2559;">'
+            + '<button data-dm-legacy="off" style="background:#fff;color:#C81E4A;border:1px solid rgba(200,30,74,.5);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;margin-right:8px;">Turn it off</button>'
+            + '<b>Your first demo link never ends</b><div style="font-size:12px;margin-top:4px;">'+esc(lg.opens_line)+'</div>'
+            + (d.link ? '<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"><input readonly value="'+esc(window.location.origin + d.link)+'" style="flex:1;min-width:220px;background:#fff;border:1px solid rgba(47,107,255,.3);border-radius:8px;padding:7px;color:#1B2559;font-size:12px;"><button data-dm-copy="'+esc(window.location.origin + d.link)+'" style="background:#EEF3FF;color:#2F6BFF;border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;">Copy</button></div>' : '')
+            + '</div>';
         } else {
-          el.innerHTML = 'Demonstration mode is <b>off</b> for your session. You are seeing the real, honest product &mdash; exactly what every visitor sees.';
+          el('dm-legacy').innerHTML = '<div style="font-size:13px;color:rgba(27,37,89,.75);">Your first demo link is off. <button data-dm-legacy="on" style="background:#EEF3FF;color:#2F6BFF;border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;margin-left:6px;">Turn it back on</button></div>';
         }
-        LINKPATH = d.link || '';
-        var li = document.getElementById('demo-link');
-        if(li && LINKPATH){ li.value = window.location.origin + LINKPATH; }
+        var past = d.past || [];
+        el('dm-past').style.display = past.length ? '' : 'none';
+        el('dm-past-list').innerHTML = past.map(function(v){ return linkRow(v, false); }).join('');
       }
       async function loadDemo(){
         try{ var r = await fetch('/api/admin/demo'); if(!r.ok) return; render(await r.json()); }catch(e){}
       }
+      async function linkAct(body){
+        try{ var r = await fetch('/api/admin/demo/links', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}); return await r.json(); }catch(e){ return {}; }
+      }
       document.addEventListener('click', async function(ev){
         var b = ev.target;
-        if(b && b.getAttribute && b.getAttribute('data-demo-side')){
+        if(!b || !b.getAttribute) return;
+        if(b.getAttribute('data-dm-jump')){ var j = el(b.getAttribute('data-dm-jump')); if(j) j.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+        if(b.getAttribute('data-demo-side')){
           b.disabled = true;
-          try{ var r = await fetch('/api/admin/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on: true, side: b.getAttribute('data-demo-side')})}); render(await r.json()); }catch(e){}
+          try{ await fetch('/api/admin/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on: true, side: b.getAttribute('data-demo-side')})}); }catch(e){}
           b.disabled = false; loadDemo(); return;
         }
-        if(b && b.getAttribute && b.getAttribute('data-demo-off')){
+        if(b.getAttribute('data-demo-off')){
           b.disabled = true;
-          try{ var r2 = await fetch('/api/admin/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on: false})}); render(await r2.json()); }catch(e){}
+          try{ await fetch('/api/admin/demo', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on: false})}); }catch(e){}
           b.disabled = false; loadDemo(); return;
         }
-        if(b && b.id === 'demo-copy'){
-          var li = document.getElementById('demo-link');
-          if(li){ try{ navigator.clipboard.writeText(li.value); b.textContent = 'Copied'; }catch(e){ li.select(); } }
+        if(b.id === 'dm-make'){
+          b.disabled = true;
+          var d = await linkAct({action:'make', label: (el('dm-label')||{}).value || '', days: (el('dm-days')||{}).value || 7});
+          b.disabled = false;
+          if (d && d.link){
+            var full = window.location.origin + d.link;
+            var box = el('dm-new'); box.style.display = '';
+            box.innerHTML = '<b>Your new demo link, shown once.</b> '+esc(d.view.state)+'.<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"><input readonly value="'+esc(full)+'" style="flex:1;min-width:220px;background:#fff;border:1px solid rgba(19,138,82,.4);border-radius:8px;padding:7px;color:#1B2559;font-size:12px;"><button data-dm-copy="'+esc(full)+'" style="background:#138A52;color:#fff;border:0;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;">Copy</button></div>';
+            if (el('dm-label')) el('dm-label').value = '';
+          }
+          loadDemo(); return;
+        }
+        if(b.getAttribute('data-dm-revoke')){ b.disabled = true; await linkAct({action:'revoke', id: Number(b.getAttribute('data-dm-revoke'))}); loadDemo(); return; }
+        if(b.getAttribute('data-dm-legacy')){ b.disabled = true; await linkAct({action: b.getAttribute('data-dm-legacy') === 'off' ? 'legacy_off' : 'legacy_on'}); loadDemo(); return; }
+        if(b.getAttribute('data-dm-copy')){
+          var v = b.getAttribute('data-dm-copy');
+          try{ await navigator.clipboard.writeText(v); b.textContent = 'Copied'; }catch(e){ b.textContent = 'Press and hold the link to copy'; }
           return;
         }
       });
@@ -26686,43 +26981,51 @@ def admin_dashboard():
     {# Security moved to its own room, /watch/security (rebuilt Dec 17, 2026). #}
 
     {{ wh["sec-music"]|safe }}
-    <h2 class="ledger" id="music" data-sec="sec-music">Music control — listen to any track, switch any track off</h2>
+    <h2 class="ledger" id="music" data-sec="sec-music">Music control — which songs are on, how often each plays, and how each one sounds</h2>
     <div class="panel">
-    <div class="hint">Press <b style="color:#6a3df0;">Listen</b> to hear any track right here. Press <b style="color:#6a3df0;">Turn off</b> and that exact song stops being offered — no redeploy needed, and you can turn it back on any time. Honest note: someone already listening may still hear their current list until their music next shifts; every new playlist skips it.</div>
-    <div id="tc-status" style="font-size:12px;color:#2f6bff;font-weight:700;margin-bottom:6px;"></div>
-    <div id="track-control"><i style="color:rgba(27,37,89,.45);">Loading tracks&hellip;</i></div>
+    <div id="mu-top"></div>
+    <div id="tc-status" style="font-size:13px;color:#C81E4A;font-weight:700;margin:8px 0 4px;"></div>
+    <div id="track-control"><i style="color:rgba(27,37,89,.45);">Loading songs&hellip;</i></div>
+    <details style="margin-top:12px;"><summary style="cursor:pointer;color:#2F6BFF;font-weight:700;">How Music control works</summary>
+    <div class="hint" style="margin-top:8px;">Press <b>Listen</b> to hear a song right here. Press <b>Turn off</b> and that song stops being offered in every new playlist, with no redeploy, and you can turn it back on any time. Someone already listening may still hear their current list until their music next shifts. The last song still on in a style cannot be turned off, so no style goes silent. A temporary admin who turns a song on or off shows up in Admin activity, with undo. Play counts come from the song play log; the beat and loudness come from measuring each song's sound on Dec 15, 2026, and a beat that was not clear is left out. All songs are evened out to the same listening level; a few still play quieter because raising them more would distort them.</div></details>
     <audio id="tc-audio" preload="none"></audio>
     </div>
     <script>
     (function(){
-      var LANE_NAMES = {calm:'Calm (gentle arrival)', deepcalm:'Deep calm (settles agitation)', lifting:'Lifting (raises low mood)'};
+      var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
       var playingFile = null;
-      function esc(s){ return String(s).replace(/</g,'&lt;'); }
-      async function loadTracks(){
+      function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      function el(id){ return document.getElementById(id); }
+      window.loadTracks = async function(){
         try{
           var r = await fetch('/api/admin/tracks'); if(!r.ok) return;
           var d = await r.json();
-          var el = document.getElementById('track-control'); if(!el) return;
-          var lanes = d.lanes || {};
+          var b = d.board || {lanes: [], top: {colour: 'green', line: ''}};
+          var t = b.top || {colour:'green', line:''}, c = COL[t.colour] || COL.green;
+          el('mu-top').innerHTML = '<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+esc(t.step)+'</div>':'')+(t.jump?'<button data-mu-jump="'+esc(t.jump)+'" style="margin-top:8px;background:#6a3df0;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;">Open it</button>':'')+'</div>';
           var html = '';
-          Object.keys(lanes).sort().forEach(function(lane){
-            html += '<div style="font-weight:700;color:#6a3df0;margin:12px 0 4px;">' + esc(LANE_NAMES[lane] || lane) + '</div>';
-            lanes[lane].forEach(function(t){
-              var rowStyle = t.enabled ? '' : 'opacity:0.45;';
-              var btnBg = t.enabled ? 'rgba(224,51,143,.85)' : 'rgba(224,51,143,.85)';
-              var btnLabel = t.enabled ? 'Turn off' : 'Turn on';
-              html += '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,107,255,.1);' + rowStyle + '">'
-                + '<button data-listen="' + esc(t.file) + '" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;min-width:66px;">Listen</button>'
-                + '<span style="flex:1;">' + esc(t.file) + (t.enabled ? '' : ' <b style="color:#2f6bff;">(off)</b>') + '</span>'
-                + '<span style="color:rgba(27,37,89,.45);font-size:12px;">' + (t.plays||0) + ' plays</span>'
-                + '<button data-toggle="' + esc(t.file) + '" data-en="' + (t.enabled ? '1' : '0') + '" style="background:' + btnBg + ';color:#1b2559;border:0;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;min-width:76px;">' + btnLabel + '</button>'
+          (b.lanes || []).forEach(function(l){
+            var flagged = l.tracks.some(function(x){ return x.notes && x.notes.length; });
+            html += '<details id="lane-'+esc(l.lane)+'" style="margin:10px 0;border:1px solid rgba(47,107,255,.18);border-radius:10px;padding:8px 12px;background:#fff;"'+(t.jump === 'lane-'+l.lane ? ' open' : '')+'>'
+              + '<summary style="cursor:pointer;color:#1B2559;"><b style="color:#5B3DF0;">'+esc(l.title)+'</b> <span style="color:rgba(27,37,89,.65);font-size:13px;">&middot; '+esc(l.line)+(flagged ? ' &middot; some songs worth a listen' : '')+'</span></summary>';
+            l.tracks.forEach(function(x){
+              var on = x.enabled;
+              html += '<div style="padding:8px 0;border-top:1px solid rgba(47,107,255,.1);'+(on?'':'opacity:.6;')+'">'
+                + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">'
+                + '<button data-listen="'+esc(x.file)+'" style="background:#EEF3FF;color:#2F6BFF;border:1px solid rgba(47,107,255,.45);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;min-width:66px;">Listen</button>'
+                + '<button data-toggle="'+esc(x.file)+'" data-en="'+(on?'1':'0')+'" style="'+(on?'background:#fff;color:#C81E4A;border:1px solid rgba(200,30,74,.5);':'background:#2F6BFF;color:#fff;border:1px solid #2F6BFF;')+'border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;min-width:76px;">'+(on?'Turn off':'Turn on')+'</button>'
+                + '<b style="color:#1B2559;">'+esc(x.name)+'</b>'+(on?'':' <span style="color:#C81E4A;font-weight:700;font-size:12px;">off</span>')
+                + '</div>'
+                + '<div style="font-size:12px;color:rgba(27,37,89,.7);margin-top:4px;">'+esc(x.plays_line)+' &middot; '+esc(x.beat_line)+' &middot; '+esc(x.plays_all_line)+'</div>'
+                + (x.notes||[]).map(function(n){ return '<div style="font-size:12px;color:#1B2559;margin-top:3px;"><span style="color:#F59E0B;font-weight:800;">&#9679;</span> '+esc(n)+'</div>'; }).join('')
                 + '</div>';
             });
+            html += '</details>';
           });
-          el.innerHTML = html || '<i style="color:rgba(27,37,89,.45);">No tracks found.</i>';
+          el('track-control').innerHTML = html || '<i style="color:rgba(27,37,89,.45);">No songs found.</i>';
         }catch(e){}
-      }
-      var tcAudio = document.getElementById('tc-audio');
+      };
+      var tcAudio = el('tc-audio');
       function resetListenButtons(){
         var all = document.querySelectorAll('[data-listen]');
         for (var i=0; i<all.length; i++){ all[i].textContent = 'Listen'; }
@@ -26731,6 +27034,8 @@ def admin_dashboard():
       document.addEventListener('click', async function(ev){
         var b = ev.target;
         if (!b || !b.getAttribute) return;
+        var jump = b.getAttribute('data-mu-jump');
+        if (jump){ var dt = el(jump); if (dt){ dt.open = true; dt.scrollIntoView({behavior:'smooth', block:'start'}); } return; }
         var listen = b.getAttribute('data-listen');
         var toggle = b.getAttribute('data-toggle');
         if (listen && tcAudio){
@@ -26745,13 +27050,14 @@ def admin_dashboard():
         if (toggle){
           var makeEnabled = b.getAttribute('data-en') !== '1';
           b.disabled = true;
-          var status = document.getElementById('tc-status');
+          var status = el('tc-status');
           try{
             var r = await fetch('/api/admin/tracks/toggle', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({file: toggle, enabled: makeEnabled})});
             var d = await r.json();
             if (status) status.textContent = (d && d.status === 'refused') ? (d.reason || '') : '';
           }catch(e){}
           loadTracks();
+          if (window.loadPlays) loadPlays();
         }
       });
       loadTracks();
@@ -26760,33 +27066,38 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-playlog"]|safe }}
-    <h2 class="ledger" data-sec="sec-playlog">Song play log — every track, every timestamp</h2>
+    <h2 class="ledger" data-sec="sec-playlog">Song play log — what played and when, in your time</h2>
     <div class="panel">
-    <div class="hint">Exactly what played and when. Every play is stamped to the second, so you can see if a track repeats within an hour. Use this to spot any song that plays too often. <button onclick="loadPlays()" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;margin-left:8px;">Refresh</button></div>
-    <div id="plays-report"><i style="color:rgba(27,37,89,.45);">Loading play log…</i></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+      <button onclick="loadPlays()" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;">Refresh</button>
+      <span id="pl-top" style="color:#1B2559;font-weight:700;"></span>
+    </div>
+    <div id="plays-report"><i style="color:rgba(27,37,89,.45);">Loading play log&hellip;</i></div>
+    <div class="hint" style="margin-top:8px;">Each play is stamped when a song starts for someone. A play marked <b>again within the hour</b> is the same song starting again less than an hour after it last started; the log keeps no names and cannot tell whether it was the same person or two people. To quiet a song that shows up too often, turn it off in Music control above.</div>
     </div>
     <script>
-    async function loadPlays(){
+    window.loadPlays = async function(){
+      function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
       try{
         var r = await fetch('/api/admin/plays'); if(!r.ok) return;
         var d = await r.json();
-        var el = document.getElementById('plays-report'); if(!el) return;
-        if(!d.total_plays){ el.innerHTML='<i style="color:rgba(27,37,89,.45);">No plays recorded yet. As sessions run, every song play appears here with its timestamp.</i>'; return; }
-        var html = '<div style="font-weight:700;color:#6a3df0;margin-bottom:8px;">' + d.total_plays + ' total plays recorded</div>';
-        html += '<div style="display:flex;gap:16px;flex-wrap:wrap;">';
-        html += '<div style="flex:1;min-width:240px;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-bottom:6px;">Plays per track (most played first)</div>'
-          + d.by_track.map(function(t){
-              var heavy = t.count >= 5 ? 'color:#6a3df0;font-weight:800;' : 'color:rgba(27,37,89,.75);';
-              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.1);"><span>' + t.file + '</span><b style="' + heavy + '">' + t.count + '</b></div>';
-            }).join('') + '</div>';
-        html += '<div style="flex:1;min-width:240px;max-height:340px;overflow:auto;"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(106,61,240,.6);margin-bottom:6px;">Every play, newest first (with timestamp)</div>'
-          + d.recent.map(function(rr){
-              return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(47,107,255,.08);font-size:13px;"><span style="color:rgba(27,37,89,.7);">' + rr.file + '</span><span style="color:rgba(27,37,89,.45);font-variant-numeric:tabular-nums;">' + (rr.ts||'') + '</span></div>';
+        var g = d.log || {line:'', recent:[], most_week:[]};
+        var top = document.getElementById('pl-top'); if (top) top.textContent = g.line;
+        var out = document.getElementById('plays-report'); if(!out) return;
+        if(!g.total){ out.innerHTML='<i style="color:rgba(27,37,89,.45);">No plays recorded yet. Each song that starts for someone shows up here with its time.</i>'; return; }
+        var html = '<div style="display:flex;gap:16px;flex-wrap:wrap;">';
+        html += '<div style="flex:1;min-width:240px;"><div style="font-size:12px;font-weight:700;color:#5B3DF0;margin-bottom:6px;">Played most in the last 7 days</div>'
+          + (g.most_week.length ? g.most_week.map(function(t){
+              return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(47,107,255,.1);color:#1B2559;"><span>'+esc(t.name)+'</span><b>'+t.count+'</b></div>';
+            }).join('') : '<i style="color:rgba(27,37,89,.5);">None this week.</i>') + '</div>';
+        html += '<div style="flex:1;min-width:240px;max-height:340px;overflow:auto;"><div style="font-size:12px;font-weight:700;color:#5B3DF0;margin-bottom:6px;">Every play, newest first ('+g.total+' kept)</div>'
+          + g.recent.map(function(rr){
+              return '<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid rgba(47,107,255,.08);font-size:13px;color:#1B2559;"><span>'+esc(rr.name)+(rr.again_within_hour?' <span style="color:#5B3DF0;font-weight:700;font-size:11px;">again within the hour</span>':'')+'</span><span style="color:rgba(27,37,89,.6);font-variant-numeric:tabular-nums;white-space:nowrap;">'+esc(rr.when_pt)+'</span></div>';
             }).join('') + '</div>';
         html += '</div>';
-        el.innerHTML = html;
+        out.innerHTML = html;
       }catch(e){}
-    }
+    };
     loadPlays();
     </script>
     {{ wc.close|safe }}
@@ -26957,106 +27268,115 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-partners"]|safe }}
-    <h2 class="ledger" id="partners" data-sec="sec-partners">Partners — the providers and attorneys who receive people</h2>
+    <h2 class="ledger" id="partners" data-sec="sec-partners">Partners — the providers and attorneys people reach directly</h2>
     <div class="panel">
-    <div class="hint">The back-of-house program for real providers and attorneys. They sign in at <b style="color:#6a3df0;">/partner</b> &mdash; a separate, warm portal with <b>zero access</b> to The Watch or the Study. They can never see or submit any person&rsquo;s identity, words, or clinical records. Here you create them, pause them, and read what they send back. When you create a partner, a one-time access code shows once &mdash; copy it and give it to them privately; only its hash is stored.</div>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 14px;">
-      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Organization</div>
-        <input id="pt-org" placeholder="e.g. Harbor Family Law" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:220px;"></div>
-      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Contact name</div>
-        <input id="pt-contact" placeholder="optional" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:170px;"></div>
-      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Side</div>
-        <select id="pt-side" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;">
-          <option value="clinical">Clinical</option><option value="legal">Legal</option></select></div>
-      <div><div style="font-size:11px;color:rgba(106,61,240,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Role</div>
-        <select id="pt-role" style="background:rgba(47,107,255,.06);border:1px solid rgba(47,107,255,.3);border-radius:9px;color:#1b2559;padding:9px 12px;font-size:14px;min-width:200px;"></select></div>
-      <button id="pt-create" style="background:linear-gradient(90deg,#5b3df0,#2f6bff);color:#ffffff;border:0;border-radius:999px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;">Create partner</button>
+    <div id="pt-top"></div>
+    <details id="pt-add" data-founder-only="1" style="margin:10px 0;"><summary style="cursor:pointer;display:inline-block;background:#2F6BFF;color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;">Add a partner</summary>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin:12px 0;">
+      <div><label style="font-size:12px;color:#1B2559;">Organization</label><input id="pt-org" placeholder="e.g. Harbor Family Law" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"></div>
+      <div><label style="font-size:12px;color:#1B2559;">Contact name (optional)</label><input id="pt-contact" placeholder="optional" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"></div>
+      <div><label style="font-size:12px;color:#1B2559;">Side</label><select id="pt-side" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"><option value="clinical">Care (clinical)</option><option value="legal">Legal</option></select></div>
+      <div><label style="font-size:12px;color:#1B2559;">Kind of help</label><select id="pt-role" style="width:100%;background:#fff;border:1px solid rgba(47,107,255,.35);border-radius:8px;padding:9px;color:#1B2559;"></select></div>
+      <button id="pt-create" style="background:#138A52;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;">Create partner</button>
     </div>
-    <div id="pt-code" style="display:none;background:rgba(47,107,255,.1);border:1px solid rgba(47,107,255,.35);border-radius:12px;padding:16px 18px;margin-bottom:16px;"></div>
-    <div id="pt-list"><i style="color:rgba(27,37,89,.45);">Loading partners&hellip;</i></div>
+    <div style="font-size:12px;color:rgba(27,37,89,.65);">They sign in at /partner with their organization name and a one-time code that shows once here. Copy it and give it to them privately; only a scrambled copy is kept, so it can never be shown again. If they lose it, press New code on their row.</div>
+    </details>
+    <div id="pt-code" style="display:none;background:#E3F7EC;border:1px solid #138A52;border-radius:12px;padding:14px 16px;margin-bottom:14px;color:#1B2559;"></div>
+    <div id="pt-list" style="font-size:13.5px;"><i style="color:rgba(27,37,89,.55);">Loading partners...</i></div>
+    <details id="pt-coverage" style="margin-top:12px;"><summary id="pt-cov-sum" style="cursor:pointer;font-weight:700;color:#1B2559;">Who you can reach</summary><div id="pt-cov" style="font-size:13px;margin-top:6px;"></div></details>
+    <details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;color:#1B2559;">How Partners works</summary>
+    <div style="font-size:12.5px;color:rgba(27,37,89,.75);margin-top:6px;line-height:1.55;">Partners are the real providers and attorneys who receive people. They use their own portal at /partner, with no way into The Watch or the Study, and they never see or send any person's name, words or records. When someone asks for a kind of help, every active partner who covers it is counted once, so "asked for this kind of help while they were active" is not a count of people sent to that one partner. "Arrivals they confirmed" is only what the partner told us. When someone asks for a kind of help and no active partner covers it, only the kind of help is counted, so Who you can reach shows where the network needs a partner. A temporary admin can pause or reactivate a partner, and that shows in Admin activity, where you can undo it. Only you can add a partner or give one a new code.</div></details>
     </div>
     <script>
     (function(){
       var ROLES = [];
-      function esc(s){ return String(s == null ? '' : s).replace(/</g,'&lt;'); }
+      var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
+      function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function el(id){ return document.getElementById(id); }
       function fillRoles(){
-        var side = document.getElementById('pt-side').value;
-        var sel = document.getElementById('pt-role');
+        var side = el('pt-side').value, sel = el('pt-role');
         sel.innerHTML = '';
         ROLES.filter(function(r){ return r.side === side; }).forEach(function(r){
-          var o = document.createElement('option');
-          o.value = r.role; o.textContent = r.label; sel.appendChild(o);
+          var o = document.createElement('option'); o.value = r.role; o.textContent = r.label; sel.appendChild(o);
         });
+      }
+      function btn(attr, id, label, red){ return '<button '+attr+'="'+id+'" style="background:'+(red?'#fff':'#2F6BFF')+';color:'+(red?'#C81E4A':'#fff')+';border:1px solid '+(red?'#C81E4A':'#2F6BFF')+';border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;margin-right:6px;">'+label+'</button>'; }
+      function showCode(d, why){
+        var box = el('pt-code'); box.style.display = 'block'; box.innerHTML = '';
+        var line = document.createElement('div'); line.style.cssText = 'font-size:13px;margin-bottom:8px;';
+        line.textContent = why + ' for ' + d.org + ' (' + d.role_label + '). It shows only once. Copy it now and give it to them privately.';
+        var codeEl = document.createElement('span'); codeEl.style.cssText = 'font-size:24px;letter-spacing:.12em;font-weight:700;';
+        codeEl.textContent = d.code;
+        var copyBtn = document.createElement('button'); copyBtn.textContent = 'Copy';
+        copyBtn.style.cssText = 'margin-left:14px;background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;';
+        copyBtn.addEventListener('click', function(){ try{ navigator.clipboard.writeText(codeEl.textContent).then(function(){ copyBtn.textContent = 'Copied'; }, function(){}); }catch(e){} });
+        box.appendChild(line); box.appendChild(codeEl); box.appendChild(copyBtn);
+        box.scrollIntoView({behavior:'smooth', block:'center'});
       }
       async function loadPartners(){
         try{
           var r = await fetch('/api/admin/partners'); if(!r.ok) return;
           var d = await r.json();
           ROLES = d.roles || [];
-          if(!document.getElementById('pt-role').options.length) fillRoles();
-          var el = document.getElementById('pt-list'); if(!el) return;
+          if(!el('pt-role').options.length) fillRoles();
+          var t = d.top || {colour:'green', line:''}, c = COL[t.colour] || COL.green;
+          el('pt-top').innerHTML = '<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+esc(t.step)+'</div>':'')+(t.jump?'<button data-pt-jump="'+esc(t.jump)+'" style="margin-top:8px;background:#6a3df0;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;">Open it</button>':'')+'</div>';
           var ps = d.partners || [];
-          if(!ps.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No partners yet. Create one above.</i>'; return; }
-          el.innerHTML = ps.map(function(p){
+          if(!ps.length){ el('pt-list').innerHTML = '<i style="color:rgba(27,37,89,.55);">No partners yet.</i>'; }
+          else el('pt-list').innerHTML = ps.map(function(p){
             var on = p.status === 'active';
-            var badge = on ? 'background:rgba(47,107,255,.16);color:#6a3df0;' : 'background:rgba(150,150,150,.14);color:rgba(27,37,89,.5);';
-            var btnLbl = on ? 'Pause' : 'Reactivate';
-            var newStatus = on ? 'paused' : 'active';
-            return '<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(47,107,255,.12);">'
-              + '<div style="flex:1;"><b style="color:#1b2559;">' + esc(p.org) + '</b>'
-              + '<span style="color:rgba(27,37,89,.5);font-size:12px;"> &mdash; ' + esc(p.role_label) + (p.contact ? ' &middot; ' + esc(p.contact) : '') + '</span>'
-              + '<div style="font-size:12px;color:rgba(27,37,89,.62);margin-top:3px;">transfers toward them: <b style="color:#2f6bff;">' + p.transfers + '</b> &middot; arrivals they confirmed: <b style="color:#2f6bff;">' + p.received + '</b></div></div>'
-              + '<span style="border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;' + badge + '">' + esc(p.status) + '</span>'
-              + '<button data-pt-id="' + p.id + '" data-pt-status="' + newStatus + '" style="background:rgba(47,107,255,.14);color:#6a3df0;border:1px solid rgba(47,107,255,.35);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">' + btnLbl + '</button>'
-              + '</div>';
+            var badge = on ? '<span style="background:#E3F7EC;color:#138A52;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;margin-left:8px;">Active</span>' : '<span style="background:#EEF0F5;color:rgba(27,37,89,.6);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;margin-left:8px;">Paused</span>';
+            return '<div style="border:1px solid rgba(47,107,255,.25);border-radius:12px;padding:10px 12px;margin:8px 0;'+(on?'':'opacity:.75;')+'">'
+              + '<div style="font-weight:800;color:#1B2559;font-size:15px;">'+esc(p.org)+badge+'</div>'
+              + '<div style="margin:6px 0;">'+btn('data-pt-id', p.id, on?'Pause':'Reactivate', on)+(d.founder?btn('data-pt-newcode', p.id, 'New code', false):'')+'</div>'
+              + '<div style="color:#1B2559;">'+esc(p.role_label)+(p.contact?' &middot; '+esc(p.contact):'')+'</div>'
+              + '<div style="font-size:12.5px;color:rgba(27,37,89,.7);">'+esc(p.signin_line)+' &middot; added '+esc(p.made_pt)+'</div>'
+              + '<div style="font-size:12.5px;color:rgba(27,37,89,.7);">'+esc(p.counts_line)+'</div></div>';
+          }).join('');
+          var cov = d.coverage || [], n = cov.filter(function(x){ return x.covered; }).length, gap = cov.some(function(x){ return !x.covered && x.gap; });
+          el('pt-cov-sum').textContent = 'Who you can reach: ' + n + ' of ' + cov.length + ' kinds of help have an active partner';
+          if(gap) el('pt-coverage').open = true;
+          el('pt-cov').innerHTML = cov.map(function(x){
+            var col = x.covered ? '#138A52' : (x.gap ? '#F59E0B' : 'rgba(27,37,89,.45)');
+            return '<div style="padding:6px 0;border-bottom:1px solid rgba(47,107,255,.12);color:#1B2559;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+col+';margin-right:7px;"></span><b>'+esc(x.label)+'</b> <span style="color:rgba(27,37,89,.55);">('+(x.side==='legal'?'legal':'care')+')</span><div style="margin-left:16px;font-size:12.5px;color:rgba(27,37,89,.75);">'+esc(x.line)+'</div></div>';
           }).join('');
         }catch(e){}
       }
-      document.addEventListener('change', function(ev){
-        if(ev.target && ev.target.id === 'pt-side') fillRoles();
-      });
+      document.addEventListener('change', function(ev){ if(ev.target && ev.target.id === 'pt-side') fillRoles(); });
       document.addEventListener('click', async function(ev){
         var b = ev.target;
-        if(b && b.id === 'pt-create'){
-          var org = document.getElementById('pt-org').value.trim();
-          var contact = document.getElementById('pt-contact').value.trim();
-          var role = document.getElementById('pt-role').value;
-          if(!org) return;
+        if(!b || !b.getAttribute) return;
+        if(b.getAttribute('data-pt-jump')){
+          var j = b.getAttribute('data-pt-jump'), target = el(j);
+          if(j === 'partnervoices'){ location.hash = 'open=sec-pvoices'; return; }
+          if(target){ if(target.tagName === 'DETAILS') target.open = true; target.scrollIntoView({behavior:'smooth', block:'start'}); }
+          return;
+        }
+        if(b.id === 'pt-create'){
+          var org = el('pt-org').value.trim(), contact = el('pt-contact').value.trim(), role = el('pt-role').value;
+          if(!org){ el('pt-org').focus(); return; }
           b.disabled = true;
           try{
             var r = await fetch('/api/admin/partners/create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({org: org, contact: contact, role: role})});
             var d = await r.json();
-            if(d && d.code){
-              var box = document.getElementById('pt-code');
-              box.style.display = 'block';
-              box.innerHTML = '';
-              var line = document.createElement('div');
-              line.style.cssText = 'font-size:13px;color:rgba(27,37,89,.78);margin-bottom:9px;';
-              line.textContent = 'Access code for ' + d.org + ' (' + d.role_label + ') — shown once. Copy it now and give it to them privately.';
-              var codeEl = document.createElement('span');
-              codeEl.id = 'pt-code-val';
-              codeEl.style.cssText = 'font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:#1b2559;';
-              codeEl.textContent = d.code;
-              var copyBtn = document.createElement('button');
-              copyBtn.textContent = 'Copy';
-              copyBtn.style.cssText = 'margin-left:16px;background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:6px 16px;font-size:12px;cursor:pointer;';
-              copyBtn.addEventListener('click', function(){
-                try{ navigator.clipboard.writeText(codeEl.textContent).then(function(){ copyBtn.textContent = 'Copied'; }, function(){}); }catch(e){}
-              });
-              box.appendChild(line); box.appendChild(codeEl); box.appendChild(copyBtn);
-              document.getElementById('pt-org').value = '';
-              document.getElementById('pt-contact').value = '';
-            }
+            if(d && d.code){ showCode(d, 'Access code'); el('pt-org').value = ''; el('pt-contact').value = ''; }
           }catch(e){}
-          b.disabled = false;
-          loadPartners();
-          return;
+          b.disabled = false; loadPartners(); return;
         }
-        if(b && b.getAttribute && b.getAttribute('data-pt-id')){
+        if(b.getAttribute('data-pt-newcode')){
+          if(!confirm('Give this partner a new code? Their old code stops working right away.')) return;
           b.disabled = true;
           try{
-            await fetch('/api/admin/partners/status', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: parseInt(b.getAttribute('data-pt-id'),10), status: b.getAttribute('data-pt-status')})});
+            var r2 = await fetch('/api/admin/partners/newcode', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: parseInt(b.getAttribute('data-pt-newcode'),10)})});
+            var d2 = await r2.json();
+            if(d2 && d2.code) showCode(d2, 'New code');
           }catch(e){}
+          loadPartners(); return;
+        }
+        if(b.getAttribute('data-pt-id')){
+          b.disabled = true;
+          var pause = b.textContent === 'Pause';
+          try{ await fetch('/api/admin/partners/status', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: parseInt(b.getAttribute('data-pt-id'),10), status: pause ? 'paused' : 'active'})}); }catch(e){}
           loadPartners();
         }
       });
@@ -27066,29 +27386,30 @@ def admin_dashboard():
     {{ wc.close|safe }}
 
     {{ wh["sec-pvoices"]|safe }}
-    <h2 class="ledger" id="partnervoices" data-sec="sec-pvoices">Partner voices — suggestions from the field</h2>
+    <h2 class="ledger" id="partnervoices" data-sec="sec-pvoices">Partner voices — what partners suggest about the process, new first</h2>
     <div class="panel">
-    <div class="hint">What partners send back about the handoff process &mdash; never anything about a person. The founder reads each one. Mark it read once you have taken it in.</div>
-    <div id="pt-suggestions"><i style="color:rgba(27,37,89,.45);">Loading&hellip;</i></div>
+    <div id="pv-top"></div>
+    <div id="pt-suggestions" style="margin-top:8px;"><i style="color:rgba(27,37,89,.55);">Loading...</i></div>
+    <div style="font-size:12px;color:rgba(27,37,89,.6);margin-top:8px;">Partners write here about how the handoff works for them, never about a person. Their words are checked for email addresses, phone numbers and long numbers, which are taken out before they are kept.</div>
     </div>
     <script>
     (function(){
-      function esc(s){ return String(s == null ? '' : s).replace(/</g,'&lt;'); }
+      var COL = {red:['#FDE8EE','#C81E4A','Needs you now'], amber:['#FEF3C7','#F59E0B','Worth knowing'], green:['#E3F7EC','#138A52','No concern']};
+      function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
       async function load(){
         try{
           var r = await fetch('/api/admin/partners/suggestions'); if(!r.ok) return;
           var d = await r.json();
-          var el = document.getElementById('pt-suggestions'); if(!el) return;
-          var ss = d.suggestions || [];
-          if(!ss.length){ el.innerHTML = '<i style="color:rgba(27,37,89,.45);">No suggestions yet. When a partner sends one, it appears here.</i>'; return; }
-          el.innerHTML = ss.map(function(s){
-            var read = s.read;
-            return '<div style="border-left:3px solid ' + (read ? 'rgba(47,107,255,.25)' : 'rgba(47,107,255,.6)') + ';background:rgba(47,107,255,.05);border-radius:0 8px 8px 0;padding:11px 15px;margin:9px 0;font-size:14px;color:rgba(27,37,89,.82);' + (read ? 'opacity:.6;' : '') + '">'
-              + '<div style="font-style:italic;white-space:pre-wrap;">' + esc(s.text) + '</div>'
-              + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11px;color:rgba(27,37,89,.45);">'
-              + '<span>' + esc(s.org) + ' &middot; ' + esc(s.when) + '</span>'
-              + (read ? '<span>read</span>' : '<button data-sugg-read="' + s.id + '" style="background:rgba(47,107,255,.16);color:#6a3df0;border:1px solid rgba(47,107,255,.4);border-radius:999px;padding:4px 12px;font-size:11px;cursor:pointer;">Mark read</button>')
-              + '</div></div>';
+          var t = d.top || {colour:'green', line:''}, c = COL[t.colour] || COL.green;
+          document.getElementById('pv-top').innerHTML = '<div style="background:'+c[0]+';border-left:5px solid '+c[1]+';border-radius:10px;padding:12px 14px;color:#1B2559;"><div style="font-size:12px;color:rgba(27,37,89,.6);">Right now &middot; '+c[2]+'</div><div style="font-weight:800;font-size:16px;margin-top:2px;">'+esc(t.line)+'</div>'+(t.step?'<div style="margin-top:4px;">'+esc(t.step)+'</div>':'')+'</div>';
+          var ss = (d.suggestions || []).slice().sort(function(a, b){ return (a.read === b.read) ? 0 : (a.read ? 1 : -1); });
+          var box = document.getElementById('pt-suggestions');
+          if(!ss.length){ box.innerHTML = '<i style="color:rgba(27,37,89,.55);">When a partner sends a suggestion, it shows here.</i>'; return; }
+          box.innerHTML = ss.map(function(s){
+            return '<div style="border-left:4px solid '+(s.read?'rgba(47,107,255,.25)':'#2F6BFF')+';background:rgba(47,107,255,.05);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0;color:#1B2559;'+(s.read?'opacity:.65;':'')+'">'
+              + (s.read ? '<div style="font-size:11px;color:rgba(27,37,89,.55);">Read</div>' : '<button data-sugg-read="'+s.id+'" style="background:#2F6BFF;color:#fff;border:0;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;">Mark read</button>')
+              + '<div style="font-size:12px;color:rgba(27,37,89,.6);margin-top:6px;">'+esc(s.org)+' &middot; '+esc(s.when)+'</div>'
+              + '<div style="white-space:pre-wrap;margin-top:4px;font-size:14px;">'+esc(s.text)+'</div></div>';
           }).join('');
         }catch(e){}
       }
@@ -27981,9 +28302,10 @@ def admin_plays():
         per_hour[hour][f] = per_hour[hour].get(f, 0) + 1
     ranked = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
     recent = list(reversed(plays))[:300]
+    log = music_board.play_log(plays, time.time())
     return jsonify({"status": "ok", "total_plays": len(plays),
                     "by_track": [{"file": k, "count": v} for k, v in ranked],
-                    "recent": recent})
+                    "recent": recent, "log": log})
 
 
 # ---- FOUNDER MUSIC CONTROL: switch individual tracks on/off, no redeploy ----
@@ -28027,8 +28349,18 @@ def admin_tracks():
             lanes.setdefault(prefix, []).append({
                 "file": p.name, "enabled": p.name not in off,
                 "plays": counts.get(p.name, 0)})
+    def _side(name):
+        try:
+            with open(Path(__file__).resolve().parent / name) as sf:
+                return json.load(sf)
+        except Exception:
+            return {}
+    flat = [{"file": t["file"], "lane": ln, "enabled": t["enabled"]}
+            for ln, ts in lanes.items() for t in ts]
+    board = music_board.board(flat, plays, _side("track_loudness.json"),
+                              _side("track_music.json"), time.time())
     return jsonify({"status": "ok", "lanes": lanes,
-                    "disabled": sorted(off)})
+                    "disabled": sorted(off), "board": board})
 
 @app.route("/api/admin/tracks/toggle", methods=["POST"])
 def admin_tracks_toggle():
@@ -29550,6 +29882,19 @@ def _sim_advance(st):
         st["sessions"] = alive
     return st
 
+@app.route("/api/sim/mode", methods=["GET"])
+def api_sim_mode_state():
+    if not _has_admin_access():
+        return jsonify({"error": "unauthorized"}), 401
+    on = bool(session.get("sim_mode"))
+    if on:
+        top = {"colour": "amber", "line": "Simulation mode is on in your browser: every number on The Watch is simulated.",
+               "step": "Turn it off before you look at real visitors.", "jump": ""}
+    else:
+        top = {"colour": "green", "line": "Simulation mode is off. Everything you see on The Watch is real.",
+               "step": "", "jump": ""}
+    return jsonify({"on": on, "top": top})
+
 @app.route("/api/sim/mode", methods=["POST"])
 def api_sim_mode():
     """Simulation Mode: the REAL Watch, lit by synthetic data. Reads only."""
@@ -30533,7 +30878,28 @@ def api_admin_dispatch():
         data = request.get_json(silent=True) or {}
         result = dispatch_engine.set_active(bool(data.get("active")), actor="founder")
         return jsonify(result)
-    return jsonify(dispatch_engine.get_status())
+    st = dispatch_engine.get_status()
+
+    def _pt(stamp):
+        try:
+            import calendar as _cal
+            return live_now.pacific_date_clock(_cal.timegm(time.strptime(str(stamp), "%Y-%m-%d %H:%M UTC")))
+        except Exception:
+            return str(stamp or "")
+    st["activated_pt"] = _pt(st.get("activated_at")) if st.get("activated_at") else ""
+    st["log"] = [dict(e, when_pt=_pt(e.get("at"))) for e in st.get("log", [])]
+    # Nothing in InnerLight reads this switch yet, so say so plainly.
+    if st.get("active"):
+        st["top"] = {"colour": "amber",
+                     "line": "Dispatch is on since %s, but nothing in InnerLight is connected to it yet, so nothing has changed." % st["activated_pt"],
+                     "step": "It is ready for the day a paying partner is connected. Care is the same either way.", "jump": ""}
+    else:
+        st["top"] = {"colour": "green",
+                     "line": "Dispatch is off. Nothing in InnerLight is connected to it yet, and care is the same either way.",
+                     "step": "", "jump": ""}
+    if not st.get("persistent"):
+        st["top"]["line"] += " This server has no lasting storage, so the switch resets on the next update."
+    return jsonify(st)
 
 @app.route("/api/admin/connects")
 def admin_connects():
@@ -30656,6 +31022,13 @@ def _partner_db() -> sqlite3.Connection:
         "CREATE TABLE IF NOT EXISTS partner_suggestions ("
         "id INTEGER PRIMARY KEY AUTOINCREMENT, partner_id INTEGER NOT NULL, "
         "text TEXT, created_at TEXT NOT NULL, read_flag INTEGER DEFAULT 0)")
+    try:
+        cols = [r[1] for r in conn.execute("PRAGMA table_info(partners)").fetchall()]
+        for col in ("last_login_at", "code_set_at"):
+            if col not in cols:
+                conn.execute("ALTER TABLE partners ADD COLUMN " + col + " TEXT")
+    except Exception:
+        pass
     conn.commit()
     return conn
 
@@ -30736,6 +31109,15 @@ def _partner_write_transfers(kind, pro):
                     conn.execute(
                         "INSERT INTO partner_events (partner_id, kind, note, created_at) "
                         "VALUES (?, 'transfer', '', ?)", (r["id"], now))
+                if not rows:
+                    # A gap in the network: this kind of help was asked for and
+                    # no active partner covers it. Only our own role key is
+                    # stored (never the person's words), so The Watch can show
+                    # which kinds of help most need a partner.
+                    for role in roles:
+                        conn.execute(
+                            "INSERT INTO partner_events (partner_id, kind, note, created_at) "
+                            "VALUES (0, 'gap', ?, ?)", (role, now))
                 conn.commit()
                 return len(rows)
             finally:
@@ -30746,17 +31128,20 @@ def _partner_write_transfers(kind, pro):
 
 def _partner_current():
     """The active partner row for the current session, or None. If the partner
-    was paused after signing in, this returns None — access is revoked live."""
+    was paused after signing in, this returns None — access is revoked live.
+    The session also remembers which code it signed in with, so giving a
+    partner a New code ends any visit made with the old one."""
     pid = session.get("partner_ok")
-    if not pid:
+    ch = session.get("partner_code")
+    if not pid or not ch:
         return None
     try:
         with _PARTNER_LOCK:
             conn = _partner_db()
             try:
                 return conn.execute(
-                    "SELECT * FROM partners WHERE id=? AND status='active'",
-                    (pid,)).fetchone()
+                    "SELECT * FROM partners WHERE id=? AND status='active' AND code_hash=?",
+                    (pid, ch)).fetchone()
             finally:
                 conn.close()
     except Exception:
@@ -30769,30 +31154,30 @@ PARTNER_LOGIN_PAGE = """
 <meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- :root{--cream:#F1F6F3;--amber:#6C4BD8;--amber-deep:#6c4bd8;--ink:#14231f;
+ :root{--paper:#F5F8FF;--accent:#2F6BFF;--accent-deep:#5B3DF0;--ink:#1B2559;
        --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;}
  *{box-sizing:border-box;}
  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
       font-family:var(--serif);color:var(--ink);
-      background:radial-gradient(900px 620px at 50% -12%, #fff8ec, transparent 62%), var(--cream);}
- .card{background:#fffdf8;border:1px solid rgba(108,75,216,.22);border-radius:20px;padding:42px 38px;width:380px;
-       box-shadow:0 26px 64px -34px rgba(29,74,68,.5);}
+      background:radial-gradient(900px 620px at 50% -12%, #EEF3FF, transparent 62%), var(--paper);}
+ .card{background:#FFFFFF;border:1px solid rgba(47,107,255,.22);border-radius:20px;padding:42px 38px;width:380px;
+       box-shadow:0 26px 64px -34px rgba(27,37,89,.5);}
  .brand{display:flex;align-items:center;margin-bottom:6px;}
- .flame{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:12px;
-        box-shadow:0 0 15px 4px rgba(108,75,216,.4);}
- .brand span{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber-deep);}
- h1{font-size:23px;font-weight:400;margin:14px 0 6px;color:#14231f;}
- .sub{font-size:13.5px;color:#1f5f57;margin-bottom:20px;font-style:italic;line-height:1.55;}
- label{display:block;font-size:12.5px;color:#1f5f57;margin:16px 0 6px;letter-spacing:.03em;}
- input{width:100%;padding:12px 13px;border:1px solid rgba(108,75,216,.32);border-radius:11px;
-       font-size:15px;font-family:var(--serif);background:#fffef9;color:var(--ink);}
- input:focus{outline:2px solid var(--amber);border-color:var(--amber);}
+ .flame{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:12px;
+        box-shadow:0 0 15px 4px rgba(47,107,255,.4);}
+ .brand span{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-deep);}
+ h1{font-size:23px;font-weight:400;margin:14px 0 6px;color:#1B2559;}
+ .sub{font-size:13.5px;color:#4A5578;margin-bottom:20px;font-style:italic;line-height:1.55;}
+ label{display:block;font-size:12.5px;color:#3B4A75;margin:16px 0 6px;letter-spacing:.03em;}
+ input{width:100%;padding:12px 13px;border:1px solid rgba(47,107,255,.32);border-radius:11px;
+       font-size:15px;font-family:var(--serif);background:#FFFFFF;color:var(--ink);}
+ input:focus{outline:2px solid var(--accent);border-color:var(--accent);}
  button{margin-top:24px;width:100%;padding:13px;border:0;border-radius:11px;font-size:15px;font-weight:600;
-        color:#fff8ec;background:linear-gradient(90deg,#6C4BD8,#6c4bd8);cursor:pointer;
+        color:#EEF3FF;background:linear-gradient(90deg,#2F6BFF,#5B3DF0);cursor:pointer;
         font-family:var(--serif);letter-spacing:.03em;}
- .err{background:#fbeee4;color:#6c4bd8;border:1px solid rgba(108,75,216,.35);border-radius:9px;padding:10px 13px;
+ .err{background:#FDE8EE;color:#C81E4A;border:1px solid rgba(200,30,74,.35);border-radius:9px;padding:10px 13px;
       font-size:13px;margin-bottom:8px;display:{{ 'block' if err else 'none' }};}
- .foot{margin-top:22px;font-size:11.5px;color:#4e7f77;line-height:1.6;border-top:1px solid rgba(108,75,216,.14);padding-top:16px;}
+ .foot{margin-top:22px;font-size:11.5px;color:#6B7699;line-height:1.6;border-top:1px solid rgba(47,107,255,.14);padding-top:16px;}
 </style></head><body>
 <form class="card" method="POST" action="/partner/login">
   <div class="brand"><span class="flame"></span><span>InnerLight</span></div>
@@ -30816,46 +31201,46 @@ PARTNER_PORTAL_PAGE = """
 <meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- :root{--cream:#F1F6F3;--amber:#6C4BD8;--amber-deep:#6c4bd8;--ink:#14231f;--soft:#1f5f57;
+ :root{--paper:#F5F8FF;--accent:#2F6BFF;--accent-deep:#5B3DF0;--ink:#1B2559;--soft:#4A5578;
        --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;}
  *{box-sizing:border-box;}
  body{margin:0;font-family:var(--serif);color:var(--ink);
-      background:radial-gradient(1100px 700px at 50% -10%, #fff8ec, transparent 60%), var(--cream);}
+      background:radial-gradient(1100px 700px at 50% -10%, #EEF3FF, transparent 60%), var(--paper);}
  .page{max-width:820px;margin:0 auto;padding:0 26px 90px;}
  header{display:flex;justify-content:space-between;align-items:baseline;padding:34px 4px 10px;}
  .brand{display:flex;align-items:center;}
- .flame{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amber);margin-right:12px;
-        box-shadow:0 0 15px 4px rgba(108,75,216,.4);}
- .brand b{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-deep);font-weight:600;}
+ .flame{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:12px;
+        box-shadow:0 0 15px 4px rgba(47,107,255,.4);}
+ .brand b{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep);font-weight:600;}
  .who{text-align:right;font-size:13px;color:var(--soft);}
- .who a{color:var(--amber-deep);text-decoration:none;font-size:12px;}
- h1{font-size:27px;font-weight:400;margin:18px 4px 4px;color:#14231f;}
+ .who a{color:var(--accent-deep);text-decoration:none;font-size:12px;}
+ h1{font-size:27px;font-weight:400;margin:18px 4px 4px;color:#1B2559;}
  .lead{font-size:15px;color:var(--soft);margin:0 4px 20px;font-style:italic;line-height:1.5;}
- .card{background:#fffdf8;border:1px solid rgba(108,75,216,.2);border-radius:18px;padding:24px 26px;margin:18px 0;
-       box-shadow:0 18px 48px -34px rgba(29,74,68,.4);}
- .card h2{font-size:18px;font-weight:400;margin:0 0 4px;color:#14231f;}
+ .card{background:#FFFFFF;border:1px solid rgba(47,107,255,.2);border-radius:18px;padding:24px 26px;margin:18px 0;
+       box-shadow:0 18px 48px -34px rgba(27,37,89,.4);}
+ .card h2{font-size:18px;font-weight:400;margin:0 0 4px;color:#1B2559;}
  .card .note{font-size:13px;color:var(--soft);margin-bottom:14px;line-height:1.5;}
- .record{font-size:20px;line-height:1.6;color:#14231f;font-style:italic;}
- .record b{font-style:normal;color:var(--amber-deep);font-weight:600;}
+ .record{font-size:20px;line-height:1.6;color:#1B2559;font-style:italic;}
+ .record b{font-style:normal;color:var(--accent-deep);font-weight:600;}
  .subrec{font-size:14px;color:var(--soft);margin-top:8px;}
  .nums{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;}
- .num{flex:1;min-width:130px;background:rgba(108,75,216,.07);border-radius:12px;padding:14px;text-align:center;}
- .num b{display:block;font-size:30px;color:var(--amber-deep);font-weight:600;}
+ .num{flex:1;min-width:130px;background:rgba(47,107,255,.07);border-radius:12px;padding:14px;text-align:center;}
+ .num b{display:block;font-size:30px;color:var(--accent-deep);font-weight:600;}
  .num span{font-size:12px;color:var(--soft);letter-spacing:.03em;}
- .btn{background:linear-gradient(90deg,#6C4BD8,#6c4bd8);color:#fff8ec;border:0;border-radius:11px;
+ .btn{background:linear-gradient(90deg,#2F6BFF,#5B3DF0);color:#EEF3FF;border:0;border-radius:11px;
       padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--serif);letter-spacing:.02em;}
- label{display:block;font-size:12.5px;color:#1f5f57;margin:6px 0 6px;letter-spacing:.02em;}
- textarea{width:100%;min-height:96px;padding:12px;border:1px solid rgba(108,75,216,.3);border-radius:11px;
-          font-size:15px;font-family:var(--serif);background:#fffef9;color:var(--ink);}
- textarea:focus{outline:2px solid var(--amber);border-color:var(--amber);}
- .guard{background:rgba(108,75,216,.06);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;
+ label{display:block;font-size:12.5px;color:#3B4A75;margin:6px 0 6px;letter-spacing:.02em;}
+ textarea{width:100%;min-height:96px;padding:12px;border:1px solid rgba(47,107,255,.3);border-radius:11px;
+          font-size:15px;font-family:var(--serif);background:#FFFFFF;color:var(--ink);}
+ textarea:focus{outline:2px solid var(--accent);border-color:var(--accent);}
+ .guard{background:rgba(47,107,255,.06);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;
         padding:10px 14px;font-size:12.5px;color:var(--soft);line-height:1.55;margin-top:12px;}
- .ok{font-size:13px;color:var(--amber-deep);margin-top:8px;min-height:16px;}
+ .ok{font-size:13px;color:var(--accent-deep);margin-top:8px;min-height:16px;}
  .past{margin-top:14px;}
- .past .item{border-top:1px solid rgba(108,75,216,.14);padding:9px 0;font-size:14px;color:#1d4a44;white-space:pre-wrap;}
- .past .item .when{display:block;font-size:11px;color:#4e7f77;margin-top:3px;font-style:italic;}
- .boundary{background:#fffdf8;border:1px dashed rgba(108,75,216,.4);border-radius:16px;padding:20px 24px;margin-top:22px;}
- .boundary h3{font-size:15px;font-weight:600;color:var(--amber-deep);margin:0 0 8px;letter-spacing:.04em;}
+ .past .item{border-top:1px solid rgba(47,107,255,.14);padding:9px 0;font-size:14px;color:#2E3A66;white-space:pre-wrap;}
+ .past .item .when{display:block;font-size:11px;color:#6B7699;margin-top:3px;font-style:italic;}
+ .boundary{background:#FFFFFF;border:1px dashed rgba(47,107,255,.4);border-radius:16px;padding:20px 24px;margin-top:22px;}
+ .boundary h3{font-size:15px;font-weight:600;color:var(--accent-deep);margin:0 0 8px;letter-spacing:.04em;}
  .boundary p{font-size:13px;color:var(--soft);line-height:1.6;margin:0;}
 </style></head><body>
 <div class="page">
@@ -31009,7 +31394,18 @@ def partner_login():
             row = None
         if row:
             session["partner_ok"] = row["id"]
+            session["partner_code"] = ch
             session.permanent = False
+            try:
+                with _PARTNER_LOCK:
+                    conn = _partner_db()
+                    try:
+                        conn.execute("UPDATE partners SET last_login_at=? WHERE id=?", (utc_now(), row["id"]))
+                        conn.commit()
+                    finally:
+                        conn.close()
+            except Exception:
+                pass
             try:
                 _security_log("partner-login-ok", extra="partner " + str(row["id"]))
             except Exception:
@@ -31025,6 +31421,7 @@ def partner_login():
 @app.route("/partner/logout")
 def partner_logout():
     session.pop("partner_ok", None)
+    session.pop("partner_code", None)
     return redirect("/partner")
 
 @app.route("/partner")
@@ -31125,11 +31522,11 @@ def partner_suggest():
     return jsonify({"status": "ok"})
 
 
-# ---- FOUNDER-ONLY partner management (The Watch). All check founder_ok. ----
-@app.route("/api/admin/partners")
-def admin_partners_list():
-    if not _has_admin_access():
-        return jsonify({"error": "auth"}), 403
+# ---- Partner management (The Watch). Founder and temporary admins can see
+# partners and pause or reactivate them (an admin's pause is recorded in Admin
+# activity, where the founder can undo it). Only the FOUNDER can add a partner
+# or give one a new code, because those hand out a way in, like access links.
+def _partner_rows():
     with _PARTNER_LOCK:
         conn = _partner_db()
         try:
@@ -31137,26 +31534,47 @@ def admin_partners_list():
             tally = {}
             for r in conn.execute(
                     "SELECT partner_id, kind, COUNT(*) c FROM partner_events "
-                    "GROUP BY partner_id, kind"):
+                    "WHERE partner_id>0 GROUP BY partner_id, kind"):
                 tally.setdefault(r["partner_id"], {})[r["kind"]] = r["c"]
+            since = (datetime.now(timezone.utc) - timedelta(days=partner_board.GAP_DAYS)).isoformat()
+            gaps = {}
+            for r in conn.execute(
+                    "SELECT note, COUNT(*) c FROM partner_events WHERE kind='gap' AND created_at>=? "
+                    "GROUP BY note", (since,)):
+                gaps[r["note"]] = r["c"]
+            unread = conn.execute("SELECT COUNT(*) c FROM partner_suggestions WHERE read_flag=0").fetchone()["c"]
         finally:
             conn.close()
+    return partners, tally, gaps, unread
+
+@app.route("/api/admin/partners")
+def admin_partners_list():
+    if not _has_admin_access():
+        return jsonify({"error": "auth"}), 403
+    partners, tally, gaps, unread = _partner_rows()
+    now = datetime.now(timezone.utc)
     out = []
     for p in partners:
         t = tally.get(p["id"], {})
-        out.append({
+        keys = p.keys()
+        out.append(partner_board.partner_view({
             "id": p["id"], "org": p["org"], "contact": p["contact_name"] or "",
             "side": p["side"], "role": p["role"],
             "role_label": _PARTNER_ROLE_LABELS.get(p["role"], p["role"]),
             "status": p["status"], "created_at": (p["created_at"] or "")[:10],
-            "transfers": t.get("transfer", 0), "received": t.get("received", 0)})
-    return jsonify({"status": "ok", "partners": out,
-                    "roles": [{"side": s, "role": r, "label": lb}
-                              for s, r, lb in _PROVIDER_ROLES]})
+            "created_at_full": p["created_at"] or "",
+            "last_login_at": p["last_login_at"] if "last_login_at" in keys else None,
+            "code_set_at": p["code_set_at"] if "code_set_at" in keys else None,
+            "transfers": t.get("transfer", 0), "received": t.get("received", 0)}, now))
+    roles = [{"side": s_, "role": r, "label": lb} for s_, r, lb in _PROVIDER_ROLES]
+    cov = partner_board.coverage(roles, out, gaps)
+    return jsonify({"status": "ok", "partners": out, "roles": roles, "coverage": cov,
+                    "unread": unread, "founder": bool(session.get("founder_ok")),
+                    "top": partner_board.partners_action(out, cov, unread, now)})
 
 @app.route("/api/admin/partners/create", methods=["POST"])
 def admin_partners_create():
-    if not _has_admin_access():
+    if not session.get("founder_ok"):
         return jsonify({"error": "auth"}), 403
     data = request.get_json(silent=True) or {}
     org = _partner_scrub(data.get("org", ""), 120).strip()
@@ -31174,8 +31592,8 @@ def admin_partners_create():
         try:
             cur = conn.execute(
                 "INSERT INTO partners (org, contact_name, side, role, code_hash, "
-                "status, created_at) VALUES (?, ?, ?, ?, ?, 'active', ?)",
-                (org, contact, side, role, ch, utc_now()))
+                "status, created_at, code_set_at) VALUES (?, ?, ?, ?, ?, 'active', ?, ?)",
+                (org, contact, side, role, ch, utc_now(), utc_now()))
             pid = cur.lastrowid
             conn.commit()
         finally:
@@ -31185,10 +31603,38 @@ def admin_partners_create():
     return jsonify({"status": "ok", "id": pid, "org": org, "code": code,
                     "role_label": _PARTNER_ROLE_LABELS.get(role, role)})
 
+@app.route("/api/admin/partners/newcode", methods=["POST"])
+def admin_partners_newcode():
+    """Founder only: replace a partner's access code (lost or shared code).
+    The old code stops working at once, and a visit made with it ends."""
+    if not session.get("founder_ok"):
+        return jsonify({"error": "auth"}), 403
+    data = request.get_json(silent=True) or {}
+    try:
+        pid = int(data.get("id"))
+    except Exception:
+        return jsonify({"error": "bad id"}), 400
+    code = _partner_gen_code()
+    with _PARTNER_LOCK:
+        conn = _partner_db()
+        try:
+            row = conn.execute("SELECT org, role FROM partners WHERE id=?", (pid,)).fetchone()
+            if not row:
+                return jsonify({"error": "no such partner"}), 404
+            conn.execute("UPDATE partners SET code_hash=?, code_set_at=? WHERE id=?",
+                         (_partner_hash_code(code), utc_now(), pid))
+            conn.commit()
+        finally:
+            conn.close()
+    return jsonify({"status": "ok", "id": pid, "org": row["org"], "code": code,
+                    "role_label": _PARTNER_ROLE_LABELS.get(row["role"], row["role"])})
+
 @app.route("/api/admin/partners/status", methods=["POST"])
 def admin_partners_status():
     if not _has_admin_access():
         return jsonify({"error": "auth"}), 403
+    if session.get("team_readonly"):
+        return jsonify({"error": "read-only"}), 403
     data = request.get_json(silent=True) or {}
     try:
         pid = int(data.get("id"))
@@ -31198,10 +31644,16 @@ def admin_partners_status():
     with _PARTNER_LOCK:
         conn = _partner_db()
         try:
+            row = conn.execute("SELECT org, status FROM partners WHERE id=?", (pid,)).fetchone()
+            if not row:
+                return jsonify({"error": "no such partner"}), 404
             conn.execute("UPDATE partners SET status=? WHERE id=?", (status, pid))
             conn.commit()
         finally:
             conn.close()
+    if row["status"] != status:
+        _journal_record("%s partner %s" % ("Paused" if status == "paused" else "Reactivated", row["org"]),
+                        {"kind": "partner_status", "id": pid, "value": row["status"]})
     return jsonify({"status": "ok", "id": pid, "new_status": status})
 
 @app.route("/api/admin/partners/suggestions")
@@ -31217,11 +31669,14 @@ def admin_partner_suggestions():
                 "ORDER BY s.id DESC").fetchall()
         finally:
             conn.close()
-    return jsonify({"status": "ok", "suggestions": [
-        {"id": r["id"], "org": r["org"] or "(unknown)", "text": r["text"] or "",
-         "when": (r["created_at"] or "")[:16].replace("T", " "),
-         "read": bool(r["read_flag"])}
-        for r in rows]})
+    ss = []
+    for r in rows:
+        dt = partner_board._parse(r["created_at"])
+        ss.append({"id": r["id"], "org": r["org"] or "(unknown)", "text": r["text"] or "",
+                   "when": (live_now.pacific_date_clock(dt.timestamp()) if dt
+                            else (r["created_at"] or "")[:16].replace("T", " ")),
+                   "read": bool(r["read_flag"])})
+    return jsonify({"status": "ok", "suggestions": ss, "top": partner_board.voices_action(ss)})
 
 @app.route("/api/admin/partners/suggestions/read", methods=["POST"])
 def admin_partner_suggestions_read():
@@ -32714,8 +33169,39 @@ def admin_demo_state():
     if not _has_admin_access():
         return jsonify({"error": "auth"}), 403
     sides = sorted(_demo_sides())
-    return jsonify({"status": "ok", "on": bool(sides), "sides": sides,
-                    "token": _demo_token(), "link": "/demo/" + _demo_token()})
+    founder = bool(session.get("founder_ok"))
+    b = demo_links.board(_DEMO_LINKS_FILE, time.time(), bool(sides), sides)
+    out = {"status": "ok", "on": bool(sides), "sides": sides, "founder": founder,
+           "links": b["live"], "past": b["past"], "legacy": b["legacy"], "top": b["top"]}
+    if founder and b["legacy"]["on"] and _demo_token():
+        out["link"] = "/demo/" + _demo_token()
+    return jsonify(out)
+
+@app.route("/api/admin/demo/links", methods=["POST"])
+def admin_demo_links():
+    """Founder only: make a demo link that ends on its own, turn one off, or
+    turn the old never-ending link off or back on. A new link is shown once."""
+    if not session.get("founder_ok"):
+        return jsonify({"error": "founder only"}), 403
+    data = request.get_json(silent=True) or {}
+    act = str(data.get("action", ""))
+    now = time.time()
+    _DEMO_LIVE_CACHE.clear()
+    if act == "make":
+        token, rec = demo_links.make(_DEMO_LINKS_FILE, data.get("label", ""), data.get("days", demo_links.DEFAULT_DAYS), now)
+        return jsonify({"status": "ok", "link": "/demo/" + token, "view": demo_links.view(rec, now)})
+    if act == "revoke":
+        try:
+            lid = int(data.get("id"))
+        except Exception:
+            return jsonify({"error": "unknown link"}), 400
+        if not demo_links.revoke(_DEMO_LINKS_FILE, lid, now):
+            return jsonify({"error": "unknown link"}), 404
+        return jsonify({"status": "ok"})
+    if act in ("legacy_off", "legacy_on"):
+        demo_links.set_legacy(_DEMO_LINKS_FILE, act == "legacy_on")
+        return jsonify({"status": "ok"})
+    return jsonify({"error": "unknown action"}), 400
 
 @app.route("/api/admin/demo", methods=["POST"])
 def admin_demo_set():
@@ -32724,6 +33210,7 @@ def admin_demo_set():
     data = request.get_json(silent=True) or {}
     if not data.get("on"):
         session.pop("demo_mode", None)
+        session.pop("demo_link", None)
         return jsonify({"status": "ok", "on": False, "sides": []})
     side = str(data.get("side", "both"))
     if side == "clinical":
@@ -32733,6 +33220,7 @@ def admin_demo_set():
     else:
         sides = ["clinical", "legal"]
     session["demo_mode"] = sides
+    session["demo_link"] = "self"
     return jsonify({"status": "ok", "on": True, "sides": sides})
 
 @app.route("/demo/<token>")
@@ -32743,19 +33231,29 @@ def demo_link(token):
     device without signing anyone in as founder. An invalid token does nothing
     — a real person can never stumble into sample data."""
     good = _demo_token()
-    if not good or not secrets.compare_digest(str(token or ""), good):
+    now = time.time()
+    link_id = None
+    if good and secrets.compare_digest(str(token or ""), good):
+        if demo_links.legacy_open(_DEMO_LINKS_FILE, now):
+            link_id = "legacy"
+    else:
+        rec = demo_links.open_link(_DEMO_LINKS_FILE, str(token or "")[:80], now)
+        if rec:
+            link_id = rec["id"]
+    if link_id is None:
         return ("<!doctype html><html lang=en><head><meta charset=utf-8>"
                 "<meta name=viewport content='width=device-width,initial-scale=1'>"
                 "<title>InnerLight</title></head>"
-                "<body style='font-family:Arial;background:#f1f6f3;color:#14231f;"
+                "<body style='font-family:Arial;background:#F5F8FF;color:#1B2559;"
                 "padding:12vh 8vw;text-align:center;'>"
                 "<h2 style='font-family:Georgia,serif;font-weight:400;'>"
-                "This demonstration link is not valid.</h2>"
-                "<p style='color:#1f5f57;'>If you came here for support, InnerLight "
+                "This demonstration link has ended or is not valid.</h2>"
+                "<p style='color:#5B3DF0;'>If you came here for support, InnerLight "
                 "is right here.</p>"
-                "<p><a href='/' style='color:#33567c;'>Go to InnerLight</a></p>"
+                "<p><a href='/' style='color:#2F6BFF;font-weight:700;'>Go to InnerLight</a></p>"
                 "</body></html>"), 404
     session["demo_mode"] = ["clinical", "legal"]
+    session["demo_link"] = link_id
     return redirect("/")
 
 @app.route("/demo/exit")
@@ -32763,6 +33261,7 @@ def demo_exit():
     """Leave demonstration mode for THIS visitor's session. Always safe —
     exiting demo can only ever move someone toward the real, live app."""
     session.pop("demo_mode", None)
+    session.pop("demo_link", None)
     return redirect("/")
 
 

@@ -2667,6 +2667,34 @@
    "kind": "Design",
    "what": "On the Tell me your story page, the help buttons are smaller and the panels are more see-through, so more of the founder's photo shows. The picture choices now open from one small Pictures link instead of a grid always on screen, and the music and voice settings open from one Sound and music link. Every control now stays inside its box at every screen size. The volume and feelings sliders now reach all the way to each end. The rosemary photo, whose moving copy only moved in one corner, is out of the rotation for now; the photo itself is kept.",
    "why": "The founder asked for less going on, more of the background photo, nothing sitting outside its box, sliders that reach their full range, and a background photo whose motion looks right."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The Watch: Team access and Admin activity rebuilt, and a revoked link now ends a visit already under way",
+   "kind": "Improved",
+   "what": "Revoking or ending a team access link used to stop new visits but leave someone already signed in with access until they closed their browser. Now every visit is checked against its link, and access ends within 30 seconds of a revoke; anyone signed in before this change is asked to open their link again. Team access now opens with one line that says who can get in and when each link ends, with Add 7 days and Revoke now on each person, a Give someone access button at the top, when each link was last used, and past links in a tap-to-open box. Admin activity now opens with one line that says whether anything needs the founder, and its record is sealed: each record carries a fingerprint of itself and the one before it, so a changed or removed record turns the line red. Each undo is written down as its own record, and Erase all now undoes newest-first, so a setting changed twice goes back to where it started (before, it stopped one step short). A team visit also ends after an hour with no activity or 24 hours in all; opening the same link starts a fresh one. Times are Pacific. The page shown for an expired link now uses InnerLight blue. ",
+   "why": "The founder asked that every screen say what it is about first and keep its buttons on top. A record of what other people changed is only trustworthy if a later change to it would show, and chaining each record to the one before it is how audit logs are commonly made tamper-evident."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The Watch: Partners and Partner voices rebuilt, with a map of which kinds of help have no partner yet",
+   "kind": "Improved",
+   "what": "Partners now opens with one line that says whether anything needs the founder: a kind of help people asked for with no partner to receive them, no partners yet, new partner suggestions, or a partner who has not signed in. A new Who you can reach list shows each of the nine kinds of help, who covers it, and how many times in the last 30 days someone asked for it when no partner did; only the kind of help is counted, never the person's words. Each partner now shows Pause or Reactivate and New code on top, when they last signed in, and plainer counts. New code replaces a lost code: the old code stops working at once and a visit made with it ends. Only the founder can add a partner or give a new code; a temporary admin can pause or reactivate one, and that shows in Admin activity with an undo. Partner voices opens with a line on new suggestions, lists unread first with Mark read on top, and shows Pacific times. The partner sign-in page and portal now use InnerLight blue and white. Partners signed in before this change are asked to sign in again.",
+   "why": "The founder asked that every screen say what it is about first and keep its buttons on top. Referral network research says a network is only as good as its coverage of the kinds of help people ask for, and identity guidance says a lost or shared code must be replaced and the old one stopped promptly."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The Watch: Music control and the song play log rebuilt, with a line that says when a song plays too often",
+   "kind": "Improved",
+   "what": "Music control now opens with one line that says whether anything needs the founder: a style with only a few songs still on, so people may hear repeats, or a song playing far more often than its share this week. Songs are grouped by style in boxes that open with a tap, and each song shows Listen and Turn off or Turn on first, then how often it played this week and when it last played in Pacific time, its measured beat, and a plain note when it still plays quieter than the others or has a quicker beat than most calming music. The song play log now opens with a count for the last 7 days, shows the most played songs this week, shows every time in Pacific time instead of the server clock, and marks a song that started again within the hour, saying plainly that the log cannot tell whether that was the same person. Refresh sits on top. The Turn off button is no longer pink. Nothing about how songs are chosen or played changed, and the Zenisys rooms were not touched.",
+   "why": "The old screens listed every song and every play with server-clock times, so a song that kept coming back was easy to miss. The founder asked for each Watch section to say first what it is about and to keep the buttons on top."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The Watch: Proving Ground, Demonstration mode and Dispatch rebuilt, and demo links now end on their own",
+   "kind": "Improved",
+   "what": "Each of the three sections now opens with one line that says where things stand, with its buttons on top. Proving Ground says whether simulation mode is on in your browser and has Turn off right there; the striped simulation bar now shows for a temporary admin too, so no one mistakes simulated numbers for real ones. Demonstration mode now makes demo links that end on their own after 1 to 30 days, can each be turned off sooner, and show how often they were opened; when a link ends, anyone using it goes back to the real product. Only a fingerprint of each link is kept. The first demo link, which never ended, now has its own switch. Only the founder makes or turns off links. The sample banner visitors see is no longer brown and orange; it is InnerLight purple and blue. Dispatch says plainly that nothing in InnerLight is connected to its switch yet, shows times in Pacific, asks on the page before switching instead of a pop-up, and keeps its never-list in view.",
+   "why": "A demo link that never ended could be passed along with no way to stop it, and a temporary admin in simulation mode saw simulated numbers with no warning. The founder asked for each Watch section to say first what it is about, keep buttons on top, and use no brown."
   }
  ]
 }
