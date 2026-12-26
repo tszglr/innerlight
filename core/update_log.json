@@ -2716,6 +2716,20 @@
    "kind": "Fix",
    "what": "When no professional is on call, the care and attorney pages show 988, the Crisis Text Line, 211 and 911. Under them, a leftover line still said who the person's summary would go to, though nothing can be sent at that moment. That line is now cleared whenever no one is on call, on the care page and the attorney page, in every language.",
    "why": "InnerLight never says something is happening when it is not. The page should promise only what can really happen right then."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Tongan keeps up with the new live-professional buttons",
+   "kind": "Translation",
+   "what": "The Tongan words for Meet a crisis counselor now, Talk to an attorney now and Meet one now, and for the question about sharing what a person said with the attorney who joins them, were added. Four Tongan chat lines that still had the older wording (questions to ask an attorney, where to get free legal help, and two lines about help) now say what the other languages say: a crisis counselor or attorney can join right now. Tongan stays off the language menus until February 12, 2027, and comes back with these words in place.",
+   "why": "The founder's rule is that every page is translated in every language. These Tongan words were missing after the Dec 25 change, and the site's own language check stopped until they were added."
+  },
+  {
+   "date": "2026-12-25",
+   "title": "The Watch: the attorney package now holds exactly the records the founder chooses",
+   "kind": "Rebuilt",
+   "what": "Every Prepare attorney package button in the founder's Watch now opens one chooser. It can put in a single record, several records, one whole case, several cases, or every record ever saved. The Prepare button, with the count of records chosen, is at the top; each case is a tile marked whole case chosen, some records chosen, or not chosen; Pick records opens that case's records as small tiles to put in or leave out; and the time range can be changed right there. Opened from a case, only that case comes chosen. Before, the buttons could only package everything, or every record from one address, even records from other days, and a case that began with a successful sign-in could not be packaged at all. The package now names the cases chosen, lists each chosen record with its own seal, and says how many records the evidence file holds and that the ones left out are kept there unchanged. A successful sign-in goes in only when that exact record is chosen. Making a package still changes no record. Two security repairs came with it: the sign-in cookie is no longer sent with forms started by other websites, scripts cannot read it, and on the live site it travels only over a secure connection; and the privileged package page is never kept by the browser or any cache, never passed on as a referrer and never indexed.",
+   "why": "The founder found that every Prepare attorney package button only allowed all records, with no way to choose single records or which records go in. Court rules limit what is handed over to what is relevant and in proportion to the case, log records count as evidence when each copy can be matched to the original, and a legal guide on electronic evidence says the steps taken with original evidence should be written down."
   }
  ]
 }
